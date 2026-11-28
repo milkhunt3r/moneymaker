@@ -295,6 +295,9 @@ ACHIEVEMENTS.push(...[
   { id: "duelRace1",   icon: "🏁", name: "Off the line",      desc: "Win a Race to 42 against a friend",                goal: 1,  get: () => ((state.duels || {}).race || {}).w || 0 },
   { id: "duelRace5",   icon: "🏁", name: "Risk taker",        desc: "Win 5 Races to 42",                                goal: 5,  get: () => ((state.duels || {}).race || {}).w || 0 },
   { id: "duelRace20",  icon: "🏆", name: "Race champion",     desc: "Win 20 Races to 42",                               goal: 20, get: () => ((state.duels || {}).race || {}).w || 0 },
+  { id: "duelVault1",  icon: "🔐", name: "Click!",            desc: "Win a Safe Cracker duel against a friend",         goal: 1,  get: () => ((state.duels || {}).vault || {}).w || 0 },
+  { id: "duelVault5",  icon: "🔓", name: "Steady hands",      desc: "Win 5 Safe Cracker duels",                         goal: 5,  get: () => ((state.duels || {}).vault || {}).w || 0 },
+  { id: "duelVault20", icon: "👑", name: "Master safecracker", desc: "Win 20 Safe Cracker duels",                       goal: 20, get: () => ((state.duels || {}).vault || {}).w || 0 },
 ].map(a => ({ ...a, cat: "online" })));
 
 if (!state.stats) state.stats = {};

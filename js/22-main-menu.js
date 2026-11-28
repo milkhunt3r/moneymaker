@@ -65,7 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "28 November 2026", title: "Empire of Coins", items: [
-    "🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3.",
+    "🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3. 3 new achievements: win 1, 5 and 20 Safe Cracker duels.",
     "⭐ Online casino duels now give <b>Gambler XP</b>: a quarter of your bet, whether you win or lose.",
     "⛏️ Every haul Digy brings home now counts as a finished Gold Mine Dig run for the run achievements (his earlier hauls count too).",
     "💰 Online casino, Bluff Chest: the hider now hides first and may put a <b>sparkle</b> on any chest (a tip or a trick), then the other guesses. Both players always hide equally often, so it's fair: first to 3, and a tie keeps going. A banner shows whether you hide or guess, and the chests now wobble and open one by one.",

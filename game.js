@@ -3498,8 +3498,10 @@ rx(String.raw`You were ([\d.]+)° off in total, they were ([\d.]+)° off\.`, "T�
 hrx(String.raw`🔐 Safe Cracker: <b>(\d+)<\/b> won · <b>(\d+)<\/b> lost`, "🔐 Revientacajas: <b>$1</b> ganadas · <b>$2</b> perdidas");
 H(`🔐 <b>Safe Cracker</b>: both players crack the same safe each round. It has 3 tumblers: a needle spins (each one faster, the middle one backwards) and you tap Stop when it passes the gold mark. The smallest total distance from the marks wins the round; best of 3. You only press Start when you're ready, and the server checks every stop, so nobody can cheat by changing the result.`,
   "🔐 <b>Revientacajas</b>: en cada ronda, los dos abren la misma caja fuerte. Tiene 3 cilindros: una aguja gira (cada una más rápido, la del medio al revés) y pulsas Parar cuando pasa por la marca dorada. Gana la ronda quien se quede más cerca de las marcas en total; al mejor de 3. Solo pulsas Empezar cuando estás listo, y el servidor comprueba cada parada, así que nadie puede hacer trampas cambiando el resultado.");
-H("🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3.",
-  "🔐 Nuevo juego en el casino online: ¡<b>Revientacajas</b>! Los dos abren la misma caja fuerte: detén cada aguja que gira sobre la marca dorada (3 cilindros, cada uno más rápido, el del medio al revés). Gana la ronda quien se acerque más en total, al mejor de 3.");
+H("🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3. 3 new achievements: win 1, 5 and 20 Safe Cracker duels.",
+  "🔐 Nuevo juego en el casino online: ¡<b>Revientacajas</b>! Los dos abren la misma caja fuerte: detén cada aguja que gira sobre la marca dorada (3 cilindros, cada uno más rápido, el del medio al revés). Gana la ronda quien se acerque más en total, al mejor de 3. 3 logros nuevos: gana 1, 5 y 20 duelos de revientacajas.");
+Object.assign(ES, { "Click!": "¡Clic!", "Win a Safe Cracker duel against a friend": "Gana un duelo de revientacajas contra un amigo", "Steady hands": "Pulso firme",
+  "Win 5 Safe Cracker duels": "Gana 5 duelos de revientacajas", "Master safecracker": "Maestro revientacajas", "Win 20 Safe Cracker duels": "Gana 20 duelos de revientacajas" });
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -11438,6 +11440,9 @@ ACHIEVEMENTS.push(...[
   { id: "duelRace1",   icon: "🏁", name: "Off the line",      desc: "Win a Race to 42 against a friend",                goal: 1,  get: () => ((state.duels || {}).race || {}).w || 0 },
   { id: "duelRace5",   icon: "🏁", name: "Risk taker",        desc: "Win 5 Races to 42",                                goal: 5,  get: () => ((state.duels || {}).race || {}).w || 0 },
   { id: "duelRace20",  icon: "🏆", name: "Race champion",     desc: "Win 20 Races to 42",                               goal: 20, get: () => ((state.duels || {}).race || {}).w || 0 },
+  { id: "duelVault1",  icon: "🔐", name: "Click!",            desc: "Win a Safe Cracker duel against a friend",         goal: 1,  get: () => ((state.duels || {}).vault || {}).w || 0 },
+  { id: "duelVault5",  icon: "🔓", name: "Steady hands",      desc: "Win 5 Safe Cracker duels",                         goal: 5,  get: () => ((state.duels || {}).vault || {}).w || 0 },
+  { id: "duelVault20", icon: "👑", name: "Master safecracker", desc: "Win 20 Safe Cracker duels",                       goal: 20, get: () => ((state.duels || {}).vault || {}).w || 0 },
 ].map(a => ({ ...a, cat: "online" })));
 
 if (!state.stats) state.stats = {};
@@ -14536,7 +14541,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "28 November 2026", title: "Empire of Coins", items: [
-    "🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3.",
+    "🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3. 3 new achievements: win 1, 5 and 20 Safe Cracker duels.",
     "⭐ Online casino duels now give <b>Gambler XP</b>: a quarter of your bet, whether you win or lose.",
     "⛏️ Every haul Digy brings home now counts as a finished Gold Mine Dig run for the run achievements (his earlier hauls count too).",
     "💰 Online casino, Bluff Chest: the hider now hides first and may put a <b>sparkle</b> on any chest (a tip or a trick), then the other guesses. Both players always hide equally often, so it's fair: first to 3, and a tie keeps going. A banner shows whether you hide or guess, and the chests now wobble and open one by one.",
