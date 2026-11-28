@@ -24,6 +24,7 @@ const DU_GAMES = {
     rules: "Take turns rolling a die as often as you dare, then Bank your points. Rolling a 1 loses this turn's points. First to 42 wins. The second to roll starts with 4 points." },
 };
 const DU_NEED = { rps: 2, dice: 2, chest: 3, race: 21 };
+const DU_XP = 0.25;   // ⭐ a duel gives Gambler XP worth 1/4 of your bet
 // 🏁 every race goes to 42 (a race started before the server update, or on an old server without "goal", goes to 21)
 const duGoalOf = (v) => (v && Number(v.goal) === 42 ? 42 : 21);
 // 🎲 Dice Battle: best of 3 or 5, chosen when you challenge; each round you pick 2–5 dice (a 1 scores 0)
@@ -110,6 +111,8 @@ async function duSettle(v) {   // collect your result once
       const g = state.duels[v.game] || (state.duels[v.game] = { w: 0, l: 0 });
       if (amt > 0) { state.money += amt; g.w++; state.duels.won += amt; }
       else { const lose = Math.min(-amt, Math.max(0, state.money)); state.money -= lose; g.l++; state.duels.lost += lose; }
+      const xp = Math.floor(v.bet * DU_XP);   // 🎲 Gambler XP: 1/4 of your bet, won or lost (collected once per duel)
+      if (xp > 0 && typeof addXpRaw === "function") { addXpRaw(xp); v.xp = xp; if (DU.final && DU.final.id === v.id) DU.final.xp = xp; }
       v.settled = true; updateCounter(); save(); flushSave();
       if (!DU.final || DU.final.id !== v.id) showNotice(amt > 0 ? `⚔️ You won your ${duName(v.game, duGoalOf(v))} duel against ${duPerson(v).nick}: +${fmt(amt)}!` : `⚔️ You lost your ${duName(v.game, duGoalOf(v))} duel against ${duPerson(v).nick}: −${fmt(-amt)}.`);
       if (typeof checkAchievements === "function") checkAchievements();
@@ -177,7 +180,7 @@ function duFriendsHtml() {
 }
 function duOddsHtml() {   // what this bet wins or loses
   const b = Math.floor(Number(DU.bet));
-  return b >= 1 ? `🏆 Win: <b>+${fmt(duWinAmt(b))}</b> · 💸 Lose: <b>−${fmt(b)}</b>` : "";
+  return b >= 1 ? `🏆 Win: <b>+${fmt(duWinAmt(b))}</b> · 💸 Lose: <b>−${fmt(b)}</b> · ⭐ <b>+${Math.floor(b * DU_XP).toLocaleString()}</b> Gambler XP` : "";
 }
 function duLobbyHtml() {
   const st = state.duels, typed = DU.bet;   // the box keeps DU.bet up to date (input event)
@@ -386,6 +389,7 @@ function duMatchHtml(v) {
     : duDiceStage(v, showing, fin, last);
   const controls = fin
     ? `<div class="duEnd">${v.reason === "left" ? `<p>${v.won ? "Your friend left the duel." : "You were away for too long."}</p>` : v.reason === "resign" ? `<p>${v.won ? "Your friend gave up." : "You gave up."}</p>` : ""}
+        ${v.xp ? `<p class="duXp">+${v.xp.toLocaleString()} Gambler XP</p>` : ""}
         <button class="btn big" data-du="back">⚔️ Back to the online casino</button></div>`
     : race ? race.controls : v.game === "chest" ? duChestControls(v, showing)
     : v.game === "rps"

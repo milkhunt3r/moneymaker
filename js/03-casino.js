@@ -324,9 +324,10 @@ function updateCasinoLevel() {
 }
 
 // Adds XP for a bet (bet × the game's multiplier) and returns how many levels you gained
-function addXp(amount) {
+function addXp(amount) { return addXpRaw(amount * xpMult()); }   // a bet at the open table (its XP multiplier, hot table bonus)
+function addXpRaw(amount) {   // Gambler XP as it is (⚔️ online duels: 1/4 of the bet)
   const before = levelInfo(state.casinoXp).level;
-  state.casinoXp += Math.round(amount * xpMult());
+  state.casinoXp += Math.round(amount);
   const gained = levelInfo(state.casinoXp).level - before;
   updateCasinoLevel();
   if (gained > 0) {

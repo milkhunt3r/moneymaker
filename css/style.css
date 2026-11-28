@@ -2271,7 +2271,7 @@ body.phone .frMini { display: none; }
 .duPick img { width: 100px; height: 60px; object-fit: contain; } .duPick:hover:not(:disabled) { background: rgba(255,211,77,0.25); transform: translateY(-2px); }
 .duPick.on { border-color: #7be38a; background: rgba(60,180,90,0.35); } .duPick:disabled:not(.on) { opacity: 0.45; cursor: default; }
 .duRoll { font-size: 22px; padding: 14px 40px; }
-.duEnd { text-align: center; } .duGiveUp { position: absolute; right: 14px; bottom: 12px; }
+.duEnd { text-align: center; } .duXp { color: #ffd34d; font-weight: 800; font-size: 18px; text-shadow: 0 2px 4px #000; margin: 4px 0 10px; } .duGiveUp { position: absolute; right: 14px; bottom: 12px; }
 .duInvite { text-align: center; } .duInvIco { width: 96px; height: 96px; object-fit: contain; } .duInvWho { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 20px; }
 @keyframes duPop { from { transform: scale(0.6); opacity: 0; } } .duHand.flip { animation-name: duPopF; } @keyframes duPopF { from { transform: scaleX(-1) scale(0.6); opacity: 0; } }
 @keyframes duRoll { from { transform: rotate(-200deg) scale(0.5); opacity: 0; } }

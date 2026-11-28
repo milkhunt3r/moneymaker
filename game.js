@@ -2672,7 +2672,7 @@ Object.assign(ES, { "Play against your friends. The winner takes both bets minus
   "The winner takes both bets minus a 2% fee, so a win pays +96% of the bet and a loss costs the bet (paid from your money, not casino chips). The server keeps picks secret and rolls the dice, so nobody can cheat.": "El ganador se lleva las dos apuestas menos una comisión del 2 %, así que ganar paga +96 % de la apuesta y perder cuesta la apuesta (se paga con tu dinero, no con fichas del casino). El servidor mantiene en secreto las elecciones y tira los dados, así que nadie puede hacer trampas." });
 rx(String.raw`You have (.+)\. Your friend must have at least the same\. The winner takes both bets minus a 2% fee\.`, "Tienes $1. Tu amigo debe tener al menos lo mismo. El ganador se lleva las dos apuestas menos una comisión del 2 %.");
 rx(String.raw`((?:Best of 3\.|First to 3\.|Take turns) .+?) The winner takes both bets minus a 2% fee\.`, (m, r) => `${ES[r] || r} El ganador se lleva las dos apuestas menos una comisión del 2 %.`);
-hrx(String.raw`🏆 Win: <b>(.+?)<\/b> · 💸 Lose: <b>(.+?)<\/b>`, "🏆 Si ganas: <b>$1</b> · 💸 Si pierdes: <b>$2</b>");
+hrx(String.raw`🏆 Win: <b>(.+?)<\/b> · 💸 Lose: <b>(.+?)<\/b>( · ⭐ <b>(.+?)<\/b> Gambler XP)?`, (m, w, l, x, xp) => `🏆 Si ganas: <b>${w}</b> · 💸 Si pierdes: <b>${l}</b>${x ? ` · ⭐ <b>${xp}</b> de XP de jugador` : ""}`);
 // 💰 Bluff Chest & 🏁 Race to 21
 Object.assign(ES, { "Bluff Chest": "Cofre farol", "Race to 21": "Carrera a 21",
   "First to 3. Take turns hiding the coin in one of 3 chests while the other guesses. Found: the guesser scores. Missed: the hider scores.": "Gana quien llegue a 3. Por turnos, uno esconde la moneda en uno de los 3 cofres y el otro adivina. Si la encuentra, puntúa quien adivina; si falla, puntúa quien la esconde.",
@@ -3464,7 +3464,7 @@ H("🎲 Online casino, Dice Battle: each round both pick <b>2 to 5 dice</b> in s
 H("You bet straight from your money: wins go straight back to it. Most games have Classic, High roller and Super high roller tables. Bets give <b>Gambler XP</b> (bet × the table's XP multiplier) and you get <b>cashback</b> on lost bets (0.1% per Gambler level, +5% per Criminal defense lawyer). Random results use your browser's secure random generator.",
   "Apuestas directamente con tu dinero: las ganancias vuelven directamente a él. La mayoría de los juegos tienen mesas Clásica, de Grandes apostadores y de Super grandes apostadores. Las apuestas dan <b>XP de jugador</b> (apuesta × el multiplicador de XP de la mesa) y recibes un <b>reembolso</b> de las apuestas perdidas (0,1 % por nivel de jugador, +5 % por cada abogado penalista). Los resultados aleatorios usan el generador aleatorio seguro de tu navegador.");
 Object.assign(ES, {
-  "The winner takes both bets minus a 2% fee, so a win pays +96% of the bet and a loss costs the bet (paid from your money). The server keeps picks secret and rolls the dice, so nobody can cheat.": "El ganador se lleva las dos apuestas menos una comisión del 2 %, así que ganar paga +96 % de la apuesta y perder cuesta la apuesta (se paga de tu dinero). El servidor mantiene las elecciones en secreto y tira los dados, así que nadie puede hacer trampas.",
+  "The winner takes both bets minus a 2% fee, so a win pays +96% of the bet and a loss costs the bet (paid from your money). Every duel also gives Gambler XP worth a quarter of your bet, won or lost. The server keeps picks secret and rolls the dice, so nobody can cheat.": "El ganador se lleva las dos apuestas menos una comisión del 2 %, así que ganar paga +96 % de la apuesta y perder cuesta la apuesta (se paga de tu dinero). Cada duelo también da XP de jugador por valor de una cuarta parte de tu apuesta, ganes o pierdas. El servidor mantiene las elecciones en secreto y tira los dados, así que nadie puede hacer trampas.",
   "From Gambler level 5 you get free chips on timers (see the frame under the Gambler level). Use them at Roulette, Blackjack, Baccarat, Video Poker and Hold'em (not Plinko, Sky Climb or Gene Cascade). A free chip is a bet: whatever it wins goes to your money. At Hold'em, a free Ante needs 2 chips (Ante + Blind).": "Desde el nivel 5 de jugador recibes fichas gratis con temporizador (mira el recuadro bajo el nivel de jugador). Úsalas en la ruleta, el blackjack, el baccarat, el video póker y el Hold'em (no en Plinko, Sky Climb ni Gene Cascade). Una ficha gratis es una apuesta: lo que gane va a tu dinero. En el Hold'em, un Ante gratis necesita 2 fichas (Ante + Ciega)." });
 // 💰 Bluff Chest: sparkle hint, equal hides, role banner
 Object.assign(ES, { "You hide": "Tú escondes", "You guess": "Tú adivinas", "Hide the coin": "Esconder la moneda", "Start over": "Empezar de nuevo",
@@ -3479,6 +3479,9 @@ H("💰 Online casino, Bluff Chest: the hider now hides first and may put a <b>s
   "💰 Casino online, cofre farol: ahora quien esconde lo hace primero y puede poner un <b>destello</b> en cualquier cofre (una pista o una trampa); después el otro adivina. Ambos esconden siempre las mismas veces, así que es justo: gana quien llegue a 3 y, con empate, se sigue jugando. Un cartel te dice si escondes o adivinas, y ahora los cofres se tambalean y se abren uno a uno.");
 H("⛏️ Every haul Digy brings home now counts as a finished Gold Mine Dig run for the run achievements (his earlier hauls count too).",
   "⛏️ Cada botín que trae Digy cuenta ahora como una partida terminada de Excavación en la mina de oro para los logros de partidas (sus botines anteriores también cuentan).");
+rx(String.raw`\+([\d.,]+) Gambler XP`, "+$1 de XP de jugador");
+H("⭐ Online casino duels now give <b>Gambler XP</b>: a quarter of your bet, whether you win or lose.",
+  "⭐ Los duelos del casino online ahora dan <b>XP de jugador</b>: una cuarta parte de tu apuesta, ganes o pierdas.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -5577,9 +5580,10 @@ function updateCasinoLevel() {
 }
 
 // Adds XP for a bet (bet × the game's multiplier) and returns how many levels you gained
-function addXp(amount) {
+function addXp(amount) { return addXpRaw(amount * xpMult()); }   // a bet at the open table (its XP multiplier, hot table bonus)
+function addXpRaw(amount) {   // Gambler XP as it is (⚔️ online duels: 1/4 of the bet)
   const before = levelInfo(state.casinoXp).level;
-  state.casinoXp += Math.round(amount * xpMult());
+  state.casinoXp += Math.round(amount);
   const gained = levelInfo(state.casinoXp).level - before;
   updateCasinoLevel();
   if (gained > 0) {
@@ -12100,7 +12104,7 @@ function wikiCasino() {
     <p>On the left of the Casino, <b>Online casino</b> lets you play against your friends (👤 Profile → 👥 Friends). Pick a game (✊ Rock Paper Scissors, 🎲 Dice Battle, 💰 Bluff Chest or 🏁 Race to 42), choose a bet and challenge a friend who is 🟢 online; both of you need at least the bet in money.</p>
     <ul><li>Rock Paper Scissors: best of 3 rounds; a tie is played again. Dice Battle: best of 3 or 5 (chosen when you challenge). Each round, both pick 2 to 5 dice in secret and roll: any 1 scores 0, otherwise the total counts, and the higher score wins the round (a tie is rolled again). More dice score more but roll a 1 more often, so there's no best choice. Hold Roll to shake the dice.</li>
       <li>You have 15 seconds per move: no pick in time means a random one. Leaving the duel for 30 seconds loses it.</li>
-      <li>The winner takes both bets minus a 2% fee, so a win pays +96% of the bet and a loss costs the bet (paid from your money). The server keeps picks secret and rolls the dice, so nobody can cheat.</li>
+      <li>The winner takes both bets minus a 2% fee, so a win pays +96% of the bet and a loss costs the bet (paid from your money). Every duel also gives Gambler XP worth a quarter of your bet, won or lost. The server keeps picks secret and rolls the dice, so nobody can cheat.</li>
       <li>A challenge expires after 60 seconds.</li></ul>
     <p>💰 <b>Bluff Chest</b>: each round one player hides the coin in one of 3 chests and may put a sparkle on any chest (a tip or a trick); then the other guesses (roles swap every round). Found: the guesser scores; missed: the hider scores. First to 3 wins, but both always hide equally often: if the score is tied after a pair of rounds, keep going.</p>
     <p>🏁 <b>Race to 42</b>: take turns. On your turn, roll the die as often as you like and press <b>Bank</b> to add the turn's points to your total. Rolling a 1 loses this turn's points and ends your turn. The first to 42 wins. To keep it fair, the second to roll starts with 4 points. If your 15 seconds run out, you bank automatically.</p>
@@ -14513,6 +14517,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "28 November 2026", title: "Empire of Coins", items: [
+    "⭐ Online casino duels now give <b>Gambler XP</b>: a quarter of your bet, whether you win or lose.",
     "⛏️ Every haul Digy brings home now counts as a finished Gold Mine Dig run for the run achievements (his earlier hauls count too).",
     "💰 Online casino, Bluff Chest: the hider now hides first and may put a <b>sparkle</b> on any chest (a tip or a trick), then the other guesses. Both players always hide equally often, so it's fair: first to 3, and a tie keeps going. A banner shows whether you hide or guess, and the chests now wobble and open one by one.",
     "🎲 Online casino, Dice Battle: each round both pick <b>2 to 5 dice</b> in secret, but any 1 scores 0, so more dice is a gamble. Choose <b>best of 3 or 5</b> when you challenge. Hold Roll to shake the dice, the dice now tumble in one by one with a short pause before your friend's are revealed, the winner glows, and dots show the rounds won.",
@@ -22263,6 +22268,7 @@ var DU_GAMES = {
     rules: "Take turns rolling a die as often as you dare, then Bank your points. Rolling a 1 loses this turn's points. First to 42 wins. The second to roll starts with 4 points." },
 };
 var DU_NEED = { rps: 2, dice: 2, chest: 3, race: 21 };
+var DU_XP = 0.25;   // ⭐ a duel gives Gambler XP worth 1/4 of your bet
 // 🏁 every race goes to 42 (a race started before the server update, or on an old server without "goal", goes to 21)
 var duGoalOf = (v) => (v && Number(v.goal) === 42 ? 42 : 21);
 // 🎲 Dice Battle: best of 3 or 5, chosen when you challenge; each round you pick 2–5 dice (a 1 scores 0)
@@ -22349,6 +22355,8 @@ async function duSettle(v) {   // collect your result once
       const g = state.duels[v.game] || (state.duels[v.game] = { w: 0, l: 0 });
       if (amt > 0) { state.money += amt; g.w++; state.duels.won += amt; }
       else { const lose = Math.min(-amt, Math.max(0, state.money)); state.money -= lose; g.l++; state.duels.lost += lose; }
+      const xp = Math.floor(v.bet * DU_XP);   // 🎲 Gambler XP: 1/4 of your bet, won or lost (collected once per duel)
+      if (xp > 0 && (__eocLoaded >= 8 && typeof addXpRaw === "function")) { addXpRaw(xp); v.xp = xp; if (DU.final && DU.final.id === v.id) DU.final.xp = xp; }
       v.settled = true; updateCounter(); save(); flushSave();
       if (!DU.final || DU.final.id !== v.id) showNotice(amt > 0 ? `⚔️ You won your ${duName(v.game, duGoalOf(v))} duel against ${duPerson(v).nick}: +${fmt(amt)}!` : `⚔️ You lost your ${duName(v.game, duGoalOf(v))} duel against ${duPerson(v).nick}: −${fmt(-amt)}.`);
       if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
@@ -22416,7 +22424,7 @@ function duFriendsHtml() {
 }
 function duOddsHtml() {   // what this bet wins or loses
   const b = Math.floor(Number(DU.bet));
-  return b >= 1 ? `🏆 Win: <b>+${fmt(duWinAmt(b))}</b> · 💸 Lose: <b>−${fmt(b)}</b>` : "";
+  return b >= 1 ? `🏆 Win: <b>+${fmt(duWinAmt(b))}</b> · 💸 Lose: <b>−${fmt(b)}</b> · ⭐ <b>+${Math.floor(b * DU_XP).toLocaleString()}</b> Gambler XP` : "";
 }
 function duLobbyHtml() {
   const st = state.duels, typed = DU.bet;   // the box keeps DU.bet up to date (input event)
@@ -22625,6 +22633,7 @@ function duMatchHtml(v) {
     : duDiceStage(v, showing, fin, last);
   const controls = fin
     ? `<div class="duEnd">${v.reason === "left" ? `<p>${v.won ? "Your friend left the duel." : "You were away for too long."}</p>` : v.reason === "resign" ? `<p>${v.won ? "Your friend gave up." : "You gave up."}</p>` : ""}
+        ${v.xp ? `<p class="duXp">+${v.xp.toLocaleString()} Gambler XP</p>` : ""}
         <button class="btn big" data-du="back">⚔️ Back to the online casino</button></div>`
     : race ? race.controls : v.game === "chest" ? duChestControls(v, showing)
     : v.game === "rps"
