@@ -1,4 +1,4 @@
--- ⚔️ Empire of Coins: online casino duels between friends (✊ Rock Paper Scissors, 🎲 Dice Battle (2–5 dice, a 1 scores 0, best of 3 or 5), 💰 Bluff Chest (hide with an optional sparkle, then guess; both hide equally often), 🏁 Race to 42).
+-- ⚔️ Empire of Coins: online casino duels between friends (✊ Rock Paper Scissors, 🎲 Dice Battle (2–5 dice, a 1 scores 0, best of 3 or 5), 💰 Bluff Chest (hide with an optional sparkle, then guess; both hide equally often), 🏁 Race to 42, 🔐 Safe Cracker).
 -- Run AFTER supabase-friends.sql and supabase-profiles-money.sql.
 -- Paste all of this into Supabase → SQL Editor → New query, and click "Run". It is safe to run again.
 --
@@ -31,7 +31,7 @@ create table if not exists public.duels (
 -- (added later, kept safe to run again on an existing table)
 alter table public.duels add column if not exists st jsonb not null default '{}';   -- 🏁 Race to 21: {"turn": "a"/"b", "tp": points this turn}
 alter table public.duels drop constraint if exists duels_game_check;
-alter table public.duels add constraint duels_game_check check (game in ('rps', 'dice', 'chest', 'race'));
+alter table public.duels add constraint duels_game_check check (game in ('rps', 'dice', 'chest', 'race', 'vault'));
 alter table public.duels add column if not exists goal int not null default 42;   -- 🏁 Race: first to 42 (races from before had 21)
 alter table public.duels alter column goal set default 42;
 alter table public.duels drop constraint if exists duels_goal_check;
@@ -79,6 +79,27 @@ create or replace function public.duel_chest_win(x int, y int) returns text lang
   select case when greatest(x, y) >= 3 and x <> y then (case when x > y then 'a' else 'b' end) end;
 $$;
 
+-- 🔐 Safe Cracker: both players get the same safe each round: 3 tumblers, each a needle spinning at v°/s (the 2nd one backwards)
+-- from 12 o'clock and a gold mark at t°. A player sends how long they waited before each stop ("ms,ms,ms");
+-- the server works out how far off each stop was. The smallest total wins the round.
+create or replace function public.duel_vault_new() returns jsonb language sql volatile set search_path = '' as $$
+  select jsonb_build_object(
+    't', jsonb_build_array(40 + floor(random() * 281)::int, 40 + floor(random() * 281)::int, 40 + floor(random() * 281)::int),
+    'v', jsonb_build_array(110 + floor(random() * 41)::int, -(170 + floor(random() * 51)::int), 230 + floor(random() * 71)::int));
+$$;
+create or replace function public.duel_vault_errs(st jsonb, p text) returns numeric[] language plpgsql immutable set search_path = '' as $$
+declare out numeric[] := '{}'; ms numeric; ang numeric; d numeric; i int;
+begin
+  if p is null or p !~ '^\d{1,5},\d{1,5},\d{1,5}$' then return array[180, 180, 180]; end if;   -- no attempt: as far off as possible
+  for i in 0..2 loop
+    ms := least(8000, split_part(p, ',', i + 1)::numeric);   -- 8 s per tumbler at most (the game stops it there)
+    ang := mod(mod((st->'v'->>i)::numeric * ms / 1000, 360) + 360, 360);
+    d := abs(ang - (st->'t'->>i)::numeric);
+    out := out || round(least(d, 360 - d), 1);
+  end loop;
+  return out;
+end; $$;
+
 -- the state of a duel as one player sees it (the opponent's pick of the current round stays hidden)
 create or replace function public.duel_view(d public.duels, me uuid) returns jsonb language plpgsql stable set search_path = '' as $$
 declare opp uuid := case when me = d.a then d.b else d.a end; p public.profiles; mine text; opp_moved boolean;
@@ -95,6 +116,7 @@ begin
     'opp_score', case when me = d.a then d.score_b else d.score_a end,
     'opp_id', opp, 'opp_nick', p.nickname, 'opp_avatar', p.avatar,
     'my_pick', mine, 'opp_moved', opp_moved,
+    'opp_done', exists (select 1 from public.duel_moves where duel_id = d.id and round = d.round and player = opp and pick not like 'go:%'),   -- 🔐 finished, not just started
     'won', case when d.winner is null then null else d.winner = me end, 'reason', d.reason,
     'settled', case when me = d.a then d.settled_a else d.settled_b end,
     'secs_left', case when d.status = 'invited' then greatest(0, 60 - extract(epoch from now() - d.created_at))
@@ -140,6 +162,28 @@ begin
   if d.status <> 'active' then return; end if;
   if d.game = 'race' then   -- 🏁 time's up: the player whose turn it is banks what they have
     if now() >= d.deadline then perform public.duel_race(p_id, d.st->>'turn', 'bank'); end if;
+    return;
+  end if;
+  if d.game = 'vault' then   -- 🔐 both attempts are in (or the time is up): compare how far off they were
+    select pick into pa from public.duel_moves where duel_id = d.id and round = d.round and player = d.a;
+    select pick into pb from public.duel_moves where duel_id = d.id and round = d.round and player = d.b;
+    if (pa is null or pa like 'go:%' or pb is null or pb like 'go:%') and now() < d.deadline then return; end if;
+    if pa like 'go:%' then pa := null; end if; if pb like 'go:%' then pb := null; end if;
+    declare xa numeric[] := public.duel_vault_errs(d.st, pa); xb numeric[] := public.duel_vault_errs(d.st, pb);
+            ea numeric := xa[1] + xa[2] + xa[3]; eb numeric := xb[1] + xb[2] + xb[3];
+    begin
+      w := case when ea = eb then null when ea < eb then 'a' else 'b' end;
+      update public.duels set
+        log = log || jsonb_build_array(jsonb_build_object('r', round, 'a', coalesce(pa, ''), 'b', coalesce(pb, ''), 'w', w, 'xa', to_jsonb(xa), 'xb', to_jsonb(xb), 'st', d.st)),
+        score_a = score_a + coalesce((w = 'a')::int, 0), score_b = score_b + coalesce((w = 'b')::int, 0)
+      where id = d.id returning * into d;
+    end;
+    if d.score_a >= 2 or d.score_b >= 2 then   -- best of 3
+      update public.duels set status = 'done', reason = 'score', ended_at = now(), deadline = null,
+        winner = case when d.score_a > d.score_b then d.a else d.b end where id = d.id;
+    else   -- a new safe: 3 s to see the result, 35 s to crack it
+      update public.duels set round = round + 1, st = public.duel_vault_new(), deadline = now() + interval '38 seconds' where id = d.id;
+    end if;
     return;
   end if;
   if d.game = 'chest' then   -- 💰 first the hider hides the coin (+ an optional sparkle "coin,hint"), then the guesser guesses
@@ -209,7 +253,7 @@ language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); new_id bigint;
 begin
   if me is null or p_opp is null or me = p_opp then raise exception 'bad_player' using errcode = 'P0001'; end if;
-  if p_game not in ('rps', 'dice', 'chest', 'race') then raise exception 'bad_game' using errcode = 'P0001'; end if;
+  if p_game not in ('rps', 'dice', 'chest', 'race', 'vault') then raise exception 'bad_game' using errcode = 'P0001'; end if;
   if p_bet is null or p_bet < 1 or p_bet >= 1e300 then raise exception 'bad_bet' using errcode = 'P0001'; end if;
   p_goal := 42;   -- 🏁 every race goes to 42 (other games don't use it)
   if p_game <> 'dice' or p_best is null or p_best not in (3, 5) then p_best := 3; end if;
@@ -245,8 +289,8 @@ begin
     update public.duels set status = 'declined', ended_at = now() where id = d.id returning * into d;
   else
     if exists (select 1 from public.duels where status = 'active' and me in (a, b)) then raise exception 'busy' using errcode = 'P0001'; end if;
-    update public.duels set status = 'active', round = 1, deadline = now() + interval '15 seconds', seen_a = now(), seen_b = now(),
-      st = case when d.game = 'race' then jsonb_build_object('turn', first, 'tp', 0) else '{}'::jsonb end,
+    update public.duels set status = 'active', round = 1, deadline = now() + case when d.game = 'vault' then interval '35 seconds' else interval '15 seconds' end, seen_a = now(), seen_b = now(),
+      st = case when d.game = 'race' then jsonb_build_object('turn', first, 'tp', 0) when d.game = 'vault' then public.duel_vault_new() else '{}'::jsonb end,
       -- 🏁 Race: the second to roll starts with 4 points (going first wins about 55% of races to 42 otherwise; with 4 it's about 50/50)
       score_a = case when d.game = 'race' and first = 'b' then 4 else 0 end,
       score_b = case when d.game = 'race' and first = 'a' then 4 else 0 end,
@@ -275,6 +319,25 @@ begin
         if p_pick not in ('1', '2', '3') then raise exception 'bad_pick' using errcode = 'P0001'; end if;
         if not exists (select 1 from public.duel_moves where duel_id = d.id and round = d.round and player = hider) then raise exception 'not_yet' using errcode = 'P0001'; end if;
         insert into public.duel_moves values (d.id, d.round, me, p_pick) on conflict do nothing;
+      end if;
+      perform public.duel_step(d.id);
+    elsif d.game = 'vault' then   -- 🔐 'go' when you start cracking (the server notes the time), then "ms,ms,ms" when you're done
+      if p_pick = 'go' then
+        insert into public.duel_moves values (d.id, d.round, me, 'go:' || floor(extract(epoch from clock_timestamp()) * 1000)::bigint) on conflict do nothing;
+      elsif p_pick ~ '^\d{1,5},\d{1,5},\d{1,5}$' then
+        declare go text; took numeric;
+        begin
+          select pick into go from public.duel_moves where duel_id = d.id and round = d.round and player = me;
+          if go is null or go not like 'go:%' then raise exception 'not_started' using errcode = 'P0001'; end if;
+          took := floor(extract(epoch from clock_timestamp()) * 1000) - substr(go, 4)::numeric;
+          -- the three waits can't add up to more than the time since you started (plus a little for the network)
+          if split_part(p_pick, ',', 1)::numeric + split_part(p_pick, ',', 2)::numeric + split_part(p_pick, ',', 3)::numeric > took + 1500 then
+            raise exception 'too_fast' using errcode = 'P0001';
+          end if;
+          update public.duel_moves set pick = p_pick where duel_id = d.id and round = d.round and player = me;
+        end;
+      else
+        raise exception 'bad_pick' using errcode = 'P0001';
       end if;
       perform public.duel_step(d.id);
     elsif d.game = 'race' then
@@ -357,4 +420,4 @@ revoke all on function public.duel_invite(uuid, text, double precision, int, int
   public.duel_tick(bigint), public.duel_cancel(bigint), public.duel_settle(bigint), public.duel_pending() from public, anon;
 grant execute on function public.duel_invite(uuid, text, double precision, int, int), public.duel_respond(bigint, boolean), public.duel_move(bigint, text),
   public.duel_tick(bigint), public.duel_cancel(bigint), public.duel_settle(bigint), public.duel_pending() to authenticated;
-revoke all on function public.duel_view(public.duels, uuid), public.duel_rand_pick(text), public.duel_dice_roll(int), public.duel_dice_score(text), public.duel_chest_win(int, int) from public, anon, authenticated;
+revoke all on function public.duel_view(public.duels, uuid), public.duel_rand_pick(text), public.duel_dice_roll(int), public.duel_dice_score(text), public.duel_chest_win(int, int), public.duel_vault_new(), public.duel_vault_errs(jsonb, text) from public, anon, authenticated;

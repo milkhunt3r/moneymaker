@@ -2643,7 +2643,7 @@ hrx(String.raw`🎲 Dice Battle: <b>(\d+)<\/b> won · <b>(\d+)<\/b> lost`, "🎲
 hrx(String.raw`💰 Won <b>(.+?)<\/b> · lost <b>(.+?)<\/b>`, "💰 Ganado <b>$1</b> · perdido <b>$2</b>");
 hrx(String.raw`⏳ Waiting for <span>(.+?)<\/span> to accept…`, "⏳ Esperando a que <span>$1</span> acepte…");
 hrx(String.raw`⏳ Waiting for <span>(.+?)<\/span>…`, "⏳ Esperando a <span>$1</span>…");
-hrx(String.raw`(Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42) · bet (.+) · expires in <span>(\d*)<\/span> s`, (m, g, b, t) => `${duGameEs(g)} · apuesta ${b} · caduca en <span>${t}</span> s`);
+hrx(String.raw`(Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42|Safe Cracker) · bet (.+) · expires in <span>(\d*)<\/span> s`, (m, g, b, t) => `${duGameEs(g)} · apuesta ${b} · caduca en <span>${t}</span> s`);
 rx(String.raw`Round (\d+) · Bet (.+)`, "Ronda $1 · Apuesta $2");
 rx(String.raw`You won the duel! \+(.+)`, "¡Has ganado el duelo! +$1");
 rx(String.raw`You lost the duel\. −(.+)`, "Has perdido el duelo. −$1");
@@ -2652,8 +2652,8 @@ rx(String.raw`(Best of 3\. .+?) The winner gets the other player's bet\.`, (m, r
 hrx(String.raw`You need (.+?) to accept \(you have (.+?)\)\.`, "Necesitas $1 para aceptar (tienes $2).");
 hrx(String.raw`Your friend wins the duel and your bet of <b>(.+?)<\/b>\.`, "Tu amigo gana el duelo y tu apuesta de <b>$1</b>.");
 rx(String.raw`Your duel with (.+) has started!`, "¡Tu duelo con $1 ha empezado!");
-rx(String.raw`You won your (Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42) duel against (.+): \+(.+)!`, (m, g, n, x) => `Has ganado tu duelo de ${duGameEs(g).toLowerCase()} contra ${n}: +${x}!`);
-rx(String.raw`You lost your (Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42) duel against (.+): −(.+)\.`, (m, g, n, x) => `Has perdido tu duelo de ${duGameEs(g).toLowerCase()} contra ${n}: −${x}.`);
+rx(String.raw`You won your (Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42|Safe Cracker) duel against (.+): \+(.+)!`, (m, g, n, x) => `Has ganado tu duelo de ${duGameEs(g).toLowerCase()} contra ${n}: +${x}!`);
+rx(String.raw`You lost your (Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42|Safe Cracker) duel against (.+): −(.+)\.`, (m, g, n, x) => `Has perdido tu duelo de ${duGameEs(g).toLowerCase()} contra ${n}: −${x}.`);
 H("⚔️ <b>Online casino!</b> In 🎰 Casino → ⚔️ Online casino, challenge a friend who is online to ✊ Rock Paper Scissors or 🎲 Dice Battle and choose your bet. Best of 3: the winner takes the other player's bet. 6 new achievements.",
   "⚔️ <b>¡Casino online!</b> En 🎰 Casino → ⚔️ Casino online, reta a un amigo que esté en línea a ✊ piedra, papel o tijera o a 🎲 batalla de dados y elige tu apuesta. Al mejor de 3: el ganador se lleva la apuesta del otro. 6 logros nuevos.");
 Object.assign(ES, {
@@ -2661,8 +2661,8 @@ Object.assign(ES, {
   "You have 15 seconds per move: no pick in time means a random one. Leaving the duel for 30 seconds loses it.": "Tienes 15 segundos por jugada: si no eliges a tiempo, se elige al azar. Si abandonas el duelo 30 segundos, lo pierdes.",
   "The winner gets the other player's bet (paid from your money, not casino chips). The server keeps picks secret and rolls the dice, so nobody can cheat.": "El ganador se lleva la apuesta del otro (se paga con tu dinero, no con fichas del casino). El servidor mantiene en secreto las elecciones y tira los dados, así que nadie puede hacer trampas.",
   "A challenge expires after 60 seconds.": "Un reto caduca a los 60 segundos." });
-H("On the left of the Casino, <b>Online casino</b> lets you play against your friends (👤 Profile → 👥 Friends). Pick a game (✊ Rock Paper Scissors, 🎲 Dice Battle, 💰 Bluff Chest or 🏁 Race to 42), choose a bet and challenge a friend who is 🟢 online; both of you need at least the bet in money.",
-  "A la izquierda del Casino, el <b>Casino online</b> te permite jugar contra tus amigos (👤 Perfil → 👥 Amigos). Elige un juego (✊ piedra, papel o tijera, 🎲 batalla de dados, 💰 cofre farol o 🏁 carrera a 42), decide la apuesta y reta a un amigo que esté 🟢 en línea; los dos necesitáis tener al menos esa cantidad de dinero.");
+H("On the left of the Casino, <b>Online casino</b> lets you play against your friends (👤 Profile → 👥 Friends). Pick a game (✊ Rock Paper Scissors, 🎲 Dice Battle, 💰 Bluff Chest, 🏁 Race to 42 or 🔐 Safe Cracker), choose a bet and challenge a friend who is 🟢 online; both of you need at least the bet in money.",
+  "A la izquierda del Casino, el <b>Casino online</b> te permite jugar contra tus amigos (👤 Perfil → 👥 Amigos). Elige un juego (✊ piedra, papel o tijera, 🎲 batalla de dados, 💰 cofre farol, 🏁 carrera a 42 o 🔐 revientacajas), decide la apuesta y reta a un amigo que esté 🟢 en línea; los dos necesitáis tener al menos esa cantidad de dinero.");
 ES["🪙 Every box where you type an amount of money now has a coin switch (bcoin, scoin or gcoin), so you don't have to count zeros. Your choice is remembered."] =
   "🪙 Todas las casillas donde escribes una cantidad de dinero tienen ahora un selector de moneda (bcoin, scoin o gcoin), para que no tengas que contar ceros. Se recuerda tu elección.";
 Object.assign(ES, { "ship free": "nave libre", "ships free": "naves libres", "Free ships": "Naves libres" });
@@ -3482,6 +3482,24 @@ H("⛏️ Every haul Digy brings home now counts as a finished Gold Mine Dig run
 rx(String.raw`\+([\d.,]+) Gambler XP`, "+$1 de XP de jugador");
 H("⭐ Online casino duels now give <b>Gambler XP</b>: a quarter of your bet, whether you win or lose.",
   "⭐ Los duelos del casino online ahora dan <b>XP de jugador</b>: una cuarta parte de tu apuesta, ganes o pierdas.");
+// 🔐 Safe Cracker
+Object.assign(ES, { "Safe Cracker": "Revientacajas", "Start cracking": "Empezar", "Stop": "Parar", "Perfect!": "¡Perfecto!",
+  "Both crack the same safe: 3 tumblers, each spinning faster (the middle one backwards). Stop each needle on the gold mark: the closest total wins the round. Best of 3.":
+    "Los dos abren la misma caja fuerte: 3 cilindros, cada uno gira más rápido (el del medio al revés). Detén cada aguja sobre la marca dorada: gana la ronda quien se acerque más en total. Al mejor de 3.",
+  "3 tumblers, each faster (the middle one spins backwards). Tap Stop, the dial or Space when the needle reaches the gold mark.":
+    "3 cilindros, cada uno más rápido (el del medio gira al revés). Pulsa Parar, el dial o la barra espaciadora cuando la aguja llegue a la marca dorada.",
+  "Crack the safe: stop the needle on the gold mark!": "¡Abre la caja fuerte: detén la aguja en la marca dorada!",
+  "Same score! Play again.": "¡Empate! Otra vez.", "This attempt was interrupted. Waiting for the next safe…": "Este intento se ha interrumpido. Esperando a la siguiente caja fuerte…" });
+rx(String.raw`Tumbler ([1-3]) of 3: stop on the gold mark!`, "Cilindro $1 de 3: ¡detenlo en la marca dorada!");
+rx(String.raw`Click! ([\d.]+)° off\.`, "¡Clic! A $1° de la marca.");
+rx(String.raw`([\d.]+)° off\.`, "A $1° de la marca.");
+rx(String.raw`Done: ([\d.]+)° off in total\.`, "Hecho: a $1° en total.");
+rx(String.raw`You were ([\d.]+)° off in total, they were ([\d.]+)° off\.`, "Tú quedaste a $1° en total; tu rival, a $2°.");
+hrx(String.raw`🔐 Safe Cracker: <b>(\d+)<\/b> won · <b>(\d+)<\/b> lost`, "🔐 Revientacajas: <b>$1</b> ganadas · <b>$2</b> perdidas");
+H(`🔐 <b>Safe Cracker</b>: both players crack the same safe each round. It has 3 tumblers: a needle spins (each one faster, the middle one backwards) and you tap Stop when it passes the gold mark. The smallest total distance from the marks wins the round; best of 3. You only press Start when you're ready, and the server checks every stop, so nobody can cheat by changing the result.`,
+  "🔐 <b>Revientacajas</b>: en cada ronda, los dos abren la misma caja fuerte. Tiene 3 cilindros: una aguja gira (cada una más rápido, la del medio al revés) y pulsas Parar cuando pasa por la marca dorada. Gana la ronda quien se quede más cerca de las marcas en total; al mejor de 3. Solo pulsas Empezar cuando estás listo, y el servidor comprueba cada parada, así que nadie puede hacer trampas cambiando el resultado.");
+H("🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3.",
+  "🔐 Nuevo juego en el casino online: ¡<b>Revientacajas</b>! Los dos abren la misma caja fuerte: detén cada aguja que gira sobre la marca dorada (3 cilindros, cada uno más rápido, el del medio al revés). Gana la ronda quien se acerque más en total, al mejor de 3.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -12101,11 +12119,12 @@ function wikiCasino() {
       Bets give <b>Gambler XP</b> (bet × the table's XP multiplier) and you get <b>cashback</b> on lost bets (0.1% per Gambler level, +5% per Criminal defense lawyer).
       Random results use your browser's secure random generator.</p>
     <h3>⚔️ Online casino</h3>
-    <p>On the left of the Casino, <b>Online casino</b> lets you play against your friends (👤 Profile → 👥 Friends). Pick a game (✊ Rock Paper Scissors, 🎲 Dice Battle, 💰 Bluff Chest or 🏁 Race to 42), choose a bet and challenge a friend who is 🟢 online; both of you need at least the bet in money.</p>
+    <p>On the left of the Casino, <b>Online casino</b> lets you play against your friends (👤 Profile → 👥 Friends). Pick a game (✊ Rock Paper Scissors, 🎲 Dice Battle, 💰 Bluff Chest, 🏁 Race to 42 or 🔐 Safe Cracker), choose a bet and challenge a friend who is 🟢 online; both of you need at least the bet in money.</p>
     <ul><li>Rock Paper Scissors: best of 3 rounds; a tie is played again. Dice Battle: best of 3 or 5 (chosen when you challenge). Each round, both pick 2 to 5 dice in secret and roll: any 1 scores 0, otherwise the total counts, and the higher score wins the round (a tie is rolled again). More dice score more but roll a 1 more often, so there's no best choice. Hold Roll to shake the dice.</li>
       <li>You have 15 seconds per move: no pick in time means a random one. Leaving the duel for 30 seconds loses it.</li>
       <li>The winner takes both bets minus a 2% fee, so a win pays +96% of the bet and a loss costs the bet (paid from your money). Every duel also gives Gambler XP worth a quarter of your bet, won or lost. The server keeps picks secret and rolls the dice, so nobody can cheat.</li>
       <li>A challenge expires after 60 seconds.</li></ul>
+    <p>🔐 <b>Safe Cracker</b>: both players crack the same safe each round. It has 3 tumblers: a needle spins (each one faster, the middle one backwards) and you tap Stop when it passes the gold mark. The smallest total distance from the marks wins the round; best of 3. You only press Start when you're ready, and the server checks every stop, so nobody can cheat by changing the result.</p>
     <p>💰 <b>Bluff Chest</b>: each round one player hides the coin in one of 3 chests and may put a sparkle on any chest (a tip or a trick); then the other guesses (roles swap every round). Found: the guesser scores; missed: the hider scores. First to 3 wins, but both always hide equally often: if the score is tied after a pair of rounds, keep going.</p>
     <p>🏁 <b>Race to 42</b>: take turns. On your turn, roll the die as often as you like and press <b>Bank</b> to add the turn's points to your total. Rolling a 1 loses this turn's points and ends your turn. The first to 42 wins. To keep it fair, the second to roll starts with 4 points. If your 15 seconds run out, you bank automatically.</p>
     ${wt(["Game", "Classic", "High rollers", "Super high rollers"], [
@@ -14517,6 +14536,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "28 November 2026", title: "Empire of Coins", items: [
+    "🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3.",
     "⭐ Online casino duels now give <b>Gambler XP</b>: a quarter of your bet, whether you win or lose.",
     "⛏️ Every haul Digy brings home now counts as a finished Gold Mine Dig run for the run achievements (his earlier hauls count too).",
     "💰 Online casino, Bluff Chest: the hider now hides first and may put a <b>sparkle</b> on any chest (a tip or a trick), then the other guesses. Both players always hide equally often, so it's fair: first to 3, and a tie keeps going. A banner shows whether you hide or guess, and the chests now wobble and open one by one.",
@@ -22264,6 +22284,8 @@ var DU_GAMES = {
     rules: "Each round, both pick 2 to 5 dice in secret and roll. Any 1 scores 0, otherwise the total counts. The higher score wins the round; a tie is rolled again. Best of 3." },
   chest: { name: "Bluff Chest", ico: "assets/duel/ico-chest.webp", bg: "assets/duel/bg-cave.webp",
     rules: "Take turns: one hides the coin in one of 3 chests and may put a sparkle on any chest (a tip or a trick), then the other guesses. Found: the guesser scores. Missed: the hider scores. First to 3, but both always hide equally often: a tie keeps going." },
+  vault: { name: "Safe Cracker", ico: "assets/duel/ico-vault.webp", bg: "assets/duel/bg-vault.webp",
+    rules: "Both crack the same safe: 3 tumblers, each spinning faster (the middle one backwards). Stop each needle on the gold mark: the closest total wins the round. Best of 3." },
   race: { name: "Race to 42", ico: "assets/duel/ico-race.webp", bg: "assets/duel/bg-race.webp",
     rules: "Take turns rolling a die as often as you dare, then Bank your points. Rolling a 1 loses this turn's points. First to 42 wins. The second to roll starts with 4 points." },
 };
@@ -22339,7 +22361,7 @@ async function duLoop() {   // once a second during a duel: "still here" + timer
 function duUpdate(v) {
   if (!v || !DU.cur || v.id !== DU.cur.id) return;
   const n = (v.log || []).length;
-  if (n > DU.lastLog) { DU.res = { e: v.log[n - 1], at: Date.now(), until: Date.now() + (v.game === "race" ? 1200 : v.game === "dice" ? 3400 : v.game === "chest" ? 3300 : 3000) }; DU.lastLog = n; }
+  if (n > DU.lastLog) { DU.res = { e: v.log[n - 1], at: Date.now(), until: Date.now() + (v.game === "race" ? 1200 : v.game === "dice" ? 3400 : v.game === "chest" ? 3300 : v.game === "vault" ? 3600 : 3000) }; DU.lastLog = n; }
   if (v.game === "dice" && v.my_pick && !(DU.cur && DU.cur.my_pick && DU.cur.round === v.round)) { DU.myRollAt = Date.now(); DU.myRollRound = v.round; }   // 🎲 your dice just landed
   DU.cur = v;
   if (v.status === "done") { DU.final = v; duSettle(v); }
@@ -22444,7 +22466,7 @@ function duLobbyHtml() {
         <button class="btn ghost small" data-du="cancel" data-id="${DU.out.id}">Cancel</button></div>` : ""}
     <div class="card"><h3 style="margin-top:0">3. Challenge a friend</h3>${duFriendsHtml()}</div>
     <div class="card duStats"><span>✊ Rock Paper Scissors: <b>${st.rps.w}</b> won · <b>${st.rps.l}</b> lost</span><span>🎲 Dice Battle: <b>${st.dice.w}</b> won · <b>${st.dice.l}</b> lost</span>
-      <span>💰 Bluff Chest: <b>${st.chest.w}</b> won · <b>${st.chest.l}</b> lost</span><span>🏁 Race to 42: <b>${st.race.w}</b> won · <b>${st.race.l}</b> lost</span>
+      <span>💰 Bluff Chest: <b>${st.chest.w}</b> won · <b>${st.chest.l}</b> lost</span><span>🏁 Race to 42: <b>${st.race.w}</b> won · <b>${st.race.l}</b> lost</span><span>🔐 Safe Cracker: <b>${st.vault.w}</b> won · <b>${st.vault.l}</b> lost</span>
       <span>💰 Won <b>${fmt(st.won)}</b> · lost <b>${fmt(st.lost)}</b></span></div>`;
 }
 // 💰 Bluff Chest: odd rounds a hides and b guesses, even rounds the other way round (both always hide equally often).
@@ -22610,6 +22632,103 @@ document.addEventListener("pointercancel", () => { if (DU.shake) { DU.shake = 0;
 // round dots (● won ○ to go) for the best-of games; Race to 42 keeps its points
 var duScoreHtml = (v, n) => v.game === "race" ? `<span class="duScore">${n}</span>`
   : `<span class="duPips" title="${n} / ${duNeed(v)}">${Array.from({ length: v.game === "chest" ? Math.max(3, v.my_score, v.opp_score) : duNeed(v) }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+/* ----- 🔐 Safe Cracker: both crack the same safe (st = {t: [3 gold marks °], v: [3 speeds °/s, the 2nd negative]}).
+   Start → each tumbler's needle spins from 12 o'clock; Stop (button, dial or Space) as it passes the gold mark.
+   The game sends how long you waited before each stop; the server works out how far off you were. ----- */
+var VAULT_MAX = 8000, VAULT_GOOD = 6;   // ms per tumbler before it stops by itself · ° off that still opens the pin
+var duVaultAng = (st, i, ms) => ((((st.v[i] || 0) * ms / 1000) % 360) + 360) % 360;
+var duVaultErr = (st, i, ms) => { const d = Math.abs(duVaultAng(st, i, Math.min(VAULT_MAX, ms)) - (st.t[i] || 0)); return Math.round(Math.min(d, 360 - d) * 10) / 10; };
+var duVaultSum = (a) => Math.round(a.reduce((s, x) => s + Number(x), 0) * 10) / 10;
+function duVaultSt(v) {   // your attempt this round (reset every round)
+  const key = v.id + ":" + v.round;
+  if (!DU.vt || DU.vt.key !== key) {
+    DU.vt = { key, phase: "ready", i: 0, t0: 0, stops: [], errs: [], until: 0 };
+    if (v.my_pick && /^\d+,\d+,\d+$/.test(v.my_pick) && v.st && v.st.v) {   // already sent (e.g. after a reload)
+      DU.vt.stops = v.my_pick.split(",").map(Number); DU.vt.errs = DU.vt.stops.map((ms, i) => duVaultErr(v.st, i, ms)); DU.vt.phase = "done";
+    } else if (v.my_pick && /^go:/.test(v.my_pick)) DU.vt.phase = "lost";   // started on another page load: that attempt can't be finished
+  }
+  return DU.vt;
+}
+var duPin = (err, cls = "") => `<span class="vPin ${cls}"><img src="assets/duel/vault-pin${err != null && err <= VAULT_GOOD ? "-open" : ""}.webp" alt="">${err != null ? `<b class="${err <= 1 ? "perfect" : err <= VAULT_GOOD ? "good" : "off"}">${err.toFixed(1)}°</b>` : "<b>&nbsp;</b>"}</span>`;
+function duVaultStage(v, showing, fin, last) {
+  const res = showing || (fin ? last : null), p = duPerson(v), opp = v.me === "a" ? "b" : "a";
+  if (res && res.xa) {   // 🎉 the round's result: both attempts side by side
+    const mine = res["x" + v.me] || [], theirs = res["x" + opp] || [], wl = (who) => !res.w ? "tie" : res.w === who ? "win" : "lose";
+    const row = (name, x, who, noi) => `<div class="vRes ${wl(who)}"><span class="vName"${noi ? " data-noi18n" : ""}>${name}</span><span class="vPins">${x.map(e => duPin(Number(e))).join("")}</span><b class="vTot">${duVaultSum(x).toFixed(1)}°</b></div>`;
+    return `<div class="vlt res">${row(escapeHtml((prof.row || {}).nickname || "You"), mine, v.me, true)}${row(escapeHtml(p.nick), theirs, opp, true)}</div>`;
+  }
+  const S = duVaultSt(v), st = v.st || { t: [0, 0, 0], v: [0, 0, 0] }, i = Math.min(2, S.i);
+  const showT = S.phase === "play" || S.phase === "between";
+  const pins = [0, 1, 2].map(k => duPin(S.errs[k] ?? null, k === S.i && S.phase === "play" ? "cur" : "")).join("");
+  const oppSt = v.opp_done ? "✔️" : v.opp_moved ? "…" : "";
+  return `<div class="vlt"><div class="vDial ${S.phase}" data-du="vstop">
+      <img class="vDialImg" src="assets/duel/vault-dial.webp" alt="" draggable="false">
+      ${showT ? `<div class="vRot" style="transform:rotate(${st.t[i]}deg)"><img class="vTarget" src="assets/duel/vault-target.webp" alt="" draggable="false"></div>` : ""}
+      <div class="vRot" id="vNeedleRot"><img class="vNeedle" src="assets/duel/vault-needle.webp" alt="" draggable="false"></div></div>
+    <div class="vSide"><div class="vPins">${pins}</div>${S.phase === "play" || S.phase === "between" ? `<div class="vTum">${i + 1} / 3</div>` : ""}
+      <div class="vOpp"><span data-noi18n>${escapeHtml(p.nick)}</span> <span class="vOppSt">${oppSt}</span></div></div></div>`;
+}
+function duVaultControls(v, showing) {
+  if (showing) return "";
+  const S = duVaultSt(v);
+  if (S.phase === "ready") return `<div class="duPicks"><button class="btn big duRoll" data-du="vgo" ${DU.busy ? "disabled" : ""}><img class="ico" src="assets/duel/vault-pin-open.webp" alt=""><span>Start cracking</span></button></div>
+    <div class="duTip">3 tumblers, each faster (the middle one spins backwards). Tap Stop, the dial or Space when the needle reaches the gold mark.</div>`;
+  if (S.phase === "play" || S.phase === "between") return `<div class="duPicks"><button class="btn big duRoll vStopBtn" data-du="vstop" ${S.phase === "play" ? "" : "disabled"}>Stop</button></div>`;
+  return "";
+}
+function duVaultSay(v, showing) {
+  const p = duPerson(v), who = `<span data-noi18n>${escapeHtml(p.nick)}</span>`;
+  if (showing) { const me = duVaultSum(showing["x" + v.me] || []), th = duVaultSum(showing["x" + (v.me === "a" ? "b" : "a")] || []);
+    return `<div>${!showing.w ? "🤝 Same score! Play again." : showing.w === v.me ? "✅ You win this round!" : "❌ They win this round."}</div><div class="duTip">You were ${me.toFixed(1)}° off in total, they were ${th.toFixed(1)}° off.</div>`; }
+  const S = duVaultSt(v);
+  if (S.phase === "ready") return "🔐 Crack the safe: stop the needle on the gold mark!";
+  if (S.phase === "play") return `Tumbler ${S.i + 1} of 3: stop on the gold mark!`;
+  if (S.phase === "between") { const e = S.errs[S.errs.length - 1]; return e <= 1 ? "✨ Perfect!" : e <= VAULT_GOOD ? `🔓 Click! ${e.toFixed(1)}° off.` : `🔒 ${e.toFixed(1)}° off.`; }
+  if (S.phase === "lost") return "⏳ This attempt was interrupted. Waiting for the next safe…";
+  return `<div>${S.errs.length ? `Done: ${duVaultSum(S.errs).toFixed(1)}° off in total.` : ""}</div><div class="duTip">⏳ Waiting for ${who}…</div>`;
+}
+// ⏱️ the needle: painted every frame from the time since this tumbler started (no redraw of the page)
+function duVaultPaint() {
+  const v = DU.cur, S = DU.vt, el = document.getElementById("vNeedleRot");
+  if (!el || !v || v.game !== "vault" || !S || !v.st || !v.st.v) return;
+  const now = performance.now();
+  let ms = 0;
+  if (S.phase === "play") { ms = now - S.t0; if (ms >= VAULT_MAX) return duVaultStop(S.t0 + VAULT_MAX); }
+  else if (S.phase === "between") ms = S.stops[S.stops.length - 1];
+  else if (S.phase === "ready" || S.phase === "lost") ms = 0;
+  else ms = S.stops[2] || 0;
+  const i = S.phase === "done" || S.phase === "sending" ? 2 : Math.min(2, S.i);
+  el.style.transform = `rotate(${duVaultAng(v.st, i, ms)}deg)`;
+  if (S.phase === "between" && now >= S.until) {   // next tumbler, or send the attempt
+    if (S.i < 2) { S.i++; S.phase = "play"; S.t0 = performance.now(); renderDuels(); }
+    else { S.phase = "sending"; renderDuels(); duDo("duel_move", { p_id: v.id, p_pick: S.stops.map(Math.round).join(",") }, (r) => { S.phase = "done"; duUpdate(r); }); }
+  }
+}
+function duVaultLoop() { duVaultPaint(); if (DU.cur && DU.cur.game === "vault" && DU.cur.status === "active") requestAnimationFrame(duVaultLoop); else DU.vtLoop = false; }
+function duVaultStop(at) {
+  const v = DU.cur, S = DU.vt; if (!v || !S || S.phase !== "play") return;
+  const ms = Math.max(0, Math.min(VAULT_MAX, at - S.t0));
+  S.stops.push(ms); S.errs.push(duVaultErr(v.st, S.i, ms)); S.phase = "between"; S.until = performance.now() + 900;
+  renderDuels();
+}
+function duVaultGo() {
+  const v = DU.cur; if (!v || v.game !== "vault") return;
+  const S = duVaultSt(v); if (S.phase !== "ready") return;
+  duDo("duel_move", { p_id: v.id, p_pick: "go" }, (r) => {
+    S.phase = "play"; S.i = 0; S.t0 = performance.now(); duUpdate(r);
+    const st = document.querySelector(".duMatch.vault .duStage"); if (st) st.scrollIntoView({ block: "start", behavior: "auto" });   // 📱 dial and Stop on screen (no scrolling mid-spin)
+    if (!DU.vtLoop) { DU.vtLoop = true; requestAnimationFrame(duVaultLoop); }
+  });
+}
+// ✋ stop as soon as the finger / mouse goes down (not on release), or with Space
+document.addEventListener("pointerdown", (e) => {
+  if (!e.target.closest('[data-du="vstop"]') || e.button > 0) return;
+  e.preventDefault(); duVaultStop(e.timeStamp || performance.now());
+});
+document.addEventListener("keydown", (e) => {
+  if (e.code !== "Space" || !DU.cur || DU.cur.game !== "vault" || !DU.vt || DU.vt.phase !== "play" || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) return;
+  e.preventDefault(); duVaultStop(e.timeStamp || performance.now());
+});
 function duMatchHtml(v) {
   const g = DU_GAMES[v.game], p = duPerson(v), me = prof.row || {}, now = Date.now();
   const showing = DU.res && now < DU.res.until ? DU.res.e : null, fin = v.status === "done";
@@ -22618,6 +22737,7 @@ function duMatchHtml(v) {
   let say;
   if (fin) say = v.won ? `🏆 You won the duel! +${fmt(duWinAmt(v.bet))}` : `💸 You lost the duel. −${fmt(v.bet)}`;
   else if (v.game === "race") say = null;
+  else if (v.game === "vault") say = duVaultSay(v, showing);
   else if (showing && v.game === "chest") say = duChestSay(v, showing);
   else if (showing) say = !showing.w ? (v.game === "rps" ? "🤝 Draw! Play again." : "🤝 Same total! Roll again.") : showing.w === v.me ? "✅ You win this round!" : "❌ They win this round.";
   else if (v.game === "chest") say = duChestSay(v, null);
@@ -22628,14 +22748,14 @@ function duMatchHtml(v) {
   const left = fin || (showing && v.game !== "race") ? "" : `<span class="duTimer">⏱️ <b data-du-t="${DU.tEnd}"></b></span>`;
   const race = v.game === "race" ? duRaceHtml(v, fin) : null;
   if (race && race.say) say = race.say;
-  const stage = race ? race.stage : v.game === "chest" ? duChestStage(v, last, fin, showing) : v.game === "rps"
+  const stage = race ? race.stage : v.game === "vault" ? duVaultStage(v, showing, fin, last) : v.game === "chest" ? duChestStage(v, last, fin, showing) : v.game === "rps"
     ? `<div class="duSide">${duHand(mine)}</div><div class="duVs">VS</div><div class="duSide">${duHand(theirs, true)}</div>`
     : duDiceStage(v, showing, fin, last);
   const controls = fin
     ? `<div class="duEnd">${v.reason === "left" ? `<p>${v.won ? "Your friend left the duel." : "You were away for too long."}</p>` : v.reason === "resign" ? `<p>${v.won ? "Your friend gave up." : "You gave up."}</p>` : ""}
         ${v.xp ? `<p class="duXp">+${v.xp.toLocaleString()} Gambler XP</p>` : ""}
         <button class="btn big" data-du="back">⚔️ Back to the online casino</button></div>`
-    : race ? race.controls : v.game === "chest" ? duChestControls(v, showing)
+    : race ? race.controls : v.game === "vault" ? duVaultControls(v, showing) : v.game === "chest" ? duChestControls(v, showing)
     : v.game === "rps"
       ? `<div class="duPicks">${DU_PICKS.map(k => `<button class="duPick ${v.my_pick === k ? "on" : ""}" data-du="pick" data-k="${k}" ${v.my_pick || showing || DU.busy ? "disabled" : ""}><img src="assets/duel/hand-${k}.webp" alt=""><span>${k[0].toUpperCase() + k.slice(1)}</span></button>`).join("")}</div>`
       : duDiceControls(v, showing);
@@ -22664,6 +22784,7 @@ function renderDuels() {
     ${DU.err ? `<div class="card profErr">❌ ${DU.err}</div>` : ""}${body}`;
   if (html === DU.html && box.firstChild) return;   // nothing changed: don't redraw (keeps the dice and hands from popping again)
   DU.html = html; box.innerHTML = html;
+  duVaultPaint();   // 🔐 put the needle where it is right now (it's painted every frame, not part of the page)
   duMoneyTick();
   box.querySelectorAll("[data-du-t]").forEach(el => { el.textContent = Math.max(0, Math.ceil((Number(el.dataset.duT) - Date.now()) / 1000)); });
 }
@@ -22695,6 +22816,8 @@ document.addEventListener("click", (e) => {
   if (k === "ccoin" && DU.cur && DU.cur.game === "chest") { const sel = duChestSel(DU.cur), c = b.dataset.k;   // 💰 1st tap: the coin; then taps place / move / remove the sparkle
     if (!sel.coin) sel.coin = c; else sel.hint = sel.hint === c ? "" : c; renderDuels(); }
   if (k === "chide") duChestHide();
+  if (k === "vgo") duVaultGo();
+  if (k === "vstop" && e.detail === 0) duVaultStop(performance.now());   // (keyboard Enter; taps stop on pointerdown)
   if (k === "creset" && DU.cur) { DU.chest = null; renderDuels(); }
   if (k === "best") { DU.best = Number(b.dataset.n) === 5 ? 5 : 3; state.duBest = DU.best; save(); renderDuels(); }
   if (k === "dicen") { DU.diceN = Math.max(2, Math.min(5, Number(b.dataset.n) || 3)); state.duDiceN = DU.diceN; save(); renderDuels(); }

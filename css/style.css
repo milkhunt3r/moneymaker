@@ -2236,7 +2236,7 @@ body.phone .frMini { display: none; }
 #casinoView .duHead .duMoney { display: none; }
 #onlineCasino > .card:first-child { margin-top: 0; }
 .duHead { display: flex; gap: 14px; align-items: center; } .duHead img { width: 64px; height: 64px; object-fit: contain; }
-.duGames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.duGames { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 @media (max-width: 1100px) { .duGames { grid-template-columns: 1fr 1fr; } }
 .duGame { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px; border-radius: 16px; border: 2px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; cursor: pointer; text-align: center; font: inherit; }
 .duGame img { width: 96px; height: 96px; object-fit: contain; } .duGame b { font-size: 17px; } .duGame span { font-size: 12px; color: #b9b9d0; }
@@ -2397,6 +2397,37 @@ body.phone .duPips i { width: 11px; height: 11px; }
 .duChests.reveal .duChest.coin { filter: drop-shadow(0 0 14px rgba(255,211,77,0.85)) drop-shadow(0 8px 10px rgba(0,0,0,0.55)); }
 body.phone .duSpark { min-width: 34px; margin-left: -17px; }
 body.phone .duRole { font-size: 16px; padding: 4px 14px; } body.phone .duRole img { width: 24px; height: 24px; }
+/* 🔐 Safe Cracker: the dial (needle and gold mark turn around its centre knob), the pins, the result rows */
+.duMatch.vault .duStage { justify-content: center; }
+.vlt { display: flex; align-items: center; justify-content: center; gap: 28px; width: 100%; flex-wrap: wrap; }
+.vDial { position: relative; width: 300px; aspect-ratio: 1; flex: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,0.6)); }
+.vDial.play { cursor: pointer; }
+.vDialImg { width: 100%; display: block; pointer-events: none; }
+.vRot { position: absolute; inset: 0; pointer-events: none; }
+.vNeedle { position: absolute; left: 44.63%; top: 8.6%; width: 10.78%; height: 46.875%; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.5)); }
+.vTarget { position: absolute; left: 40%; top: 6.4%; width: 20%; animation: duTwinkle 0.9s ease-in-out infinite alternate; }
+.vSide { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.vPins { display: flex; gap: 10px; }
+.vPin { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.vPin img { width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
+.vPin.cur img { animation: duBob 0.8s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255,211,77,0.8)); }
+.vPin b { font-size: 15px; text-shadow: 0 1px 3px #000; min-height: 1.2em; }
+.vPin b.perfect { color: #7be38a; } .vPin b.good { color: #ffd34d; } .vPin b.off { color: #ff8a8a; }
+.vTum { font-size: 20px; font-weight: 900; color: #ffd34d; text-shadow: 0 2px 4px #000; }
+.vOpp { font-size: 14px; text-shadow: 0 1px 3px #000; opacity: 0.9; } .vOppSt { font-weight: 800; }
+.vStopBtn { background: linear-gradient(#ff8a5c, #d9442b); color: #fff; font-size: 26px; padding: 16px 60px; touch-action: none; }
+.vlt.res { flex-direction: column; gap: 12px; }
+.vRes { display: flex; align-items: center; gap: 14px; padding: 8px 18px; border-radius: 18px; background: rgba(0,0,0,0.45); animation: duPop 0.35s ease-out both; }
+.vRes + .vRes { animation-delay: 0.5s; }
+.vRes .vName { width: 120px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 3px #000; }
+.vRes .vPin img { width: 44px; height: 44px; }
+.vRes .vTot { font-size: 24px; min-width: 80px; text-align: right; text-shadow: 0 2px 4px #000; }
+.vRes.win { box-shadow: 0 0 0 2px #ffd34d, 0 0 24px rgba(255,211,77,0.5); } .vRes.win .vTot { color: #ffd34d; }
+.vRes.lose { opacity: 0.6; }
+body.phone .vDial { width: 220px; } body.phone .vlt { gap: 10px; } body.phone .vPin img { width: 40px; height: 40px; }
+body.phone .vRes { gap: 6px; padding: 6px 10px; } body.phone .vRes .vName { width: 70px; font-size: 13px; } body.phone .vRes .vPin img { width: 30px; height: 30px; }
+body.phone .vRes .vTot { font-size: 18px; min-width: 56px; } body.phone .vStopBtn { padding: 14px 44px; }
 .duMoney { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 14px; background: rgba(255,211,77,0.12); border: 1px solid rgba(255,211,77,0.5); }
 .duMoney b { font-size: 24px; color: #ffd34d; white-space: nowrap; } .duMoneyI { width: 34px; height: 34px; object-fit: contain; }
 body.phone .duHead { flex-wrap: wrap; } body.phone .duMoney { margin-left: 0; width: 100%; justify-content: center; } body.phone .duMoney b { font-size: 20px; }

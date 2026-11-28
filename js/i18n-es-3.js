@@ -1265,7 +1265,7 @@ hrx(String.raw`🎲 Dice Battle: <b>(\d+)<\/b> won · <b>(\d+)<\/b> lost`, "🎲
 hrx(String.raw`💰 Won <b>(.+?)<\/b> · lost <b>(.+?)<\/b>`, "💰 Ganado <b>$1</b> · perdido <b>$2</b>");
 hrx(String.raw`⏳ Waiting for <span>(.+?)<\/span> to accept…`, "⏳ Esperando a que <span>$1</span> acepte…");
 hrx(String.raw`⏳ Waiting for <span>(.+?)<\/span>…`, "⏳ Esperando a <span>$1</span>…");
-hrx(String.raw`(Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42) · bet (.+) · expires in <span>(\d*)<\/span> s`, (m, g, b, t) => `${duGameEs(g)} · apuesta ${b} · caduca en <span>${t}</span> s`);
+hrx(String.raw`(Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42|Safe Cracker) · bet (.+) · expires in <span>(\d*)<\/span> s`, (m, g, b, t) => `${duGameEs(g)} · apuesta ${b} · caduca en <span>${t}</span> s`);
 rx(String.raw`Round (\d+) · Bet (.+)`, "Ronda $1 · Apuesta $2");
 rx(String.raw`You won the duel! \+(.+)`, "¡Has ganado el duelo! +$1");
 rx(String.raw`You lost the duel\. −(.+)`, "Has perdido el duelo. −$1");
@@ -1274,8 +1274,8 @@ rx(String.raw`(Best of 3\. .+?) The winner gets the other player's bet\.`, (m, r
 hrx(String.raw`You need (.+?) to accept \(you have (.+?)\)\.`, "Necesitas $1 para aceptar (tienes $2).");
 hrx(String.raw`Your friend wins the duel and your bet of <b>(.+?)<\/b>\.`, "Tu amigo gana el duelo y tu apuesta de <b>$1</b>.");
 rx(String.raw`Your duel with (.+) has started!`, "¡Tu duelo con $1 ha empezado!");
-rx(String.raw`You won your (Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42) duel against (.+): \+(.+)!`, (m, g, n, x) => `Has ganado tu duelo de ${duGameEs(g).toLowerCase()} contra ${n}: +${x}!`);
-rx(String.raw`You lost your (Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42) duel against (.+): −(.+)\.`, (m, g, n, x) => `Has perdido tu duelo de ${duGameEs(g).toLowerCase()} contra ${n}: −${x}.`);
+rx(String.raw`You won your (Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42|Safe Cracker) duel against (.+): \+(.+)!`, (m, g, n, x) => `Has ganado tu duelo de ${duGameEs(g).toLowerCase()} contra ${n}: +${x}!`);
+rx(String.raw`You lost your (Rock Paper Scissors|Dice Battle \(best of 5\)|Dice Battle|Bluff Chest|Race to 21|Race to 42|Safe Cracker) duel against (.+): −(.+)\.`, (m, g, n, x) => `Has perdido tu duelo de ${duGameEs(g).toLowerCase()} contra ${n}: −${x}.`);
 H("⚔️ <b>Online casino!</b> In 🎰 Casino → ⚔️ Online casino, challenge a friend who is online to ✊ Rock Paper Scissors or 🎲 Dice Battle and choose your bet. Best of 3: the winner takes the other player's bet. 6 new achievements.",
   "⚔️ <b>¡Casino online!</b> En 🎰 Casino → ⚔️ Casino online, reta a un amigo que esté en línea a ✊ piedra, papel o tijera o a 🎲 batalla de dados y elige tu apuesta. Al mejor de 3: el ganador se lleva la apuesta del otro. 6 logros nuevos.");
 Object.assign(ES, {
@@ -1283,8 +1283,8 @@ Object.assign(ES, {
   "You have 15 seconds per move: no pick in time means a random one. Leaving the duel for 30 seconds loses it.": "Tienes 15 segundos por jugada: si no eliges a tiempo, se elige al azar. Si abandonas el duelo 30 segundos, lo pierdes.",
   "The winner gets the other player's bet (paid from your money, not casino chips). The server keeps picks secret and rolls the dice, so nobody can cheat.": "El ganador se lleva la apuesta del otro (se paga con tu dinero, no con fichas del casino). El servidor mantiene en secreto las elecciones y tira los dados, así que nadie puede hacer trampas.",
   "A challenge expires after 60 seconds.": "Un reto caduca a los 60 segundos." });
-H("On the left of the Casino, <b>Online casino</b> lets you play against your friends (👤 Profile → 👥 Friends). Pick a game (✊ Rock Paper Scissors, 🎲 Dice Battle, 💰 Bluff Chest or 🏁 Race to 42), choose a bet and challenge a friend who is 🟢 online; both of you need at least the bet in money.",
-  "A la izquierda del Casino, el <b>Casino online</b> te permite jugar contra tus amigos (👤 Perfil → 👥 Amigos). Elige un juego (✊ piedra, papel o tijera, 🎲 batalla de dados, 💰 cofre farol o 🏁 carrera a 42), decide la apuesta y reta a un amigo que esté 🟢 en línea; los dos necesitáis tener al menos esa cantidad de dinero.");
+H("On the left of the Casino, <b>Online casino</b> lets you play against your friends (👤 Profile → 👥 Friends). Pick a game (✊ Rock Paper Scissors, 🎲 Dice Battle, 💰 Bluff Chest, 🏁 Race to 42 or 🔐 Safe Cracker), choose a bet and challenge a friend who is 🟢 online; both of you need at least the bet in money.",
+  "A la izquierda del Casino, el <b>Casino online</b> te permite jugar contra tus amigos (👤 Perfil → 👥 Amigos). Elige un juego (✊ piedra, papel o tijera, 🎲 batalla de dados, 💰 cofre farol, 🏁 carrera a 42 o 🔐 revientacajas), decide la apuesta y reta a un amigo que esté 🟢 en línea; los dos necesitáis tener al menos esa cantidad de dinero.");
 ES["🪙 Every box where you type an amount of money now has a coin switch (bcoin, scoin or gcoin), so you don't have to count zeros. Your choice is remembered."] =
   "🪙 Todas las casillas donde escribes una cantidad de dinero tienen ahora un selector de moneda (bcoin, scoin o gcoin), para que no tengas que contar ceros. Se recuerda tu elección.";
 Object.assign(ES, { "ship free": "nave libre", "ships free": "naves libres", "Free ships": "Naves libres" });
@@ -2104,6 +2104,24 @@ H("⛏️ Every haul Digy brings home now counts as a finished Gold Mine Dig run
 rx(String.raw`\+([\d.,]+) Gambler XP`, "+$1 de XP de jugador");
 H("⭐ Online casino duels now give <b>Gambler XP</b>: a quarter of your bet, whether you win or lose.",
   "⭐ Los duelos del casino online ahora dan <b>XP de jugador</b>: una cuarta parte de tu apuesta, ganes o pierdas.");
+// 🔐 Safe Cracker
+Object.assign(ES, { "Safe Cracker": "Revientacajas", "Start cracking": "Empezar", "Stop": "Parar", "Perfect!": "¡Perfecto!",
+  "Both crack the same safe: 3 tumblers, each spinning faster (the middle one backwards). Stop each needle on the gold mark: the closest total wins the round. Best of 3.":
+    "Los dos abren la misma caja fuerte: 3 cilindros, cada uno gira más rápido (el del medio al revés). Detén cada aguja sobre la marca dorada: gana la ronda quien se acerque más en total. Al mejor de 3.",
+  "3 tumblers, each faster (the middle one spins backwards). Tap Stop, the dial or Space when the needle reaches the gold mark.":
+    "3 cilindros, cada uno más rápido (el del medio gira al revés). Pulsa Parar, el dial o la barra espaciadora cuando la aguja llegue a la marca dorada.",
+  "Crack the safe: stop the needle on the gold mark!": "¡Abre la caja fuerte: detén la aguja en la marca dorada!",
+  "Same score! Play again.": "¡Empate! Otra vez.", "This attempt was interrupted. Waiting for the next safe…": "Este intento se ha interrumpido. Esperando a la siguiente caja fuerte…" });
+rx(String.raw`Tumbler ([1-3]) of 3: stop on the gold mark!`, "Cilindro $1 de 3: ¡detenlo en la marca dorada!");
+rx(String.raw`Click! ([\d.]+)° off\.`, "¡Clic! A $1° de la marca.");
+rx(String.raw`([\d.]+)° off\.`, "A $1° de la marca.");
+rx(String.raw`Done: ([\d.]+)° off in total\.`, "Hecho: a $1° en total.");
+rx(String.raw`You were ([\d.]+)° off in total, they were ([\d.]+)° off\.`, "Tú quedaste a $1° en total; tu rival, a $2°.");
+hrx(String.raw`🔐 Safe Cracker: <b>(\d+)<\/b> won · <b>(\d+)<\/b> lost`, "🔐 Revientacajas: <b>$1</b> ganadas · <b>$2</b> perdidas");
+H(`🔐 <b>Safe Cracker</b>: both players crack the same safe each round. It has 3 tumblers: a needle spins (each one faster, the middle one backwards) and you tap Stop when it passes the gold mark. The smallest total distance from the marks wins the round; best of 3. You only press Start when you're ready, and the server checks every stop, so nobody can cheat by changing the result.`,
+  "🔐 <b>Revientacajas</b>: en cada ronda, los dos abren la misma caja fuerte. Tiene 3 cilindros: una aguja gira (cada una más rápido, la del medio al revés) y pulsas Parar cuando pasa por la marca dorada. Gana la ronda quien se quede más cerca de las marcas en total; al mejor de 3. Solo pulsas Empezar cuando estás listo, y el servidor comprueba cada parada, así que nadie puede hacer trampas cambiando el resultado.");
+H("🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3.",
+  "🔐 Nuevo juego en el casino online: ¡<b>Revientacajas</b>! Los dos abren la misma caja fuerte: detén cada aguja que gira sobre la marca dorada (3 cilindros, cada uno más rápido, el del medio al revés). Gana la ronda quien se acerque más en total, al mejor de 3.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

@@ -20,6 +20,8 @@ const DU_GAMES = {
     rules: "Each round, both pick 2 to 5 dice in secret and roll. Any 1 scores 0, otherwise the total counts. The higher score wins the round; a tie is rolled again. Best of 3." },
   chest: { name: "Bluff Chest", ico: "assets/duel/ico-chest.webp", bg: "assets/duel/bg-cave.webp",
     rules: "Take turns: one hides the coin in one of 3 chests and may put a sparkle on any chest (a tip or a trick), then the other guesses. Found: the guesser scores. Missed: the hider scores. First to 3, but both always hide equally often: a tie keeps going." },
+  vault: { name: "Safe Cracker", ico: "assets/duel/ico-vault.webp", bg: "assets/duel/bg-vault.webp",
+    rules: "Both crack the same safe: 3 tumblers, each spinning faster (the middle one backwards). Stop each needle on the gold mark: the closest total wins the round. Best of 3." },
   race: { name: "Race to 42", ico: "assets/duel/ico-race.webp", bg: "assets/duel/bg-race.webp",
     rules: "Take turns rolling a die as often as you dare, then Bank your points. Rolling a 1 loses this turn's points. First to 42 wins. The second to roll starts with 4 points." },
 };
@@ -95,7 +97,7 @@ async function duLoop() {   // once a second during a duel: "still here" + timer
 function duUpdate(v) {
   if (!v || !DU.cur || v.id !== DU.cur.id) return;
   const n = (v.log || []).length;
-  if (n > DU.lastLog) { DU.res = { e: v.log[n - 1], at: Date.now(), until: Date.now() + (v.game === "race" ? 1200 : v.game === "dice" ? 3400 : v.game === "chest" ? 3300 : 3000) }; DU.lastLog = n; }
+  if (n > DU.lastLog) { DU.res = { e: v.log[n - 1], at: Date.now(), until: Date.now() + (v.game === "race" ? 1200 : v.game === "dice" ? 3400 : v.game === "chest" ? 3300 : v.game === "vault" ? 3600 : 3000) }; DU.lastLog = n; }
   if (v.game === "dice" && v.my_pick && !(DU.cur && DU.cur.my_pick && DU.cur.round === v.round)) { DU.myRollAt = Date.now(); DU.myRollRound = v.round; }   // 🎲 your dice just landed
   DU.cur = v;
   if (v.status === "done") { DU.final = v; duSettle(v); }
@@ -200,7 +202,7 @@ function duLobbyHtml() {
         <button class="btn ghost small" data-du="cancel" data-id="${DU.out.id}">Cancel</button></div>` : ""}
     <div class="card"><h3 style="margin-top:0">3. Challenge a friend</h3>${duFriendsHtml()}</div>
     <div class="card duStats"><span>✊ Rock Paper Scissors: <b>${st.rps.w}</b> won · <b>${st.rps.l}</b> lost</span><span>🎲 Dice Battle: <b>${st.dice.w}</b> won · <b>${st.dice.l}</b> lost</span>
-      <span>💰 Bluff Chest: <b>${st.chest.w}</b> won · <b>${st.chest.l}</b> lost</span><span>🏁 Race to 42: <b>${st.race.w}</b> won · <b>${st.race.l}</b> lost</span>
+      <span>💰 Bluff Chest: <b>${st.chest.w}</b> won · <b>${st.chest.l}</b> lost</span><span>🏁 Race to 42: <b>${st.race.w}</b> won · <b>${st.race.l}</b> lost</span><span>🔐 Safe Cracker: <b>${st.vault.w}</b> won · <b>${st.vault.l}</b> lost</span>
       <span>💰 Won <b>${fmt(st.won)}</b> · lost <b>${fmt(st.lost)}</b></span></div>`;
 }
 // 💰 Bluff Chest: odd rounds a hides and b guesses, even rounds the other way round (both always hide equally often).
@@ -366,6 +368,103 @@ document.addEventListener("pointercancel", () => { if (DU.shake) { DU.shake = 0;
 // round dots (● won ○ to go) for the best-of games; Race to 42 keeps its points
 const duScoreHtml = (v, n) => v.game === "race" ? `<span class="duScore">${n}</span>`
   : `<span class="duPips" title="${n} / ${duNeed(v)}">${Array.from({ length: v.game === "chest" ? Math.max(3, v.my_score, v.opp_score) : duNeed(v) }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+/* ----- 🔐 Safe Cracker: both crack the same safe (st = {t: [3 gold marks °], v: [3 speeds °/s, the 2nd negative]}).
+   Start → each tumbler's needle spins from 12 o'clock; Stop (button, dial or Space) as it passes the gold mark.
+   The game sends how long you waited before each stop; the server works out how far off you were. ----- */
+const VAULT_MAX = 8000, VAULT_GOOD = 6;   // ms per tumbler before it stops by itself · ° off that still opens the pin
+const duVaultAng = (st, i, ms) => ((((st.v[i] || 0) * ms / 1000) % 360) + 360) % 360;
+const duVaultErr = (st, i, ms) => { const d = Math.abs(duVaultAng(st, i, Math.min(VAULT_MAX, ms)) - (st.t[i] || 0)); return Math.round(Math.min(d, 360 - d) * 10) / 10; };
+const duVaultSum = (a) => Math.round(a.reduce((s, x) => s + Number(x), 0) * 10) / 10;
+function duVaultSt(v) {   // your attempt this round (reset every round)
+  const key = v.id + ":" + v.round;
+  if (!DU.vt || DU.vt.key !== key) {
+    DU.vt = { key, phase: "ready", i: 0, t0: 0, stops: [], errs: [], until: 0 };
+    if (v.my_pick && /^\d+,\d+,\d+$/.test(v.my_pick) && v.st && v.st.v) {   // already sent (e.g. after a reload)
+      DU.vt.stops = v.my_pick.split(",").map(Number); DU.vt.errs = DU.vt.stops.map((ms, i) => duVaultErr(v.st, i, ms)); DU.vt.phase = "done";
+    } else if (v.my_pick && /^go:/.test(v.my_pick)) DU.vt.phase = "lost";   // started on another page load: that attempt can't be finished
+  }
+  return DU.vt;
+}
+const duPin = (err, cls = "") => `<span class="vPin ${cls}"><img src="assets/duel/vault-pin${err != null && err <= VAULT_GOOD ? "-open" : ""}.webp" alt="">${err != null ? `<b class="${err <= 1 ? "perfect" : err <= VAULT_GOOD ? "good" : "off"}">${err.toFixed(1)}°</b>` : "<b>&nbsp;</b>"}</span>`;
+function duVaultStage(v, showing, fin, last) {
+  const res = showing || (fin ? last : null), p = duPerson(v), opp = v.me === "a" ? "b" : "a";
+  if (res && res.xa) {   // 🎉 the round's result: both attempts side by side
+    const mine = res["x" + v.me] || [], theirs = res["x" + opp] || [], wl = (who) => !res.w ? "tie" : res.w === who ? "win" : "lose";
+    const row = (name, x, who, noi) => `<div class="vRes ${wl(who)}"><span class="vName"${noi ? " data-noi18n" : ""}>${name}</span><span class="vPins">${x.map(e => duPin(Number(e))).join("")}</span><b class="vTot">${duVaultSum(x).toFixed(1)}°</b></div>`;
+    return `<div class="vlt res">${row(escapeHtml((prof.row || {}).nickname || "You"), mine, v.me, true)}${row(escapeHtml(p.nick), theirs, opp, true)}</div>`;
+  }
+  const S = duVaultSt(v), st = v.st || { t: [0, 0, 0], v: [0, 0, 0] }, i = Math.min(2, S.i);
+  const showT = S.phase === "play" || S.phase === "between";
+  const pins = [0, 1, 2].map(k => duPin(S.errs[k] ?? null, k === S.i && S.phase === "play" ? "cur" : "")).join("");
+  const oppSt = v.opp_done ? "✔️" : v.opp_moved ? "…" : "";
+  return `<div class="vlt"><div class="vDial ${S.phase}" data-du="vstop">
+      <img class="vDialImg" src="assets/duel/vault-dial.webp" alt="" draggable="false">
+      ${showT ? `<div class="vRot" style="transform:rotate(${st.t[i]}deg)"><img class="vTarget" src="assets/duel/vault-target.webp" alt="" draggable="false"></div>` : ""}
+      <div class="vRot" id="vNeedleRot"><img class="vNeedle" src="assets/duel/vault-needle.webp" alt="" draggable="false"></div></div>
+    <div class="vSide"><div class="vPins">${pins}</div>${S.phase === "play" || S.phase === "between" ? `<div class="vTum">${i + 1} / 3</div>` : ""}
+      <div class="vOpp"><span data-noi18n>${escapeHtml(p.nick)}</span> <span class="vOppSt">${oppSt}</span></div></div></div>`;
+}
+function duVaultControls(v, showing) {
+  if (showing) return "";
+  const S = duVaultSt(v);
+  if (S.phase === "ready") return `<div class="duPicks"><button class="btn big duRoll" data-du="vgo" ${DU.busy ? "disabled" : ""}><img class="ico" src="assets/duel/vault-pin-open.webp" alt=""><span>Start cracking</span></button></div>
+    <div class="duTip">3 tumblers, each faster (the middle one spins backwards). Tap Stop, the dial or Space when the needle reaches the gold mark.</div>`;
+  if (S.phase === "play" || S.phase === "between") return `<div class="duPicks"><button class="btn big duRoll vStopBtn" data-du="vstop" ${S.phase === "play" ? "" : "disabled"}>Stop</button></div>`;
+  return "";
+}
+function duVaultSay(v, showing) {
+  const p = duPerson(v), who = `<span data-noi18n>${escapeHtml(p.nick)}</span>`;
+  if (showing) { const me = duVaultSum(showing["x" + v.me] || []), th = duVaultSum(showing["x" + (v.me === "a" ? "b" : "a")] || []);
+    return `<div>${!showing.w ? "🤝 Same score! Play again." : showing.w === v.me ? "✅ You win this round!" : "❌ They win this round."}</div><div class="duTip">You were ${me.toFixed(1)}° off in total, they were ${th.toFixed(1)}° off.</div>`; }
+  const S = duVaultSt(v);
+  if (S.phase === "ready") return "🔐 Crack the safe: stop the needle on the gold mark!";
+  if (S.phase === "play") return `Tumbler ${S.i + 1} of 3: stop on the gold mark!`;
+  if (S.phase === "between") { const e = S.errs[S.errs.length - 1]; return e <= 1 ? "✨ Perfect!" : e <= VAULT_GOOD ? `🔓 Click! ${e.toFixed(1)}° off.` : `🔒 ${e.toFixed(1)}° off.`; }
+  if (S.phase === "lost") return "⏳ This attempt was interrupted. Waiting for the next safe…";
+  return `<div>${S.errs.length ? `Done: ${duVaultSum(S.errs).toFixed(1)}° off in total.` : ""}</div><div class="duTip">⏳ Waiting for ${who}…</div>`;
+}
+// ⏱️ the needle: painted every frame from the time since this tumbler started (no redraw of the page)
+function duVaultPaint() {
+  const v = DU.cur, S = DU.vt, el = document.getElementById("vNeedleRot");
+  if (!el || !v || v.game !== "vault" || !S || !v.st || !v.st.v) return;
+  const now = performance.now();
+  let ms = 0;
+  if (S.phase === "play") { ms = now - S.t0; if (ms >= VAULT_MAX) return duVaultStop(S.t0 + VAULT_MAX); }
+  else if (S.phase === "between") ms = S.stops[S.stops.length - 1];
+  else if (S.phase === "ready" || S.phase === "lost") ms = 0;
+  else ms = S.stops[2] || 0;
+  const i = S.phase === "done" || S.phase === "sending" ? 2 : Math.min(2, S.i);
+  el.style.transform = `rotate(${duVaultAng(v.st, i, ms)}deg)`;
+  if (S.phase === "between" && now >= S.until) {   // next tumbler, or send the attempt
+    if (S.i < 2) { S.i++; S.phase = "play"; S.t0 = performance.now(); renderDuels(); }
+    else { S.phase = "sending"; renderDuels(); duDo("duel_move", { p_id: v.id, p_pick: S.stops.map(Math.round).join(",") }, (r) => { S.phase = "done"; duUpdate(r); }); }
+  }
+}
+function duVaultLoop() { duVaultPaint(); if (DU.cur && DU.cur.game === "vault" && DU.cur.status === "active") requestAnimationFrame(duVaultLoop); else DU.vtLoop = false; }
+function duVaultStop(at) {
+  const v = DU.cur, S = DU.vt; if (!v || !S || S.phase !== "play") return;
+  const ms = Math.max(0, Math.min(VAULT_MAX, at - S.t0));
+  S.stops.push(ms); S.errs.push(duVaultErr(v.st, S.i, ms)); S.phase = "between"; S.until = performance.now() + 900;
+  renderDuels();
+}
+function duVaultGo() {
+  const v = DU.cur; if (!v || v.game !== "vault") return;
+  const S = duVaultSt(v); if (S.phase !== "ready") return;
+  duDo("duel_move", { p_id: v.id, p_pick: "go" }, (r) => {
+    S.phase = "play"; S.i = 0; S.t0 = performance.now(); duUpdate(r);
+    const st = document.querySelector(".duMatch.vault .duStage"); if (st) st.scrollIntoView({ block: "start", behavior: "auto" });   // 📱 dial and Stop on screen (no scrolling mid-spin)
+    if (!DU.vtLoop) { DU.vtLoop = true; requestAnimationFrame(duVaultLoop); }
+  });
+}
+// ✋ stop as soon as the finger / mouse goes down (not on release), or with Space
+document.addEventListener("pointerdown", (e) => {
+  if (!e.target.closest('[data-du="vstop"]') || e.button > 0) return;
+  e.preventDefault(); duVaultStop(e.timeStamp || performance.now());
+});
+document.addEventListener("keydown", (e) => {
+  if (e.code !== "Space" || !DU.cur || DU.cur.game !== "vault" || !DU.vt || DU.vt.phase !== "play" || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) return;
+  e.preventDefault(); duVaultStop(e.timeStamp || performance.now());
+});
 function duMatchHtml(v) {
   const g = DU_GAMES[v.game], p = duPerson(v), me = prof.row || {}, now = Date.now();
   const showing = DU.res && now < DU.res.until ? DU.res.e : null, fin = v.status === "done";
@@ -374,6 +473,7 @@ function duMatchHtml(v) {
   let say;
   if (fin) say = v.won ? `🏆 You won the duel! +${fmt(duWinAmt(v.bet))}` : `💸 You lost the duel. −${fmt(v.bet)}`;
   else if (v.game === "race") say = null;
+  else if (v.game === "vault") say = duVaultSay(v, showing);
   else if (showing && v.game === "chest") say = duChestSay(v, showing);
   else if (showing) say = !showing.w ? (v.game === "rps" ? "🤝 Draw! Play again." : "🤝 Same total! Roll again.") : showing.w === v.me ? "✅ You win this round!" : "❌ They win this round.";
   else if (v.game === "chest") say = duChestSay(v, null);
@@ -384,14 +484,14 @@ function duMatchHtml(v) {
   const left = fin || (showing && v.game !== "race") ? "" : `<span class="duTimer">⏱️ <b data-du-t="${DU.tEnd}"></b></span>`;
   const race = v.game === "race" ? duRaceHtml(v, fin) : null;
   if (race && race.say) say = race.say;
-  const stage = race ? race.stage : v.game === "chest" ? duChestStage(v, last, fin, showing) : v.game === "rps"
+  const stage = race ? race.stage : v.game === "vault" ? duVaultStage(v, showing, fin, last) : v.game === "chest" ? duChestStage(v, last, fin, showing) : v.game === "rps"
     ? `<div class="duSide">${duHand(mine)}</div><div class="duVs">VS</div><div class="duSide">${duHand(theirs, true)}</div>`
     : duDiceStage(v, showing, fin, last);
   const controls = fin
     ? `<div class="duEnd">${v.reason === "left" ? `<p>${v.won ? "Your friend left the duel." : "You were away for too long."}</p>` : v.reason === "resign" ? `<p>${v.won ? "Your friend gave up." : "You gave up."}</p>` : ""}
         ${v.xp ? `<p class="duXp">+${v.xp.toLocaleString()} Gambler XP</p>` : ""}
         <button class="btn big" data-du="back">⚔️ Back to the online casino</button></div>`
-    : race ? race.controls : v.game === "chest" ? duChestControls(v, showing)
+    : race ? race.controls : v.game === "vault" ? duVaultControls(v, showing) : v.game === "chest" ? duChestControls(v, showing)
     : v.game === "rps"
       ? `<div class="duPicks">${DU_PICKS.map(k => `<button class="duPick ${v.my_pick === k ? "on" : ""}" data-du="pick" data-k="${k}" ${v.my_pick || showing || DU.busy ? "disabled" : ""}><img src="assets/duel/hand-${k}.webp" alt=""><span>${k[0].toUpperCase() + k.slice(1)}</span></button>`).join("")}</div>`
       : duDiceControls(v, showing);
@@ -420,6 +520,7 @@ function renderDuels() {
     ${DU.err ? `<div class="card profErr">❌ ${DU.err}</div>` : ""}${body}`;
   if (html === DU.html && box.firstChild) return;   // nothing changed: don't redraw (keeps the dice and hands from popping again)
   DU.html = html; box.innerHTML = html;
+  duVaultPaint();   // 🔐 put the needle where it is right now (it's painted every frame, not part of the page)
   duMoneyTick();
   box.querySelectorAll("[data-du-t]").forEach(el => { el.textContent = Math.max(0, Math.ceil((Number(el.dataset.duT) - Date.now()) / 1000)); });
 }
@@ -451,6 +552,8 @@ document.addEventListener("click", (e) => {
   if (k === "ccoin" && DU.cur && DU.cur.game === "chest") { const sel = duChestSel(DU.cur), c = b.dataset.k;   // 💰 1st tap: the coin; then taps place / move / remove the sparkle
     if (!sel.coin) sel.coin = c; else sel.hint = sel.hint === c ? "" : c; renderDuels(); }
   if (k === "chide") duChestHide();
+  if (k === "vgo") duVaultGo();
+  if (k === "vstop" && e.detail === 0) duVaultStop(performance.now());   // (keyboard Enter; taps stop on pointerdown)
   if (k === "creset" && DU.cur) { DU.chest = null; renderDuels(); }
   if (k === "best") { DU.best = Number(b.dataset.n) === 5 ? 5 : 3; state.duBest = DU.best; save(); renderDuels(); }
   if (k === "dicen") { DU.diceN = Math.max(2, Math.min(5, Number(b.dataset.n) || 3)); state.duDiceN = DU.diceN; save(); renderDuels(); }
