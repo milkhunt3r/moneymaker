@@ -329,6 +329,13 @@ create or replace function public.bj_my_table(u uuid) returns bigint language sq
   select m.table_id from public.bj_members m join public.bj_tables t on t.id = m.table_id
   where m.user_id = u and m.status = 'in' and t.status = 'open' order by m.joined_at desc limit 1;
 $$;
+-- (a player is at most at one table: also not at a 🤠 Hold'em table, docs/supabase-uth.sql, if that has been set up)
+create or replace function public.bj_in_uth(u uuid) returns boolean language plpgsql security definer set search_path = '' as $$
+begin
+  if to_regclass('public.uth_members') is null then return false; end if;
+  return exists (select 1 from public.uth_members m join public.uth_tables t on t.id = m.table_id
+    where m.user_id = u and m.status = 'in' and t.status = 'open' and m.seen > now() - interval '2 minutes');
+end; $$;
 create or replace function public.bj_mine(p_tid bigint) returns public.bj_tables language plpgsql security definer set search_path = '' as $$
 declare t public.bj_tables;
 begin
@@ -347,7 +354,7 @@ begin
   if me is null or not exists (select 1 from public.profiles where user_id = me) then raise exception 'no_profile' using errcode = 'P0001'; end if;
   if p_tier not in ('low', 'high', 'super') then raise exception 'bad_tier' using errcode = 'P0001'; end if;
   perform public.bj_forget(me);
-  if public.bj_my_table(me) is not null then raise exception 'busy' using errcode = 'P0001'; end if;
+  if public.bj_my_table(me) is not null or public.bj_in_uth(me) then raise exception 'busy' using errcode = 'P0001'; end if;
   if exists (select 1 from public.duels where status in ('invited', 'active') and me in (a, b)) then raise exception 'busy_duel' using errcode = 'P0001'; end if;
   if (select money from public.profiles where user_id = me) < (public.bj_limits(p_tier))[1] then raise exception 'no_money' using errcode = 'P0001'; end if;
   insert into public.bj_tables (host, tier, shoe) values (me, p_tier, public.bj_new_shoe()) returning * into t;
@@ -369,7 +376,7 @@ begin
   end if;
   if not exists (select 1 from public.profiles where user_id = p_to and last_seen > now() - interval '3 minutes') then raise exception 'offline' using errcode = 'P0001'; end if;
   perform public.bj_forget(p_to);
-  if public.bj_my_table(p_to) is not null then raise exception 'opp_busy' using errcode = 'P0001'; end if;
+  if public.bj_my_table(p_to) is not null or public.bj_in_uth(p_to) then raise exception 'opp_busy' using errcode = 'P0001'; end if;
   update public.bj_invites set status = 'expired' where table_id = p_tid and status = 'open' and created_at < now() - interval '2 minutes';
   if exists (select 1 from public.bj_invites where table_id = p_tid and to_u = p_to and status = 'open') then raise exception 'already' using errcode = 'P0001'; end if;
   if (select count(*) from public.bj_members where table_id = p_tid and status = 'in')
@@ -393,7 +400,7 @@ begin
   select * into t from public.bj_tables where id = i.table_id for update;
   if t.status <> 'open' then update public.bj_invites set status = 'expired' where id = i.id; raise exception 'gone' using errcode = 'P0001'; end if;
   perform public.bj_forget(me);
-  if public.bj_my_table(me) is not null then raise exception 'busy' using errcode = 'P0001'; end if;
+  if public.bj_my_table(me) is not null or public.bj_in_uth(me) then raise exception 'busy' using errcode = 'P0001'; end if;
   if exists (select 1 from public.duels where status = 'active' and me in (a, b)) then raise exception 'busy_duel' using errcode = 'P0001'; end if;
   if (select count(*) from public.bj_members where table_id = t.id and status = 'in') >= 7 then raise exception 'full' using errcode = 'P0001'; end if;
   insert into public.bj_members (table_id, user_id) values (t.id, me)
@@ -591,7 +598,7 @@ end; $$;
 revoke all on function public.bj_cv(int), public.bj_tot(int[]), public.bj_soft(int[]), public.bj_nat(int[], boolean), public.bj_limits(text), public.bj_new_shoe(),
   public.bj_draw(bigint), public.bj_money_ok(bigint, uuid, double precision), public.bj_finish(bigint, boolean, int), public.bj_dealer(bigint), public.bj_next(bigint, int),
   public.bj_peek(bigint, int), public.bj_deal(bigint), public.bj_open(bigint), public.bj_stand(bigint), public.bj_step(bigint), public.bj_view(public.bj_tables, uuid),
-  public.bj_forget(uuid), public.bj_my_table(uuid), public.bj_mine(bigint) from public, anon, authenticated;
+  public.bj_forget(uuid), public.bj_my_table(uuid), public.bj_mine(bigint), public.bj_in_uth(uuid) from public, anon, authenticated;
 revoke all on function public.bjt_create(text), public.bjt_invite(bigint, uuid), public.bjt_respond(bigint, boolean), public.bjt_sit(bigint, int, boolean),
   public.bjt_bet(bigint, int, double precision), public.bjt_ready(bigint, boolean), public.bjt_act(bigint, int, text), public.bjt_tick(bigint), public.bjt_leave(bigint),
   public.bjt_uninvite(bigint), public.bjt_pending(), public.bjt_settle(bigint) from public, anon;

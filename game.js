@@ -3504,6 +3504,7 @@ Object.assign(ES, { "Click!": "¡Clic!", "Win a Safe Cracker duel against a frie
   "Win 5 Safe Cracker duels": "Gana 5 duelos de revientacajas", "Master safecracker": "Maestro revientacajas", "Win 20 Safe Cracker duels": "Gana 20 duelos de revientacajas" });
 // 🃏 Play together: the 7-seat blackjack table
 Object.assign(ES, { "Play with your friends: duel them, or sit together at a blackjack table.": "Juega con tus amigos: rétalos a un duelo o sentaos juntos en una mesa de blackjack.",
+  "Play with your friends: duel them, or sit together at a blackjack or Hold'em table.": "Juega con tus amigos: rétalos a un duelo o sentaos juntos en una mesa de blackjack o de Hold'em.",
   "Duels": "Duelos", "Play together": "Jugar juntos", "Blackjack with friends": "Blackjack con amigos",
   "A real 7-seat table: everyone plays against the dealer. Open a table, invite your friends and take 1 to 3 seats each. Decisions go in seat order, 15 seconds each. Blackjack pays 3:2, insurance 2:1, with doubles, splits and surrender.":
     "Una mesa de verdad con 7 plazas: todos juegan contra la banca. Abre una mesa, invita a tus amigos y ocupad de 1 a 3 plazas cada uno. Se decide por orden de plaza, 15 segundos cada uno. El blackjack paga 3:2 y el seguro 2:1, y se puede doblar, separar y rendirse.",
@@ -3517,7 +3518,7 @@ Object.assign(ES, { "Play with your friends: duel them, or sit together at a bla
   "Skip this round": "Saltar esta ronda", "Watching this round": "Mirando esta ronda", "Waiting for the others…": "Esperando a los demás…",
   "At the table": "En la mesa", "host": "anfitrión", "Invite friends": "Invitar a amigos", "Invite": "Invitar", "invited": "invitado", "away": "ausente",
   "No more friends to invite. Add some in Profile → Friends.": "No quedan amigos a los que invitar. Añade más en Perfil → Amigos.",
-  "Ready": "Listo", "Press Ready when you're done: when everyone is ready, the cards come at once.": "Pulsa Listo cuando termines: cuando todos estén listos, se reparten las cartas al momento.", "Stand up": "Levantarse", "Dealer": "Banca", "Face-down card": "Carta boca abajo", "Your turn!": "¡Te toca!", "½ back": "recuperas ½",
+  "Ready": "Listo", "Press Ready when you're done: when everyone is ready, the cards come at once.": "Pulsa Listo cuando termines: cuando todos estén listos, se reparten las cartas al momento.", "Stand up": "Levantarse", "Face-down card": "Carta boca abajo", "Your turn!": "¡Te toca!", "½ back": "recuperas ½",
   "Insurance?": "¿Seguro?", "Insured": "Asegurada", "Insurance pays 2:1 if the dealer has blackjack.": "El seguro paga 2:1 si la banca tiene blackjack.",
   "The other players are deciding on insurance…": "Los demás jugadores están decidiendo el seguro…",
   "The dealer plays…": "La banca juega…", "Next round soon…": "La siguiente ronda empieza enseguida…",
@@ -3544,7 +3545,7 @@ hrx(String.raw`Cards in <b>(\d*)<\/b> s`, "Cartas en <b>$1</b> s");
 hrx(String.raw`Insurance\? <span>The dealer shows an Ace · <b>(\d*)<\/b> s<\/span>`, "¿Seguro? <span>La banca muestra un as · <b>$1</b> s</span>");
 hrx(String.raw`The dealer shows an Ace · <b>(\d*)<\/b> s`, "La banca muestra un as · <b>$1</b> s");
 hrx(String.raw`<span>(.+?)<\/span>'s turn`, "Turno de <span>$1</span>");
-hrx(String.raw`Seat (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, "Plaza $1: <b>$2</b> · <b>$3</b> s");
+hrx(String.raw`Seat (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, (m, a, h, t) => `Plaza ${a}: <b>${es(h)}</b> · <b>${t}</b> s`);
 hrx(String.raw`Seat (\d) · hand (\d) of (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, "Plaza $1 · mano $2 de $3: <b>$4</b> · <b>$5</b> s");
 hrx(String.raw`Seat (\d): insurance costs <b>(.+?)<\/b>`, "Plaza $1: el seguro cuesta <b>$2</b>");
 rx(String.raw`Dealer busts with (\d+)!`, "¡La banca se pasa con $1!");
@@ -3564,6 +3565,40 @@ H(`Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the 
   "Reglas de casino de verdad: 6 barajas (zapato nuevo al llegar al 75 %), el blackjack paga 3:2, la banca se planta con 17 blando y comprueba si tiene blackjack. Seguro (paga 2:1) cuando la banca muestra un as, doblar con dos cartas cualesquiera, separar hasta 4 manos (los ases separados reciben una carta cada uno) y rendirse para recuperar la mitad de la apuesta. Cada ronda da XP de jugador igual a una cuarta parte de lo apostado. El servidor reparte y guarda en secreto las cartas ocultas, así que nadie puede hacer trampa.");
 H("🃏 New in the Online casino: <b>Play together</b>! Sit at a real 7-seat blackjack table with your friends and play against the dealer. Open a Classic, High-roller or Super high-roller table, invite your friends and take 1 to 3 seats each. Decisions go in seat order with 15 seconds each, with real casino rules: blackjack pays 3:2, insurance, doubles, splits and surrender. The old online games are now under <b>Duels</b>.",
   "🃏 Novedad en el Casino online: ¡<b>Jugar juntos</b>! Siéntate con tus amigos en una mesa de blackjack de verdad con 7 plazas y jugad contra la banca. Abre una mesa Clásica, de Altas apuestas o de Súper altas apuestas, invita a tus amigos y ocupad de 1 a 3 plazas cada uno. Se decide por orden de plaza con 15 segundos cada uno y reglas de casino de verdad: el blackjack paga 3:2, con seguro, doblar, separar y rendirse. Los juegos online de antes están ahora en <b>Duelos</b>.");
+// 🤠 Play together: Ultimate Texas Hold'em
+var PK_RX = "Royal Flush|Straight Flush|Four of a Kind|Full House|Flush|Straight|Three of a Kind|Two Pair|Pair|High Card";
+Object.assign(ES, { "7 seats · 1 to 3 seats each. Hit, stand, double, split, insurance and surrender.": "7 plazas · de 1 a 3 plazas cada uno. Pedir, plantarse, doblar, separar, seguro y rendirse.",
+  "5 seats · up to 3 players, 1 or 2 seats each. Check or bet in seat order; Ante, Blind and Trips like the solo table.": "5 plazas · hasta 3 jugadores, 1 o 2 plazas cada uno. Pasar o apostar por orden de plaza; Ante, Ciega y Trips como en la mesa individual.",
+  "2. Choose a table": "2. Elige una mesa", "3. Open it and invite your friends": "3. Ábrela e invita a tus amigos", "Hold'em with friends": "Hold'em con amigos",
+  "A real 5-seat Ultimate Texas Hold'em table: everyone plays against the dealer. Open a table, invite up to 2 friends and take 1 or 2 seats each. 30 seconds to bet, then decisions go in seat order, 15 seconds each. Same rules and pay tables as the solo table.":
+    "Una mesa de Ultimate Texas Hold'em de verdad con 5 plazas: todos juegan contra la banca. Abre una mesa, invita hasta a 2 amigos y ocupad 1 o 2 plazas cada uno. 30 segundos para apostar y luego se decide por orden de plaza, 15 segundos cada uno. Mismas reglas y tablas de pago que la mesa individual.",
+  "Join my Hold'em table!": "¡Únete a mi mesa de Hold'em!", "Dealer needs a pair or better to open": "La banca necesita pareja o más para abrir",
+  "Tap a free seat to sit down. You can take up to 2 seats.": "Toca una plaza libre para sentarte. Puedes ocupar hasta 2 plazas.", "(up to 3 players)": "(hasta 3 jugadores)",
+  "Before the flop: check, or bet 3× or 4× your Ante. You can only bet once per hand.": "Antes del flop: pasa o apuesta 3× o 4× tu Ante. Solo puedes apostar una vez por mano.",
+  "After the flop: check, or bet 2× your Ante. You can only bet once per hand.": "Después del flop: pasa o apuesta 2× tu Ante. Solo puedes apostar una vez por mano.",
+  "After the river: bet 1× your Ante, or fold (you lose the Ante and Blind). You can only bet once per hand.": "Después del river: apuesta 1× tu Ante o retírate (pierdes el Ante y la Ciega). Solo puedes apostar una vez por mano.",
+  "Showdown…": "Enseñando cartas…", "Folded": "Retirada",
+  "Hold'em table: you broke even.": "Mesa de Hold'em: has quedado igual.",
+  "You don't have enough money for this (keep room for a 4× bet).": "No tienes suficiente dinero para esto (deja margen para una apuesta 4×).",
+  "Your hands this round check (or fold on the river), and you still get their result.": "Tus manos de esta ronda pasan (o se retiran en el river) y aun así recibes su resultado." });
+rx(String.raw`Ante (${NUM}) – (${NUM})`, "Ante de $1 a $2");
+rx(String.raw`Ante (${NUM}) – (${NUM}) · round (\d+)`, "Ante de $1 a $2 · ronda $3");
+rx(String.raw`Choose a chip, then tap the Ante circle \(the Blind matches it\) or the Trips diamond on your seat\. Ante (${NUM}) – (${NUM}) per seat\.`,
+  "Elige una ficha y toca el círculo del Ante (la Ciega se iguala sola) o el rombo de Trips de tu plaza. Ante de $1 a $2 por plaza.");
+hrx(String.raw`invites you to Ultimate Texas Hold'em: <b>(.+?)<\/b> \(bets (${NUM}) – (${NUM})\)\.`, (m, n, a, b) => `te invita a Ultimate Texas Hold'em: <b>${es(n)}</b> (apuestas de ${a} a ${b}).`);
+hrx(String.raw`\{i\}Bet ([1-4])× <small>(.+?)<\/small>`, "{i}Apostar $1× <small>$2</small>");
+rx(String.raw`Bet ([1-4])×`, "Apostar $1×");
+rx(String.raw`Dealer has (${PK_RX}): doesn't open, Antes push`, (m, h) => `La banca tiene ${ES[h].toLowerCase()}: no abre, los Antes empatan`);
+rx(String.raw`Dealer has (${PK_RX})`, (m, h) => `La banca tiene ${ES[h].toLowerCase()}`);
+var UTH_RES_ES = { Win: "Gana", Push: "Empate", Lose: "Pierde", Folded: "Retirada" };
+rx(String.raw`(Win|Push|Lose|Folded)( · (${PK_RX}))?`, (m, r, x, h) => UTH_RES_ES[r] + (h ? " · " + ES[h] : ""));
+hrx(String.raw`(Win|Push|Lose|Folded)( · (${PK_RX}))? <b>(.+?)<\/b>`, (m, r, x, h, n) => `${UTH_RES_ES[r]}${h ? " · " + ES[h] : ""} <b>${n}</b>`);
+rx(String.raw`Hold'em table: you won \+(.+)!`, "Mesa de Hold'em: ¡has ganado +$1!");
+rx(String.raw`Hold'em table: you lost −(.+)\.`, "Mesa de Hold'em: has perdido −$1.");
+H(`🤠 <b>Ultimate Texas Hold'em</b> can also be played together: a 5-seat table for up to 3 friends, 1 or 2 seats each, with the same rules and pay tables as the solo table. Each round gives 30 seconds to bet the Ante (the Blind matches it) and optional Trips; press Ready to deal early. Then each seat in turn checks or bets: 3× or 4× before the flop, 2× after the flop, 1× or fold after the river (15 seconds each; if time runs out the hand checks, or folds on the river). Everyone's cards stay hidden until the showdown.`,
+  "🤠 También se puede jugar juntos al <b>Ultimate Texas Hold'em</b>: una mesa de 5 plazas para hasta 3 amigos, con 1 o 2 plazas cada uno y las mismas reglas y tablas de pago que la mesa individual. Cada ronda da 30 segundos para apostar el Ante (la Ciega se iguala sola) y Trips opcional; pulsa Listo para repartir antes. Luego cada plaza, por turnos, pasa o apuesta: 3× o 4× antes del flop, 2× después del flop, 1× o retirarse después del river (15 segundos cada vez; si se acaba el tiempo, la mano pasa, o se retira en el river). Las cartas de todos quedan ocultas hasta el final.");
+H("🤠 Play together now has <b>Ultimate Texas Hold'em</b>! A real 5-seat table for up to 3 friends, 1 or 2 seats each, with the solo table's rules, limits and pay tables. 30 seconds to bet (Ready deals early), then everyone checks or bets in seat order with 15 seconds each. Your cards stay secret until the showdown.",
+  "🤠 ¡Jugar juntos ya tiene <b>Ultimate Texas Hold'em</b>! Una mesa de verdad con 5 plazas para hasta 3 amigos, con 1 o 2 plazas cada uno y las reglas, límites y tablas de pago de la mesa individual. 30 segundos para apostar (Listo reparte antes) y luego todos pasan o apuestan por orden de plaza, con 15 segundos cada uno. Tus cartas quedan en secreto hasta el final.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -12196,6 +12231,7 @@ function wikiCasino() {
     <p>🃏 <b>Play together</b> (the second page of the Online casino): a real 7-seat blackjack table for you and your friends. Choose a table (Classic, High rollers or Super high rollers, with the same limits as the solo tables), open it and invite friends who are 🟢 online; anyone at the table can invite their own friends, up to 7 players.</p>
     <p>Each player takes 1 to 3 seats and plays against the dealer. Each round gives 30 seconds to bet; press Ready when you're done, and when everyone at the table is ready, the cards come at once. Decisions go in seat order, starting on the dealer's left, with 15 seconds each: if time runs out, the hand stands.</p>
     <p>Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the dealer stands on soft 17 and checks for blackjack. Insurance (pays 2:1) when the dealer shows an Ace, double on any two cards, split up to 4 hands (split aces get one card each) and surrender for half your bet back. Every round gives Gambler XP worth a quarter of what you bet. The server deals and keeps the hidden cards secret, so nobody can cheat.</p>
+    <p>🤠 <b>Ultimate Texas Hold'em</b> can also be played together: a 5-seat table for up to 3 friends, 1 or 2 seats each, with the same rules and pay tables as the solo table. Each round gives 30 seconds to bet the Ante (the Blind matches it) and optional Trips; press Ready to deal early. Then each seat in turn checks or bets: 3× or 4× before the flop, 2× after the flop, 1× or fold after the river (15 seconds each; if time runs out the hand checks, or folds on the river). Everyone's cards stay hidden until the showdown.</p>
     <p>🏁 <b>Race to 42</b>: take turns. On your turn, roll the die as often as you like and press <b>Bank</b> to add the turn's points to your total. Rolling a 1 loses this turn's points and ends your turn. The first to 42 wins. To keep it fair, the second to roll starts with 4 points. If your 15 seconds run out, you bank automatically.</p>
     ${wt(["Game", "Classic", "High rollers", "Super high rollers"], [
       ["🎡 Roulette", "×" + XP_TABLE_MULT.rouletteLow, "×" + XP_TABLE_MULT.rouletteHigh, "×" + XP_TABLE_MULT.rouletteSuper],
@@ -14606,6 +14642,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "29 November 2026", title: "Empire of Coins", items: [
+    "🤠 Play together now has <b>Ultimate Texas Hold'em</b>! A real 5-seat table for up to 3 friends, 1 or 2 seats each, with the solo table's rules, limits and pay tables. 30 seconds to bet (Ready deals early), then everyone checks or bets in seat order with 15 seconds each. Your cards stay secret until the showdown.",
     "🃏 New in the Online casino: <b>Play together</b>! Sit at a real 7-seat blackjack table with your friends and play against the dealer. Open a Classic, High-roller or Super high-roller table, invite your friends and take 1 to 3 seats each. Decisions go in seat order with 15 seconds each, with real casino rules: blackjack pays 3:2, insurance, doubles, splits and surrender. The old online games are now under <b>Duels</b>.",
   ] },
   { date: "28 November 2026", title: "Empire of Coins", items: [
@@ -22487,7 +22524,7 @@ function duShowInvite() {
     if (!$("modal").hidden && $("modalBox").querySelector("[data-du-inv]")) hideModal();
     DU.shownInvite = null;
   }
-  if (DU.shownInvite || !ids.length || DU.cur || !$("modal").hidden || (typeof BJT === "object" && BJT.t)) return;   // (not while you're at a 🃏 blackjack table)
+  if (DU.shownInvite || !ids.length || DU.cur || !$("modal").hidden || (typeof ptAtTable === "function" && ptAtTable())) return;   // (not while you're at a 🃏 Play together table)
   const v = DU.invites[ids[0]], p = duPerson(v), g = DU_GAMES[v.game], can = state.money >= v.bet;
   DU.shownInvite = String(v.id);
   showModal(`<div class="duInvite" data-du-inv="${v.id}"><img class="duInvIco" src="${g.ico}" alt="">
@@ -22516,7 +22553,7 @@ function duFriendsHtml() {
   const picked = list.find(p => p.user_id === DU.pick);
   return `${picked ? `<p class="duPickHint" data-noi18n>${LANG === "es" ? `⚔️ Elige un juego y una apuesta arriba, y pulsa <b>Retar</b> junto a <b>${escapeHtml(picked.nickname)}</b>.` : `⚔️ Choose a game and a bet above, then press <b>Challenge</b> next to <b>${escapeHtml(picked.nickname)}</b>.`}</p>` : ""}<div class="frList">${list.map(p => `<div class="frRow ${frOnline(p) ? "" : "off"} ${p.user_id === DU.pick ? "pick" : ""}"><span class="frWho">${profAvatarImg(p.avatar, "frAv")}${frDot(p)}<span class="frName" data-noi18n>${escapeHtml(p.nickname)}</span>
       ${"money" in p ? `<span class="frMini">${profCoinImg(p.coin, "duCoinS")} ${fmt(Number(p.money) || 0)}</span>` : ""}</span>
-    <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-du="challenge" data-id="${p.user_id}" ${DU.busy || DU.out || (typeof BJT === "object" && BJT.t) ? "disabled" : ""}><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`;
+    <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-du="challenge" data-id="${p.user_id}" ${DU.busy || DU.out || (typeof ptAtTable === "function" && ptAtTable()) ? "disabled" : ""}><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`;
 }
 function duOddsHtml() {   // what this bet wins or loses
   const b = Math.floor(Number(DU.bet));
@@ -22945,7 +22982,7 @@ function ocApplyTab() {
   [...view.children].filter(el => !el.classList.contains("debtBanner")).forEach(el => main.appendChild(el));
   const oc = document.createElement("div"); oc.id = "onlineCasino"; oc.hidden = true; main.appendChild(oc);
   oc.innerHTML = `<div class="card duHead"><img src="assets/duel/ico-duel.webp" alt=""><div><h2 style="margin:0">Online casino</h2>
-      <div class="muted">Play with your friends: duel them, or sit together at a blackjack table.</div></div>
+      <div class="muted">Play with your friends: duel them, or sit together at a blackjack or Hold'em table.</div></div>
       <div class="duMoney" title="Your money">${profCoinImg(profCoin(), "duMoneyI")}<b id="duMoney" data-noi18n></b></div></div>
 
     <div id="duelsBox"></div><div id="bjtBox" hidden></div>`;
@@ -23029,7 +23066,7 @@ async function bjtPending() {
   if (p.table && (!BJT.t || BJT.t.id !== p.table.id)) bjtJoined(p.table);
   else if (!p.table && BJT.t && !BJT.busy) { BJT.t = null; }
   bjtShowInvite();
-  const dot = $("ocDot"); if (dot) dot.hidden = !BJT.invites.length || !!BJT.t;
+  const dot = $("ocDot"); if (dot) dot.hidden = !ptInvites().length || ptAtTable();
   if (bjtVisible()) renderBjt();
 }
 function bjtJoined(v) {   // you opened a table, accepted an invite, or came back to your table
@@ -23139,22 +23176,26 @@ async function bjtSendBet(seat) {
 }
 
 /* ----- 📨 an invite for you (pop-up anywhere in the game) ----- */
+var ptInvites = () => [...BJT.invites.map(i => ({ ...i, game: "bj" })), ...(typeof UTHM === "object" ? UTHM.invites : [])];   // 🃏 blackjack and 🤠 Hold'em invites
+var ptAtTable = () => !!(BJT.t || (typeof UTHM === "object" && UTHM.t));
+var PT_GAME = { bj: { name: "Blackjack", ico: "assets/duel/ico-bjm.webp", pic: "bjm/bjm" }, uth: { name: "Ultimate Texas Hold'em", ico: "assets/duel/ico-uthm.webp", pic: "uthm/uthm" } };
 function bjtShowInvite() {
-  if (BJT.shownInvite && !BJT.invites.some(i => String(i.id) === BJT.shownInvite)) {
+  const all = ptInvites();
+  if (BJT.shownInvite && !all.some(i => `${i.game}${i.id}` === BJT.shownInvite)) {
     if (!$("modal").hidden && $("modalBox").querySelector("[data-bjt-inv]")) hideModal();
     BJT.shownInvite = null;
   }
-  if (BJT.shownInvite || !BJT.invites.length || BJT.t || (typeof DU === "object" && DU.cur) || !$("modal").hidden) return;
-  const i = BJT.invites[0], T = BJT_TIERS[i.tier] || BJT_TIERS.low;
-  BJT.shownInvite = String(i.id);
-  showModal(`<div class="duInvite" data-bjt-inv="${i.id}"><img class="duInvIco" src="assets/duel/ico-bjm.webp" alt="">
-    <h2>Join my blackjack table!</h2>
+  if (BJT.shownInvite || !all.length || ptAtTable() || (typeof DU === "object" && DU.cur) || !$("modal").hidden) return;
+  const i = all[0], T = BJT_TIERS[i.tier] || BJT_TIERS.low, G = PT_GAME[i.game];
+  BJT.shownInvite = `${i.game}${i.id}`;
+  showModal(`<div class="duInvite" data-bjt-inv="${i.id}"><img class="duInvIco" src="${G.ico}" alt="">
+    <h2>${i.game === "uth" ? "Join my Hold'em table!" : "Join my blackjack table!"}</h2>
     <div class="duInvWho">${profAvatarImg(i.avatar, "frAv")}<b data-noi18n>${escapeHtml(i.nick || "?")}</b></div>
-    <p>invites you to blackjack: <b>${T.name}</b> (bets ${fmt(T.t.min)} – ${fmt(T.t.max)}).</p>
+    <p>${i.game === "uth" ? "invites you to Ultimate Texas Hold'em" : "invites you to blackjack"}: <b>${T.name}</b> (bets ${fmt(T.t.min)} – ${fmt(T.t.max)}).</p>
     <p class="muted">${i.players === 1 ? "1 player is at the table." : `${i.players} players are at the table.`} Everyone plays against the dealer.</p>
     <p class="muted">Expires in <b id="bjtInvT">${Math.ceil(i.secs_left || 0)}</b> s</p>
-    <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-bjt="decline" data-id="${i.id}">Decline</button>
-      <button class="btn big" data-bjt="accept" data-id="${i.id}"><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Join the table</button></div></div>`);
+    <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-bjt="decline" data-g="${i.game}" data-id="${i.id}">Decline</button>
+      <button class="btn big" data-bjt="accept" data-g="${i.game}" data-id="${i.id}"><img class="ico" src="${G.ico}" alt="">Join the table</button></div></div>`);
   const until = Date.now() + (i.secs_left || 0) * 1000;
   const t = setInterval(() => { const el = $("bjtInvT"); if (!el) return clearInterval(t); const s = Math.max(0, Math.ceil((until - Date.now()) / 1000)); el.textContent = s;
     if (!s) { clearInterval(t); hideModal(); BJT.shownInvite = null; } }, 500);
@@ -23162,21 +23203,24 @@ function bjtShowInvite() {
 
 /* ----- 🖼️ the page ----- */
 function bjtLobbyHtml() {
-  const st = state.bjt;
+  const game = state.ptGame === "uth" ? "uth" : "bj", st = game === "uth" ? state.uthm : state.bjt, G = PT_GAME[game];
+  const games = Object.entries(PT_GAME).map(([k, g]) => `<button class="duGame ${game === k ? "on" : ""}" data-bjt="game" data-k="${k}"><img src="${g.ico}" alt=""><b>${g.name}</b>
+    <span>${k === "uth" ? "5 seats · up to 3 players, 1 or 2 seats each. Check or bet in seat order; Ante, Blind and Trips like the solo table." : "7 seats · 1 to 3 seats each. Hit, stand, double, split, insurance and surrender."}</span></button>`).join("");
   const tiers = Object.entries(BJT_TIERS).map(([k, T]) => `<button class="bjtTier ${BJT.tier === k ? "on" : ""}" data-bjt="tier" data-k="${k}">
-      <img src="assets/bjm/bjm-table-${T.felt}.webp" alt=""><b>${T.name}</b><span>Bets ${fmt(T.t.min)} – ${fmt(T.t.max)}</span></button>`).join("");
-  const inv = BJT.invites.map(i => { const T = BJT_TIERS[i.tier] || BJT_TIERS.low; return `<div class="frRow"><span class="frWho">${profAvatarImg(i.avatar, "frAv")}<span class="frName" data-noi18n>${escapeHtml(i.nick || "?")}</span><span class="frMini">${T.name}</span></span>
-    <span class="frBtns"><button class="btn ghost small" data-bjt="decline" data-id="${i.id}">Decline</button><button class="btn small" data-bjt="accept" data-id="${i.id}">Join</button></span></div>`; }).join("");
-  const T = BJT_TIERS[BJT.tier], can = state.money >= T.t.min;
+      <img src="assets/${G.pic}-table-${T.felt}.webp" alt=""><b>${T.name}</b><span>${game === "uth" ? "Ante" : "Bets"} ${fmt(T.t.min)} – ${fmt(T.t.max)}</span></button>`).join("");
+  const inv = ptInvites().map(i => { const T = BJT_TIERS[i.tier] || BJT_TIERS.low; return `<div class="frRow"><span class="frWho">${profAvatarImg(i.avatar, "frAv")}<span class="frName" data-noi18n>${escapeHtml(i.nick || "?")}</span><span class="frMini"><img class="ico" src="${PT_GAME[i.game].ico}" alt="">${T.name}</span></span>
+    <span class="frBtns"><button class="btn ghost small" data-bjt="decline" data-g="${i.game}" data-id="${i.id}">Decline</button><button class="btn small" data-bjt="accept" data-g="${i.game}" data-id="${i.id}">Join</button></span></div>`; }).join("");
+  const T = BJT_TIERS[BJT.tier], need = game === "uth" ? T.t.min * 2 : T.t.min, can = state.money >= need;
   return `${inv ? `<div class="card"><h3 style="margin-top:0" class="icoH"><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Invites for you</h3><div class="frList">${inv}</div></div>` : ""}
-    <div class="card bjtIntro"><img src="assets/duel/ico-bjm.webp" alt=""><div><h3 style="margin:0 0 4px">Blackjack with friends</h3>
-      <div class="muted">A real 7-seat table: everyone plays against the dealer. Open a table, invite your friends and take 1 to 3 seats each.
-      Decisions go in seat order, 15 seconds each. Blackjack pays 3:2, insurance 2:1, with doubles, splits and surrender.</div></div></div>
-    <div class="card"><h3 style="margin-top:0">1. Choose a table</h3><div class="bjtTiers">${tiers}</div></div>
-    <div class="card"><h3 style="margin-top:0">2. Open it and invite your friends</h3>
-      <button class="btn big" data-bjt="create" ${BJT.busy || !can ? "disabled" : ""}><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Open the table</button>
-      ${can ? "" : `<p class="profErr">You need at least ${fmt(T.t.min)} for this table.</p>`}</div>
-    <div class="card duStats"><span>${ico("cas-blackjack")}Rounds played: <b>${st.rounds}</b></span><span>${ico("money")}Won <b>${fmt(st.won)}</b> · lost <b>${fmt(st.lost)}</b></span></div>`;
+    <div class="card bjtIntro"><img src="${G.ico}" alt=""><div><h3 style="margin:0 0 4px">${game === "uth" ? "Hold'em with friends" : "Blackjack with friends"}</h3>
+      <div class="muted">${game === "uth" ? "A real 5-seat Ultimate Texas Hold'em table: everyone plays against the dealer. Open a table, invite up to 2 friends and take 1 or 2 seats each. 30 seconds to bet, then decisions go in seat order, 15 seconds each. Same rules and pay tables as the solo table."
+        : "A real 7-seat table: everyone plays against the dealer. Open a table, invite your friends and take 1 to 3 seats each. Decisions go in seat order, 15 seconds each. Blackjack pays 3:2, insurance 2:1, with doubles, splits and surrender."}</div></div></div>
+    <div class="card"><h3 style="margin-top:0">1. Choose a game</h3><div class="duGames ptGames">${games}</div></div>
+    <div class="card"><h3 style="margin-top:0">2. Choose a table</h3><div class="bjtTiers">${tiers}</div></div>
+    <div class="card"><h3 style="margin-top:0">3. Open it and invite your friends</h3>
+      <button class="btn big" data-bjt="create" ${BJT.busy || UTHM.busy || !can ? "disabled" : ""}><img class="ico" src="${G.ico}" alt="">Open the table</button>
+      ${can ? "" : `<p class="profErr">You need at least ${fmt(need)} for this table.</p>`}</div>
+    <div class="card duStats"><span>${ico(game === "uth" ? "cas-holdem" : "cas-blackjack")}Rounds played: <b>${st.rounds}</b></span><span>${ico("money")}Won <b>${fmt(st.won)}</b> · lost <b>${fmt(st.lost)}</b></span></div>`;
 }
 var bjtChipImg = (tier, amt) => { const ch = BJT_TIERS[tier].t.chips; let i = 0; ch.forEach((c, k) => { if (amt >= c) i = k; }); return `assets/bjm/bjm-chip-${i + 1}.webp`; };
 function bjtCardHtml(key, c, x, y, cls = "", sc = 1) {   // one card on the table at (x, y) in table-width units (cqw)
@@ -23344,20 +23388,23 @@ function bjtTableHtml(v) {
 function renderBjt() {
   const box = $("bjtBox"); if (!box) return;
   let body = ocGate(BJT.off);
-  if (!body) body = BJT.t ? bjtTableHtml(BJT.t) : bjtLobbyHtml();
-  const html = `${BJT.err ? `<div class="card profErr">❌ ${BJT.err}</div>` : ""}${body}`;
+  const U = typeof UTHM === "object" && UTHM.t;
+  if (!body) body = BJT.t ? bjtTableHtml(BJT.t) : U ? uthmTableHtml(UTHM.t) : bjtLobbyHtml();
+  const err = BJT.err || (typeof UTHM === "object" && UTHM.err);
+  const html = `${err ? `<div class="card profErr">❌ ${err}</div>` : ""}${body}`;
   if (html === BJT.html && box.firstChild) return;
   const oldWrap = box.querySelector(".bjtWrap"), sx = oldWrap ? oldWrap.scrollLeft : null;
   BJT.html = html; box.innerHTML = html;
   const wrap = box.querySelector(".bjtWrap");
-  if (wrap && BJT.t) {
+  const tv = BJT.t || U;
+  if (wrap && tv) {
     if (sx != null) wrap.scrollLeft = sx;
-    const v = BJT.t, mine = v.seats.find(s => s.user === v.me);
-    const focus = v.phase === "play" ? v.turn_seat : v.phase === "done" ? 0 : mine ? mine.seat : 0;   // whose seat to show when the table is wider than the screen
-    const fk = `${v.round}|${v.phase}|${focus}`;
+    const v = tv, mine = v.seats.find(s => s.user === v.me), playing = v.phase === "play" || ["pre", "flop", "river"].includes(v.phase);
+    const focus = playing ? v.turn_seat : v.phase === "done" ? 0 : mine ? mine.seat : 0;   // whose seat to show when the table is wider than the screen
+    const fk = `${v.game || "bj"}|${v.round}|${v.phase}|${focus}`;
     if (wrap.scrollWidth > wrap.clientWidth + 4 && BJT.focusKey !== fk) {
       BJT.focusKey = fk;
-      const x = focus ? bjtSpot(v.tier, focus)[0] : 50, st = wrap.firstElementChild;
+      const x = !focus ? 50 : v.game === "uth" ? UTHM_GEO[v.tier].seats[focus].d[0] / 16.72 : bjtSpot(v.tier, focus)[0], st = wrap.firstElementChild;
       wrap.scrollTo({ left: Math.max(0, st.offsetWidth * x / 100 - wrap.clientWidth / 2), behavior: sx == null ? "auto" : "smooth" });
     }
   }
@@ -23378,22 +23425,26 @@ document.addEventListener("click", (e) => {
   if (!inPage && !inModal) return;
   const k = b.dataset.bjt, id = Number(b.dataset.id), seat = Number(b.dataset.seat), v = BJT.t;
   if (k === "tier") { BJT.tier = b.dataset.k; state.bjtTier = BJT.tier; save(); renderBjt(); }
+  if (k === "game") { state.ptGame = b.dataset.k; save(); renderBjt(); }
   if (k === "create") {
     if ((__eocLoaded >= 51 && typeof profPushStats === "function")) profPushStats();
-    bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
+    if (state.ptGame === "uth") uthmDo("utht_create", { p_tier: BJT.tier }, (r) => uthmJoined(r));
+    else bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
   }
   if (k === "accept" || k === "decline") {
     if (inModal) hideModal();
-    BJT.shownInvite = null; BJT.invites = BJT.invites.filter(i => i.id !== id);
-    bjtDo("bjt_respond", { p_inv: id, p_accept: k === "accept" }, (r) => {
-      if (k === "accept" && r) { state.casinoPage = "online"; state.ocTab = "together"; showView("casino"); bjtJoined(r); }
-    });
+    const uth = b.dataset.g === "uth";
+    BJT.shownInvite = null;
+    if (uth) UTHM.invites = UTHM.invites.filter(i => i.id !== id); else BJT.invites = BJT.invites.filter(i => i.id !== id);
+    const go = (r) => { if (k === "accept" && r) { state.casinoPage = "online"; state.ocTab = "together"; showView("casino"); if (uth) uthmJoined(r); else bjtJoined(r); } };
+    if (uth) uthmDo("utht_respond", { p_inv: id, p_accept: k === "accept" }, go); else bjtDo("bjt_respond", { p_inv: id, p_accept: k === "accept" }, go);
   }
+  const ut = typeof UTHM === "object" && UTHM.t;
+  if (k === "pickchip" && (v || ut)) { BJT.chip[(v || ut).tier] = Number(b.dataset.v); renderBjt(); }
   if (!v) return;
   if (k === "invite") bjtDo("bjt_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}), 50));
   if (k === "uninvite") bjtDo("bjt_uninvite", { p_inv: id }, () => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}));
   if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 51 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
-  if (k === "pickchip") { BJT.chip[v.tier] = Number(b.dataset.v); renderBjt(); }
   if (k === "chip") bjtAddChip(seat, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me && (BJT.pend[s.seat] ?? s.bet) > 0).forEach(s => bjtAddChip(s.seat, 0));
   if (k === "repeat" && state.bjtLast) for (const [st, amt] of Object.entries(state.bjtLast.bets)) {
@@ -23414,13 +23465,355 @@ document.addEventListener("click", (e) => {
 
 /* ----- ⏱️ checking for invites and results ----- */
 setInterval(() => {
-  if (document.hidden || !bjtOn() || BJT.t) return;
+  if (document.hidden || !bjtOn() || ptAtTable()) return;
   const every = bjtVisible() ? 2500 : 6000;
   if (Date.now() - BJT.pendAt >= every - 100) bjtPending();
 }, 1000);
 
-// ===== js/40-coin-input.js =====
+// ===== js/39c-uth-table.js =====
 __eocLoaded = 55;
+/* =====================================================================
+   🤠 PLAY TOGETHER: Ultimate Texas Hold'em with friends (5 seats, up to 3 players, 1–2 seats each)
+   The database is the dealer (docs/supabase-uth.sql); this page shows the table and sends your decisions.
+   Same rules and pay tables as the solo table (js/06-casino-cards.js). The lobby, invites and the page
+   itself are shared with the blackjack table (js/39b-bj-table.js).
+   ===================================================================== */
+// where everything is painted on each table picture (pixels of the 1672 × 941 picture; ÷ 16.72 = table-width units)
+// a = Ante circle, b = Blind circle, d = Trips diamond, p = Play box, r = how much the station is turned (°)
+var UTHM_GEO = {
+  low: { dealer: [[775, 212], [897, 212]], board: [[585, 362], [710, 362], [835, 362], [960, 362], [1087, 362]], ribbon: [836, 492],
+    seats: { 5: { d: [300, 467], a: [230, 510], b: [308, 547], p: [230, 595], r: 25 }, 4: { d: [542, 587], a: [478, 645], b: [568, 665], p: [500, 732], r: 10 },
+      3: { d: [835, 632], a: [787, 700], b: [885, 700], p: [835, 780], r: 0 }, 2: { d: [1128, 587], a: [1102, 665], b: [1192, 645], p: [1170, 732], r: -10 },
+      1: { d: [1370, 467], a: [1362, 547], b: [1440, 510], p: [1437, 595], r: -25 } } },
+  high: { dealer: [[767, 205], [903, 205]], board: [[587, 353], [711, 353], [836, 353], [960, 353], [1085, 353]], ribbon: [836, 492],
+    seats: { 5: { d: [288, 455], a: [225, 498], b: [308, 525], p: [240, 575], r: 15 }, 4: { d: [528, 585], a: [473, 640], b: [565, 652], p: [505, 718], r: 8 },
+      3: { d: [835, 620], a: [785, 687], b: [885, 687], p: [835, 762], r: 0 }, 2: { d: [1142, 585], a: [1105, 652], b: [1202, 640], p: [1169, 718], r: -8 },
+      1: { d: [1382, 455], a: [1364, 525], b: [1447, 498], p: [1430, 575], r: -15 } } },
+  super: { dealer: [[757, 208], [915, 208]], board: [[582, 355], [708, 355], [835, 355], [963, 355], [1090, 355]], ribbon: [836, 484],
+    seats: { 5: { d: [315, 465], a: [245, 507], b: [340, 542], p: [260, 592], r: 20 }, 4: { d: [548, 585], a: [483, 642], b: [588, 660], p: [515, 725], r: 8 },
+      3: { d: [835, 617], a: [780, 683], b: [890, 683], p: [835, 762], r: 0 }, 2: { d: [1124, 585], a: [1082, 660], b: [1190, 642], p: [1157, 725], r: -8 },
+      1: { d: [1356, 462], a: [1334, 540], b: [1427, 507], p: [1410, 592], r: -20 } } },
+};
+var uq = (v) => Math.round(v / 16.72 * 100) / 100;   // picture pixels → table-width units (cqw)
+var UTH_RAISE = { pre: [4, 3], flop: [2], river: [1] };
+var UTHM = { t: null, invites: [], busy: false, err: "", off: false, pend: {}, sendT: {}, land: new Map(), seen: new Set(), settled: new Set(),
+  lastLand: 0, tKey: "", tEnd: 0, ticking: false, pendAt: 0, started: false, html: "" };
+if (!state.uthm || typeof state.uthm !== "object") state.uthm = { rounds: 0, won: 0, lost: 0 };
+var uthmVisible = () => typeof bjtVisible === "function" && bjtVisible();
+
+/* ----- 🔄 talking to the dealer ----- */
+async function uthmPending() {
+  if (!bjtOn()) return;
+  UTHM.pendAt = Date.now();
+  let p;
+  try { p = await duRpc("utht_pending"); UTHM.off = false; }
+  catch (e) { if (/switched on/.test(bjtErr(e))) UTHM.off = true; return; }
+  for (const r of p.results || []) uthmSettle(r.id);
+  UTHM.invites = (p.invites || []).map(i => ({ ...i, game: "uth" }));
+  if (p.table && (!UTHM.t || UTHM.t.id !== p.table.id)) uthmJoined(p.table);
+  else if (!p.table && UTHM.t && !UTHM.busy) UTHM.t = null;
+  bjtShowInvite();
+  const dot = $("ocDot"); if (dot) dot.hidden = !(BJT.invites.length + UTHM.invites.length) || !!(BJT.t || UTHM.t);
+  if (uthmVisible()) renderBjt();
+}
+function uthmJoined(v) {
+  UTHM.t = null; UTHM.land.clear(); UTHM.seen.clear(); UTHM.pend = {}; UTHM.started = false; UTHM.lastLand = 0;
+  uthmUpdate(v);
+  uthmLoop();
+}
+async function uthmLoop() {
+  if (UTHM.ticking) return;
+  UTHM.ticking = true;
+  while (UTHM.t) {
+    try { uthmUpdate(await duRpc("utht_tick", { p_tid: UTHM.t.id })); }
+    catch (e) { if (/not_at_table/.test((e && e.message) || "")) { UTHM.t = null; if (uthmVisible()) renderBjt(); } else console.warn("Table tick failed:", e); }
+    await new Promise(r => setTimeout(r, 1000));
+  }
+  UTHM.ticking = false;
+}
+// 🃏 when each new card lands (cards that appear together come one after another)
+function uthmLandTimes(v) {
+  const now = Date.now(), order = [], dealt = (v.seats || []).filter(s => s.dealt && s.cards.length);
+  const dl = v.dealer || [], bd = v.board || [];
+  const initial = dl.length >= 2 && !UTHM.seen.has(`${v.round}|d|0`);
+  if (initial) for (let i = 0; i < 2; i++) { for (const s of dealt) order.push([`${v.round}|s${s.seat}|${i}|${s.cards[i] < 0 ? -1 : "x"}`, "deal"]); order.push([`${v.round}|d|${i}`, "deal"]); }
+  // a hidden card that's now shown flips; the board comes card by card
+  dl.forEach((c, i) => { if (c >= 0) order.push([`${v.round}|d|${i}|${c}`, "flip"]); });
+  bd.forEach((c, i) => order.push([`${v.round}|b|${i}|${c}`, "deal"]));
+  for (const s of dealt) s.cards.forEach((c, i) => { if (c >= 0 && UTHM.seen.has(`${v.round}|s${s.seat}|${i}|-1`)) order.push([`${v.round}|s${s.seat}|${i}|${c}`, "flip"]); });
+  let at = Math.max(now, UTHM.lastLand);
+  for (const [k, kind] of order) {
+    if (UTHM.seen.has(k)) continue;
+    UTHM.seen.add(k);
+    if (!UTHM.started) { UTHM.land.set(k, { at: 0, kind }); continue; }
+    at += kind === "flip" ? 350 : 300;
+    UTHM.land.set(k, { at, kind });
+    UTHM.lastLand = at;
+  }
+  UTHM.started = true;
+}
+var uthmKey = (v, who, i, c) => who === "d" ? (c >= 0 ? `${v.round}|d|${i}|${c}` : `${v.round}|d|${i}`)
+  : who === "b" ? `${v.round}|b|${i}|${c}` : (UTHM.land.has(`${v.round}|s${who}|${i}|${c}`) ? `${v.round}|s${who}|${i}|${c}` : `${v.round}|s${who}|${i}|${c < 0 ? -1 : "x"}`);
+var uthmLanded = (k) => { const l = UTHM.land.get(k); return !l || Date.now() >= l.at; };
+function uthmUpdate(v) {
+  if (!v) return;
+  const old = UTHM.t;
+  if (old && old.id === v.id && old.round !== v.round) { UTHM.land.clear(); UTHM.seen.clear(); UTHM.lastLand = 0; }
+  if (old && old.id === v.id && old.phase === "bet" && v.phase !== "bet") {   // 🔁 remember your bets for "Repeat last bets"
+    const last = {};
+    for (const s of v.seats || []) if (s.user === v.me && s.ante > 0) last[s.seat] = { ante: s.ante, trips: s.trips };
+    if (Object.keys(last).length) state.uthmLast = { tier: v.tier, bets: last };
+    UTHM.pend = {};
+  }
+  if (old && old.phase !== "done" && v.phase === "done") setTimeout(uthmPending, 1500);
+  if (v.phase === "done") { const n = uthmMyNet(v); if (n != null) UTHM.lastRes = { round: v.round, net: n }; }
+  if (v.status === "closed") { UTHM.t = null; if (uthmVisible()) renderBjt(); return; }
+  uthmLandTimes(v);
+  UTHM.t = v;
+  const tk = `${v.phase}|${v.round}|${v.turn_seat}`, end = v.secs_left == null ? 0 : Date.now() + v.secs_left * 1000;
+  if (tk !== UTHM.tKey || Math.abs(end - UTHM.tEnd) > 1500) { UTHM.tKey = tk; UTHM.tEnd = end; }
+  if (uthmVisible()) renderBjt();
+}
+var uthmMyNet = (v) => { const m = (v.seats || []).filter(s => s.user === v.me && s.dealt); return m.length ? m.reduce((a, s) => a + (s.net || 0), 0) : null; };
+async function uthmSettle(id) {
+  if (UTHM.settled.has(id)) return;
+  UTHM.settled.add(id);
+  try {
+    const r = await duRpc("utht_settle", { p_id: id });
+    if (!r || typeof r.net !== "number") return;
+    const st = state.uthm;
+    if (r.net > 0) { state.money += r.net; st.won += r.net; }
+    else if (r.net < 0) { const lose = Math.min(-r.net, Math.max(0, state.money)); state.money -= lose; st.lost += lose; }
+    st.rounds++;
+    if (r.best === 9) state.stats.royal = true;
+    const xp = Math.floor((r.wager || 0) * BJT_XP);
+    if (xp > 0 && (__eocLoaded >= 8 && typeof addXpRaw === "function")) addXpRaw(xp);
+    updateCounter(); save(); flushSave();
+    if (!uthmVisible() || !UTHM.t) showNotice(r.net > 0 ? `🃏 Hold'em table: you won +${fmt(r.net)}!` : r.net < 0 ? `🃏 Hold'em table: you lost −${fmt(-r.net)}.` : "🃏 Hold'em table: you broke even.");
+    if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
+  } catch (e) { UTHM.settled.delete(id); console.warn("Table settle failed:", e); }
+}
+async function uthmDo(fn, args, after) {
+  if (UTHM.busy) return;
+  UTHM.busy = true; UTHM.err = ""; if (uthmVisible()) renderBjt();
+  try { const r = await duRpc(fn, args); if (after) after(r); }
+  catch (e) { console.warn("Table:", e); UTHM.err = bjtErr(e); }
+  UTHM.busy = false;
+  if (uthmVisible()) renderBjt();
+}
+// 💰 a chip on your Ante (the Blind matches it) or Trips, sent a moment after your last tap
+function uthmAddChip(seat, spot, amount) {
+  const v = UTHM.t; if (!v || v.phase !== "bet") return;
+  const s = v.seats.find(x => x.seat === seat); if (!s || s.user !== v.me) return;
+  const T = BJT_TIERS[v.tier].t, cur = UTHM.pend[seat] || { ante: s.ante, trips: s.trips }, next = { ...cur };
+  if (amount === 0) { next.ante = 0; next.trips = 0; }
+  else {
+    let x = Math.min(T.max, next[spot] + amount); if (x < T.min) x = T.min;
+    next[spot] = x;
+    if (spot === "trips" && !next.ante) next.ante = T.min;   // Trips goes with an Ante
+  }
+  const cost = (b) => b.ante * 2 + b.trips + b.ante * 4;   // (keeps room for a 4× bet)
+  const others = v.seats.filter(x => x.user === v.me && x.seat !== seat).reduce((a, x) => a + cost(UTHM.pend[x.seat] || x), 0);
+  if (cost(next) > 0 && others + cost(next) > state.money) { UTHM.err = "You don't have enough money for this (keep room for a 4× bet)."; return renderBjt(); }
+  UTHM.err = ""; UTHM.pend[seat] = next; renderBjt();
+  clearTimeout(UTHM.sendT[seat]);
+  UTHM.sendT[seat] = setTimeout(() => uthmSendBet(seat), 400);
+}
+async function uthmSendBet(seat) {
+  const v = UTHM.t; if (!v || !UTHM.pend[seat]) return;
+  const b = UTHM.pend[seat];
+  if ((__eocLoaded >= 51 && typeof profPushStats === "function")) await profPushStats();
+  try { const r = await duRpc("utht_bet", { p_tid: v.id, p_seat: seat, p_ante: b.ante, p_trips: b.trips }); if (UTHM.pend[seat] === b) delete UTHM.pend[seat]; uthmUpdate(r); }
+  catch (e) { delete UTHM.pend[seat]; UTHM.err = bjtErr(e); renderBjt(); }
+}
+
+/* ----- 🖼️ the table ----- */
+function uthmCard(key, c, x, y, cls = "", rot = 0) {   // a card centred on (x, y) in cqw
+  const l = UTHM.land.get(key) || { at: 0, kind: "deal" }, now = Date.now();
+  const anim = l.at && now < l.at + 100 ? l.kind : "";
+  const d = anim ? `--d:${Math.round(l.at - (anim === "flip" ? 350 : 350) - now)}ms;` : "";
+  const st = `left:${x}cqw;top:${y}cqw;${rot ? `--r:${rot}deg;` : ""}${d}`;
+  if (c < 0 || (anim === "flip" && now < l.at - 175)) return `<div class="pcard back uthC ${cls} ${anim}" style="${st}" role="img" aria-label="Face-down card"></div>`;
+  const cc = bjtCard(c);
+  return `<div class="pcard face uthC ${cls} ${anim}" style="${st}background-image:url('${cardSrc(cc)}')" role="img" aria-label="${cardName(cc)}"></div>`;
+}
+var uthmRot = (x, y, r) => { const a = r * Math.PI / 180; return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; };
+function uthmChip(tier, amt, x, y, res, label) {
+  if (!(amt > 0)) return "";
+  return `<span class="uthChip ${res ? "r-" + res : ""}" style="left:${uq(x)}cqw;top:${uq(y)}cqw"><img src="${bjtChipImg(tier, amt)}" alt=""><b>${fmt(amt)}</b>${label ? `<i>${label}</i>` : ""}</span>`;
+}
+// your best hand right now (your 2 cards + the board so far)
+function uthmHandName(cards, board) {
+  const all = [...cards, ...board].filter(c => c >= 0).map(bjtCard);
+  if (all.length < 5) { if (cards.length === 2 && cards[0] >= 0 && cards[0] % 13 === cards[1] % 13) return PK_NAMES[1]; return ""; }
+  const sc = all.length === 7 ? pkBest(all) : Math.max(...uthmFives(all).map(pkScore5));
+  return PK_NAMES[pkCat(sc)];
+}
+function uthmFives(cards) { const out = []; const n = cards.length; const pick = (i, cur) => { if (cur.length === 5) return out.push(cur); for (let k = i; k < n; k++) pick(k + 1, [...cur, cards[k]]); }; pick(0, []); return out; }
+var UTHM_RES = { win: "Win", tie: "Push", lose: "Lose", fold: "Folded" };
+function uthmSeatHtml(v, s, G) {
+  const g = G.seats[s.seat], me = v.me, mine = s.user === me, bet = v.phase === "bet", sp = s.spots || {};
+  const pend = mine && UTHM.pend[s.seat], ante = pend ? pend.ante : s.ante, trips = pend ? pend.trips : s.trips;
+  const showRes = v.phase === "done" && uthmBoardLanded(v);
+  let out = "";
+  // 💰 the bets on the painted spots (tap Ante or Trips on your seat while betting)
+  if (mine && bet) {
+    out += `<button class="uthSpot c" style="left:${uq(g.a[0])}cqw;top:${uq(g.a[1])}cqw" data-uthm="chip" data-seat="${s.seat}" data-k="ante" aria-label="Ante"></button>`;
+    out += `<button class="uthSpot d" style="left:${uq(g.d[0])}cqw;top:${uq(g.d[1])}cqw" data-uthm="chip" data-seat="${s.seat}" data-k="trips" aria-label="Trips"></button>`;
+  }
+  out += uthmChip(v.tier, ante, g.a[0], g.a[1], showRes && sp.ante) + uthmChip(v.tier, ante, g.b[0], g.b[1], showRes && sp.blind)
+    + uthmChip(v.tier, trips, g.d[0], g.d[1], showRes && sp.trips) + uthmChip(v.tier, s.play, g.p[0], g.p[1], showRes && sp.play);
+  if (mine && bet && !ante) out += `<span class="uthHint" style="left:${uq(g.a[0])}cqw;top:${uq(g.a[1])}cqw">Ante</span><span class="uthHint" style="left:${uq(g.b[0])}cqw;top:${uq(g.b[1])}cqw">Blind</span>`;
+  if (mine && bet && !trips) out += `<span class="uthHint sm" style="left:${uq(g.d[0])}cqw;top:${uq(g.d[1])}cqw">Trips</span>`;
+  if (mine && bet && !s.play) out += `<span class="uthHint" style="left:${uq(g.p[0])}cqw;top:${uq(g.p[1])}cqw">Play</span>`;
+  // 🃏 the two cards, on the felt beside the Trips diamond (each seat's left, where there's room)
+  if (s.dealt && s.cards.length) {
+    const [ox, oy] = uthmRot(-118, -14, g.r), cx = g.d[0] + ox, cy = g.d[1] + oy;
+    s.cards.forEach((c, i) => { const [dx, dy] = uthmRot((i - 0.5) * 34, 0, g.r); out += uthmCard(uthmKey(v, s.seat, i, c), c, uq(cx + dx), uq(cy + dy), `hole ${s.folded ? "folded" : ""}`, g.r); });
+    const turn = ["pre", "flop", "river"].includes(v.phase) && v.turn_seat === s.seat;
+    const lab = showRes ? `${UTHM_RES[s.res] || ""}${s.cat != null ? ` · ${PK_NAMES[s.cat]}` : ""}${s.net ? ` <b>${s.net > 0 ? "+" : "−"}${fmt(Math.abs(s.net))}</b>` : ""}`
+      : s.folded ? "Folded" : mine && s.cards[0] >= 0 ? uthmHandName(s.cards, (v.board || []).filter((c, i) => uthmLanded(uthmKey(v, "b", i, c)))) : "";
+    if (lab) out += `<span class="bjtTot uthLab ${turn ? "turn" : ""} ${showRes ? "r-" + (s.res === "win" ? "win" : s.res === "tie" ? "push" : "lose") : ""}" style="left:${uq(cx)}cqw;top:${uq(cy - 76)}cqw">${lab}</span>`;   // (above the cards: below them are the bets)
+    if (turn) out += `<img class="bjtTurn" src="assets/bjm/bjm-turn.webp" alt="" style="left:${uq(cx)}cqw;top:${uq(cy - (lab ? 78 : 52))}cqw"><span class="bjtClock" style="left:${uq(cx + 50)}cqw;top:${uq(cy - (lab ? 64 : 40))}cqw"><b data-bjt-t="${UTHM.tEnd}"></b></span>`;
+    if (!turn && ["pre", "flop", "river"].includes(v.phase) && (s.play > 0 || s.decided) && !s.folded) out += `<span class="uthDone" style="left:${uq(cx)}cqw;top:${uq(cy + 52)}cqw">${s.play > 0 ? "Bet" : "Check"}</span>`;
+  }
+  // 🙂 who sits here (on the rail below the Play box), or a free seat
+  const [tx, ty] = uthmRot(0, 66, g.r), wx = uq(g.p[0] + tx), wy = uq(g.p[1] + ty);
+  if (s.user) {
+    const memb = (v.members || []).find(m => m.user === s.user);
+    out += `<div class="bjtWho ${mine ? "mine" : ""} ${memb && memb.away ? "away" : ""}" style="left:${wx}cqw;top:${wy}cqw">${profAvatarImg(s.avatar, "bjtAv")}<span data-noi18n>${escapeHtml(s.nick || "?")}</span>
+      ${bet && memb && memb.ready ? `<i class="bjtReady" title="Ready">✔</i>` : ""}
+      ${mine && bet ? `<button class="bjtUp" data-uthm="unsit" data-seat="${s.seat}" title="Stand up" aria-label="Stand up">✕</button>` : ""}</div>`;
+  } else if (bet) {
+    const myN = v.seats.filter(x => x.user === me).length;
+    out += `<button class="bjtSit" style="left:${uq((g.a[0] + g.b[0]) / 2)}cqw;top:${uq((g.a[1] + g.b[1]) / 2) - 2}cqw" data-uthm="sit" data-seat="${s.seat}" ${myN >= 2 || UTHM.busy ? "disabled" : ""}><img src="assets/bjm/bjm-seat.webp" alt=""><span>Sit</span></button>`;
+  }
+  return out;
+}
+var uthmBoardLanded = (v) => (v.board || []).every((c, i) => uthmLanded(uthmKey(v, "b", i, c))) && (v.dealer || []).every((c, i) => uthmLanded(uthmKey(v, "d", i, c)));
+function uthmSay(v) {
+  const me = v.me, mine = v.seats.filter(s => s.user === me);
+  if (v.phase === "bet") return (mine.length ? "Place your bets" : "Take a seat to play") + (v.secs_left != null ? ` <span class="bjtSec">Cards in <b data-bjt-t="${UTHM.tEnd}"></b> s</span>` : "");
+  if (v.phase === "done") {
+    if (!uthmBoardLanded(v)) return "Showdown…";
+    return v.dcat >= 1 ? `Dealer has ${PK_NAMES[v.dcat]}` : `Dealer has ${PK_NAMES[0]}: doesn't open, Antes push`;
+  }
+  const s = v.seats.find(x => x.seat === v.turn_seat);
+  return s && s.user === me ? "Your turn!" : `<span data-noi18n>${escapeHtml((s && s.nick) || "?")}</span>'s turn`;
+}
+function uthmPayHtml(title, pays) {
+  return `<b>${title}</b>${[9, 8, 7, 6, 5, 4, 3].filter(c => pays[c]).map(c => `<span><i>${PK_NAMES[c]}</i>${pays[c] === 1.5 ? "3:2" : pays[c] + ":1"}</span>`).join("")}`;
+}
+function uthmControlsHtml(v) {
+  const me = v.me, mine = v.seats.filter(s => s.user === me), T = BJT_TIERS[v.tier].t;
+  const memb = (v.members || []).find(m => m.user === me), ready = memb && memb.ready;
+  if (v.phase === "bet") {
+    if (!mine.length) return `<div class="bjtCtl"><p class="bjtYour">${uthmSay(v)}</p><p class="muted">Tap a free seat to sit down. You can take up to 2 seats.</p>
+      <div class="bjtBtns"><button class="btn ghost" data-uthm="ready" ${ready ? "disabled" : ""}>${ready ? "Watching this round" : "Skip this round"}</button></div></div>`;
+    const chip = BJT.chip[v.tier] || T.chips[0];
+    const chips = T.chips.map((c, i) => `<button class="bjtChip ${c === chip ? "on" : ""}" data-bjt="pickchip" data-v="${c}"><img src="assets/bjm/bjm-chip-${i + 1}.webp" alt=""><b>${fmt(c)}</b></button>`).join("");
+    const myBets = mine.reduce((a, s) => a + ((UTHM.pend[s.seat] || s).ante || 0), 0);
+    const last = state.uthmLast && state.uthmLast.tier === v.tier ? state.uthmLast.bets : null;
+    const canRepeat = last && Object.keys(last).some(k => mine.some(s => String(s.seat) === k));
+    const lr = UTHM.lastRes && UTHM.lastRes.round === v.round - 1 ? UTHM.lastRes.net : null;
+    return `<div class="bjtCtl"><p class="bjtYour">${uthmSay(v)}</p>${lr == null ? "" : `<p class="bjtLast">${lr > 0 ? `Last round: you won <b>+${fmt(lr)}</b>` : lr < 0 ? `Last round: you lost <b>−${fmt(-lr)}</b>` : "Last round: you broke even"}</p>`}<div class="bjtChips">${chips}</div>
+      <p class="muted">Choose a chip, then tap the Ante circle (the Blind matches it) or the Trips diamond on your seat. Ante ${fmt(T.min)} – ${fmt(T.max)} per seat.</p>
+      <div class="bjtBtns"><button class="btn ghost" data-uthm="clear" ${myBets ? "" : "disabled"}>${ico("cs-clear")}Clear bets</button>
+        <button class="btn ghost" data-uthm="repeat" ${canRepeat && !myBets ? "" : "disabled"}>${ico("cs-repeat")}Repeat last bets</button>
+        <button class="btn big" data-uthm="ready" ${myBets && !ready ? "" : "disabled"}>${ready ? "Waiting for the others…" : `${ico("cs-deal")}Ready`}</button></div></div>`;
+  }
+  if (["pre", "flop", "river"].includes(v.phase)) {
+    const s = v.seats.find(x => x.seat === v.turn_seat);
+    if (!s || s.user !== me) return `<div class="bjtCtl"><p class="muted">⏳ Waiting for <span data-noi18n>${escapeHtml((s && s.nick) || "?")}</span>…</p></div>`;
+    const used = mine.reduce((a, x) => a + x.ante * 2 + x.trips + x.play, 0), dis = UTHM.busy ? "disabled" : "";
+    const hand = uthmHandName(s.cards, v.board || []);
+    const raise = UTH_RAISE[v.phase].map(x => `<button class="btn big uthAct" data-uthm="act" data-a="bet${x}" ${UTHM.busy || state.money - used < s.ante * x ? "disabled" : ""}><img src="assets/uthm/uthm-raise.webp" alt="">Bet ${x}× <small>+${fmt(s.ante * x)}</small></button>`).join("");
+    const pass = v.phase === "river" ? `<button class="btn uthAct" data-uthm="act" data-a="fold" ${dis}><img src="assets/uthm/uthm-fold.webp" alt="">Fold</button>`
+      : `<button class="btn uthAct" data-uthm="act" data-a="check" ${dis}><img src="assets/uthm/uthm-check.webp" alt="">Check</button>`;
+    return `<div class="bjtCtl"><p class="bjtYour">Seat ${s.seat}${hand ? `: <b>${hand}</b>` : ""} · <b data-bjt-t="${UTHM.tEnd}"></b> s</p>
+      <div class="bjtBtns acts">${pass}${raise}</div>
+      <p class="muted">${v.phase === "pre" ? "Before the flop: check, or bet 3× or 4× your Ante." : v.phase === "flop" ? "After the flop: check, or bet 2× your Ante." : "After the river: bet 1× your Ante, or fold (you lose the Ante and Blind)."} You can only bet once per hand.</p></div>`;
+  }
+  if (v.phase === "done") {
+    const net = uthmMyNet(v);
+    if (net == null || !uthmBoardLanded(v)) return `<div class="bjtCtl"><p class="muted">Next round soon…</p></div>`;
+    return `<div class="bjtCtl"><p class="bjtRes ${net > 0 ? "win" : net < 0 ? "lose" : ""}">${net > 0 ? `${ico("cs-bigwin")}You won <b>+${fmt(net)}</b> this round!` : net < 0 ? `You lost <b>−${fmt(-net)}</b> this round.` : "You broke even this round."}</p></div>`;
+  }
+  return "";
+}
+function uthmPlayersHtml(v) {
+  const inTable = new Set((v.members || []).map(m => m.user)), invited = new Set((v.invited || []).map(i => i.user));
+  const mem = (v.members || []).map(m => `<div class="bjtMem ${m.away ? "away" : ""}">${profAvatarImg(m.avatar, "frAv")}<span data-noi18n>${escapeHtml(m.nick || "?")}</span>
+    ${m.user === v.host ? `<i class="muted">host</i>` : ""}${m.away ? `<i class="muted">away</i>` : ""}${v.phase === "bet" && m.ready ? `<i class="bjtReady">✔</i>` : ""}</div>`).join("");
+  const inv = (v.invited || []).map(i => `<div class="bjtMem inv">${profAvatarImg(i.avatar, "frAv")}<span data-noi18n>${escapeHtml(i.nick || "?")}</span><i class="muted">invited</i>
+    <button class="btn ghost small" data-uthm="uninvite" data-id="${i.id}">Cancel</button></div>`).join("");
+  let friends = "";
+  if (typeof fr !== "undefined") {
+    if (!fr.loaded && !fr.loading) frLoad(true);
+    const list = fr.rows.filter(r => r.status === "accepted").map(r => fr.people[frOther(r)]).filter(p => p && !inTable.has(p.user_id) && !invited.has(p.user_id))
+      .sort((a, b) => (frOnline(b) - frOnline(a)) || String(a.nickname).localeCompare(String(b.nickname)));
+    const full = (v.members || []).length + (v.invited || []).length >= 3;
+    friends = list.length ? `<div class="frList">${list.map(p => `<div class="frRow ${frOnline(p) ? "" : "off"}"><span class="frWho">${profAvatarImg(p.avatar, "frAv")}${frDot(p)}<span class="frName" data-noi18n>${escapeHtml(p.nickname)}</span></span>
+      <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-uthm="invite" data-id="${p.user_id}" ${UTHM.busy || full ? "disabled" : ""}>Invite</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`
+      : `<p class="muted">No more friends to invite. Add some in Profile → Friends.</p>`;
+  }
+  return `<div class="card bjtPeople"><h3 style="margin-top:0" class="icoH">${ico("ac-friends")}At the table <span class="muted">(up to 3 players)</span></h3><div class="bjtMems">${mem}${inv}</div>
+    <h3 class="icoH">${ico("ac-addfriend")}Invite friends</h3>${friends}</div>`;
+}
+function uthmTableHtml(v) {
+  const T = BJT_TIERS[v.tier] || BJT_TIERS.low, G = UTHM_GEO[v.tier] || UTHM_GEO.low;
+  let cards = "";
+  (v.dealer || []).forEach((c, i) => { cards += uthmCard(uthmKey(v, "d", i, c), c, uq(G.dealer[i][0]), uq(G.dealer[i][1]), "big"); });
+  (v.board || []).forEach((c, i) => { cards += uthmCard(uthmKey(v, "b", i, c), c, uq(G.board[i][0]), uq(G.board[i][1]), "big"); });
+  const seats = (v.seats || []).map(s => uthmSeatHtml(v, s, G)).join("");
+  const dlab = v.phase === "done" && uthmBoardLanded(v) && v.dcat != null ? `<span class="bjtTot uthDLab" style="left:${uq(G.dealer[1][0] + 110)}cqw;top:${uq(G.dealer[1][1] - 14)}cqw">${PK_NAMES[v.dcat]}</span>` : "";
+  return `<div class="card bjtTop"><img src="assets/duel/ico-uthm.webp" alt=""><div><b>Ultimate Texas Hold'em: ${T.name}</b><div class="muted">Ante ${fmt(T.t.min)} – ${fmt(T.t.max)} · round ${v.round}</div></div>
+      <button class="btn ghost small" data-uthm="leave">Leave the table</button></div>
+    <div class="bjtWrap"><div class="bjtStage uthStage" style="background-image:url('assets/uthm/uthm-table-${T.felt}.webp')">
+      <img class="bjtDealer" src="assets/bjm/bjm-dealer.webp" alt="Dealer" style="left:23cqw"><img class="uthShuf" src="assets/uthm/uthm-shuffler.webp" alt="">
+      <div class="uthSign l" style="left:2.5cqw"><img src="assets/uthm/uthm-sign.webp" alt=""><div>${uthmPayHtml("Blind", UTH_BLIND_PAYS)}</div></div>
+      <div class="uthSign r" style="left:84.5cqw"><img src="assets/uthm/uthm-sign.webp" alt=""><div>${uthmPayHtml("Trips", UTH_TRIPS_PAYS)}</div></div>
+      <div class="uthRibbon ${v.phase === "bet" ? "rule" : ""}" style="left:${uq(G.ribbon[0])}cqw;top:${uq(G.ribbon[1])}cqw">${v.phase === "bet" ? "Dealer needs a pair or better to open" : uthmSay(v)}</div>
+      ${dlab}${cards}${seats}</div></div>
+    ${uthmControlsHtml(v)}${uthmPlayersHtml(v)}`;
+}
+
+/* ----- 🔘 clicks ----- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-uthm]"); if (!b) return;
+  if (!($("bjtBox") && $("bjtBox").contains(b)) && !$("modalBox").contains(b)) return;
+  const k = b.dataset.uthm, id = Number(b.dataset.id), seat = Number(b.dataset.seat), v = UTHM.t;
+  if (!v) return;
+  if (k === "invite") uthmDo("utht_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}), 50));
+  if (k === "uninvite") uthmDo("utht_uninvite", { p_inv: id }, () => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}));
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 51 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
+  if (k === "chip") uthmAddChip(seat, b.dataset.k, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
+  if (k === "clear") v.seats.filter(s => s.user === v.me).forEach(s => uthmAddChip(s.seat, "ante", 0));
+  if (k === "repeat" && state.uthmLast) for (const [st, bb] of Object.entries(state.uthmLast.bets)) {
+    const s = v.seats.find(x => String(x.seat) === st && x.user === v.me); if (!s) continue;
+    UTHM.pend[s.seat] = { ante: 0, trips: 0 }; uthmAddChip(s.seat, "ante", bb.ante); if (bb.trips) uthmAddChip(s.seat, "trips", bb.trips);
+  }
+  if (k === "ready") {
+    const keys = Object.keys(UTHM.pend);
+    keys.forEach(st => clearTimeout(UTHM.sendT[st]));
+    Promise.all(keys.map(st => uthmSendBet(Number(st)))).then(() => uthmDo("utht_ready", { p_tid: v.id, p_ready: true }, uthmUpdate));
+  }
+  if (k === "act") uthmDo("utht_act", { p_tid: v.id, p_seat: v.turn_seat, p_act: b.dataset.a }, uthmUpdate);
+  if (k === "leave") {
+    const playing = v.phase !== "bet" && v.seats.some(s => s.user === v.me && s.dealt);
+    showModal(`<h2>Leave the table?</h2>${playing ? `<p>Your hands this round check (or fold on the river), and you still get their result.</p>` : `<p>Your seats will be freed for others.</p>`}
+      <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-modal="close">Stay</button><button class="btn dangerBtn" data-uthm="leaveYes">Leave</button></div>`);
+  }
+  if (k === "leaveYes") { hideModal(); const tid = v.id; UTHM.t = null; UTHM.pend = {}; uthmDo("utht_leave", { p_tid: tid }, () => setTimeout(uthmPending, 800)); }
+});
+setInterval(() => {
+  if (document.hidden || !bjtOn() || UTHM.t || BJT.t) return;
+  const every = uthmVisible() ? 2500 : 6000;
+  if (Date.now() - UTHM.pendAt >= every - 100) uthmPending();
+}, 1000);
+
+// ===== js/40-coin-input.js =====
+__eocLoaded = 56;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount

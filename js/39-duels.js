@@ -150,7 +150,7 @@ function duShowInvite() {
     if (!$("modal").hidden && $("modalBox").querySelector("[data-du-inv]")) hideModal();
     DU.shownInvite = null;
   }
-  if (DU.shownInvite || !ids.length || DU.cur || !$("modal").hidden || (typeof BJT === "object" && BJT.t)) return;   // (not while you're at a 🃏 blackjack table)
+  if (DU.shownInvite || !ids.length || DU.cur || !$("modal").hidden || (typeof ptAtTable === "function" && ptAtTable())) return;   // (not while you're at a 🃏 Play together table)
   const v = DU.invites[ids[0]], p = duPerson(v), g = DU_GAMES[v.game], can = state.money >= v.bet;
   DU.shownInvite = String(v.id);
   showModal(`<div class="duInvite" data-du-inv="${v.id}"><img class="duInvIco" src="${g.ico}" alt="">
@@ -179,7 +179,7 @@ function duFriendsHtml() {
   const picked = list.find(p => p.user_id === DU.pick);
   return `${picked ? `<p class="duPickHint" data-noi18n>${LANG === "es" ? `⚔️ Elige un juego y una apuesta arriba, y pulsa <b>Retar</b> junto a <b>${escapeHtml(picked.nickname)}</b>.` : `⚔️ Choose a game and a bet above, then press <b>Challenge</b> next to <b>${escapeHtml(picked.nickname)}</b>.`}</p>` : ""}<div class="frList">${list.map(p => `<div class="frRow ${frOnline(p) ? "" : "off"} ${p.user_id === DU.pick ? "pick" : ""}"><span class="frWho">${profAvatarImg(p.avatar, "frAv")}${frDot(p)}<span class="frName" data-noi18n>${escapeHtml(p.nickname)}</span>
       ${"money" in p ? `<span class="frMini">${profCoinImg(p.coin, "duCoinS")} ${fmt(Number(p.money) || 0)}</span>` : ""}</span>
-    <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-du="challenge" data-id="${p.user_id}" ${DU.busy || DU.out || (typeof BJT === "object" && BJT.t) ? "disabled" : ""}><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`;
+    <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-du="challenge" data-id="${p.user_id}" ${DU.busy || DU.out || (typeof ptAtTable === "function" && ptAtTable()) ? "disabled" : ""}><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`;
 }
 function duOddsHtml() {   // what this bet wins or loses
   const b = Math.floor(Number(DU.bet));
@@ -608,7 +608,7 @@ function ocApplyTab() {
   [...view.children].filter(el => !el.classList.contains("debtBanner")).forEach(el => main.appendChild(el));
   const oc = document.createElement("div"); oc.id = "onlineCasino"; oc.hidden = true; main.appendChild(oc);
   oc.innerHTML = `<div class="card duHead"><img src="assets/duel/ico-duel.webp" alt=""><div><h2 style="margin:0">Online casino</h2>
-      <div class="muted">Play with your friends: duel them, or sit together at a blackjack table.</div></div>
+      <div class="muted">Play with your friends: duel them, or sit together at a blackjack or Hold'em table.</div></div>
       <div class="duMoney" title="Your money">${profCoinImg(profCoin(), "duMoneyI")}<b id="duMoney" data-noi18n></b></div></div>
 
     <div id="duelsBox"></div><div id="bjtBox" hidden></div>`;

@@ -65,6 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "29 November 2026", title: "Empire of Coins", items: [
+    "🤠 Play together now has <b>Ultimate Texas Hold'em</b>! A real 5-seat table for up to 3 friends, 1 or 2 seats each, with the solo table's rules, limits and pay tables. 30 seconds to bet (Ready deals early), then everyone checks or bets in seat order with 15 seconds each. Your cards stay secret until the showdown.",
     "🃏 New in the Online casino: <b>Play together</b>! Sit at a real 7-seat blackjack table with your friends and play against the dealer. Open a Classic, High-roller or Super high-roller table, invite your friends and take 1 to 3 seats each. Decisions go in seat order with 15 seconds each, with real casino rules: blackjack pays 3:2, insurance, doubles, splits and surrender. The old online games are now under <b>Duels</b>.",
   ] },
   { date: "28 November 2026", title: "Empire of Coins", items: [

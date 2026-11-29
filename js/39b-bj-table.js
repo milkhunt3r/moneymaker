@@ -56,7 +56,7 @@ async function bjtPending() {
   if (p.table && (!BJT.t || BJT.t.id !== p.table.id)) bjtJoined(p.table);
   else if (!p.table && BJT.t && !BJT.busy) { BJT.t = null; }
   bjtShowInvite();
-  const dot = $("ocDot"); if (dot) dot.hidden = !BJT.invites.length || !!BJT.t;
+  const dot = $("ocDot"); if (dot) dot.hidden = !ptInvites().length || ptAtTable();
   if (bjtVisible()) renderBjt();
 }
 function bjtJoined(v) {   // you opened a table, accepted an invite, or came back to your table
@@ -166,22 +166,26 @@ async function bjtSendBet(seat) {
 }
 
 /* ----- 📨 an invite for you (pop-up anywhere in the game) ----- */
+const ptInvites = () => [...BJT.invites.map(i => ({ ...i, game: "bj" })), ...(typeof UTHM === "object" ? UTHM.invites : [])];   // 🃏 blackjack and 🤠 Hold'em invites
+const ptAtTable = () => !!(BJT.t || (typeof UTHM === "object" && UTHM.t));
+const PT_GAME = { bj: { name: "Blackjack", ico: "assets/duel/ico-bjm.webp", pic: "bjm/bjm" }, uth: { name: "Ultimate Texas Hold'em", ico: "assets/duel/ico-uthm.webp", pic: "uthm/uthm" } };
 function bjtShowInvite() {
-  if (BJT.shownInvite && !BJT.invites.some(i => String(i.id) === BJT.shownInvite)) {
+  const all = ptInvites();
+  if (BJT.shownInvite && !all.some(i => `${i.game}${i.id}` === BJT.shownInvite)) {
     if (!$("modal").hidden && $("modalBox").querySelector("[data-bjt-inv]")) hideModal();
     BJT.shownInvite = null;
   }
-  if (BJT.shownInvite || !BJT.invites.length || BJT.t || (typeof DU === "object" && DU.cur) || !$("modal").hidden) return;
-  const i = BJT.invites[0], T = BJT_TIERS[i.tier] || BJT_TIERS.low;
-  BJT.shownInvite = String(i.id);
-  showModal(`<div class="duInvite" data-bjt-inv="${i.id}"><img class="duInvIco" src="assets/duel/ico-bjm.webp" alt="">
-    <h2>Join my blackjack table!</h2>
+  if (BJT.shownInvite || !all.length || ptAtTable() || (typeof DU === "object" && DU.cur) || !$("modal").hidden) return;
+  const i = all[0], T = BJT_TIERS[i.tier] || BJT_TIERS.low, G = PT_GAME[i.game];
+  BJT.shownInvite = `${i.game}${i.id}`;
+  showModal(`<div class="duInvite" data-bjt-inv="${i.id}"><img class="duInvIco" src="${G.ico}" alt="">
+    <h2>${i.game === "uth" ? "Join my Hold'em table!" : "Join my blackjack table!"}</h2>
     <div class="duInvWho">${profAvatarImg(i.avatar, "frAv")}<b data-noi18n>${escapeHtml(i.nick || "?")}</b></div>
-    <p>invites you to blackjack: <b>${T.name}</b> (bets ${fmt(T.t.min)} – ${fmt(T.t.max)}).</p>
+    <p>${i.game === "uth" ? "invites you to Ultimate Texas Hold'em" : "invites you to blackjack"}: <b>${T.name}</b> (bets ${fmt(T.t.min)} – ${fmt(T.t.max)}).</p>
     <p class="muted">${i.players === 1 ? "1 player is at the table." : `${i.players} players are at the table.`} Everyone plays against the dealer.</p>
     <p class="muted">Expires in <b id="bjtInvT">${Math.ceil(i.secs_left || 0)}</b> s</p>
-    <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-bjt="decline" data-id="${i.id}">Decline</button>
-      <button class="btn big" data-bjt="accept" data-id="${i.id}"><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Join the table</button></div></div>`);
+    <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-bjt="decline" data-g="${i.game}" data-id="${i.id}">Decline</button>
+      <button class="btn big" data-bjt="accept" data-g="${i.game}" data-id="${i.id}"><img class="ico" src="${G.ico}" alt="">Join the table</button></div></div>`);
   const until = Date.now() + (i.secs_left || 0) * 1000;
   const t = setInterval(() => { const el = $("bjtInvT"); if (!el) return clearInterval(t); const s = Math.max(0, Math.ceil((until - Date.now()) / 1000)); el.textContent = s;
     if (!s) { clearInterval(t); hideModal(); BJT.shownInvite = null; } }, 500);
@@ -189,21 +193,24 @@ function bjtShowInvite() {
 
 /* ----- 🖼️ the page ----- */
 function bjtLobbyHtml() {
-  const st = state.bjt;
+  const game = state.ptGame === "uth" ? "uth" : "bj", st = game === "uth" ? state.uthm : state.bjt, G = PT_GAME[game];
+  const games = Object.entries(PT_GAME).map(([k, g]) => `<button class="duGame ${game === k ? "on" : ""}" data-bjt="game" data-k="${k}"><img src="${g.ico}" alt=""><b>${g.name}</b>
+    <span>${k === "uth" ? "5 seats · up to 3 players, 1 or 2 seats each. Check or bet in seat order; Ante, Blind and Trips like the solo table." : "7 seats · 1 to 3 seats each. Hit, stand, double, split, insurance and surrender."}</span></button>`).join("");
   const tiers = Object.entries(BJT_TIERS).map(([k, T]) => `<button class="bjtTier ${BJT.tier === k ? "on" : ""}" data-bjt="tier" data-k="${k}">
-      <img src="assets/bjm/bjm-table-${T.felt}.webp" alt=""><b>${T.name}</b><span>Bets ${fmt(T.t.min)} – ${fmt(T.t.max)}</span></button>`).join("");
-  const inv = BJT.invites.map(i => { const T = BJT_TIERS[i.tier] || BJT_TIERS.low; return `<div class="frRow"><span class="frWho">${profAvatarImg(i.avatar, "frAv")}<span class="frName" data-noi18n>${escapeHtml(i.nick || "?")}</span><span class="frMini">${T.name}</span></span>
-    <span class="frBtns"><button class="btn ghost small" data-bjt="decline" data-id="${i.id}">Decline</button><button class="btn small" data-bjt="accept" data-id="${i.id}">Join</button></span></div>`; }).join("");
-  const T = BJT_TIERS[BJT.tier], can = state.money >= T.t.min;
+      <img src="assets/${G.pic}-table-${T.felt}.webp" alt=""><b>${T.name}</b><span>${game === "uth" ? "Ante" : "Bets"} ${fmt(T.t.min)} – ${fmt(T.t.max)}</span></button>`).join("");
+  const inv = ptInvites().map(i => { const T = BJT_TIERS[i.tier] || BJT_TIERS.low; return `<div class="frRow"><span class="frWho">${profAvatarImg(i.avatar, "frAv")}<span class="frName" data-noi18n>${escapeHtml(i.nick || "?")}</span><span class="frMini"><img class="ico" src="${PT_GAME[i.game].ico}" alt="">${T.name}</span></span>
+    <span class="frBtns"><button class="btn ghost small" data-bjt="decline" data-g="${i.game}" data-id="${i.id}">Decline</button><button class="btn small" data-bjt="accept" data-g="${i.game}" data-id="${i.id}">Join</button></span></div>`; }).join("");
+  const T = BJT_TIERS[BJT.tier], need = game === "uth" ? T.t.min * 2 : T.t.min, can = state.money >= need;
   return `${inv ? `<div class="card"><h3 style="margin-top:0" class="icoH"><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Invites for you</h3><div class="frList">${inv}</div></div>` : ""}
-    <div class="card bjtIntro"><img src="assets/duel/ico-bjm.webp" alt=""><div><h3 style="margin:0 0 4px">Blackjack with friends</h3>
-      <div class="muted">A real 7-seat table: everyone plays against the dealer. Open a table, invite your friends and take 1 to 3 seats each.
-      Decisions go in seat order, 15 seconds each. Blackjack pays 3:2, insurance 2:1, with doubles, splits and surrender.</div></div></div>
-    <div class="card"><h3 style="margin-top:0">1. Choose a table</h3><div class="bjtTiers">${tiers}</div></div>
-    <div class="card"><h3 style="margin-top:0">2. Open it and invite your friends</h3>
-      <button class="btn big" data-bjt="create" ${BJT.busy || !can ? "disabled" : ""}><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Open the table</button>
-      ${can ? "" : `<p class="profErr">You need at least ${fmt(T.t.min)} for this table.</p>`}</div>
-    <div class="card duStats"><span>${ico("cas-blackjack")}Rounds played: <b>${st.rounds}</b></span><span>${ico("money")}Won <b>${fmt(st.won)}</b> · lost <b>${fmt(st.lost)}</b></span></div>`;
+    <div class="card bjtIntro"><img src="${G.ico}" alt=""><div><h3 style="margin:0 0 4px">${game === "uth" ? "Hold'em with friends" : "Blackjack with friends"}</h3>
+      <div class="muted">${game === "uth" ? "A real 5-seat Ultimate Texas Hold'em table: everyone plays against the dealer. Open a table, invite up to 2 friends and take 1 or 2 seats each. 30 seconds to bet, then decisions go in seat order, 15 seconds each. Same rules and pay tables as the solo table."
+        : "A real 7-seat table: everyone plays against the dealer. Open a table, invite your friends and take 1 to 3 seats each. Decisions go in seat order, 15 seconds each. Blackjack pays 3:2, insurance 2:1, with doubles, splits and surrender."}</div></div></div>
+    <div class="card"><h3 style="margin-top:0">1. Choose a game</h3><div class="duGames ptGames">${games}</div></div>
+    <div class="card"><h3 style="margin-top:0">2. Choose a table</h3><div class="bjtTiers">${tiers}</div></div>
+    <div class="card"><h3 style="margin-top:0">3. Open it and invite your friends</h3>
+      <button class="btn big" data-bjt="create" ${BJT.busy || UTHM.busy || !can ? "disabled" : ""}><img class="ico" src="${G.ico}" alt="">Open the table</button>
+      ${can ? "" : `<p class="profErr">You need at least ${fmt(need)} for this table.</p>`}</div>
+    <div class="card duStats"><span>${ico(game === "uth" ? "cas-holdem" : "cas-blackjack")}Rounds played: <b>${st.rounds}</b></span><span>${ico("money")}Won <b>${fmt(st.won)}</b> · lost <b>${fmt(st.lost)}</b></span></div>`;
 }
 const bjtChipImg = (tier, amt) => { const ch = BJT_TIERS[tier].t.chips; let i = 0; ch.forEach((c, k) => { if (amt >= c) i = k; }); return `assets/bjm/bjm-chip-${i + 1}.webp`; };
 function bjtCardHtml(key, c, x, y, cls = "", sc = 1) {   // one card on the table at (x, y) in table-width units (cqw)
@@ -371,20 +378,23 @@ function bjtTableHtml(v) {
 function renderBjt() {
   const box = $("bjtBox"); if (!box) return;
   let body = ocGate(BJT.off);
-  if (!body) body = BJT.t ? bjtTableHtml(BJT.t) : bjtLobbyHtml();
-  const html = `${BJT.err ? `<div class="card profErr">❌ ${BJT.err}</div>` : ""}${body}`;
+  const U = typeof UTHM === "object" && UTHM.t;
+  if (!body) body = BJT.t ? bjtTableHtml(BJT.t) : U ? uthmTableHtml(UTHM.t) : bjtLobbyHtml();
+  const err = BJT.err || (typeof UTHM === "object" && UTHM.err);
+  const html = `${err ? `<div class="card profErr">❌ ${err}</div>` : ""}${body}`;
   if (html === BJT.html && box.firstChild) return;
   const oldWrap = box.querySelector(".bjtWrap"), sx = oldWrap ? oldWrap.scrollLeft : null;
   BJT.html = html; box.innerHTML = html;
   const wrap = box.querySelector(".bjtWrap");
-  if (wrap && BJT.t) {
+  const tv = BJT.t || U;
+  if (wrap && tv) {
     if (sx != null) wrap.scrollLeft = sx;
-    const v = BJT.t, mine = v.seats.find(s => s.user === v.me);
-    const focus = v.phase === "play" ? v.turn_seat : v.phase === "done" ? 0 : mine ? mine.seat : 0;   // whose seat to show when the table is wider than the screen
-    const fk = `${v.round}|${v.phase}|${focus}`;
+    const v = tv, mine = v.seats.find(s => s.user === v.me), playing = v.phase === "play" || ["pre", "flop", "river"].includes(v.phase);
+    const focus = playing ? v.turn_seat : v.phase === "done" ? 0 : mine ? mine.seat : 0;   // whose seat to show when the table is wider than the screen
+    const fk = `${v.game || "bj"}|${v.round}|${v.phase}|${focus}`;
     if (wrap.scrollWidth > wrap.clientWidth + 4 && BJT.focusKey !== fk) {
       BJT.focusKey = fk;
-      const x = focus ? bjtSpot(v.tier, focus)[0] : 50, st = wrap.firstElementChild;
+      const x = !focus ? 50 : v.game === "uth" ? UTHM_GEO[v.tier].seats[focus].d[0] / 16.72 : bjtSpot(v.tier, focus)[0], st = wrap.firstElementChild;
       wrap.scrollTo({ left: Math.max(0, st.offsetWidth * x / 100 - wrap.clientWidth / 2), behavior: sx == null ? "auto" : "smooth" });
     }
   }
@@ -405,22 +415,26 @@ document.addEventListener("click", (e) => {
   if (!inPage && !inModal) return;
   const k = b.dataset.bjt, id = Number(b.dataset.id), seat = Number(b.dataset.seat), v = BJT.t;
   if (k === "tier") { BJT.tier = b.dataset.k; state.bjtTier = BJT.tier; save(); renderBjt(); }
+  if (k === "game") { state.ptGame = b.dataset.k; save(); renderBjt(); }
   if (k === "create") {
     if (typeof profPushStats === "function") profPushStats();
-    bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
+    if (state.ptGame === "uth") uthmDo("utht_create", { p_tier: BJT.tier }, (r) => uthmJoined(r));
+    else bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
   }
   if (k === "accept" || k === "decline") {
     if (inModal) hideModal();
-    BJT.shownInvite = null; BJT.invites = BJT.invites.filter(i => i.id !== id);
-    bjtDo("bjt_respond", { p_inv: id, p_accept: k === "accept" }, (r) => {
-      if (k === "accept" && r) { state.casinoPage = "online"; state.ocTab = "together"; showView("casino"); bjtJoined(r); }
-    });
+    const uth = b.dataset.g === "uth";
+    BJT.shownInvite = null;
+    if (uth) UTHM.invites = UTHM.invites.filter(i => i.id !== id); else BJT.invites = BJT.invites.filter(i => i.id !== id);
+    const go = (r) => { if (k === "accept" && r) { state.casinoPage = "online"; state.ocTab = "together"; showView("casino"); if (uth) uthmJoined(r); else bjtJoined(r); } };
+    if (uth) uthmDo("utht_respond", { p_inv: id, p_accept: k === "accept" }, go); else bjtDo("bjt_respond", { p_inv: id, p_accept: k === "accept" }, go);
   }
+  const ut = typeof UTHM === "object" && UTHM.t;
+  if (k === "pickchip" && (v || ut)) { BJT.chip[(v || ut).tier] = Number(b.dataset.v); renderBjt(); }
   if (!v) return;
   if (k === "invite") bjtDo("bjt_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}), 50));
   if (k === "uninvite") bjtDo("bjt_uninvite", { p_inv: id }, () => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}));
   if (k === "sit" || k === "unsit") { if (typeof profPushStats === "function") profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
-  if (k === "pickchip") { BJT.chip[v.tier] = Number(b.dataset.v); renderBjt(); }
   if (k === "chip") bjtAddChip(seat, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me && (BJT.pend[s.seat] ?? s.bet) > 0).forEach(s => bjtAddChip(s.seat, 0));
   if (k === "repeat" && state.bjtLast) for (const [st, amt] of Object.entries(state.bjtLast.bets)) {
@@ -441,7 +455,7 @@ document.addEventListener("click", (e) => {
 
 /* ----- ⏱️ checking for invites and results ----- */
 setInterval(() => {
-  if (document.hidden || !bjtOn() || BJT.t) return;
+  if (document.hidden || !bjtOn() || ptAtTable()) return;
   const every = bjtVisible() ? 2500 : 6000;
   if (Date.now() - BJT.pendAt >= every - 100) bjtPending();
 }, 1000);

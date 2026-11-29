@@ -2126,6 +2126,7 @@ Object.assign(ES, { "Click!": "¡Clic!", "Win a Safe Cracker duel against a frie
   "Win 5 Safe Cracker duels": "Gana 5 duelos de revientacajas", "Master safecracker": "Maestro revientacajas", "Win 20 Safe Cracker duels": "Gana 20 duelos de revientacajas" });
 // 🃏 Play together: the 7-seat blackjack table
 Object.assign(ES, { "Play with your friends: duel them, or sit together at a blackjack table.": "Juega con tus amigos: rétalos a un duelo o sentaos juntos en una mesa de blackjack.",
+  "Play with your friends: duel them, or sit together at a blackjack or Hold'em table.": "Juega con tus amigos: rétalos a un duelo o sentaos juntos en una mesa de blackjack o de Hold'em.",
   "Duels": "Duelos", "Play together": "Jugar juntos", "Blackjack with friends": "Blackjack con amigos",
   "A real 7-seat table: everyone plays against the dealer. Open a table, invite your friends and take 1 to 3 seats each. Decisions go in seat order, 15 seconds each. Blackjack pays 3:2, insurance 2:1, with doubles, splits and surrender.":
     "Una mesa de verdad con 7 plazas: todos juegan contra la banca. Abre una mesa, invita a tus amigos y ocupad de 1 a 3 plazas cada uno. Se decide por orden de plaza, 15 segundos cada uno. El blackjack paga 3:2 y el seguro 2:1, y se puede doblar, separar y rendirse.",
@@ -2139,7 +2140,7 @@ Object.assign(ES, { "Play with your friends: duel them, or sit together at a bla
   "Skip this round": "Saltar esta ronda", "Watching this round": "Mirando esta ronda", "Waiting for the others…": "Esperando a los demás…",
   "At the table": "En la mesa", "host": "anfitrión", "Invite friends": "Invitar a amigos", "Invite": "Invitar", "invited": "invitado", "away": "ausente",
   "No more friends to invite. Add some in Profile → Friends.": "No quedan amigos a los que invitar. Añade más en Perfil → Amigos.",
-  "Ready": "Listo", "Press Ready when you're done: when everyone is ready, the cards come at once.": "Pulsa Listo cuando termines: cuando todos estén listos, se reparten las cartas al momento.", "Stand up": "Levantarse", "Dealer": "Banca", "Face-down card": "Carta boca abajo", "Your turn!": "¡Te toca!", "½ back": "recuperas ½",
+  "Ready": "Listo", "Press Ready when you're done: when everyone is ready, the cards come at once.": "Pulsa Listo cuando termines: cuando todos estén listos, se reparten las cartas al momento.", "Stand up": "Levantarse", "Face-down card": "Carta boca abajo", "Your turn!": "¡Te toca!", "½ back": "recuperas ½",
   "Insurance?": "¿Seguro?", "Insured": "Asegurada", "Insurance pays 2:1 if the dealer has blackjack.": "El seguro paga 2:1 si la banca tiene blackjack.",
   "The other players are deciding on insurance…": "Los demás jugadores están decidiendo el seguro…",
   "The dealer plays…": "La banca juega…", "Next round soon…": "La siguiente ronda empieza enseguida…",
@@ -2166,7 +2167,7 @@ hrx(String.raw`Cards in <b>(\d*)<\/b> s`, "Cartas en <b>$1</b> s");
 hrx(String.raw`Insurance\? <span>The dealer shows an Ace · <b>(\d*)<\/b> s<\/span>`, "¿Seguro? <span>La banca muestra un as · <b>$1</b> s</span>");
 hrx(String.raw`The dealer shows an Ace · <b>(\d*)<\/b> s`, "La banca muestra un as · <b>$1</b> s");
 hrx(String.raw`<span>(.+?)<\/span>'s turn`, "Turno de <span>$1</span>");
-hrx(String.raw`Seat (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, "Plaza $1: <b>$2</b> · <b>$3</b> s");
+hrx(String.raw`Seat (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, (m, a, h, t) => `Plaza ${a}: <b>${es(h)}</b> · <b>${t}</b> s`);
 hrx(String.raw`Seat (\d) · hand (\d) of (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, "Plaza $1 · mano $2 de $3: <b>$4</b> · <b>$5</b> s");
 hrx(String.raw`Seat (\d): insurance costs <b>(.+?)<\/b>`, "Plaza $1: el seguro cuesta <b>$2</b>");
 rx(String.raw`Dealer busts with (\d+)!`, "¡La banca se pasa con $1!");
@@ -2186,6 +2187,40 @@ H(`Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the 
   "Reglas de casino de verdad: 6 barajas (zapato nuevo al llegar al 75 %), el blackjack paga 3:2, la banca se planta con 17 blando y comprueba si tiene blackjack. Seguro (paga 2:1) cuando la banca muestra un as, doblar con dos cartas cualesquiera, separar hasta 4 manos (los ases separados reciben una carta cada uno) y rendirse para recuperar la mitad de la apuesta. Cada ronda da XP de jugador igual a una cuarta parte de lo apostado. El servidor reparte y guarda en secreto las cartas ocultas, así que nadie puede hacer trampa.");
 H("🃏 New in the Online casino: <b>Play together</b>! Sit at a real 7-seat blackjack table with your friends and play against the dealer. Open a Classic, High-roller or Super high-roller table, invite your friends and take 1 to 3 seats each. Decisions go in seat order with 15 seconds each, with real casino rules: blackjack pays 3:2, insurance, doubles, splits and surrender. The old online games are now under <b>Duels</b>.",
   "🃏 Novedad en el Casino online: ¡<b>Jugar juntos</b>! Siéntate con tus amigos en una mesa de blackjack de verdad con 7 plazas y jugad contra la banca. Abre una mesa Clásica, de Altas apuestas o de Súper altas apuestas, invita a tus amigos y ocupad de 1 a 3 plazas cada uno. Se decide por orden de plaza con 15 segundos cada uno y reglas de casino de verdad: el blackjack paga 3:2, con seguro, doblar, separar y rendirse. Los juegos online de antes están ahora en <b>Duelos</b>.");
+// 🤠 Play together: Ultimate Texas Hold'em
+const PK_RX = "Royal Flush|Straight Flush|Four of a Kind|Full House|Flush|Straight|Three of a Kind|Two Pair|Pair|High Card";
+Object.assign(ES, { "7 seats · 1 to 3 seats each. Hit, stand, double, split, insurance and surrender.": "7 plazas · de 1 a 3 plazas cada uno. Pedir, plantarse, doblar, separar, seguro y rendirse.",
+  "5 seats · up to 3 players, 1 or 2 seats each. Check or bet in seat order; Ante, Blind and Trips like the solo table.": "5 plazas · hasta 3 jugadores, 1 o 2 plazas cada uno. Pasar o apostar por orden de plaza; Ante, Ciega y Trips como en la mesa individual.",
+  "2. Choose a table": "2. Elige una mesa", "3. Open it and invite your friends": "3. Ábrela e invita a tus amigos", "Hold'em with friends": "Hold'em con amigos",
+  "A real 5-seat Ultimate Texas Hold'em table: everyone plays against the dealer. Open a table, invite up to 2 friends and take 1 or 2 seats each. 30 seconds to bet, then decisions go in seat order, 15 seconds each. Same rules and pay tables as the solo table.":
+    "Una mesa de Ultimate Texas Hold'em de verdad con 5 plazas: todos juegan contra la banca. Abre una mesa, invita hasta a 2 amigos y ocupad 1 o 2 plazas cada uno. 30 segundos para apostar y luego se decide por orden de plaza, 15 segundos cada uno. Mismas reglas y tablas de pago que la mesa individual.",
+  "Join my Hold'em table!": "¡Únete a mi mesa de Hold'em!", "Dealer needs a pair or better to open": "La banca necesita pareja o más para abrir",
+  "Tap a free seat to sit down. You can take up to 2 seats.": "Toca una plaza libre para sentarte. Puedes ocupar hasta 2 plazas.", "(up to 3 players)": "(hasta 3 jugadores)",
+  "Before the flop: check, or bet 3× or 4× your Ante. You can only bet once per hand.": "Antes del flop: pasa o apuesta 3× o 4× tu Ante. Solo puedes apostar una vez por mano.",
+  "After the flop: check, or bet 2× your Ante. You can only bet once per hand.": "Después del flop: pasa o apuesta 2× tu Ante. Solo puedes apostar una vez por mano.",
+  "After the river: bet 1× your Ante, or fold (you lose the Ante and Blind). You can only bet once per hand.": "Después del river: apuesta 1× tu Ante o retírate (pierdes el Ante y la Ciega). Solo puedes apostar una vez por mano.",
+  "Showdown…": "Enseñando cartas…", "Folded": "Retirada",
+  "Hold'em table: you broke even.": "Mesa de Hold'em: has quedado igual.",
+  "You don't have enough money for this (keep room for a 4× bet).": "No tienes suficiente dinero para esto (deja margen para una apuesta 4×).",
+  "Your hands this round check (or fold on the river), and you still get their result.": "Tus manos de esta ronda pasan (o se retiran en el river) y aun así recibes su resultado." });
+rx(String.raw`Ante (${NUM}) – (${NUM})`, "Ante de $1 a $2");
+rx(String.raw`Ante (${NUM}) – (${NUM}) · round (\d+)`, "Ante de $1 a $2 · ronda $3");
+rx(String.raw`Choose a chip, then tap the Ante circle \(the Blind matches it\) or the Trips diamond on your seat\. Ante (${NUM}) – (${NUM}) per seat\.`,
+  "Elige una ficha y toca el círculo del Ante (la Ciega se iguala sola) o el rombo de Trips de tu plaza. Ante de $1 a $2 por plaza.");
+hrx(String.raw`invites you to Ultimate Texas Hold'em: <b>(.+?)<\/b> \(bets (${NUM}) – (${NUM})\)\.`, (m, n, a, b) => `te invita a Ultimate Texas Hold'em: <b>${es(n)}</b> (apuestas de ${a} a ${b}).`);
+hrx(String.raw`\{i\}Bet ([1-4])× <small>(.+?)<\/small>`, "{i}Apostar $1× <small>$2</small>");
+rx(String.raw`Bet ([1-4])×`, "Apostar $1×");
+rx(String.raw`Dealer has (${PK_RX}): doesn't open, Antes push`, (m, h) => `La banca tiene ${ES[h].toLowerCase()}: no abre, los Antes empatan`);
+rx(String.raw`Dealer has (${PK_RX})`, (m, h) => `La banca tiene ${ES[h].toLowerCase()}`);
+const UTH_RES_ES = { Win: "Gana", Push: "Empate", Lose: "Pierde", Folded: "Retirada" };
+rx(String.raw`(Win|Push|Lose|Folded)( · (${PK_RX}))?`, (m, r, x, h) => UTH_RES_ES[r] + (h ? " · " + ES[h] : ""));
+hrx(String.raw`(Win|Push|Lose|Folded)( · (${PK_RX}))? <b>(.+?)<\/b>`, (m, r, x, h, n) => `${UTH_RES_ES[r]}${h ? " · " + ES[h] : ""} <b>${n}</b>`);
+rx(String.raw`Hold'em table: you won \+(.+)!`, "Mesa de Hold'em: ¡has ganado +$1!");
+rx(String.raw`Hold'em table: you lost −(.+)\.`, "Mesa de Hold'em: has perdido −$1.");
+H(`🤠 <b>Ultimate Texas Hold'em</b> can also be played together: a 5-seat table for up to 3 friends, 1 or 2 seats each, with the same rules and pay tables as the solo table. Each round gives 30 seconds to bet the Ante (the Blind matches it) and optional Trips; press Ready to deal early. Then each seat in turn checks or bets: 3× or 4× before the flop, 2× after the flop, 1× or fold after the river (15 seconds each; if time runs out the hand checks, or folds on the river). Everyone's cards stay hidden until the showdown.`,
+  "🤠 También se puede jugar juntos al <b>Ultimate Texas Hold'em</b>: una mesa de 5 plazas para hasta 3 amigos, con 1 o 2 plazas cada uno y las mismas reglas y tablas de pago que la mesa individual. Cada ronda da 30 segundos para apostar el Ante (la Ciega se iguala sola) y Trips opcional; pulsa Listo para repartir antes. Luego cada plaza, por turnos, pasa o apuesta: 3× o 4× antes del flop, 2× después del flop, 1× o retirarse después del river (15 segundos cada vez; si se acaba el tiempo, la mano pasa, o se retira en el river). Las cartas de todos quedan ocultas hasta el final.");
+H("🤠 Play together now has <b>Ultimate Texas Hold'em</b>! A real 5-seat table for up to 3 friends, 1 or 2 seats each, with the solo table's rules, limits and pay tables. 30 seconds to bet (Ready deals early), then everyone checks or bets in seat order with 15 seconds each. Your cards stay secret until the showdown.",
+  "🤠 ¡Jugar juntos ya tiene <b>Ultimate Texas Hold'em</b>! Una mesa de verdad con 5 plazas para hasta 3 amigos, con 1 o 2 plazas cada uno y las reglas, límites y tablas de pago de la mesa individual. 30 segundos para apostar (Listo reparte antes) y luego todos pasan o apuestan por orden de plaza, con 15 segundos cada uno. Tus cartas quedan en secreto hasta el final.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
