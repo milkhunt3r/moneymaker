@@ -253,7 +253,7 @@ begin
     return;
   end if;
   fresh := t.pos > 234;   -- the cut card: 75% of 312
-  update public.bj_tables set phase = 'bet', round = round + 1, deadline = null, turn_seat = null, turn_h = null, dealer = '{}',
+  update public.bj_tables set phase = 'bet', round = round + 1, deadline = now() + interval '30 seconds', turn_seat = null, turn_h = null, dealer = '{}',
     shoe = case when fresh then public.bj_new_shoe() else shoe end, pos = case when fresh then 0 else pos end, shuffled = fresh where id = tid;
 end; $$;
 
@@ -426,7 +426,8 @@ begin
   return public.bj_view(t, me);
 end; $$;
 
--- your bet on one of your seats (0 = no bet); the first bet of a round starts the 15-second betting timer
+-- your bet on one of your seats (0 = no bet). Each round opens with 30 seconds to bet; if they ran out with no bets,
+-- the next bet starts a new 30 seconds
 create or replace function public.bjt_bet(p_tid bigint, p_seat int, p_bet double precision) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); t public.bj_tables; s public.bj_seats; lim double precision[];
@@ -441,13 +442,13 @@ begin
   if p_bet <> 0 and (p_bet < lim[1] or p_bet > lim[2]) then raise exception 'bad_bet' using errcode = 'P0001'; end if;
   if p_bet > s.bet and not public.bj_money_ok(p_tid, me, p_bet - s.bet) then raise exception 'no_money' using errcode = 'P0001'; end if;
   update public.bj_seats set bet = p_bet where table_id = p_tid and seat = p_seat;
-  if p_bet > 0 and t.deadline is null then update public.bj_tables set deadline = now() + interval '15 seconds' where id = p_tid; end if;
+  if p_bet > 0 and t.deadline is null then update public.bj_tables set deadline = now() + interval '30 seconds' where id = p_tid; end if;
   perform public.bj_step(p_tid);
   select * into t from public.bj_tables where id = p_tid;
   return public.bj_view(t, me);
 end; $$;
 
--- "Deal": you're done betting (when everyone with a seat is, the cards come at once)
+-- "Ready": you're done betting (when everyone at the table is, the cards come at once)
 create or replace function public.bjt_ready(p_tid bigint, p_ready boolean) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); t public.bj_tables;

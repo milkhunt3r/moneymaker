@@ -302,9 +302,10 @@ function bjtControlsHtml(v) {
     const lr = BJT.lastRes && BJT.lastRes.round === v.round - 1 ? BJT.lastRes.net : null;
     return `<div class="bjtCtl">${lr == null ? "" : `<p class="bjtLast">${lr > 0 ? `Last round: you won <b>+${fmt(lr)}</b>` : lr < 0 ? `Last round: you lost <b>−${fmt(-lr)}</b>` : "Last round: you broke even"}</p>`}<div class="bjtChips">${chips}</div>
       <p class="muted">Choose a chip, then tap your betting circle. Bets ${fmt(T.min)} – ${fmt(T.max)} per seat.</p>
+      <p class="muted">Press Ready when you're done: when everyone is ready, the cards come at once.</p>
       <div class="bjtBtns"><button class="btn ghost" data-bjt="clear" ${myBets ? "" : "disabled"}>${ico("cs-clear")}Clear bets</button>
         <button class="btn ghost" data-bjt="repeat" ${canRepeat && !myBets ? "" : "disabled"}>${ico("cs-repeat")}Repeat last bets</button>
-        <button class="btn big" data-bjt="ready" ${myBets && !ready ? "" : "disabled"}>${ready ? "Waiting for the others…" : `${ico("cs-deal")}Deal`}</button></div></div>`;
+        <button class="btn big" data-bjt="ready" ${myBets && !ready ? "" : "disabled"}>${ready ? "Waiting for the others…" : `${ico("cs-deal")}Ready`}</button></div></div>`;
   }
   if (v.phase === "insure") {
     const rows = mine.filter(s => s.bet > 0).map(s => `<div class="bjtInsRow"><span>Seat ${s.seat}: insurance costs <b>${fmt(Math.floor(s.bet / 2))}</b></span>
