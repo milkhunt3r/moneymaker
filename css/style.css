@@ -3055,11 +3055,19 @@ body.phone #casTabs:not(.onl) .subSub, body.phone #casTabs.onl [data-caspage=onl
 .uthLab { font-size: 1.05cqw; }
 .uthDone { transform: translateX(-50%); font-size: 0.95cqw; font-weight: 900; color: #fff; background: rgba(0,0,0,0.6); padding: 0.1cqw 0.6cqw; border-radius: 99px; z-index: 3; }
 .uthShuf { left: 67cqw; top: 0.8cqw; width: 7.5cqw; filter: drop-shadow(0 0.3cqw 0.5cqw rgba(0,0,0,0.5)); }
-.uthSign { top: 7cqw; width: 12.5cqw; }
-.uthSign img { width: 100%; filter: drop-shadow(0 0.3cqw 0.5cqw rgba(0,0,0,0.5)); }
-.uthSign div { position: absolute; inset: 9% 17% 22% 13%; display: flex; flex-direction: column; justify-content: center; gap: 0.05cqw; color: #ffe9a8; font-size: 0.68cqw; line-height: 1.15; }
-.uthSign div b { text-align: center; font-size: 1cqw; color: #ffd34d; margin-bottom: 0.2cqw; text-transform: uppercase; }
-.uthSign div span { display: flex; justify-content: space-between; gap: 0.4cqw; } .uthSign div span i { font-style: normal; color: #fff; opacity: 0.85; }
+.uthSign { top: 7cqw; width: 11cqw; z-index: 4; outline: none; cursor: help; }
+.uthSign.l { left: 3cqw; } .uthSign.r { left: 86cqw; }
+.uthSign > img { width: 100%; filter: drop-shadow(0 0.3cqw 0.5cqw rgba(0,0,0,0.5)); transition: filter 0.15s; }
+.uthSign:hover > img, .uthSign:focus > img { filter: drop-shadow(0 0 0.8cqw rgba(255,211,77,0.8)); }
+.uthSignTxt { position: absolute; left: 14%; right: 18%; top: 10%; bottom: 26%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3cqw; text-align: center; }
+.uthSignTxt b { font-size: 1.35cqw; color: #ffd34d; text-transform: uppercase; letter-spacing: 0.05em; text-shadow: 0 0.1cqw 0.3cqw #000; }
+.uthSignTxt span { font-size: 0.95cqw; color: #ffe9a8; font-weight: 700; }
+.uthSignTxt i { font-style: normal; font-size: 1cqw; color: rgba(255,233,168,0.7); }
+.uthTip { display: none; position: absolute; top: 100%; margin-top: 6px; width: 230px; padding: 10px 12px; border-radius: 12px; background: rgba(20,16,40,0.96); border: 1px solid #ffd34d; box-shadow: 0 8px 24px rgba(0,0,0,0.6); color: #fff; font-size: 13px; line-height: 1.35; text-align: left; z-index: 20; }
+.uthSign.l .uthTip { left: 0; } .uthSign.r .uthTip { right: 0; }
+.uthSign:hover .uthTip, .uthSign:focus .uthTip { display: block; }
+.uthTip b { color: #ffd34d; font-size: 15px; } .uthTip p { margin: 4px 0 6px; color: #cfd3ff; font-size: 12px; }
+.uthTip table { width: 100%; border-collapse: collapse; } .uthTip td { padding: 2px 0; } .uthTip td:last-child { text-align: right; font-weight: 800; color: #ffe9a8; }
 .uthRibbon { translate: -50% -50%; font-size: 1.45cqw; font-weight: 900; color: #ffe9a8; text-shadow: 0 0.15cqw 0.3cqw rgba(0,0,0,0.8); white-space: nowrap; z-index: 1; }
 .uthRibbon.rule { font-size: 1.2cqw; letter-spacing: 0.04em; color: #ffd34d; }
 .uthRibbon .bjtSec { font-size: 1cqw; }

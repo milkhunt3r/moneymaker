@@ -228,8 +228,12 @@ function uthmSay(v) {
   const s = v.seats.find(x => x.seat === v.turn_seat);
   return s && s.user === me ? "Your turn!" : `<span data-noi18n>${escapeHtml((s && s.nick) || "?")}</span>'s turn`;
 }
-function uthmPayHtml(title, pays) {
-  return `<b>${title}</b>${[9, 8, 7, 6, 5, 4, 3].filter(c => pays[c]).map(c => `<span><i>${PK_NAMES[c]}</i>${pays[c] === 1.5 ? "3:2" : pays[c] + ":1"}</span>`).join("")}`;
+// 📋 a pay table sign: the sign shows its name and top payout; hover it (or tap it) for the whole table
+function uthmSignHtml(side, title, pays, note) {
+  const rows = [9, 8, 7, 6, 5, 4, 3].filter(c => pays[c]).map(c => `<tr><td>${PK_NAMES[c]}</td><td>${pays[c] === 1.5 ? "3:2" : pays[c] + ":1"}</td></tr>`).join("");
+  return `<div class="uthSign ${side}" tabindex="0"><img src="assets/uthm/uthm-sign.webp" alt="">
+    <div class="uthSignTxt"><b>${title}</b><span>up to ${pays[9]}:1</span><i>ⓘ</i></div>
+    <div class="uthTip"><b>${title}</b><p>${note}</p><table>${rows}</table></div></div>`;
 }
 function uthmControlsHtml(v) {
   const me = v.me, mine = v.seats.filter(s => s.user === me), T = BJT_TIERS[v.tier].t;
@@ -298,8 +302,8 @@ function uthmTableHtml(v) {
       <button class="btn ghost small" data-uthm="leave">Leave the table</button></div>
     <div class="bjtWrap"><div class="bjtStage uthStage" style="background-image:url('assets/uthm/uthm-table-${T.felt}.webp')">
       <img class="bjtDealer" src="assets/bjm/bjm-dealer.webp" alt="Dealer" style="left:23cqw"><img class="uthShuf" src="assets/uthm/uthm-shuffler.webp" alt="">
-      <div class="uthSign l" style="left:2.5cqw"><img src="assets/uthm/uthm-sign.webp" alt=""><div>${uthmPayHtml("Blind", UTH_BLIND_PAYS)}</div></div>
-      <div class="uthSign r" style="left:84.5cqw"><img src="assets/uthm/uthm-sign.webp" alt=""><div>${uthmPayHtml("Trips", UTH_TRIPS_PAYS)}</div></div>
+      ${uthmSignHtml("l", "Blind", UTH_BLIND_PAYS, "Pays when you beat the dealer with a Straight or better; any other win pushes.")}
+      ${uthmSignHtml("r", "Trips", UTH_TRIPS_PAYS, "Pays on your own hand, whatever the dealer has (even if you fold).")}
       <div class="uthRibbon ${v.phase === "bet" ? "rule" : ""}" style="left:${uq(G.ribbon[0])}cqw;top:${uq(G.ribbon[1])}cqw">${v.phase === "bet" ? "Dealer needs a pair or better to open" : uthmSay(v)}</div>
       ${dlab}${cards}${seats}</div></div>
     ${uthmControlsHtml(v)}${uthmPlayersHtml(v)}`;

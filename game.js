@@ -3599,6 +3599,9 @@ H(`🤠 <b>Ultimate Texas Hold'em</b> can also be played together: a 5-seat tabl
   "🤠 También se puede jugar juntos al <b>Ultimate Texas Hold'em</b>: una mesa de 5 plazas para hasta 3 amigos, con 1 o 2 plazas cada uno y las mismas reglas y tablas de pago que la mesa individual. Cada ronda da 30 segundos para apostar el Ante (la Ciega se iguala sola) y Trips opcional; pulsa Listo para repartir antes. Luego cada plaza, por turnos, pasa o apuesta: 3× o 4× antes del flop, 2× después del flop, 1× o retirarse después del river (15 segundos cada vez; si se acaba el tiempo, la mano pasa, o se retira en el river). Todos en la mesa ven las cartas de los demás jugadores; solo las de la banca quedan ocultas hasta el final.");
 H("🤠 Play together now has <b>Ultimate Texas Hold'em</b>! A real 5-seat table for up to 3 friends, 1 or 2 seats each, with the solo table's rules, limits and pay tables. 30 seconds to bet (Ready deals early), then everyone checks or bets in seat order with 15 seconds each. Players see each other's cards; the dealer's stay hidden until the showdown.",
   "🤠 ¡Jugar juntos ya tiene <b>Ultimate Texas Hold'em</b>! Una mesa de verdad con 5 plazas para hasta 3 amigos, con 1 o 2 plazas cada uno y las reglas, límites y tablas de pago de la mesa individual. 30 segundos para apostar (Listo reparte antes) y luego todos pasan o apuestan por orden de plaza, con 15 segundos cada uno. Los jugadores ven las cartas de los demás; las de la banca quedan ocultas hasta el final.");
+Object.assign(ES, { "Pays when you beat the dealer with a Straight or better; any other win pushes.": "Paga cuando ganas a la banca con escalera o más; cualquier otra victoria es empate.",
+  "Pays on your own hand, whatever the dealer has (even if you fold).": "Paga por tu propia mano, tenga lo que tenga la banca (aunque te retires)." });
+rx(String.raw`up to (\d+):1`, "hasta $1:1");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -23701,8 +23704,12 @@ function uthmSay(v) {
   const s = v.seats.find(x => x.seat === v.turn_seat);
   return s && s.user === me ? "Your turn!" : `<span data-noi18n>${escapeHtml((s && s.nick) || "?")}</span>'s turn`;
 }
-function uthmPayHtml(title, pays) {
-  return `<b>${title}</b>${[9, 8, 7, 6, 5, 4, 3].filter(c => pays[c]).map(c => `<span><i>${PK_NAMES[c]}</i>${pays[c] === 1.5 ? "3:2" : pays[c] + ":1"}</span>`).join("")}`;
+// 📋 a pay table sign: the sign shows its name and top payout; hover it (or tap it) for the whole table
+function uthmSignHtml(side, title, pays, note) {
+  const rows = [9, 8, 7, 6, 5, 4, 3].filter(c => pays[c]).map(c => `<tr><td>${PK_NAMES[c]}</td><td>${pays[c] === 1.5 ? "3:2" : pays[c] + ":1"}</td></tr>`).join("");
+  return `<div class="uthSign ${side}" tabindex="0"><img src="assets/uthm/uthm-sign.webp" alt="">
+    <div class="uthSignTxt"><b>${title}</b><span>up to ${pays[9]}:1</span><i>ⓘ</i></div>
+    <div class="uthTip"><b>${title}</b><p>${note}</p><table>${rows}</table></div></div>`;
 }
 function uthmControlsHtml(v) {
   const me = v.me, mine = v.seats.filter(s => s.user === me), T = BJT_TIERS[v.tier].t;
@@ -23771,8 +23778,8 @@ function uthmTableHtml(v) {
       <button class="btn ghost small" data-uthm="leave">Leave the table</button></div>
     <div class="bjtWrap"><div class="bjtStage uthStage" style="background-image:url('assets/uthm/uthm-table-${T.felt}.webp')">
       <img class="bjtDealer" src="assets/bjm/bjm-dealer.webp" alt="Dealer" style="left:23cqw"><img class="uthShuf" src="assets/uthm/uthm-shuffler.webp" alt="">
-      <div class="uthSign l" style="left:2.5cqw"><img src="assets/uthm/uthm-sign.webp" alt=""><div>${uthmPayHtml("Blind", UTH_BLIND_PAYS)}</div></div>
-      <div class="uthSign r" style="left:84.5cqw"><img src="assets/uthm/uthm-sign.webp" alt=""><div>${uthmPayHtml("Trips", UTH_TRIPS_PAYS)}</div></div>
+      ${uthmSignHtml("l", "Blind", UTH_BLIND_PAYS, "Pays when you beat the dealer with a Straight or better; any other win pushes.")}
+      ${uthmSignHtml("r", "Trips", UTH_TRIPS_PAYS, "Pays on your own hand, whatever the dealer has (even if you fold).")}
       <div class="uthRibbon ${v.phase === "bet" ? "rule" : ""}" style="left:${uq(G.ribbon[0])}cqw;top:${uq(G.ribbon[1])}cqw">${v.phase === "bet" ? "Dealer needs a pair or better to open" : uthmSay(v)}</div>
       ${dlab}${cards}${seats}</div></div>
     ${uthmControlsHtml(v)}${uthmPlayersHtml(v)}`;
