@@ -2959,11 +2959,10 @@ body.phone .shNext .btn { width: 100%; }
 .gcBanner .ico.pti { width: 1.3em; height: 1.3em; margin-right: 8px; }
 .decision .ico.pti { width: 1.3em; height: 1.3em; }
 /* 🃏 Play together: the 7-seat blackjack table (js/39b-bj-table.js) */
-.ocTabs { display: flex; gap: 8px; margin: 12px 0; }
-.ocTab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 14px; border: 2px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; font-weight: 800; font-size: 16px; cursor: pointer; position: relative; }
-.ocTab img { width: 34px; height: 34px; object-fit: contain; }
-.ocTab.on { border-color: #ffd34d; background: rgba(255,211,77,0.12); box-shadow: 0 0 12px rgba(255,211,77,0.3); }
-.ocDot { position: absolute; top: 6px; right: 10px; width: 12px; height: 12px; border-radius: 50%; background: #ff4d5e; box-shadow: 0 0 8px #ff4d5e; }
+.subTab.open { color: #ffd34d; border-color: rgba(255,211,77,0.55); background: rgba(255,211,77,0.08); }
+#casTabs .subTab.subSub.active::before { border-color: #ffd34d; }
+.subTab .ocDot { display: inline-block; width: 9px; height: 9px; margin-left: 6px; vertical-align: 0.1em; border-radius: 50%; background: #ff4d5e; box-shadow: 0 0 8px #ff4d5e; }
+.subTab .ocDot[hidden] { display: none; }
 .bjtIntro { display: flex; gap: 14px; align-items: center; } .bjtIntro img { width: 72px; height: 72px; object-fit: contain; flex: none; }
 .bjtTiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 body.phone .bjtTiers { grid-template-columns: 1fr; }
@@ -3034,3 +3033,4 @@ body.phone .bjtTiers { grid-template-columns: 1fr; }
 .icoH { display: flex; align-items: center; gap: 8px; } .icoH .ico { width: 1.5em; height: 1.5em; object-fit: contain; }
 .bjtShuf .ico { width: 1.6cqw; height: 1.6cqw; vertical-align: -0.35cqw; margin-right: 0.3cqw; }
 body.phone .bjtStage { min-width: 600px; }
+body.phone #casTabs:not(.onl) .subSub, body.phone #casTabs.onl [data-caspage=online]:not([data-octab]) { display: none; }

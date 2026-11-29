@@ -573,15 +573,25 @@ function duApplyPage() {
   const online = state.casinoPage === "online";
   $("casinoView").classList.toggle("onlineMode", online);
   $("onlineCasino").hidden = !online;
-  document.querySelectorAll("[data-caspage]").forEach(b => b.classList.toggle("active", b.dataset.caspage === (online ? "online" : "casino")));
+  ocNav();
   if (online) ocApplyTab();
+}
+// the left menu: Casino · Online casino (open) › Duels / Play together (the one you're on is gold)
+function ocNav() {
+  const online = state.casinoPage === "online", tab = state.ocTab === "together" ? "together" : "duels";
+  if ($("casTabs")) $("casTabs").classList.toggle("onl", online);   // (phone: Casino · Duels · Play together while you're online)
+  document.querySelectorAll("#casTabs [data-caspage]").forEach(b => {
+    const on = b.dataset.octab ? online && b.dataset.octab === tab : b.dataset.caspage === "casino" && !online;
+    b.classList.toggle("active", on);
+    b.classList.toggle("open", !b.dataset.octab && b.dataset.caspage === "online" && online);
+  });
 }
 // ⚔️ Duels / 🃏 Play together: the two pages of the online casino
 function ocApplyTab() {
   const tog = state.ocTab === "together";
   if (!$("duelsBox")) return;
   $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
-  document.querySelectorAll("[data-octab]").forEach(b => b.classList.toggle("on", b.dataset.octab === (tog ? "together" : "duels")));
+  ocNav();
   if (state.casinoPage !== "online") return;
   if (tog) { if (typeof renderBjt === "function") { renderBjt(); bjtPending(); } }
   else { renderDuels(); duPending(); }
@@ -591,23 +601,22 @@ function ocApplyTab() {
   if ($("casTabs")) return;
   const layout = document.createElement("div"); layout.className = "subLayout"; layout.id = "casLayout";
   layout.innerHTML = `<nav class="subNav" id="casTabs"><button class="subTab" data-caspage="casino"><img class="ico" src="assets/icons/ico-ui-casino.webp" alt="">Casino</button>
-    <button class="subTab" data-caspage="online"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Online casino</button></nav><div class="subMain" id="casMain"></div>`;
+    <button class="subTab" data-caspage="online"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Online casino</button>
+    <button class="subTab subSub" data-caspage="online" data-octab="duels"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Duels</button>
+    <button class="subTab subSub" data-caspage="online" data-octab="together"><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Play together<span class="ocDot" id="ocDot" hidden></span></button></nav><div class="subMain" id="casMain"></div>`;
   const main = layout.querySelector("#casMain");
   [...view.children].filter(el => !el.classList.contains("debtBanner")).forEach(el => main.appendChild(el));
   const oc = document.createElement("div"); oc.id = "onlineCasino"; oc.hidden = true; main.appendChild(oc);
   oc.innerHTML = `<div class="card duHead"><img src="assets/duel/ico-duel.webp" alt=""><div><h2 style="margin:0">Online casino</h2>
       <div class="muted">Play with your friends: duel them, or sit together at a blackjack table.</div></div>
       <div class="duMoney" title="Your money">${profCoinImg(profCoin(), "duMoneyI")}<b id="duMoney" data-noi18n></b></div></div>
-    <div class="ocTabs"><button class="ocTab" data-octab="duels"><img src="assets/duel/ico-duel.webp" alt="">Duels</button><button class="ocTab" data-octab="together"><img src="assets/duel/ico-bjm.webp" alt="">Play together<span class="ocDot" id="ocDot" hidden></span></button></div>
+
     <div id="duelsBox"></div><div id="bjtBox" hidden></div>`;
-  oc.querySelector(".ocTabs").addEventListener("click", (e) => {
-    const t = e.target.closest("[data-octab]"); if (!t) return;
-    state.ocTab = t.dataset.octab; save(); ocApplyTab();
-  });
+
   view.appendChild(layout);
   layout.querySelector("#casTabs").addEventListener("click", (e) => {
     const t = e.target.closest("[data-caspage]"); if (!t) return;
-    state.casinoPage = t.dataset.caspage; save(); duApplyPage();
+    state.casinoPage = t.dataset.caspage; if (t.dataset.octab) state.ocTab = t.dataset.octab; save(); duApplyPage();
   });
   duApplyPage();
 })();
