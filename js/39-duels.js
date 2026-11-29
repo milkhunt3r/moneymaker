@@ -83,6 +83,7 @@ function duStart(v) {   // a duel begins (you accepted, or your friend accepted 
     showNotice(`⚔️ Your duel with ${duPerson(v).nick} has started!`);
     state.casinoPage = "online"; showView("casino");
   }
+  if (state.ocTab !== "duels") { state.ocTab = "duels"; ocApplyTab(); }
   duLoop();
 }
 async function duLoop() {   // once a second during a duel: "still here" + timers + the latest state
@@ -149,7 +150,7 @@ function duShowInvite() {
     if (!$("modal").hidden && $("modalBox").querySelector("[data-du-inv]")) hideModal();
     DU.shownInvite = null;
   }
-  if (DU.shownInvite || !ids.length || DU.cur || !$("modal").hidden) return;
+  if (DU.shownInvite || !ids.length || DU.cur || !$("modal").hidden || (typeof BJT === "object" && BJT.t)) return;   // (not while you're at a 🃏 blackjack table)
   const v = DU.invites[ids[0]], p = duPerson(v), g = DU_GAMES[v.game], can = state.money >= v.bet;
   DU.shownInvite = String(v.id);
   showModal(`<div class="duInvite" data-du-inv="${v.id}"><img class="duInvIco" src="${g.ico}" alt="">
@@ -168,7 +169,7 @@ function duShowInvite() {
 }
 
 /* ----- 🖼️ the page ----- */
-const duVisible = () => state.view === "casino" && state.casinoPage === "online" && !document.hidden;
+const duVisible = () => state.view === "casino" && state.casinoPage === "online" && state.ocTab !== "together" && !document.hidden;
 function duFriendsHtml() {
   if (typeof fr === "undefined") return "";
   if (!fr.loaded && !fr.loading) frLoad(true);
@@ -178,7 +179,7 @@ function duFriendsHtml() {
   const picked = list.find(p => p.user_id === DU.pick);
   return `${picked ? `<p class="duPickHint" data-noi18n>${LANG === "es" ? `⚔️ Elige un juego y una apuesta arriba, y pulsa <b>Retar</b> junto a <b>${escapeHtml(picked.nickname)}</b>.` : `⚔️ Choose a game and a bet above, then press <b>Challenge</b> next to <b>${escapeHtml(picked.nickname)}</b>.`}</p>` : ""}<div class="frList">${list.map(p => `<div class="frRow ${frOnline(p) ? "" : "off"} ${p.user_id === DU.pick ? "pick" : ""}"><span class="frWho">${profAvatarImg(p.avatar, "frAv")}${frDot(p)}<span class="frName" data-noi18n>${escapeHtml(p.nickname)}</span>
       ${"money" in p ? `<span class="frMini">${profCoinImg(p.coin, "duCoinS")} ${fmt(Number(p.money) || 0)}</span>` : ""}</span>
-    <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-du="challenge" data-id="${p.user_id}" ${DU.busy || DU.out ? "disabled" : ""}><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`;
+    <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-du="challenge" data-id="${p.user_id}" ${DU.busy || DU.out || (typeof BJT === "object" && BJT.t) ? "disabled" : ""}><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`;
 }
 function duOddsHtml() {   // what this bet wins or loses
   const b = Math.floor(Number(DU.bet));
@@ -504,20 +505,22 @@ function duMatchHtml(v) {
     ${controls}
     ${fin ? "" : `<button class="btn ghost small duGiveUp" data-du="resign">Give up</button>`}</div>`;
 }
+// 🔒 what stops you from playing online (not signed in, no profile, switched off): the card to show instead, or ""
+function ocGate(off) {
+  if (typeof cloud !== "object" || !cloud.sb || !cloud.user) return `<div class="card"><p>Sign in with Google and create your profile to play against your friends.</p><button class="btn" data-du="signin"><span class="gIcon">G</span>Sign in with Google</button></div>`;
+  if (!prof.row) return `<div class="card"><p>Create your profile first (👤 Profile: choose a nickname). Then add friends and challenge them.</p><button class="btn" data-du="profile">👤 Open my profile</button></div>`;
+  if (prof.friendsOn === false || off) return `<div class="card"><p>The online casino isn't switched on yet. Please try again later.</p></div>`;
+  return "";
+}
 function renderDuels() {
-  const box = $("onlineCasino"); if (!box) return;
+  const box = $("duelsBox"); if (!box) return;
   const typing = document.activeElement && document.activeElement.id === "duBet";
-  let body;
-  if (typeof cloud !== "object" || !cloud.sb || !cloud.user) body = `<div class="card"><p>Sign in with Google and create your profile to play against your friends.</p><button class="btn" data-du="signin"><span class="gIcon">G</span>Sign in with Google</button></div>`;
-  else if (!prof.row) body = `<div class="card"><p>Create your profile first (👤 Profile: choose a nickname). Then add friends and challenge them.</p><button class="btn" data-du="profile">👤 Open my profile</button></div>`;
-  else if (prof.friendsOn === false || DU.off) body = `<div class="card"><p>The online casino isn't switched on yet. Please try again later.</p></div>`;
+  let body = ocGate(DU.off);
+  if (body) {}
   else if (DU.final) body = duMatchHtml(DU.final);
   else if (DU.cur) body = duMatchHtml(DU.cur);
   else { if (typing) return; body = duLobbyHtml(); }
-  const html = `<div class="card duHead"><img src="assets/duel/ico-duel.webp" alt=""><div><h2 style="margin:0">Online casino</h2>
-      <div class="muted">Play against your friends. The winner takes both bets minus a 2% fee.</div></div>
-      <div class="duMoney" title="Your money">${profCoinImg(profCoin(), "duMoneyI")}<b id="duMoney" data-noi18n></b></div></div>
-    ${DU.err ? `<div class="card profErr">❌ ${DU.err}</div>` : ""}${body}`;
+  const html = `${DU.err ? `<div class="card profErr">❌ ${DU.err}</div>` : ""}${body}`;
   if (html === DU.html && box.firstChild) return;   // nothing changed: don't redraw (keeps the dice and hands from popping again)
   DU.html = html; box.innerHTML = html;
   duVaultPaint();   // 🔐 put the needle where it is right now (it's painted every frame, not part of the page)
@@ -571,7 +574,17 @@ function duApplyPage() {
   $("casinoView").classList.toggle("onlineMode", online);
   $("onlineCasino").hidden = !online;
   document.querySelectorAll("[data-caspage]").forEach(b => b.classList.toggle("active", b.dataset.caspage === (online ? "online" : "casino")));
-  if (online) { renderDuels(); duPending(); }
+  if (online) ocApplyTab();
+}
+// ⚔️ Duels / 🃏 Play together: the two pages of the online casino
+function ocApplyTab() {
+  const tog = state.ocTab === "together";
+  if (!$("duelsBox")) return;
+  $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
+  document.querySelectorAll("[data-octab]").forEach(b => b.classList.toggle("on", b.dataset.octab === (tog ? "together" : "duels")));
+  if (state.casinoPage !== "online") return;
+  if (tog) { if (typeof renderBjt === "function") { renderBjt(); bjtPending(); } }
+  else { renderDuels(); duPending(); }
 }
 (function duSetup() {
   const view = $("casinoView");
@@ -582,6 +595,15 @@ function duApplyPage() {
   const main = layout.querySelector("#casMain");
   [...view.children].filter(el => !el.classList.contains("debtBanner")).forEach(el => main.appendChild(el));
   const oc = document.createElement("div"); oc.id = "onlineCasino"; oc.hidden = true; main.appendChild(oc);
+  oc.innerHTML = `<div class="card duHead"><img src="assets/duel/ico-duel.webp" alt=""><div><h2 style="margin:0">Online casino</h2>
+      <div class="muted">Play with your friends: duel them, or sit together at a blackjack table.</div></div>
+      <div class="duMoney" title="Your money">${profCoinImg(profCoin(), "duMoneyI")}<b id="duMoney" data-noi18n></b></div></div>
+    <div class="ocTabs"><button class="ocTab" data-octab="duels"><img src="assets/duel/ico-duel.webp" alt="">Duels</button><button class="ocTab" data-octab="together"><img src="assets/duel/ico-bjm.webp" alt="">Play together<span class="ocDot" id="ocDot" hidden></span></button></div>
+    <div id="duelsBox"></div><div id="bjtBox" hidden></div>`;
+  oc.querySelector(".ocTabs").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-octab]"); if (!t) return;
+    state.ocTab = t.dataset.octab; save(); ocApplyTab();
+  });
   view.appendChild(layout);
   layout.querySelector("#casTabs").addEventListener("click", (e) => {
     const t = e.target.closest("[data-caspage]"); if (!t) return;

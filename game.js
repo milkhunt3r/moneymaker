@@ -3502,6 +3502,68 @@ H("🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same
   "🔐 Nuevo juego en el casino online: ¡<b>Revientacajas</b>! Los dos abren la misma caja fuerte: detén cada aguja que gira sobre la marca dorada (3 cilindros, cada uno más rápido, el del medio al revés). Gana la ronda quien se acerque más en total, al mejor de 3. 3 logros nuevos: gana 1, 5 y 20 duelos de revientacajas.");
 Object.assign(ES, { "Click!": "¡Clic!", "Win a Safe Cracker duel against a friend": "Gana un duelo de revientacajas contra un amigo", "Steady hands": "Pulso firme",
   "Win 5 Safe Cracker duels": "Gana 5 duelos de revientacajas", "Master safecracker": "Maestro revientacajas", "Win 20 Safe Cracker duels": "Gana 20 duelos de revientacajas" });
+// 🃏 Play together: the 7-seat blackjack table
+Object.assign(ES, { "Play with your friends: duel them, or sit together at a blackjack table.": "Juega con tus amigos: rétalos a un duelo o sentaos juntos en una mesa de blackjack.",
+  "Duels": "Duelos", "Play together": "Jugar juntos", "Blackjack with friends": "Blackjack con amigos",
+  "A real 7-seat table: everyone plays against the dealer. Open a table, invite your friends and take 1 to 3 seats each. Decisions go in seat order, 15 seconds each. Blackjack pays 3:2, insurance 2:1, with doubles, splits and surrender.":
+    "Una mesa de verdad con 7 plazas: todos juegan contra la banca. Abre una mesa, invita a tus amigos y ocupad de 1 a 3 plazas cada uno. Se decide por orden de plaza, 15 segundos cada uno. El blackjack paga 3:2 y el seguro 2:1, y se puede doblar, separar y rendirse.",
+  "1. Choose a table": "1. Elige una mesa", "2. Open it and invite your friends": "2. Ábrela e invita a tus amigos", "Open the table": "Abrir la mesa",
+  "Classic table": "Mesa clásica", "Rounds played": "Rondas jugadas", "Join my blackjack table!": "¡Únete a mi mesa de blackjack!", "Join the table": "Unirme a la mesa",
+  "Invites for you": "Invitaciones para ti", "Join": "Unirme", "Leave the table": "Dejar la mesa", "Leave the table?": "¿Dejar la mesa?", "Leave": "Salir", "Stay": "Quedarme",
+  "Your hands this round will stand, and you still get their result.": "Tus manos de esta ronda se plantan y aun así recibes su resultado.",
+  "Your seats will be freed for others.": "Tus plazas quedarán libres para otros.",
+  "New shoe shuffled": "Zapato nuevo barajado", "Take a seat to play": "Siéntate para jugar", "Place your bets": "Hagan sus apuestas", "Sit": "Sentarse",
+  "Tap a free seat to sit down. You can take up to 3 seats.": "Toca una plaza libre para sentarte. Puedes ocupar hasta 3 plazas.",
+  "Skip this round": "Saltar esta ronda", "Watching this round": "Mirando esta ronda", "Waiting for the others…": "Esperando a los demás…",
+  "At the table": "En la mesa", "host": "anfitrión", "Invite friends": "Invitar a amigos", "Invite": "Invitar", "invited": "invitado", "away": "ausente",
+  "No more friends to invite. Add some in Profile → Friends.": "No quedan amigos a los que invitar. Añade más en Perfil → Amigos.",
+  "Ready": "Listo", "Stand up": "Levantarse", "Dealer": "Banca", "Face-down card": "Carta boca abajo", "Your turn!": "¡Te toca!", "½ back": "recuperas ½",
+  "Insurance?": "¿Seguro?", "Insured": "Asegurada", "Insurance pays 2:1 if the dealer has blackjack.": "El seguro paga 2:1 si la banca tiene blackjack.",
+  "The other players are deciding on insurance…": "Los demás jugadores están decidiendo el seguro…",
+  "The dealer plays…": "La banca juega…", "Next round soon…": "La siguiente ronda empieza enseguida…",
+  "You broke even this round.": "Esta ronda has quedado igual.", "Last round: you broke even": "Última ronda: has quedado igual",
+  "You can only invite your friends.": "Solo puedes invitar a tus amigos.", "Your friend is already at a table.": "Tu amigo ya está en una mesa.",
+  "You already invited this friend.": "Ya has invitado a este amigo.", "The table is full (7 players).": "La mesa está llena (7 jugadores).",
+  "You don't have enough money for this.": "No tienes suficiente dinero para esto.", "That bet is outside this table's limits.": "Esa apuesta está fuera de los límites de esta mesa.",
+  "You can take up to 3 seats.": "Puedes ocupar hasta 3 plazas.", "Someone else took that seat.": "Otra persona ha ocupado esa plaza.",
+  "You can't do that right now.": "Ahora no puedes hacer eso.", "Finish your duel first.": "Termina primero tu duelo.", "You're already at a table.": "Ya estás en una mesa.",
+  "This invite has expired.": "Esta invitación ha caducado.", "This table is closed.": "Esta mesa está cerrada.", "You're not at this table any more.": "Ya no estás en esta mesa.",
+  "Blackjack table: you broke even.": "Mesa de blackjack: has quedado igual." });
+rx(String.raw`Bets (${NUM}) – (${NUM})`, "Apuestas de $1 a $2");
+Object.assign(ES, { "Yes": "Sí", "No": "No" });
+hrx(String.raw`\{i\}Won <b>(.+?)<\/b> · lost <b>(.+?)<\/b>`, "{i}Ganado <b>$1</b> · perdido <b>$2</b>");
+rx(String.raw`Bets (${NUM}) – (${NUM}) · round (\d+) · (\d+) cards in the shoe`, "Apuestas de $1 a $2 · ronda $3 · $4 cartas en el zapato");
+rx(String.raw`Choose a chip, then tap your betting circle\. Bets (${NUM}) – (${NUM}) per seat\.`, "Elige una ficha y toca tu círculo de apuesta. Apuestas de $1 a $2 por plaza.");
+rx(String.raw`You need at least (${NUM}) for this table\.`, "Necesitas al menos $1 para esta mesa.");
+hrx(String.raw`invites you to blackjack: <b>(.+?)<\/b> \(bets (${NUM}) – (${NUM})\)\.`, (m, n, a, b) => `te invita al blackjack: <b>${es(n)}</b> (apuestas de ${a} a ${b}).`);
+rx(String.raw`1 player is at the table\. Everyone plays against the dealer\.`, "Hay 1 jugador en la mesa. Todos juegan contra la banca.");
+rx(String.raw`(\d+) players are at the table\. Everyone plays against the dealer\.`, "Hay $1 jugadores en la mesa. Todos juegan contra la banca.");
+rx(String.raw`Seat (\d)`, "Plaza $1");
+hrx(String.raw`(Place your bets|Take a seat to play) <span>Cards in <b>(\d*)<\/b> s<\/span>`, (m, a, t) => `${es(a)} <span>Cartas en <b>${t}</b> s</span>`);
+hrx(String.raw`Cards in <b>(\d*)<\/b> s`, "Cartas en <b>$1</b> s");
+hrx(String.raw`Insurance\? <span>The dealer shows an Ace · <b>(\d*)<\/b> s<\/span>`, "¿Seguro? <span>La banca muestra un as · <b>$1</b> s</span>");
+hrx(String.raw`The dealer shows an Ace · <b>(\d*)<\/b> s`, "La banca muestra un as · <b>$1</b> s");
+hrx(String.raw`<span>(.+?)<\/span>'s turn`, "Turno de <span>$1</span>");
+hrx(String.raw`Seat (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, "Plaza $1: <b>$2</b> · <b>$3</b> s");
+hrx(String.raw`Seat (\d) · hand (\d) of (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, "Plaza $1 · mano $2 de $3: <b>$4</b> · <b>$5</b> s");
+hrx(String.raw`Seat (\d): insurance costs <b>(.+?)<\/b>`, "Plaza $1: el seguro cuesta <b>$2</b>");
+rx(String.raw`Dealer busts with (\d+)!`, "¡La banca se pasa con $1!");
+rx(String.raw`Dealer has (\d+)\.`, "La banca tiene $1.");
+hrx(String.raw`\{i\}You won <b>(.+?)<\/b> this round!`, "{i}¡Has ganado <b>$1</b> en esta ronda!");
+hrx(String.raw`You lost <b>(.+?)<\/b> this round\.`, "Has perdido <b>$1</b> en esta ronda.");
+hrx(String.raw`Last round: you won <b>(.+?)<\/b>`, "Última ronda: has ganado <b>$1</b>");
+hrx(String.raw`Last round: you lost <b>(.+?)<\/b>`, "Última ronda: has perdido <b>$1</b>");
+hrx(String.raw`(Blackjack!|Win|Push|Lose|Bust|Surrender) <b>(.+?)<\/b>`, (m, r, x) => `${es(r)} <b>${x}</b>`);
+rx(String.raw`Blackjack table: you won \+(.+)!`, "Mesa de blackjack: ¡has ganado +$1!");
+rx(String.raw`Blackjack table: you lost −(.+)\.`, "Mesa de blackjack: has perdido −$1.");
+H(`🃏 <b>Play together</b> (the second page of the Online casino): a real 7-seat blackjack table for you and your friends. Choose a table (Classic, High rollers or Super high rollers, with the same limits as the solo tables), open it and invite friends who are 🟢 online; anyone at the table can invite their own friends, up to 7 players.`,
+  "🃏 <b>Jugar juntos</b> (la segunda página del Casino online): una mesa de blackjack de verdad con 7 plazas para ti y tus amigos. Elige una mesa (Clásica, Altas apuestas o Súper altas apuestas, con los mismos límites que las mesas individuales), ábrela e invita a amigos que estén 🟢 en línea; cualquiera en la mesa puede invitar a sus amigos, hasta 7 jugadores.");
+H(`Each player takes 1 to 3 seats and plays against the dealer. Bets go on for 15 seconds after the first chip (or until everyone presses Deal). Decisions go in seat order, starting on the dealer's left, with 15 seconds each: if time runs out, the hand stands.`,
+  "Cada jugador ocupa de 1 a 3 plazas y juega contra la banca. Se apuesta durante 15 segundos desde la primera ficha (o hasta que todos pulsan Repartir). Se decide por orden de plaza, empezando a la izquierda de la banca, con 15 segundos cada uno: si se acaba el tiempo, la mano se planta.");
+H(`Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the dealer stands on soft 17 and checks for blackjack. Insurance (pays 2:1) when the dealer shows an Ace, double on any two cards, split up to 4 hands (split aces get one card each) and surrender for half your bet back. Every round gives Gambler XP worth a quarter of what you bet. The server deals and keeps the hidden cards secret, so nobody can cheat.`,
+  "Reglas de casino de verdad: 6 barajas (zapato nuevo al llegar al 75 %), el blackjack paga 3:2, la banca se planta con 17 blando y comprueba si tiene blackjack. Seguro (paga 2:1) cuando la banca muestra un as, doblar con dos cartas cualesquiera, separar hasta 4 manos (los ases separados reciben una carta cada uno) y rendirse para recuperar la mitad de la apuesta. Cada ronda da XP de jugador igual a una cuarta parte de lo apostado. El servidor reparte y guarda en secreto las cartas ocultas, así que nadie puede hacer trampa.");
+H("🃏 New in the Online casino: <b>Play together</b>! Sit at a real 7-seat blackjack table with your friends and play against the dealer. Open a Classic, High-roller or Super high-roller table, invite your friends and take 1 to 3 seats each. Decisions go in seat order with 15 seconds each, with real casino rules: blackjack pays 3:2, insurance, doubles, splits and surrender. The old online games are now under <b>Duels</b>.",
+  "🃏 Novedad en el Casino online: ¡<b>Jugar juntos</b>! Siéntate con tus amigos en una mesa de blackjack de verdad con 7 plazas y jugad contra la banca. Abre una mesa Clásica, de Altas apuestas o de Súper altas apuestas, invita a tus amigos y ocupad de 1 a 3 plazas cada uno. Se decide por orden de plaza con 15 segundos cada uno y reglas de casino de verdad: el blackjack paga 3:2, con seguro, doblar, separar y rendirse. Los juegos online de antes están ahora en <b>Duelos</b>.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -4244,7 +4306,7 @@ function statusHtml(s) {
 }
 // 🎨 plain-text notes (notices, settings and backup messages): a known emoji in front becomes its painted icon, the rest is escaped
 var LEAD_ICO = { "✅": "ac-ok", "❌": "ac-error", "☁️": "ac-cloud", "💡": "ac-tips", "⚠️": "ac-warning", "🗑️": "ac-reset", "📋": "ac-copy",
-  "👥": "ac-friends", "💾": "ac-backup", "📧": "ac-requests", "🏚️": "ivx-crash", "🔄": "tr-replace", "🔬": "sx-molbio" };
+  "👥": "ac-friends", "💾": "ac-backup", "📧": "ac-requests", "🏚️": "ivx-crash", "🔄": "tr-replace", "🔬": "sx-molbio", "🃏": "cas-blackjack" };
 function leadIco(s) {
   s = String(s || ""); const e = Object.keys(LEAD_ICO).find(k => s.startsWith(k));
   return e ? `${inIco(LEAD_ICO[e])}<span>${escapeHtml(s.slice(e.length).trim())}</span>` : escapeHtml(s);
@@ -12131,6 +12193,9 @@ function wikiCasino() {
       <li>A challenge expires after 60 seconds.</li></ul>
     <p>🔐 <b>Safe Cracker</b>: both players crack the same safe each round. It has 3 tumblers: a needle spins (each one faster, the middle one backwards) and you tap Stop when it passes the gold mark. The smallest total distance from the marks wins the round; best of 3. You only press Start when you're ready, and the server checks every stop, so nobody can cheat by changing the result.</p>
     <p>💰 <b>Bluff Chest</b>: each round one player hides the coin in one of 3 chests and may put a sparkle on any chest (a tip or a trick); then the other guesses (roles swap every round). Found: the guesser scores; missed: the hider scores. First to 3 wins, but both always hide equally often: if the score is tied after a pair of rounds, keep going.</p>
+    <p>🃏 <b>Play together</b> (the second page of the Online casino): a real 7-seat blackjack table for you and your friends. Choose a table (Classic, High rollers or Super high rollers, with the same limits as the solo tables), open it and invite friends who are 🟢 online; anyone at the table can invite their own friends, up to 7 players.</p>
+    <p>Each player takes 1 to 3 seats and plays against the dealer. Bets go on for 15 seconds after the first chip (or until everyone presses Deal). Decisions go in seat order, starting on the dealer's left, with 15 seconds each: if time runs out, the hand stands.</p>
+    <p>Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the dealer stands on soft 17 and checks for blackjack. Insurance (pays 2:1) when the dealer shows an Ace, double on any two cards, split up to 4 hands (split aces get one card each) and surrender for half your bet back. Every round gives Gambler XP worth a quarter of what you bet. The server deals and keeps the hidden cards secret, so nobody can cheat.</p>
     <p>🏁 <b>Race to 42</b>: take turns. On your turn, roll the die as often as you like and press <b>Bank</b> to add the turn's points to your total. Rolling a 1 loses this turn's points and ends your turn. The first to 42 wins. To keep it fair, the second to roll starts with 4 points. If your 15 seconds run out, you bank automatically.</p>
     ${wt(["Game", "Classic", "High rollers", "Super high rollers"], [
       ["🎡 Roulette", "×" + XP_TABLE_MULT.rouletteLow, "×" + XP_TABLE_MULT.rouletteHigh, "×" + XP_TABLE_MULT.rouletteSuper],
@@ -14540,6 +14605,9 @@ addEventListener("resize", fitBrand); fitBrand();
 
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
+  { date: "29 November 2026", title: "Empire of Coins", items: [
+    "🃏 New in the Online casino: <b>Play together</b>! Sit at a real 7-seat blackjack table with your friends and play against the dealer. Open a Classic, High-roller or Super high-roller table, invite your friends and take 1 to 3 seats each. Decisions go in seat order with 15 seconds each, with real casino rules: blackjack pays 3:2, insurance, doubles, splits and surrender. The old online games are now under <b>Duels</b>.",
+  ] },
   { date: "28 November 2026", title: "Empire of Coins", items: [
     "🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same safe: stop each spinning needle on the gold mark (3 tumblers, each faster, the middle one backwards). The closest total wins the round, best of 3. 3 new achievements: win 1, 5 and 20 Safe Cracker duels.",
     "⭐ Online casino duels now give <b>Gambler XP</b>: a quarter of your bet, whether you win or lose.",
@@ -22352,6 +22420,7 @@ function duStart(v) {   // a duel begins (you accepted, or your friend accepted 
     showNotice(`⚔️ Your duel with ${duPerson(v).nick} has started!`);
     state.casinoPage = "online"; showView("casino");
   }
+  if (state.ocTab !== "duels") { state.ocTab = "duels"; ocApplyTab(); }
   duLoop();
 }
 async function duLoop() {   // once a second during a duel: "still here" + timers + the latest state
@@ -22418,7 +22487,7 @@ function duShowInvite() {
     if (!$("modal").hidden && $("modalBox").querySelector("[data-du-inv]")) hideModal();
     DU.shownInvite = null;
   }
-  if (DU.shownInvite || !ids.length || DU.cur || !$("modal").hidden) return;
+  if (DU.shownInvite || !ids.length || DU.cur || !$("modal").hidden || (typeof BJT === "object" && BJT.t)) return;   // (not while you're at a 🃏 blackjack table)
   const v = DU.invites[ids[0]], p = duPerson(v), g = DU_GAMES[v.game], can = state.money >= v.bet;
   DU.shownInvite = String(v.id);
   showModal(`<div class="duInvite" data-du-inv="${v.id}"><img class="duInvIco" src="${g.ico}" alt="">
@@ -22437,7 +22506,7 @@ function duShowInvite() {
 }
 
 /* ----- 🖼️ the page ----- */
-var duVisible = () => state.view === "casino" && state.casinoPage === "online" && !document.hidden;
+var duVisible = () => state.view === "casino" && state.casinoPage === "online" && state.ocTab !== "together" && !document.hidden;
 function duFriendsHtml() {
   if (typeof fr === "undefined") return "";
   if (!fr.loaded && !fr.loading) frLoad(true);
@@ -22447,7 +22516,7 @@ function duFriendsHtml() {
   const picked = list.find(p => p.user_id === DU.pick);
   return `${picked ? `<p class="duPickHint" data-noi18n>${LANG === "es" ? `⚔️ Elige un juego y una apuesta arriba, y pulsa <b>Retar</b> junto a <b>${escapeHtml(picked.nickname)}</b>.` : `⚔️ Choose a game and a bet above, then press <b>Challenge</b> next to <b>${escapeHtml(picked.nickname)}</b>.`}</p>` : ""}<div class="frList">${list.map(p => `<div class="frRow ${frOnline(p) ? "" : "off"} ${p.user_id === DU.pick ? "pick" : ""}"><span class="frWho">${profAvatarImg(p.avatar, "frAv")}${frDot(p)}<span class="frName" data-noi18n>${escapeHtml(p.nickname)}</span>
       ${"money" in p ? `<span class="frMini">${profCoinImg(p.coin, "duCoinS")} ${fmt(Number(p.money) || 0)}</span>` : ""}</span>
-    <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-du="challenge" data-id="${p.user_id}" ${DU.busy || DU.out ? "disabled" : ""}><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`;
+    <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-du="challenge" data-id="${p.user_id}" ${DU.busy || DU.out || (typeof BJT === "object" && BJT.t) ? "disabled" : ""}><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`;
 }
 function duOddsHtml() {   // what this bet wins or loses
   const b = Math.floor(Number(DU.bet));
@@ -22773,20 +22842,22 @@ function duMatchHtml(v) {
     ${controls}
     ${fin ? "" : `<button class="btn ghost small duGiveUp" data-du="resign">Give up</button>`}</div>`;
 }
+// 🔒 what stops you from playing online (not signed in, no profile, switched off): the card to show instead, or ""
+function ocGate(off) {
+  if (typeof cloud !== "object" || !cloud.sb || !cloud.user) return `<div class="card"><p>Sign in with Google and create your profile to play against your friends.</p><button class="btn" data-du="signin"><span class="gIcon">G</span>Sign in with Google</button></div>`;
+  if (!prof.row) return `<div class="card"><p>Create your profile first (👤 Profile: choose a nickname). Then add friends and challenge them.</p><button class="btn" data-du="profile">👤 Open my profile</button></div>`;
+  if (prof.friendsOn === false || off) return `<div class="card"><p>The online casino isn't switched on yet. Please try again later.</p></div>`;
+  return "";
+}
 function renderDuels() {
-  const box = $("onlineCasino"); if (!box) return;
+  const box = $("duelsBox"); if (!box) return;
   const typing = document.activeElement && document.activeElement.id === "duBet";
-  let body;
-  if (typeof cloud !== "object" || !cloud.sb || !cloud.user) body = `<div class="card"><p>Sign in with Google and create your profile to play against your friends.</p><button class="btn" data-du="signin"><span class="gIcon">G</span>Sign in with Google</button></div>`;
-  else if (!prof.row) body = `<div class="card"><p>Create your profile first (👤 Profile: choose a nickname). Then add friends and challenge them.</p><button class="btn" data-du="profile">👤 Open my profile</button></div>`;
-  else if (prof.friendsOn === false || DU.off) body = `<div class="card"><p>The online casino isn't switched on yet. Please try again later.</p></div>`;
+  let body = ocGate(DU.off);
+  if (body) {}
   else if (DU.final) body = duMatchHtml(DU.final);
   else if (DU.cur) body = duMatchHtml(DU.cur);
   else { if (typing) return; body = duLobbyHtml(); }
-  const html = `<div class="card duHead"><img src="assets/duel/ico-duel.webp" alt=""><div><h2 style="margin:0">Online casino</h2>
-      <div class="muted">Play against your friends. The winner takes both bets minus a 2% fee.</div></div>
-      <div class="duMoney" title="Your money">${profCoinImg(profCoin(), "duMoneyI")}<b id="duMoney" data-noi18n></b></div></div>
-    ${DU.err ? `<div class="card profErr">❌ ${DU.err}</div>` : ""}${body}`;
+  const html = `${DU.err ? `<div class="card profErr">❌ ${DU.err}</div>` : ""}${body}`;
   if (html === DU.html && box.firstChild) return;   // nothing changed: don't redraw (keeps the dice and hands from popping again)
   DU.html = html; box.innerHTML = html;
   duVaultPaint();   // 🔐 put the needle where it is right now (it's painted every frame, not part of the page)
@@ -22840,7 +22911,17 @@ function duApplyPage() {
   $("casinoView").classList.toggle("onlineMode", online);
   $("onlineCasino").hidden = !online;
   document.querySelectorAll("[data-caspage]").forEach(b => b.classList.toggle("active", b.dataset.caspage === (online ? "online" : "casino")));
-  if (online) { renderDuels(); duPending(); }
+  if (online) ocApplyTab();
+}
+// ⚔️ Duels / 🃏 Play together: the two pages of the online casino
+function ocApplyTab() {
+  const tog = state.ocTab === "together";
+  if (!$("duelsBox")) return;
+  $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
+  document.querySelectorAll("[data-octab]").forEach(b => b.classList.toggle("on", b.dataset.octab === (tog ? "together" : "duels")));
+  if (state.casinoPage !== "online") return;
+  if (tog) { if ((__eocLoaded >= 54 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
+  else { renderDuels(); duPending(); }
 }
 (function duSetup() {
   const view = $("casinoView");
@@ -22851,6 +22932,15 @@ function duApplyPage() {
   const main = layout.querySelector("#casMain");
   [...view.children].filter(el => !el.classList.contains("debtBanner")).forEach(el => main.appendChild(el));
   const oc = document.createElement("div"); oc.id = "onlineCasino"; oc.hidden = true; main.appendChild(oc);
+  oc.innerHTML = `<div class="card duHead"><img src="assets/duel/ico-duel.webp" alt=""><div><h2 style="margin:0">Online casino</h2>
+      <div class="muted">Play with your friends: duel them, or sit together at a blackjack table.</div></div>
+      <div class="duMoney" title="Your money">${profCoinImg(profCoin(), "duMoneyI")}<b id="duMoney" data-noi18n></b></div></div>
+    <div class="ocTabs"><button class="ocTab" data-octab="duels"><img src="assets/duel/ico-duel.webp" alt="">Duels</button><button class="ocTab" data-octab="together"><img src="assets/duel/ico-bjm.webp" alt="">Play together<span class="ocDot" id="ocDot" hidden></span></button></div>
+    <div id="duelsBox"></div><div id="bjtBox" hidden></div>`;
+  oc.querySelector(".ocTabs").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-octab]"); if (!t) return;
+    state.ocTab = t.dataset.octab; save(); ocApplyTab();
+  });
   view.appendChild(layout);
   layout.querySelector("#casTabs").addEventListener("click", (e) => {
     const t = e.target.closest("[data-caspage]"); if (!t) return;
@@ -22871,8 +22961,456 @@ setInterval(() => {
 function duMoneyTick() { const m = $("duMoney"); if (m) { const t = fmt(state.money); if (m.textContent !== t) m.textContent = t; } }
 setInterval(duMoneyTick, 500);
 
-// ===== js/40-coin-input.js =====
+// ===== js/39b-bj-table.js =====
 __eocLoaded = 54;
+/* =====================================================================
+   🃏 PLAY TOGETHER: a 7-seat blackjack table with your friends (Casino → Online casino → Play together)
+   The database is the dealer (docs/supabase-bj.sql): it shuffles, deals, keeps the hole card secret,
+   runs the 15-second timers and pays out. This page only shows the table and sends your decisions.
+   Each round's result is collected once (bjt_settle) and added to your money here.
+   ===================================================================== */
+var BJT_TIERS = {
+  low:   { name: "Classic table",      felt: "low",   t: BJ_TABLES.bjLow },
+  high:  { name: "High rollers",       felt: "high",  t: BJ_TABLES.bjHigh },
+  super: { name: "Super high rollers", felt: "super", t: BJ_TABLES.bjSuper },
+};
+// the 7 betting circles on each table picture, left to right: [x %, y %] (seat 1 is the dealer's left, on the right)
+var BJT_SPOTS = {
+  low:   [[13.9, 51.5], [24.7, 62.4], [36.9, 69.3], [50, 72.1], [63.1, 69.3], [75.3, 62.4], [86.1, 51.5]],
+  high:  [[14.1, 51.2], [25.1, 62.3], [37.4, 68.3], [50, 70.8], [62.6, 68.1], [74.9, 62.3], [85.8, 51.2]],
+  super: [[15.5, 58.4], [25.8, 67.1], [37.6, 72.4], [50, 74.4], [62.5, 72.3], [74.3, 66.8], [84.5, 58.1]],
+};
+var BJT_XP = 0.25;   // ⭐ Gambler XP: 1/4 of everything you bet in a round
+var bjtSpot = (tier, seat) => (BJT_SPOTS[tier] || BJT_SPOTS.low)[7 - seat];
+var bjtCard = (n) => ({ r: RANKS[n % 13], s: SUITS[Math.floor(n / 13) % 4] });
+var bjtCv = (n) => (n % 13 === 0 ? 11 : n % 13 >= 9 ? 10 : n % 13 + 1);
+function bjtVal(cards) {
+  let t = 0, a = 0;
+  for (const c of cards) { if (c < 0) continue; const v = bjtCv(c); t += v; if (v === 11) a++; }
+  while (t > 21 && a) { t -= 10; a--; }
+  return { t, soft: a > 0 };
+}
+
+if (!state.bjt || typeof state.bjt !== "object") state.bjt = { rounds: 0, won: 0, lost: 0, bjs: 0 };
+var BJT = { t: null, tier: ["low", "high", "super"].includes(state.bjtTier) ? state.bjtTier : "low", chip: {}, invites: [], busy: false, err: "", off: false,
+  pend: {}, sendT: {}, last: {}, land: new Map(), lastLand: 0, sig: "", tKey: "", tEnd: 0, ticking: false, pendAt: 0, shownInvite: null, seen: new Set(), settled: new Set() };
+var bjtOn = () => typeof duOn === "function" && duOn();
+var bjtVisible = () => state.view === "casino" && state.casinoPage === "online" && state.ocTab === "together" && !document.hidden;
+function bjtErr(e) {
+  const m = (e && e.message) || "";
+  const map = { not_friends: "You can only invite your friends.", offline: "Your friend isn't online right now.", opp_busy: "Your friend is already at a table.",
+    already: "You already invited this friend.", full: "The table is full (7 players).", no_money: "You don't have enough money for this.",
+    bad_bet: "That bet is outside this table's limits.", max_seats: "You can take up to 3 seats.", taken: "Someone else took that seat.",
+    not_now: "You can't do that right now.", busy_duel: "Finish your duel first.", busy: "You're already at a table.",
+    expired: "This invite has expired.", gone: "This table is closed.", not_at_table: "You're not at this table any more." };
+  for (const k in map) if (m.includes(k)) return map[k];
+  if (e && (e.code === "PGRST202" || e.code === "42883" || e.code === "42P01")) return "The online casino isn't switched on yet. Please try again later.";
+  return "Something went wrong. Please try again.";
+}
+
+/* ----- 🔄 talking to the dealer ----- */
+async function bjtPending() {
+  if (!bjtOn()) return;
+  BJT.pendAt = Date.now();
+  let p;
+  try { p = await duRpc("bjt_pending"); BJT.off = false; }
+  catch (e) { if (/switched on/.test(bjtErr(e))) { BJT.off = true; if (bjtVisible()) renderBjt(); } return; }
+  for (const r of p.results || []) bjtSettle(r.id);
+  BJT.invites = p.invites || [];
+  if (p.table && (!BJT.t || BJT.t.id !== p.table.id)) bjtJoined(p.table);
+  else if (!p.table && BJT.t && !BJT.busy) { BJT.t = null; }
+  bjtShowInvite();
+  const dot = $("ocDot"); if (dot) dot.hidden = !BJT.invites.length || !!BJT.t;
+  if (bjtVisible()) renderBjt();
+}
+function bjtJoined(v) {   // you opened a table, accepted an invite, or came back to your table
+  BJT.t = null; BJT.land.clear(); BJT.seen.clear(); BJT.pend = {};
+  bjtUpdate(v);
+  bjtLoop();
+}
+async function bjtLoop() {   // once a second at the table: "still here" + timers + the latest table
+  if (BJT.ticking) return;
+  BJT.ticking = true;
+  while (BJT.t) {
+    try { bjtUpdate(await duRpc("bjt_tick", { p_tid: BJT.t.id })); }
+    catch (e) { if (/not_at_table/.test((e && e.message) || "")) { BJT.t = null; if (bjtVisible()) renderBjt(); } else console.warn("Table tick failed:", e); }
+    await new Promise(r => setTimeout(r, 1000));
+  }
+  BJT.ticking = false;
+}
+// 🃏 when each new card lands on the table (cards that appear together are dealt one after another, like a real dealer)
+function bjtLandTimes(v) {
+  const now = Date.now(), fresh = [];
+  const dl = v.dealer || [];
+  const order = [];   // [key, card, kind]
+  const seats = (v.seats || []).filter(s => s.hands && s.hands.length);
+  const initial = dl.length >= 2 && !BJT.seen.has(`${v.round}|d|0|${dl[0]}`);
+  if (initial) {   // the deal: one card to each seat in order, then the dealer, twice
+    for (let i = 0; i < 2; i++) {
+      for (const s of seats) { const hd = s.hands[0]; if (hd && hd.cards[i] != null && !hd.split) order.push([`${v.round}|${s.seat}|0|${i}|${hd.cards[i]}`, "deal"]); }
+      order.push([`${v.round}|d|${i}|${dl[i]}`, "deal"]);
+    }
+  }
+  for (const s of seats) for (const hd of s.hands) hd.cards.forEach((c, i) => order.push([`${v.round}|${s.seat}|${hd.h}|${i}|${c}`, "deal"]));
+  dl.forEach((c, i) => order.push([`${v.round}|d|${i}|${c}`, i === 1 && BJT.seen.has(`${v.round}|d|1|-1`) && c >= 0 ? "flip" : i >= 2 ? "draw" : "deal"]));
+  let at = Math.max(now, BJT.lastLand);
+  for (const [k, kind] of order) {
+    if (BJT.seen.has(k)) continue;
+    BJT.seen.add(k);
+    if (!BJT.started) { BJT.land.set(k, { at: 0, kind }); continue; }   // (the table as it was when you arrived: no animation)
+    at += kind === "draw" ? 800 : kind === "flip" ? 500 : 300;
+    BJT.land.set(k, { at, kind }); fresh.push(k);
+  }
+  BJT.started = true;
+  if (fresh.length) BJT.lastLand = at;
+}
+function bjtUpdate(v) {
+  if (!v) return;
+  const old = BJT.t;
+  if (old && old.id === v.id && old.round !== v.round) { BJT.land.clear(); BJT.seen.clear(); BJT.lastLand = 0; }
+  if (old && old.id === v.id && old.phase === "bet" && v.phase !== "bet") {   // 🔁 remember your bets for "Repeat bets"
+    const me = v.me, last = {};
+    for (const s of v.seats || []) if (s.user === me && s.bet > 0) last[s.seat] = s.bet;
+    if (Object.keys(last).length) { BJT.last = last; state.bjtLast = { tier: v.tier, bets: last }; }
+    BJT.pend = {};
+  }
+  if (old && old.phase !== "done" && v.phase === "done") setTimeout(bjtPending, 1500);   // 💰 collect this round's result
+  if (v.phase === "done") { const n = bjtMyResult(v); if (n != null) BJT.lastRes = { round: v.round, net: n }; }
+  if (v.status === "closed") { BJT.t = null; if (bjtVisible()) renderBjt(); return; }
+  bjtLandTimes(v);
+  BJT.t = v;
+  const tk = `${v.phase}|${v.round}|${v.turn_seat}|${v.turn_h}`, end = v.secs_left == null ? 0 : Date.now() + v.secs_left * 1000;
+  if (tk !== BJT.tKey || Math.abs(end - BJT.tEnd) > 1500) { BJT.tKey = tk; BJT.tEnd = end; }
+  if (bjtVisible()) renderBjt();
+}
+async function bjtSettle(id) {   // collect one round's result once
+  if (BJT.settled.has(id)) return;
+  BJT.settled.add(id);
+  try {
+    const r = await duRpc("bjt_settle", { p_id: id });
+    if (!r || typeof r.net !== "number") return;
+    const st = state.bjt;
+    if (r.net > 0) { state.money += r.net; st.won += r.net; }
+    else if (r.net < 0) { const lose = Math.min(-r.net, Math.max(0, state.money)); state.money -= lose; st.lost += lose; }
+    st.rounds++;
+    const xp = Math.floor((r.wager || 0) * BJT_XP);
+    if (xp > 0 && (__eocLoaded >= 8 && typeof addXpRaw === "function")) addXpRaw(xp);
+    updateCounter(); save(); flushSave();
+    if (!bjtVisible() || !BJT.t) showNotice(r.net > 0 ? `🃏 Blackjack table: you won +${fmt(r.net)}!` : r.net < 0 ? `🃏 Blackjack table: you lost −${fmt(-r.net)}.` : "🃏 Blackjack table: you broke even.");
+    if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
+  } catch (e) { BJT.settled.delete(id); console.warn("Table settle failed:", e); }
+}
+async function bjtDo(fn, args, after) {
+  if (BJT.busy) return;
+  BJT.busy = true; BJT.err = ""; if (bjtVisible()) renderBjt();
+  try { const r = await duRpc(fn, args); if (after) after(r); }
+  catch (e) { console.warn("Table:", e); BJT.err = bjtErr(e); }
+  BJT.busy = false;
+  if (bjtVisible()) renderBjt();
+}
+// 💰 a bet on one of your seats (sent a moment after your last tap, so several chips go together)
+function bjtAddChip(seat, amount) {
+  const v = BJT.t; if (!v || v.phase !== "bet") return;
+  const s = v.seats.find(x => x.seat === seat); if (!s || s.user !== v.me) return;
+  const tier = BJT_TIERS[v.tier].t, cur = BJT.pend[seat] ?? s.bet;
+  let next = amount === 0 ? 0 : Math.min(tier.max, cur + amount);
+  const others = v.seats.filter(x => x.user === v.me && x.seat !== seat).reduce((a, x) => a + (BJT.pend[x.seat] ?? x.bet), 0);
+  if (next > 0 && others + next > state.money) { BJT.err = "You don't have enough money for this."; return renderBjt(); }
+  if (next > 0 && next < tier.min) next = tier.min;
+  BJT.err = ""; BJT.pend[seat] = next; renderBjt();
+  clearTimeout(BJT.sendT[seat]);
+  BJT.sendT[seat] = setTimeout(() => bjtSendBet(seat), 400);
+}
+async function bjtSendBet(seat) {
+  const v = BJT.t; if (!v || !(seat in BJT.pend)) return;
+  const amt = BJT.pend[seat];
+  if ((__eocLoaded >= 51 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
+  try { const r = await duRpc("bjt_bet", { p_tid: v.id, p_seat: seat, p_bet: amt }); if (BJT.pend[seat] === amt) delete BJT.pend[seat]; bjtUpdate(r); }
+  catch (e) { delete BJT.pend[seat]; BJT.err = bjtErr(e); renderBjt(); }
+}
+
+/* ----- 📨 an invite for you (pop-up anywhere in the game) ----- */
+function bjtShowInvite() {
+  if (BJT.shownInvite && !BJT.invites.some(i => String(i.id) === BJT.shownInvite)) {
+    if (!$("modal").hidden && $("modalBox").querySelector("[data-bjt-inv]")) hideModal();
+    BJT.shownInvite = null;
+  }
+  if (BJT.shownInvite || !BJT.invites.length || BJT.t || (typeof DU === "object" && DU.cur) || !$("modal").hidden) return;
+  const i = BJT.invites[0], T = BJT_TIERS[i.tier] || BJT_TIERS.low;
+  BJT.shownInvite = String(i.id);
+  showModal(`<div class="duInvite" data-bjt-inv="${i.id}"><img class="duInvIco" src="assets/duel/ico-bjm.webp" alt="">
+    <h2>Join my blackjack table!</h2>
+    <div class="duInvWho">${profAvatarImg(i.avatar, "frAv")}<b data-noi18n>${escapeHtml(i.nick || "?")}</b></div>
+    <p>invites you to blackjack: <b>${T.name}</b> (bets ${fmt(T.t.min)} – ${fmt(T.t.max)}).</p>
+    <p class="muted">${i.players === 1 ? "1 player is at the table." : `${i.players} players are at the table.`} Everyone plays against the dealer.</p>
+    <p class="muted">Expires in <b id="bjtInvT">${Math.ceil(i.secs_left || 0)}</b> s</p>
+    <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-bjt="decline" data-id="${i.id}">Decline</button>
+      <button class="btn big" data-bjt="accept" data-id="${i.id}"><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Join the table</button></div></div>`);
+  const until = Date.now() + (i.secs_left || 0) * 1000;
+  const t = setInterval(() => { const el = $("bjtInvT"); if (!el) return clearInterval(t); const s = Math.max(0, Math.ceil((until - Date.now()) / 1000)); el.textContent = s;
+    if (!s) { clearInterval(t); hideModal(); BJT.shownInvite = null; } }, 500);
+}
+
+/* ----- 🖼️ the page ----- */
+function bjtLobbyHtml() {
+  const st = state.bjt;
+  const tiers = Object.entries(BJT_TIERS).map(([k, T]) => `<button class="bjtTier ${BJT.tier === k ? "on" : ""}" data-bjt="tier" data-k="${k}">
+      <img src="assets/bjm/bjm-table-${T.felt}.webp" alt=""><b>${T.name}</b><span>Bets ${fmt(T.t.min)} – ${fmt(T.t.max)}</span></button>`).join("");
+  const inv = BJT.invites.map(i => { const T = BJT_TIERS[i.tier] || BJT_TIERS.low; return `<div class="frRow"><span class="frWho">${profAvatarImg(i.avatar, "frAv")}<span class="frName" data-noi18n>${escapeHtml(i.nick || "?")}</span><span class="frMini">${T.name}</span></span>
+    <span class="frBtns"><button class="btn ghost small" data-bjt="decline" data-id="${i.id}">Decline</button><button class="btn small" data-bjt="accept" data-id="${i.id}">Join</button></span></div>`; }).join("");
+  const T = BJT_TIERS[BJT.tier], can = state.money >= T.t.min;
+  return `${inv ? `<div class="card"><h3 style="margin-top:0" class="icoH"><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Invites for you</h3><div class="frList">${inv}</div></div>` : ""}
+    <div class="card bjtIntro"><img src="assets/duel/ico-bjm.webp" alt=""><div><h3 style="margin:0 0 4px">Blackjack with friends</h3>
+      <div class="muted">A real 7-seat table: everyone plays against the dealer. Open a table, invite your friends and take 1 to 3 seats each.
+      Decisions go in seat order, 15 seconds each. Blackjack pays 3:2, insurance 2:1, with doubles, splits and surrender.</div></div></div>
+    <div class="card"><h3 style="margin-top:0">1. Choose a table</h3><div class="bjtTiers">${tiers}</div></div>
+    <div class="card"><h3 style="margin-top:0">2. Open it and invite your friends</h3>
+      <button class="btn big" data-bjt="create" ${BJT.busy || !can ? "disabled" : ""}><img class="ico" src="assets/duel/ico-bjm.webp" alt="">Open the table</button>
+      ${can ? "" : `<p class="profErr">You need at least ${fmt(T.t.min)} for this table.</p>`}</div>
+    <div class="card duStats"><span>${ico("cas-blackjack")}Rounds played: <b>${st.rounds}</b></span><span>${ico("money")}Won <b>${fmt(st.won)}</b> · lost <b>${fmt(st.lost)}</b></span></div>`;
+}
+var bjtChipImg = (tier, amt) => { const ch = BJT_TIERS[tier].t.chips; let i = 0; ch.forEach((c, k) => { if (amt >= c) i = k; }); return `assets/bjm/bjm-chip-${i + 1}.webp`; };
+function bjtCardHtml(key, c, x, y, cls = "", sc = 1) {   // one card on the table at (x, y) in table-width units (cqw)
+  const l = BJT.land.get(key) || { at: 0, kind: "deal" }, now = Date.now();
+  const anim = l.at && now < l.at + 100 ? (l.kind === "flip" ? "flip" : "deal") : "";
+  const d = anim ? `--d:${Math.round(l.at - (l.kind === "flip" ? 500 : 350) - now)}ms;` : "";
+  const pos = `left:${x}cqw;top:${y}cqw;${sc !== 1 ? `--sc:${sc};` : ""}${d}`;
+  if (c < 0) return `<div class="pcard back bjtC ${cls} ${anim}" style="${pos}" role="img" aria-label="Face-down card"></div>`;
+  const cc = bjtCard(c);
+  return `<div class="pcard face bjtC ${cls} ${anim}" style="${pos}background-image:url('${cardSrc(cc)}')" role="img" aria-label="${cardName(cc)}"></div>`;
+}
+var bjtLanded = (key) => { const l = BJT.land.get(key); return !l || Date.now() >= l.at; };
+var bjtTotLabel = (cards) => { const v = bjtVal(cards); return v.soft && v.t < 21 ? `${v.t - 10} / ${v.t}` : String(v.t); };
+var BJT_RES = { bj: "Blackjack!", win: "Win", push: "Push", lose: "Lose", bust: "Bust", sur: "Surrender" };
+function bjtSeatHtml(v, s) {
+  const [x, y] = bjtSpot(v.tier, s.seat), me = v.me, mine = s.user === me, phase = v.phase;
+  const W = 100 / 56.28;   // table height % → cqw
+  const cx = x, cy = y / W;   // circle centre in cqw
+  let out = "";
+  // 💰 the bet in the circle
+  const bet = mine && s.seat in BJT.pend ? BJT.pend[s.seat] : s.bet;
+  const hands = s.hands || [];
+  const staked = hands.length ? hands.reduce((a, h) => a + h.bet, 0) : bet;
+  const canBet = mine && phase === "bet";
+  out += `<button class="bjtSpot ${mine ? "mine" : ""} ${canBet ? "canBet" : ""}" style="left:${cx}cqw;top:${cy}cqw" ${canBet ? `data-bjt="chip" data-seat="${s.seat}"` : "tabindex='-1'"} aria-label="Seat ${s.seat}">
+    ${staked > 0 ? `<img class="bjtChipI" src="${bjtChipImg(v.tier, staked)}" alt=""><b class="bjtAmt">${fmt(staked)}</b>` : canBet ? `<span class="bjtTap">+</span>` : ""}</button>`;
+  if (s.ins > 0) out += `<span class="bjtIns" style="left:${cx + 4.2}cqw;top:${cy - 3.4}cqw"><img src="${bjtChipImg(v.tier, s.ins)}" alt=""><i>Insurance</i></span>`;
+  // 🃏 the hands, above the circle (split hands side by side)
+  const n = hands.length, sc = n > 2 ? 0.72 : n > 1 ? 0.85 : 1, gap = 6.2 * sc;
+  hands.forEach((hd, k) => {
+    const hx = cx + (k - (n - 1) / 2) * gap, base = cy - 13;
+    const landedCards = hd.cards.filter((c, i) => bjtLanded(`${v.round}|${s.seat}|${hd.h}|${i}|${c}`));
+    hd.cards.forEach((c, i) => { out += bjtCardHtml(`${v.round}|${s.seat}|${hd.h}|${i}|${c}`, c, hx - 2.5 * sc + i * 1.7 * sc, base - i * 1.1 * sc, `seatC ${hd.dbl && i === 2 ? "dbl" : ""}`, sc); });
+    const allIn = landedCards.length === hd.cards.length;
+    const turn = phase === "play" && v.turn_seat === s.seat && v.turn_h === hd.h;
+    if (landedCards.length) {
+      const nat = !hd.split && hd.cards.length === 2 && bjtVal(hd.cards).t === 21;
+      const lab = nat && allIn ? "Blackjack" : bjtTotLabel(landedCards);
+      const res = phase === "done" && allIn && bjtDealerLanded(v) && hd.res ? hd.res : hd.res === "bust" && allIn ? "bust" : hd.res === "sur" ? "sur" : "";
+      out += `<span class="bjtTot ${turn ? "turn" : ""} ${res ? "r-" + res : ""}" style="left:${hx}cqw;top:${base + 8.4 * sc}cqw;--sc:${sc}">${res ? (n > 1 && hd.net ? `<b>${hd.net > 0 ? "+" : "−"}${fmt(Math.abs(hd.net))}</b>` : `${BJT_RES[res]}${hd.net ? ` <b>${hd.net > 0 ? "+" : "−"}${fmt(Math.abs(hd.net))}</b>` : ""}`) : lab}</span>`;   // (split hands: just the amount, there's little room)
+    }
+    if (turn) out += `<img class="bjtTurn" src="assets/bjm/bjm-turn.webp" alt="" style="left:${hx}cqw;top:${base - 3.8 - 1.1 * (hd.cards.length - 1) * sc}cqw"><span class="bjtClock" style="left:${hx + 3}cqw;top:${base - 3.4 - 1.1 * (hd.cards.length - 1) * sc}cqw"><b data-bjt-t="${BJT.tEnd}"></b></span>`;
+  });
+  // 🙂 who sits here (on the rail), or a free seat
+  const tagY = cy + 5.4;
+  if (s.user) {
+    const memb = (v.members || []).find(m => m.user === s.user);
+    out += `<div class="bjtWho ${mine ? "mine" : ""} ${memb && memb.away ? "away" : ""}" style="left:${cx}cqw;top:${tagY}cqw">${profAvatarImg(s.avatar, "bjtAv")}<span data-noi18n>${escapeHtml(s.nick || "?")}</span>
+      ${phase === "bet" && memb && memb.ready ? `<i class="bjtReady" title="Ready">✔</i>` : ""}
+      ${mine && phase === "bet" ? `<button class="bjtUp" data-bjt="unsit" data-seat="${s.seat}" title="Stand up" aria-label="Stand up">✕</button>` : ""}</div>`;
+  } else if (phase === "bet") {
+    const myN = v.seats.filter(x => x.user === me).length;
+    out += `<button class="bjtSit" style="left:${cx}cqw;top:${tagY - 0.6}cqw" data-bjt="sit" data-seat="${s.seat}" ${myN >= 3 || BJT.busy ? "disabled" : ""}><img src="assets/bjm/bjm-seat.webp" alt=""><span>Sit</span></button>`;
+  }
+  return out;
+}
+var bjtDealerLanded = (v) => (v.dealer || []).every((c, i) => bjtLanded(`${v.round}|d|${i}|${c}`));
+function bjtSay(v) {   // the line in the middle of the table
+  const me = v.me, mySeats = v.seats.filter(s => s.user === me);
+  if (v.phase === "bet") {
+    const t = v.secs_left != null ? ` <span class="bjtSec">Cards in <b data-bjt-t="${BJT.tEnd}"></b> s</span>` : "";
+    return (mySeats.length ? "Place your bets" : "Take a seat to play") + t;
+  }
+  if (v.phase === "insure") return `Insurance? <span class="bjtSec">The dealer shows an Ace · <b data-bjt-t="${BJT.tEnd}"></b> s</span>`;
+  if (v.phase === "play") {
+    const s = v.seats.find(x => x.seat === v.turn_seat);
+    return s && s.user === me ? "Your turn!" : `<span data-noi18n>${escapeHtml((s && s.nick) || "?")}</span>'s turn`;
+  }
+  if (v.phase === "done") {
+    if (!bjtDealerLanded(v)) return "The dealer plays…";
+    const d = bjtVal(v.dealer).t;
+    return v.dealer.length === 2 && d === 21 ? "Dealer has blackjack!" : d > 21 ? `Dealer busts with ${d}!` : `Dealer has ${d}.`;
+  }
+  return "";
+}
+function bjtMyResult(v) {   // what you won or lost this round
+  let net = 0, any = false;
+  const dbj = v.dealer.length === 2 && bjtVal(v.dealer).t === 21;
+  for (const s of v.seats) if (s.user === v.me) {
+    for (const h of s.hands || []) { net += h.net || 0; any = true; }
+    if (s.ins > 0) net += dbj ? 2 * s.ins : -s.ins;
+  }
+  return any ? net : null;
+}
+function bjtControlsHtml(v) {
+  const me = v.me, mine = v.seats.filter(s => s.user === me), T = BJT_TIERS[v.tier].t;
+  if (v.phase === "bet") {
+    const memb = (v.members || []).find(m => m.user === me), ready = memb && memb.ready;
+    if (!mine.length) return `<div class="bjtCtl"><p class="muted">Tap a free seat to sit down. You can take up to 3 seats.</p>
+      <div class="bjtBtns"><button class="btn ghost" data-bjt="ready" ${ready ? "disabled" : ""}>${ready ? "Watching this round" : "Skip this round"}</button></div></div>`;
+    const chip = BJT.chip[v.tier] || T.chips[0];
+    const chips = T.chips.map((c, i) => `<button class="bjtChip ${c === chip ? "on" : ""}" data-bjt="pickchip" data-v="${c}"><img src="assets/bjm/bjm-chip-${i + 1}.webp" alt=""><b>${fmt(c)}</b></button>`).join("");
+    const myBets = mine.reduce((a, s) => a + (BJT.pend[s.seat] ?? s.bet), 0);
+    const last = state.bjtLast && state.bjtLast.tier === v.tier ? state.bjtLast.bets : null;
+    const canRepeat = last && Object.keys(last).some(k => mine.some(s => String(s.seat) === k));
+    const lr = BJT.lastRes && BJT.lastRes.round === v.round - 1 ? BJT.lastRes.net : null;
+    return `<div class="bjtCtl">${lr == null ? "" : `<p class="bjtLast">${lr > 0 ? `Last round: you won <b>+${fmt(lr)}</b>` : lr < 0 ? `Last round: you lost <b>−${fmt(-lr)}</b>` : "Last round: you broke even"}</p>`}<div class="bjtChips">${chips}</div>
+      <p class="muted">Choose a chip, then tap your betting circle. Bets ${fmt(T.min)} – ${fmt(T.max)} per seat.</p>
+      <div class="bjtBtns"><button class="btn ghost" data-bjt="clear" ${myBets ? "" : "disabled"}>${ico("cs-clear")}Clear bets</button>
+        <button class="btn ghost" data-bjt="repeat" ${canRepeat && !myBets ? "" : "disabled"}>${ico("cs-repeat")}Repeat last bets</button>
+        <button class="btn big" data-bjt="ready" ${myBets && !ready ? "" : "disabled"}>${ready ? "Waiting for the others…" : `${ico("cs-deal")}Deal`}</button></div></div>`;
+  }
+  if (v.phase === "insure") {
+    const rows = mine.filter(s => s.bet > 0).map(s => `<div class="bjtInsRow"><span>Seat ${s.seat}: insurance costs <b>${fmt(Math.floor(s.bet / 2))}</b></span>
+      ${s.ins == null ? `<button class="btn ghost small" data-bjt="act" data-a="ins_no" data-seat="${s.seat}">No</button><button class="btn small" data-bjt="act" data-a="ins_yes" data-seat="${s.seat}">Yes</button>`
+        : `<b>${s.ins > 0 ? "Insured" : "No insurance"}</b>`}</div>`).join("");
+    return `<div class="bjtCtl"><h3 class="bjtCtlH">${ico("cs-insurance")}Insurance?</h3>${rows || `<p class="muted">The other players are deciding on insurance…</p>`}<p class="muted">Insurance pays 2:1 if the dealer has blackjack.</p></div>`;
+  }
+  if (v.phase === "play") {
+    const s = v.seats.find(x => x.seat === v.turn_seat);
+    if (!s || s.user !== me) return `<div class="bjtCtl"><p class="muted">⏳ Waiting for <span data-noi18n>${escapeHtml((s && s.nick) || "?")}</span>…</p></div>`;
+    const hd = (s.hands || []).find(h => h.h === v.turn_h); if (!hd) return "";
+    const two = hd.cards.length === 2, used = mine.reduce((a, x) => a + (x.hands || []).reduce((b, h) => b + h.bet, 0) + (x.ins || 0), 0), room = state.money - used;
+    const canDbl = two && !hd.sa && room >= hd.bet, canSplit = two && !hd.sa && bjtCv(hd.cards[0]) === bjtCv(hd.cards[1]) && s.hands.length < 4 && room >= hd.bet;
+    const canSur = two && !hd.split && s.hands.length === 1, dis = BJT.busy ? "disabled" : "";
+    return `<div class="bjtCtl"><p class="bjtYour">Seat ${s.seat}${s.hands.length > 1 ? ` · hand ${hd.h + 1} of ${s.hands.length}` : ""}: <b>${bjtTotLabel(hd.cards)}</b> · <b data-bjt-t="${BJT.tEnd}"></b> s</p>
+      <div class="bjtBtns acts"><button class="btn big" data-bjt="act" data-a="hit" ${dis}>Hit</button><button class="btn big" data-bjt="act" data-a="stand" ${dis}>Stand</button>
+      <button class="btn" data-bjt="act" data-a="double" ${canDbl && !BJT.busy ? "" : "disabled"}>Double <small>+${fmt(hd.bet)}</small></button>
+      <button class="btn" data-bjt="act" data-a="split" ${canSplit && !BJT.busy ? "" : "disabled"}>Split <small>+${fmt(hd.bet)}</small></button>
+      <button class="btn ghost" data-bjt="act" data-a="surrender" ${canSur && !BJT.busy ? "" : "disabled"}>Surrender <small>½ back</small></button></div></div>`;
+  }
+  if (v.phase === "done") {
+    const net = bjtMyResult(v);
+    if (net == null || !bjtDealerLanded(v)) return `<div class="bjtCtl"><p class="muted">Next round soon…</p></div>`;
+    return `<div class="bjtCtl"><p class="bjtRes ${net > 0 ? "win" : net < 0 ? "lose" : ""}">${net > 0 ? `${ico("cs-bigwin")}You won <b>+${fmt(net)}</b> this round!` : net < 0 ? `You lost <b>−${fmt(-net)}</b> this round.` : "You broke even this round."}</p></div>`;
+  }
+  return "";
+}
+function bjtPlayersHtml(v) {
+  const inTable = new Set((v.members || []).map(m => m.user)), invited = new Set((v.invited || []).map(i => i.user));
+  const mem = (v.members || []).map(m => `<div class="bjtMem ${m.away ? "away" : ""}">${profAvatarImg(m.avatar, "frAv")}<span data-noi18n>${escapeHtml(m.nick || "?")}</span>
+    ${m.user === v.host ? `<i class="muted">host</i>` : ""}${m.away ? `<i class="muted">away</i>` : ""}${v.phase === "bet" && m.ready ? `<i class="bjtReady">✔</i>` : ""}</div>`).join("");
+  const inv = (v.invited || []).map(i => `<div class="bjtMem inv">${profAvatarImg(i.avatar, "frAv")}<span data-noi18n>${escapeHtml(i.nick || "?")}</span><i class="muted">invited</i>
+    <button class="btn ghost small" data-bjt="uninvite" data-id="${i.id}">Cancel</button></div>`).join("");
+  let friends = "";
+  if (typeof fr !== "undefined") {
+    if (!fr.loaded && !fr.loading) frLoad(true);
+    const list = fr.rows.filter(r => r.status === "accepted").map(r => fr.people[frOther(r)]).filter(p => p && !inTable.has(p.user_id) && !invited.has(p.user_id))
+      .sort((a, b) => (frOnline(b) - frOnline(a)) || String(a.nickname).localeCompare(String(b.nickname)));
+    const full = (v.members || []).length + (v.invited || []).length >= 7;
+    friends = list.length ? `<div class="frList">${list.map(p => `<div class="frRow ${frOnline(p) ? "" : "off"}"><span class="frWho">${profAvatarImg(p.avatar, "frAv")}${frDot(p)}<span class="frName" data-noi18n>${escapeHtml(p.nickname)}</span></span>
+      <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-bjt="invite" data-id="${p.user_id}" ${BJT.busy || full ? "disabled" : ""}>Invite</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`
+      : `<p class="muted">No more friends to invite. Add some in Profile → Friends.</p>`;
+  }
+  return `<div class="card bjtPeople"><h3 style="margin-top:0" class="icoH">${ico("ac-friends")}At the table</h3><div class="bjtMems">${mem}${inv}</div>
+    <h3 class="icoH">${ico("ac-addfriend")}Invite friends</h3>${friends}</div>`;
+}
+function bjtTableHtml(v) {
+  const T = BJT_TIERS[v.tier] || BJT_TIERS.low, W = 100 / 56.28;
+  const dl = v.dealer || [];
+  let dealer = "";
+  dl.forEach((c, i) => { dealer += bjtCardHtml(`${v.round}|d|${i}|${c}`, c, 50 - 2.8 + (i - (dl.length - 1) / 2) * 3.6, 10.8, "dealerC"); });
+  const dLanded = dl.filter((c, i) => c >= 0 && bjtLanded(`${v.round}|d|${i}|${c}`));
+  if (dLanded.length) dealer += `<span class="bjtTot dealerT" style="left:50cqw;top:20cqw">${bjtTotLabel(dLanded)}</span>`;
+  const seats = (v.seats || []).map(s => bjtSeatHtml(v, s)).join("");
+  return `<div class="card bjtTop"><img src="assets/duel/ico-bjm.webp" alt=""><div><b>${T.name}</b><div class="muted">Bets ${fmt(T.t.min)} – ${fmt(T.t.max)} · round ${v.round} · ${v.left_in_shoe} cards in the shoe</div></div>
+      <button class="btn ghost small" data-bjt="leave">Leave the table</button></div>
+    <div class="bjtWrap"><div class="bjtStage" style="background-image:url('assets/bjm/bjm-table-${T.felt}.webp')">
+      <img class="bjtDealer" src="assets/bjm/bjm-dealer.webp" alt="Dealer"><img class="bjtShoe" src="assets/bjm/bjm-shoe.webp" alt=""><img class="bjtDiscard" src="assets/bjm/bjm-discard.webp" alt="">
+      ${v.shuffled && v.phase === "bet" ? `<span class="bjtShuf">${ico("cs-shuffle")}New shoe shuffled</span>` : ""}
+      ${dealer}<div class="bjtSay">${bjtSay(v)}</div>${seats}</div></div>
+    ${bjtControlsHtml(v)}${bjtPlayersHtml(v)}`;
+}
+function renderBjt() {
+  const box = $("bjtBox"); if (!box) return;
+  let body = ocGate(BJT.off);
+  if (!body) body = BJT.t ? bjtTableHtml(BJT.t) : bjtLobbyHtml();
+  const html = `${BJT.err ? `<div class="card profErr">❌ ${BJT.err}</div>` : ""}${body}`;
+  if (html === BJT.html && box.firstChild) return;
+  const oldWrap = box.querySelector(".bjtWrap"), sx = oldWrap ? oldWrap.scrollLeft : null;
+  BJT.html = html; box.innerHTML = html;
+  const wrap = box.querySelector(".bjtWrap");
+  if (wrap && BJT.t) {
+    if (sx != null) wrap.scrollLeft = sx;
+    const v = BJT.t, mine = v.seats.find(s => s.user === v.me);
+    const focus = v.phase === "play" ? v.turn_seat : v.phase === "done" ? 0 : mine ? mine.seat : 0;   // whose seat to show when the table is wider than the screen
+    const fk = `${v.round}|${v.phase}|${focus}`;
+    if (wrap.scrollWidth > wrap.clientWidth + 4 && BJT.focusKey !== fk) {
+      BJT.focusKey = fk;
+      const x = focus ? bjtSpot(v.tier, focus)[0] : 50, st = wrap.firstElementChild;
+      wrap.scrollTo({ left: Math.max(0, st.offsetWidth * x / 100 - wrap.clientWidth / 2), behavior: sx == null ? "auto" : "smooth" });
+    }
+  }
+  box.querySelectorAll("[data-bjt-t]").forEach(el => { el.textContent = Math.max(0, Math.ceil((Number(el.dataset.bjtT) - Date.now()) / 1000)); });
+  // redraw when the next card lands (totals and results appear once their cards are on the table)
+  const now = Date.now(); let next = Infinity;
+  for (const l of BJT.land.values()) if (l.at > now && l.at < next) next = l.at;
+  clearTimeout(BJT.landT);
+  if (next < Infinity) BJT.landT = setTimeout(() => { if (bjtVisible()) renderBjt(); }, next - now + 30);
+}
+// ⏱️ the countdowns tick by themselves
+setInterval(() => { document.querySelectorAll("[data-bjt-t]").forEach(el => { const s = Math.max(0, Math.ceil((Number(el.dataset.bjtT) - Date.now()) / 1000)); if (el.textContent !== String(s)) el.textContent = s; }); }, 250);
+
+/* ----- 🔘 clicks ----- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-bjt]"); if (!b) return;
+  const inPage = $("bjtBox") && $("bjtBox").contains(b), inModal = $("modalBox").contains(b);
+  if (!inPage && !inModal) return;
+  const k = b.dataset.bjt, id = Number(b.dataset.id), seat = Number(b.dataset.seat), v = BJT.t;
+  if (k === "tier") { BJT.tier = b.dataset.k; state.bjtTier = BJT.tier; save(); renderBjt(); }
+  if (k === "create") {
+    if ((__eocLoaded >= 51 && typeof profPushStats === "function")) profPushStats();
+    bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
+  }
+  if (k === "accept" || k === "decline") {
+    if (inModal) hideModal();
+    BJT.shownInvite = null; BJT.invites = BJT.invites.filter(i => i.id !== id);
+    bjtDo("bjt_respond", { p_inv: id, p_accept: k === "accept" }, (r) => {
+      if (k === "accept" && r) { state.casinoPage = "online"; state.ocTab = "together"; showView("casino"); bjtJoined(r); }
+    });
+  }
+  if (!v) return;
+  if (k === "invite") bjtDo("bjt_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}), 50));
+  if (k === "uninvite") bjtDo("bjt_uninvite", { p_inv: id }, () => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}));
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 51 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
+  if (k === "pickchip") { BJT.chip[v.tier] = Number(b.dataset.v); renderBjt(); }
+  if (k === "chip") bjtAddChip(seat, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
+  if (k === "clear") v.seats.filter(s => s.user === v.me && (BJT.pend[s.seat] ?? s.bet) > 0).forEach(s => bjtAddChip(s.seat, 0));
+  if (k === "repeat" && state.bjtLast) for (const [st, amt] of Object.entries(state.bjtLast.bets)) {
+    const s = v.seats.find(x => String(x.seat) === st && x.user === v.me); if (s) { BJT.pend[s.seat] = 0; bjtAddChip(s.seat, amt); }
+  }
+  if (k === "ready") {
+    if (Object.keys(BJT.pend).length) { for (const st of Object.keys(BJT.pend)) { clearTimeout(BJT.sendT[st]); } Promise.all(Object.keys(BJT.pend).map(st => bjtSendBet(Number(st)))).then(() => bjtDo("bjt_ready", { p_tid: v.id, p_ready: true }, bjtUpdate)); }
+    else bjtDo("bjt_ready", { p_tid: v.id, p_ready: true }, bjtUpdate);
+  }
+  if (k === "act") bjtDo("bjt_act", { p_tid: v.id, p_seat: seat || v.turn_seat, p_act: b.dataset.a }, bjtUpdate);
+  if (k === "leave") {
+    const playing = v.phase !== "bet" && v.seats.some(s => s.user === v.me && (s.hands || []).length);
+    showModal(`<h2>Leave the table?</h2>${playing ? `<p>Your hands this round will stand, and you still get their result.</p>` : `<p>Your seats will be freed for others.</p>`}
+      <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-modal="close">Stay</button><button class="btn dangerBtn" data-bjt="leaveYes">Leave</button></div>`);
+  }
+  if (k === "leaveYes") { hideModal(); const tid = v.id; BJT.t = null; BJT.pend = {}; bjtDo("bjt_leave", { p_tid: tid }, () => setTimeout(bjtPending, 800)); }
+});
+
+/* ----- ⏱️ checking for invites and results ----- */
+setInterval(() => {
+  if (document.hidden || !bjtOn() || BJT.t) return;
+  const every = bjtVisible() ? 2500 : 6000;
+  if (Date.now() - BJT.pendAt >= every - 100) bjtPending();
+}, 1000);
+
+// ===== js/40-coin-input.js =====
+__eocLoaded = 55;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount

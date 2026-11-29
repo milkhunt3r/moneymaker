@@ -2124,6 +2124,68 @@ H("🔐 New online casino game: <b>Safe Cracker</b>! Both players crack the same
   "🔐 Nuevo juego en el casino online: ¡<b>Revientacajas</b>! Los dos abren la misma caja fuerte: detén cada aguja que gira sobre la marca dorada (3 cilindros, cada uno más rápido, el del medio al revés). Gana la ronda quien se acerque más en total, al mejor de 3. 3 logros nuevos: gana 1, 5 y 20 duelos de revientacajas.");
 Object.assign(ES, { "Click!": "¡Clic!", "Win a Safe Cracker duel against a friend": "Gana un duelo de revientacajas contra un amigo", "Steady hands": "Pulso firme",
   "Win 5 Safe Cracker duels": "Gana 5 duelos de revientacajas", "Master safecracker": "Maestro revientacajas", "Win 20 Safe Cracker duels": "Gana 20 duelos de revientacajas" });
+// 🃏 Play together: the 7-seat blackjack table
+Object.assign(ES, { "Play with your friends: duel them, or sit together at a blackjack table.": "Juega con tus amigos: rétalos a un duelo o sentaos juntos en una mesa de blackjack.",
+  "Duels": "Duelos", "Play together": "Jugar juntos", "Blackjack with friends": "Blackjack con amigos",
+  "A real 7-seat table: everyone plays against the dealer. Open a table, invite your friends and take 1 to 3 seats each. Decisions go in seat order, 15 seconds each. Blackjack pays 3:2, insurance 2:1, with doubles, splits and surrender.":
+    "Una mesa de verdad con 7 plazas: todos juegan contra la banca. Abre una mesa, invita a tus amigos y ocupad de 1 a 3 plazas cada uno. Se decide por orden de plaza, 15 segundos cada uno. El blackjack paga 3:2 y el seguro 2:1, y se puede doblar, separar y rendirse.",
+  "1. Choose a table": "1. Elige una mesa", "2. Open it and invite your friends": "2. Ábrela e invita a tus amigos", "Open the table": "Abrir la mesa",
+  "Classic table": "Mesa clásica", "Rounds played": "Rondas jugadas", "Join my blackjack table!": "¡Únete a mi mesa de blackjack!", "Join the table": "Unirme a la mesa",
+  "Invites for you": "Invitaciones para ti", "Join": "Unirme", "Leave the table": "Dejar la mesa", "Leave the table?": "¿Dejar la mesa?", "Leave": "Salir", "Stay": "Quedarme",
+  "Your hands this round will stand, and you still get their result.": "Tus manos de esta ronda se plantan y aun así recibes su resultado.",
+  "Your seats will be freed for others.": "Tus plazas quedarán libres para otros.",
+  "New shoe shuffled": "Zapato nuevo barajado", "Take a seat to play": "Siéntate para jugar", "Place your bets": "Hagan sus apuestas", "Sit": "Sentarse",
+  "Tap a free seat to sit down. You can take up to 3 seats.": "Toca una plaza libre para sentarte. Puedes ocupar hasta 3 plazas.",
+  "Skip this round": "Saltar esta ronda", "Watching this round": "Mirando esta ronda", "Waiting for the others…": "Esperando a los demás…",
+  "At the table": "En la mesa", "host": "anfitrión", "Invite friends": "Invitar a amigos", "Invite": "Invitar", "invited": "invitado", "away": "ausente",
+  "No more friends to invite. Add some in Profile → Friends.": "No quedan amigos a los que invitar. Añade más en Perfil → Amigos.",
+  "Ready": "Listo", "Stand up": "Levantarse", "Dealer": "Banca", "Face-down card": "Carta boca abajo", "Your turn!": "¡Te toca!", "½ back": "recuperas ½",
+  "Insurance?": "¿Seguro?", "Insured": "Asegurada", "Insurance pays 2:1 if the dealer has blackjack.": "El seguro paga 2:1 si la banca tiene blackjack.",
+  "The other players are deciding on insurance…": "Los demás jugadores están decidiendo el seguro…",
+  "The dealer plays…": "La banca juega…", "Next round soon…": "La siguiente ronda empieza enseguida…",
+  "You broke even this round.": "Esta ronda has quedado igual.", "Last round: you broke even": "Última ronda: has quedado igual",
+  "You can only invite your friends.": "Solo puedes invitar a tus amigos.", "Your friend is already at a table.": "Tu amigo ya está en una mesa.",
+  "You already invited this friend.": "Ya has invitado a este amigo.", "The table is full (7 players).": "La mesa está llena (7 jugadores).",
+  "You don't have enough money for this.": "No tienes suficiente dinero para esto.", "That bet is outside this table's limits.": "Esa apuesta está fuera de los límites de esta mesa.",
+  "You can take up to 3 seats.": "Puedes ocupar hasta 3 plazas.", "Someone else took that seat.": "Otra persona ha ocupado esa plaza.",
+  "You can't do that right now.": "Ahora no puedes hacer eso.", "Finish your duel first.": "Termina primero tu duelo.", "You're already at a table.": "Ya estás en una mesa.",
+  "This invite has expired.": "Esta invitación ha caducado.", "This table is closed.": "Esta mesa está cerrada.", "You're not at this table any more.": "Ya no estás en esta mesa.",
+  "Blackjack table: you broke even.": "Mesa de blackjack: has quedado igual." });
+rx(String.raw`Bets (${NUM}) – (${NUM})`, "Apuestas de $1 a $2");
+Object.assign(ES, { "Yes": "Sí", "No": "No" });
+hrx(String.raw`\{i\}Won <b>(.+?)<\/b> · lost <b>(.+?)<\/b>`, "{i}Ganado <b>$1</b> · perdido <b>$2</b>");
+rx(String.raw`Bets (${NUM}) – (${NUM}) · round (\d+) · (\d+) cards in the shoe`, "Apuestas de $1 a $2 · ronda $3 · $4 cartas en el zapato");
+rx(String.raw`Choose a chip, then tap your betting circle\. Bets (${NUM}) – (${NUM}) per seat\.`, "Elige una ficha y toca tu círculo de apuesta. Apuestas de $1 a $2 por plaza.");
+rx(String.raw`You need at least (${NUM}) for this table\.`, "Necesitas al menos $1 para esta mesa.");
+hrx(String.raw`invites you to blackjack: <b>(.+?)<\/b> \(bets (${NUM}) – (${NUM})\)\.`, (m, n, a, b) => `te invita al blackjack: <b>${es(n)}</b> (apuestas de ${a} a ${b}).`);
+rx(String.raw`1 player is at the table\. Everyone plays against the dealer\.`, "Hay 1 jugador en la mesa. Todos juegan contra la banca.");
+rx(String.raw`(\d+) players are at the table\. Everyone plays against the dealer\.`, "Hay $1 jugadores en la mesa. Todos juegan contra la banca.");
+rx(String.raw`Seat (\d)`, "Plaza $1");
+hrx(String.raw`(Place your bets|Take a seat to play) <span>Cards in <b>(\d*)<\/b> s<\/span>`, (m, a, t) => `${es(a)} <span>Cartas en <b>${t}</b> s</span>`);
+hrx(String.raw`Cards in <b>(\d*)<\/b> s`, "Cartas en <b>$1</b> s");
+hrx(String.raw`Insurance\? <span>The dealer shows an Ace · <b>(\d*)<\/b> s<\/span>`, "¿Seguro? <span>La banca muestra un as · <b>$1</b> s</span>");
+hrx(String.raw`The dealer shows an Ace · <b>(\d*)<\/b> s`, "La banca muestra un as · <b>$1</b> s");
+hrx(String.raw`<span>(.+?)<\/span>'s turn`, "Turno de <span>$1</span>");
+hrx(String.raw`Seat (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, "Plaza $1: <b>$2</b> · <b>$3</b> s");
+hrx(String.raw`Seat (\d) · hand (\d) of (\d): <b>(.+?)<\/b> · <b>(\d*)<\/b> s`, "Plaza $1 · mano $2 de $3: <b>$4</b> · <b>$5</b> s");
+hrx(String.raw`Seat (\d): insurance costs <b>(.+?)<\/b>`, "Plaza $1: el seguro cuesta <b>$2</b>");
+rx(String.raw`Dealer busts with (\d+)!`, "¡La banca se pasa con $1!");
+rx(String.raw`Dealer has (\d+)\.`, "La banca tiene $1.");
+hrx(String.raw`\{i\}You won <b>(.+?)<\/b> this round!`, "{i}¡Has ganado <b>$1</b> en esta ronda!");
+hrx(String.raw`You lost <b>(.+?)<\/b> this round\.`, "Has perdido <b>$1</b> en esta ronda.");
+hrx(String.raw`Last round: you won <b>(.+?)<\/b>`, "Última ronda: has ganado <b>$1</b>");
+hrx(String.raw`Last round: you lost <b>(.+?)<\/b>`, "Última ronda: has perdido <b>$1</b>");
+hrx(String.raw`(Blackjack!|Win|Push|Lose|Bust|Surrender) <b>(.+?)<\/b>`, (m, r, x) => `${es(r)} <b>${x}</b>`);
+rx(String.raw`Blackjack table: you won \+(.+)!`, "Mesa de blackjack: ¡has ganado +$1!");
+rx(String.raw`Blackjack table: you lost −(.+)\.`, "Mesa de blackjack: has perdido −$1.");
+H(`🃏 <b>Play together</b> (the second page of the Online casino): a real 7-seat blackjack table for you and your friends. Choose a table (Classic, High rollers or Super high rollers, with the same limits as the solo tables), open it and invite friends who are 🟢 online; anyone at the table can invite their own friends, up to 7 players.`,
+  "🃏 <b>Jugar juntos</b> (la segunda página del Casino online): una mesa de blackjack de verdad con 7 plazas para ti y tus amigos. Elige una mesa (Clásica, Altas apuestas o Súper altas apuestas, con los mismos límites que las mesas individuales), ábrela e invita a amigos que estén 🟢 en línea; cualquiera en la mesa puede invitar a sus amigos, hasta 7 jugadores.");
+H(`Each player takes 1 to 3 seats and plays against the dealer. Bets go on for 15 seconds after the first chip (or until everyone presses Deal). Decisions go in seat order, starting on the dealer's left, with 15 seconds each: if time runs out, the hand stands.`,
+  "Cada jugador ocupa de 1 a 3 plazas y juega contra la banca. Se apuesta durante 15 segundos desde la primera ficha (o hasta que todos pulsan Repartir). Se decide por orden de plaza, empezando a la izquierda de la banca, con 15 segundos cada uno: si se acaba el tiempo, la mano se planta.");
+H(`Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the dealer stands on soft 17 and checks for blackjack. Insurance (pays 2:1) when the dealer shows an Ace, double on any two cards, split up to 4 hands (split aces get one card each) and surrender for half your bet back. Every round gives Gambler XP worth a quarter of what you bet. The server deals and keeps the hidden cards secret, so nobody can cheat.`,
+  "Reglas de casino de verdad: 6 barajas (zapato nuevo al llegar al 75 %), el blackjack paga 3:2, la banca se planta con 17 blando y comprueba si tiene blackjack. Seguro (paga 2:1) cuando la banca muestra un as, doblar con dos cartas cualesquiera, separar hasta 4 manos (los ases separados reciben una carta cada uno) y rendirse para recuperar la mitad de la apuesta. Cada ronda da XP de jugador igual a una cuarta parte de lo apostado. El servidor reparte y guarda en secreto las cartas ocultas, así que nadie puede hacer trampa.");
+H("🃏 New in the Online casino: <b>Play together</b>! Sit at a real 7-seat blackjack table with your friends and play against the dealer. Open a Classic, High-roller or Super high-roller table, invite your friends and take 1 to 3 seats each. Decisions go in seat order with 15 seconds each, with real casino rules: blackjack pays 3:2, insurance, doubles, splits and surrender. The old online games are now under <b>Duels</b>.",
+  "🃏 Novedad en el Casino online: ¡<b>Jugar juntos</b>! Siéntate con tus amigos en una mesa de blackjack de verdad con 7 plazas y jugad contra la banca. Abre una mesa Clásica, de Altas apuestas o de Súper altas apuestas, invita a tus amigos y ocupad de 1 a 3 plazas cada uno. Se decide por orden de plaza con 15 segundos cada uno y reglas de casino de verdad: el blackjack paga 3:2, con seguro, doblar, separar y rendirse. Los juegos online de antes están ahora en <b>Duelos</b>.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
