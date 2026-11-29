@@ -199,7 +199,7 @@ function uthmSeatHtml(v, s, G) {
     s.cards.forEach((c, i) => { const [dx, dy] = uthmRot((i - 0.5) * 34, 0, g.r); out += uthmCard(uthmKey(v, s.seat, i, c), c, uq(cx + dx), uq(cy + dy), `hole ${s.folded ? "folded" : ""}`, g.r); });
     const turn = ["pre", "flop", "river"].includes(v.phase) && v.turn_seat === s.seat;
     const lab = showRes ? `${UTHM_RES[s.res] || ""}${s.cat != null ? ` · ${PK_NAMES[s.cat]}` : ""}${s.net ? ` <b>${s.net > 0 ? "+" : "−"}${fmt(Math.abs(s.net))}</b>` : ""}`
-      : s.folded ? "Folded" : mine && s.cards[0] >= 0 ? uthmHandName(s.cards, (v.board || []).filter((c, i) => uthmLanded(uthmKey(v, "b", i, c)))) : "";
+      : s.folded ? "Folded" : s.cards[0] >= 0 ? uthmHandName(s.cards, (v.board || []).filter((c, i) => uthmLanded(uthmKey(v, "b", i, c)))) : "";
     if (lab) out += `<span class="bjtTot uthLab ${turn ? "turn" : ""} ${showRes ? "r-" + (s.res === "win" ? "win" : s.res === "tie" ? "push" : "lose") : ""}" style="left:${uq(cx)}cqw;top:${uq(cy - 76)}cqw">${lab}</span>`;   // (above the cards: below them are the bets)
     if (turn) out += `<img class="bjtTurn" src="assets/bjm/bjm-turn.webp" alt="" style="left:${uq(cx)}cqw;top:${uq(cy - (lab ? 78 : 52))}cqw"><span class="bjtClock" style="left:${uq(cx + 50)}cqw;top:${uq(cy - (lab ? 64 : 40))}cqw"><b data-bjt-t="${UTHM.tEnd}"></b></span>`;
     if (!turn && ["pre", "flop", "river"].includes(v.phase) && (s.play > 0 || s.decided) && !s.folded) out += `<span class="uthDone" style="left:${uq(cx)}cqw;top:${uq(cy + 52)}cqw">${s.play > 0 ? "Bet" : "Check"}</span>`;

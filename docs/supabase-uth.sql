@@ -3,7 +3,7 @@
 -- Paste all of this into Supabase → SQL Editor → New query, and click "Run". It is safe to run again.
 --
 -- The database is the dealer: it shuffles a fresh 52-card deck every round, deals, keeps everyone's hole cards and the
--- dealer's cards secret until the showdown, runs the timers and works out every payout (the same rules and pay tables as
+-- dealer's cards secret until the showdown (players see each other's cards), runs the timers and works out every payout (the same rules and pay tables as
 -- the solo table). Players can't read these tables; they only see the table through the functions below.
 --
 -- A round: 30 s to bet (Ante + an equal Blind, optional Trips; everyone presses Ready to deal early) → before the flop each
@@ -294,7 +294,7 @@ begin
   end loop;
 end; $$;
 
--- the table as one player sees it: your own cards; others' cards, the dealer's and the deck stay hidden (-1) until the showdown
+-- the table as one player sees it: all players' cards; the dealer's cards and the deck stay hidden (-1) until the showdown
 create or replace function public.uth_view(t public.uth_tables, me uuid) returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin
   return jsonb_build_object(
@@ -305,7 +305,7 @@ begin
     'board', to_jsonb(t.board), 'dcat', case when t.dscore is null then null else public.uth_cat(t.dscore) end,
     'seats', (select jsonb_agg(jsonb_build_object('seat', s.seat, 'user', s.user_id, 'nick', p.nickname, 'avatar', p.avatar,
         'ante', s.ante, 'trips', s.trips, 'play', s.play, 'folded', s.folded, 'decided', s.decided, 'dealt', s.dealt,
-        'cards', case when s.user_id = me or (t.phase = 'done' and not s.folded) then to_jsonb(s.cards) else to_jsonb(array_fill(-1, array[cardinality(s.cards)])) end,
+        'cards', to_jsonb(s.cards),   -- everyone at the table sees every player's cards (only the dealer's stay hidden)
         'cat', case when s.score is null or s.folded then null else public.uth_cat(s.score) end, 'res', s.res, 'spots', s.spots, 'net', s.net) order by s.seat)
       from public.uth_seats s left join public.profiles p on p.user_id = s.user_id where s.table_id = t.id),
     'members', coalesce((select jsonb_agg(jsonb_build_object('user', m.user_id, 'nick', p.nickname, 'avatar', p.avatar, 'ready', m.ready,
