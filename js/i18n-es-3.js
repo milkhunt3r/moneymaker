@@ -141,8 +141,8 @@ Object.assign(ES, {
     "La pestaña 💰 Ingresos tiene tres páginas: 🏢 Negocios, ⭐ Especiales y 🔬 Ciencia. Ciencia se desbloquea con nivel de logística 30, nivel de inversor 30 y nivel de jugador 20.",
   "Science unlocked": "Ciencia desbloqueada",
   "1 scientist every 2 min, up to 50. Costs 5 / sec per empty place (−250 / sec at first); full: +500 / sec": "1 científico cada 2 min, hasta 50. Cuesta 5 / s por plaza vacía (−250 / s al principio); llena: +500 / s",
-  "Every second a 1 in 7,200 chance of a breakthrough (guaranteed after 2 hours): a Nobel Prize and 1000 scoin. The game pauses until you accept it. Offline: at most 1":
-    "Cada segundo, 1 probabilidad entre 7.200 de un avance (garantizado tras 2 horas): un Premio Nobel y 1000 scoin. El juego se pausa hasta que lo aceptas. Sin conexión: como mucho 1",
+  "Every second a 1 in 7,200 chance of a breakthrough (guaranteed after 2 hours): a Nobel Prize and 1000 scoin. The game pauses until you accept it (during a mini-game it waits until you finish). Offline: at most 1":
+    "Cada segundo, 1 probabilidad entre 7.200 de un avance (garantizado tras 2 horas): un Premio Nobel y 1000 scoin. El juego se pausa hasta que lo aceptas (durante un minijuego espera a que termines). Sin conexión: como mucho 1",
   "2 breakthroughs": "2 avances", "A mission every 20 minutes: 2000 scoin – 5000 scoin, 20% chance to fail (15% with the satellite)": "Una misión cada 20 minutos: 2000 scoin – 5000 scoin, 20% de probabilidad de fracaso (15% con el satélite)",
   "Satellite (🚢 Logistics)": "Satélite (🚢 Logística)",
   "Missions fail 15% instead of 20% · cargo planes +5% pay · tankers 10% faster · broken trucks repaired for free after 5 sec": "Las misiones fracasan un 15% en vez de un 20% · aviones de carga +5% de paga · petroleros un 10% más rápidos · los camiones averiados se reparan gratis a los 5 s",
@@ -2409,6 +2409,8 @@ Object.assign(ES, { "Thoughtful friend": "Amigo detallista", "Send 10 gifts to f
   "Employee of the month": "Empleado del mes", "Bao delivers 50 gifts for you": "Bao entrega 50 regalos por ti" });
 H("🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 and 50 gifts, open 20, find Bao, pet him 100 times, and let him deliver 10 and 50 gifts. Bao's deliveries count for the sending ones too.",
   "🏆 7 logros nuevos de 🎁 regalos y 🐼 Bao en ⭐ General: envía 10 y 50 regalos, abre 20, encuentra a Bao, acarícialo 100 veces y deja que entregue 10 y 50 regalos. Las entregas de Bao también cuentan para los de enviar.");
+H("🏅 A Nobel Prize no longer pops up in the middle of a mini-game. If a breakthrough happens during Nebula Strike, Rush Hour, a Gold Mine dig, a duel or a play-together table, it waits and appears once you finish, and the game keeps running until then.",
+  "🏅 El Premio Nobel ya no aparece en mitad de un minijuego. Si hay un avance durante Nebula Strike, Rush Hour, una excavación en la mina de oro, un duelo o una mesa de jugar juntos, espera y aparece cuando terminas, y el juego sigue funcionando hasta entonces.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

@@ -5,6 +5,7 @@
       (starts at −250 / sec); with all 50 scientists it earns +500 / sec.
    🧪 Research lab (500 scoin + 20 scientists from the University): every second a 1 in 7,200 chance of a scientific breakthrough,
       guaranteed after 7,200 seconds without one. A breakthrough pauses the game with a golden Nobel Prize pop-up
+      (one that happens during a mini-game waits until you finish it)
       and pays 1,000 scoin. Offline: at most one breakthrough while you were away.
    🚀 Space Mission Center (10,000 scoin + 50 scientists, after 2 breakthroughs): launches a mission every 20 minutes:
       2,000 – 5,000 scoin, or 0 if it fails (20% chance, 15% with the satellite).
@@ -120,6 +121,18 @@ function showNobel() {
   showModal(nobelHtml(p));
   $("modalBox").classList.add("gold");
 }
+// 🎮 is a real-time mini-game in progress? (Nebula Strike, Rush Hour, a Gold Mine dig, a duel, a play-together table)
+function nobelHold() {
+  try {
+    if (typeof shR !== "undefined" && shR && !shR.end) return true;
+    if (typeof rhR !== "undefined" && rhR && !rhR.end) return true;
+    if (state.mine && state.mine.run) return true;
+    if (typeof DU !== "undefined" && DU.cur && DU.cur.status === "active") return true;
+    if (typeof BJT !== "undefined" && BJT.t) return true;
+    if (typeof UTHM !== "undefined" && UTHM.t) return true;
+  } catch (e) {}
+  return false;
+}
 function breakthrough() {
   const lab = sci().lab;
   const field = secureRandomInt(NOBEL_FIELDS.length);
@@ -178,7 +191,9 @@ function scienceTick() {
   }
   if (S.lab && !S.lab.pending) {
     S.lab.since = (S.lab.since || 0) + 1;
-    if (S.lab.since >= labOdds() || secureRandomInt(labOdds()) === 0) breakthrough();
+    if (!S.lab.due && (S.lab.since >= labOdds() || secureRandomInt(labOdds()) === 0)) S.lab.due = true;
+    // 🎮 a breakthrough during a mini-game waits until you finish it (the pop-up pauses the game, so no surprise mid-run)
+    if (S.lab.due && !nobelHold()) { S.lab.due = false; breakthrough(); }
   }
   if (S.space && --S.space.timer <= 0) {
     S.space.timer = spaceEvery();

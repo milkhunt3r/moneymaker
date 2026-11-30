@@ -1519,8 +1519,8 @@ Object.assign(ES, {
     "La pestaña 💰 Ingresos tiene tres páginas: 🏢 Negocios, ⭐ Especiales y 🔬 Ciencia. Ciencia se desbloquea con nivel de logística 30, nivel de inversor 30 y nivel de jugador 20.",
   "Science unlocked": "Ciencia desbloqueada",
   "1 scientist every 2 min, up to 50. Costs 5 / sec per empty place (−250 / sec at first); full: +500 / sec": "1 científico cada 2 min, hasta 50. Cuesta 5 / s por plaza vacía (−250 / s al principio); llena: +500 / s",
-  "Every second a 1 in 7,200 chance of a breakthrough (guaranteed after 2 hours): a Nobel Prize and 1000 scoin. The game pauses until you accept it. Offline: at most 1":
-    "Cada segundo, 1 probabilidad entre 7.200 de un avance (garantizado tras 2 horas): un Premio Nobel y 1000 scoin. El juego se pausa hasta que lo aceptas. Sin conexión: como mucho 1",
+  "Every second a 1 in 7,200 chance of a breakthrough (guaranteed after 2 hours): a Nobel Prize and 1000 scoin. The game pauses until you accept it (during a mini-game it waits until you finish). Offline: at most 1":
+    "Cada segundo, 1 probabilidad entre 7.200 de un avance (garantizado tras 2 horas): un Premio Nobel y 1000 scoin. El juego se pausa hasta que lo aceptas (durante un minijuego espera a que termines). Sin conexión: como mucho 1",
   "2 breakthroughs": "2 avances", "A mission every 20 minutes: 2000 scoin – 5000 scoin, 20% chance to fail (15% with the satellite)": "Una misión cada 20 minutos: 2000 scoin – 5000 scoin, 20% de probabilidad de fracaso (15% con el satélite)",
   "Satellite (🚢 Logistics)": "Satélite (🚢 Logística)",
   "Missions fail 15% instead of 20% · cargo planes +5% pay · tankers 10% faster · broken trucks repaired for free after 5 sec": "Las misiones fracasan un 15% en vez de un 20% · aviones de carga +5% de paga · petroleros un 10% más rápidos · los camiones averiados se reparan gratis a los 5 s",
@@ -3787,6 +3787,8 @@ Object.assign(ES, { "Thoughtful friend": "Amigo detallista", "Send 10 gifts to f
   "Employee of the month": "Empleado del mes", "Bao delivers 50 gifts for you": "Bao entrega 50 regalos por ti" });
 H("🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 and 50 gifts, open 20, find Bao, pet him 100 times, and let him deliver 10 and 50 gifts. Bao's deliveries count for the sending ones too.",
   "🏆 7 logros nuevos de 🎁 regalos y 🐼 Bao en ⭐ General: envía 10 y 50 regalos, abre 20, encuentra a Bao, acarícialo 100 veces y deja que entregue 10 y 50 regalos. Las entregas de Bao también cuentan para los de enviar.");
+H("🏅 A Nobel Prize no longer pops up in the middle of a mini-game. If a breakthrough happens during Nebula Strike, Rush Hour, a Gold Mine dig, a duel or a play-together table, it waits and appears once you finish, and the game keeps running until then.",
+  "🏅 El Premio Nobel ya no aparece en mitad de un minijuego. Si hay un avance durante Nebula Strike, Rush Hour, una excavación en la mina de oro, un duelo o una mesa de jugar juntos, espera y aparece cuando terminas, y el juego sigue funcionando hasta entonces.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -12431,7 +12433,7 @@ function wikiIncome() {
     <p>👩‍🔬 <b>Scientists are a resource:</b> the Research lab costs ${LAB_SCI} scientists and the Space Mission Center ${SPACE_SCI}${secretsOpen() ? `, the 🔭 Astronomy Research Center ${ASTRO_SCI} and the 🛸 Orbital Space Station ${STATION_SCI}` : ""}${secrets2Open() ? `, the 🌕 Moon Base ${MOON_SCI} and the 🧬 Genetics Laboratory ${GENE_SCI} and the 🔴 Mars Base ${MARS_SCI}` : ""}. They leave your University, which then trains new ones (1 every 2 minutes) and costs money again until it's back to ${UNI_MAX}.</p>
     ${wt(["Building", "Price", "Needs", "What it does"], [
       ["🎓 University", fmt(UNI_PRICE), "Science unlocked", `1 scientist every 2 min, up to ${UNI_MAX}. Costs ${UNI_COST_PER_EMPTY} / sec per empty place (−${fmt(UNI_COST_PER_EMPTY * UNI_MAX)} / sec at first); full: +${fmt(UNI_FULL_INCOME)} / sec`],
-      ["🧪 Research lab", `${fmt(LAB_PRICE)} + 👩‍🔬 ${LAB_SCI} scientists`, "University", `Every second a 1 in ${LAB_ODDS.toLocaleString("en-US")} chance of a breakthrough (guaranteed after 2 hours): a Nobel Prize and ${fmt(LAB_REWARD)}. The game pauses until you accept it. Offline: at most 1`],
+      ["🧪 Research lab", `${fmt(LAB_PRICE)} + 👩‍🔬 ${LAB_SCI} scientists`, "University", `Every second a 1 in ${LAB_ODDS.toLocaleString("en-US")} chance of a breakthrough (guaranteed after 2 hours): a Nobel Prize and ${fmt(LAB_REWARD)}. The game pauses until you accept it (during a mini-game it waits until you finish). Offline: at most 1`],
       ["🚀 Space Mission Center", `${fmt(SPACE_PRICE)} + 👩‍🔬 ${SPACE_SCI} scientists`, `${SPACE_NEED} breakthroughs`, `A mission every 20 minutes: ${fmt(SPACE_MIN * 1e6)} – ${fmt(SPACE_MAX * 1e6)}, ${Math.round(SPACE_FAIL * 100)}% chance to fail (${Math.round((SPACE_FAIL - SAT_FAIL_CUT) * 100)}% with the satellite)`],
       ["🛰️ Satellite (🚢 Logistics)", fmt(SAT_PRICE), "Space Mission Center", "Missions fail 15% instead of 20% · cargo planes +5% pay · tankers 10% faster · broken trucks repaired for free after 5 sec"],
       // 🌌 secret buildings: only listed once the 1st prestige has revealed them
@@ -14029,6 +14031,7 @@ __eocLoaded = 26;
       (starts at −250 / sec); with all 50 scientists it earns +500 / sec.
    🧪 Research lab (500 scoin + 20 scientists from the University): every second a 1 in 7,200 chance of a scientific breakthrough,
       guaranteed after 7,200 seconds without one. A breakthrough pauses the game with a golden Nobel Prize pop-up
+      (one that happens during a mini-game waits until you finish it)
       and pays 1,000 scoin. Offline: at most one breakthrough while you were away.
    🚀 Space Mission Center (10,000 scoin + 50 scientists, after 2 breakthroughs): launches a mission every 20 minutes:
       2,000 – 5,000 scoin, or 0 if it fails (20% chance, 15% with the satellite).
@@ -14144,6 +14147,18 @@ function showNobel() {
   showModal(nobelHtml(p));
   $("modalBox").classList.add("gold");
 }
+// 🎮 is a real-time mini-game in progress? (Nebula Strike, Rush Hour, a Gold Mine dig, a duel, a play-together table)
+function nobelHold() {
+  try {
+    if (typeof shR !== "undefined" && shR && !shR.end) return true;
+    if (typeof rhR !== "undefined" && rhR && !rhR.end) return true;
+    if (state.mine && state.mine.run) return true;
+    if (typeof DU !== "undefined" && DU.cur && DU.cur.status === "active") return true;
+    if (typeof BJT !== "undefined" && BJT.t) return true;
+    if (typeof UTHM !== "undefined" && UTHM.t) return true;
+  } catch (e) {}
+  return false;
+}
 function breakthrough() {
   const lab = sci().lab;
   const field = secureRandomInt(NOBEL_FIELDS.length);
@@ -14202,7 +14217,9 @@ function scienceTick() {
   }
   if (S.lab && !S.lab.pending) {
     S.lab.since = (S.lab.since || 0) + 1;
-    if (S.lab.since >= labOdds() || secureRandomInt(labOdds()) === 0) breakthrough();
+    if (!S.lab.due && (S.lab.since >= labOdds() || secureRandomInt(labOdds()) === 0)) S.lab.due = true;
+    // 🎮 a breakthrough during a mini-game waits until you finish it (the pop-up pauses the game, so no surprise mid-run)
+    if (S.lab.due && !nobelHold()) { S.lab.due = false; breakthrough(); }
   }
   if (S.space && --S.space.timer <= 0) {
     S.space.timer = spaceEvery();
@@ -14888,6 +14905,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "🏅 A Nobel Prize no longer pops up in the middle of a mini-game. If a breakthrough happens during Nebula Strike, Rush Hour, a Gold Mine dig, a duel or a play-together table, it waits and appears once you finish, and the game keeps running until then.",
     "🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 and 50 gifts, open 20, find Bao, pet him 100 times, and let him deliver 10 and 50 gifts. Bao's deliveries count for the sending ones too.",
     "🎁 New special building: the <b>Gift Factory</b> (50 scoin, unlocks with your first friend). Send each friend a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts, and open the ones you get one by one or all in a row with a loot-reel spin. Gifts hold minutes of income, and 1 in 100 hides a new pet: 🐼 <b>Bao</b> the panda mail carrier, who then delivers a gift for you every day.",
     "🛣️ Rush Hour: the lanes now have soft solid lines instead of white dashes, which flickered and caused most of the dizziness at speed.",
