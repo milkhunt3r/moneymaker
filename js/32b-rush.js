@@ -83,7 +83,7 @@ const rhBuyable = () => RH_CAR_IDS.some(id => !RH.owned.includes(id) && rhCarOpe
 const RH_IMG = {};
 function rhImg(name) {
   let im = RH_IMG[name];
-  if (!im) { im = RH_IMG[name] = new Image(); im.src = `assets/rush/${name}.webp`; }
+  if (!im) { im = RH_IMG[name] = new Image(); im.src = `assets/rush/${name}.webp${name.startsWith("rh-road") ? "?v=2" : ""}`;   // (?v: the roads were redrawn with solid lane lines) }
   return im;
 }
 const RH_PAINTED = {};
