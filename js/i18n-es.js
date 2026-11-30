@@ -175,7 +175,7 @@ Object.assign(ES, {
   "Keep all your trucks, oil tankers and cargo planes, plus warehouses, Trading Port and Logistics Center, on this and every future reset (not the 🛰️ satellite).":
     "Conserva todos tus camiones, petroleros y aviones de carga, además de almacenes, puerto comercial y centro logístico, en este reinicio y en todos los siguientes (no el 🛰️ satélite).",
   "A free 500 scoin bet chip every 10 minutes for the Super high roller tables, and all your other free bet chips come twice as fast. You can hold up to 200 chips of 500 scoin instead of 100. What they win goes to your casino chips. Your free bet chips are also kept on this and every future reset (without VIP Coins they go back to 0).":
-    "Una ficha de apuesta gratis de 500 scoin cada 10 minutos para las mesas de súper altas apuestas, y todas tus demás fichas gratis llegan el doble de rápido. Puedes tener hasta 200 fichas de 500 scoin en vez de 100. Lo que ganen va a tus fichas de casino. Además, conservas tus fichas de apuesta gratis en este y en todos los reinicios futuros (sin VIP Coins vuelven a 0).",
+    "Una ficha de apuesta gratis de 500 scoin cada 10 minutos para las mesas de apuestas súper altas, y todas tus demás fichas gratis llegan el doble de rápido. Puedes tener hasta 200 fichas de 500 scoin en vez de 100. Lo que ganen va a tus fichas de casino. Además, conservas tus fichas de apuesta gratis en este y en todos los reinicios futuros (sin VIP Coins vuelven a 0).",
   // ----- headers and buttons of the other tabs -----
   "Your money": "Tu dinero", "Casino chips": "Fichas de casino", "VIP coins": "Monedas VIP",
   "Move money into the casino to play. You can add more at any time.": "Pasa dinero al casino para jugar. Puedes añadir más cuando quieras.",
@@ -302,7 +302,7 @@ rx(String.raw`You'd keep (\d+) trucks, (\d+) tankers, (\d+) planes`, "Conservar�
 rx(String.raw`(${NUM}) \/ (${NUM}) XP to level (\d+)`, "$1 / $2 XP para el nivel $3");
 rx(String.raw`Cashback (${NUM}%) on lost bets`, "Reembolso del $1 en apuestas perdidas");
 rx(String.raw`(Roulette|Blackjack|Baccarat|Video Poker|Ultimate Texas Hold'em|Plinko|Sky Climb|Gene Cascade): (Classic table|High rollers|Super high rollers)`,
-  (m, g, t) => `${{ Roulette: "Ruleta", "Video Poker": "Videopóquer" }[g] || g}: ${{ "Classic table": "mesa clásica", "High rollers": "altas apuestas", "Super high rollers": "súper altas apuestas" }[t]}`);
+  (m, g, t) => `${{ Roulette: "Ruleta", "Video Poker": "Videopóquer" }[g] || g}: ${{ "Classic table": "mesa clásica", "High rollers": "apuestas altas", "Super high rollers": "apuestas súper altas" }[t]}`);
 rx(String.raw`Logistics agent: (ON|OFF)`, (m, v) => `Agente logístico: ${v === "ON" ? "ACTIVADO" : "DESACTIVADO"}`);
 rx(String.raw`Agent: Logistics level (\d+)`, "Agente: nivel de logística $1");
 rx(String.raw`(Truck|Tanker|Plane) agent unlocks at level (\d+)`, (m, f, l) => `El agente de ${{ Truck: "camiones", Tanker: "petroleros", Plane: "aviones" }[f]} se desbloquea en el nivel ${l}`);
