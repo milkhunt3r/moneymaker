@@ -3728,6 +3728,7 @@ H("🎁 Two new reward collections (background, coin and profile picture): <b>�
   "🎁 Dos colecciones de recompensa nuevas (fondo, moneda e imagen de perfil): <b>🏴‍☠️ Colección de la Batalla espacial</b> por 🏴‍☠️ Azote de piratas y 🛸 Hangar completo, y <b>👽 Colección del Gran Consejo espacial</b> por 👑 Amigos para siempre.");
 H("🏎️ Rush Hour: the Supercar now opens at 12 km in one run (was 15 km).", "🏎️ Rush Hour: el superdeportivo ahora se abre al llegar a 12 km en una carrera (antes 15 km).");
 H("🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed planet. Each car opens it at 10 km in one run with that car. The 🌙 Endless road achievement now asks for 12 km.", "🌌 Rush Hour: nueva pintura <b>Nebulosa</b>, una galaxia verde con un planeta con anillos. Cada coche la abre al recorrer 10 km en una carrera con ese coche. El logro 🌙 Carretera sin fin ahora pide 12 km.");
+H("⛽ Rush Hour: a green ⬇️ arrow now shows which lane the next fuel can comes down, just before it appears.", "⛽ Rush Hour: ahora una flecha ⬇️ verde indica por qué carril va a bajar la próxima lata de gasolina, justo antes de que aparezca.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -14814,6 +14815,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "⛽ Rush Hour: a green ⬇️ arrow now shows which lane the next fuel can comes down, just before it appears.",
     "🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed planet. Each car opens it at 10 km in one run with that car. The 🌙 Endless road achievement now asks for 12 km.",
     "🏎️ Rush Hour: the Supercar now opens at 12 km in one run (was 15 km).",
     "🎁 Two new reward collections (background, coin and profile picture): <b>🏴‍☠️ The Space Battle Collection</b> for 🏴‍☠️ Pirate's bane and 🛸 Full hangar, and <b>👽 The Space Council Collection</b> for 👑 Friends forever.",
@@ -19781,7 +19783,7 @@ function rhStart() {
   const car = RH_CARS[RH.car];
   const im = rhImg(`rh-car-${car.img}`), asp = im.naturalWidth ? im.naturalHeight / im.naturalWidth : 1.45;
   rhR = {
-    t: 0, m: 0, speed: 520, base: 520, vis: 520, step: 0, warns: [], lines: [], stage: 0, fade: 0, scroll: 0,
+    t: 0, m: 0, speed: 520, base: 520, vis: 520, step: 0, warns: [], fuelWarns: [], lines: [], stage: 0, fade: 0, scroll: 0,
     x: RHW / 2, y: RHH - 150, vx: 0, vy: 0, w: car.w, h: car.w * asp,
     dents: rhDents(), maxDents: rhDents(), fuel: 100 * (1 + rhUpL("fuel") * 0.2), fuelMax: 100 * (1 + rhUpL("fuel") * 0.2),
     nitro: rhUpL("nitro"), nitroT: 0, shieldT: 0, magnetT: 0, slipT: 0, hurtT: 0, shake: 0,
@@ -19810,8 +19812,8 @@ function rhSpawnCar(R) {
   // ⬇️ a warning arrow shows at the top of the lane first, then the car drives in
   R.warns.push({ t: 0.8, lane, car: { k, lane, x: rhLaneX(lane), y: -h, w, h, sp, tx: rhLaneX(lane), passed: false, flash: Math.random() * 6, wob: Math.random() * 6 } });
 }
-function rhSpawnItem(R, kind) {
-  const lane = Math.floor(Math.random() * 4), x = rhLaneX(lane);
+function rhSpawnItem(R, kind, atLane) {
+  const lane = atLane ?? Math.floor(Math.random() * 4), x = rhLaneX(lane);
   if (R.cars.some(c => c.lane === lane && c.y < 120)) return;   // not on top of a car
   if (kind === "coins") { const n = 3 + Math.floor(Math.random() * 4); for (let i = 0; i < n; i++) R.items.push({ k: "coin", x, y: -40 - i * 54, r: 15 }); return; }
   if (kind === "obs") {
@@ -19900,7 +19902,10 @@ function rhStep(dt) {
   // 💰⛽🛡️ items and 🚧 obstacles
   R.nextItem -= dt; R.nextFuel -= dt; R.nextObs -= dt;
   if (R.nextItem <= 0) { rhSpawnItem(R, Math.random() < 0.8 ? "coins" : rhPick(["shield", "magnet", "nitro"])); R.nextItem = rhRand(1.6, 2.8); }
-  if (R.nextFuel <= 0) { rhSpawnItem(R, "fuel"); R.nextFuel = rhRand(9, 12) + R.step * 0.9; }
+  // ⛽ fuel: a green arrow shows its lane first (0.8 s), then the can comes (a little to the side of any car there)
+  if (R.nextFuel <= 0) { R.fuelWarns.push({ t: 0.8, lane: Math.floor(Math.random() * 4) }); R.nextFuel = rhRand(9, 12) + R.step * 0.9; }
+  for (const w of R.fuelWarns) { w.t -= dt; if (w.t <= 0) R.items.push({ k: "fuel", x: rhLaneX(w.lane), y: -40, r: 18 }); }
+  R.fuelWarns = R.fuelWarns.filter(w => w.t > 0);
   if (R.nextObs <= 0 && R.m > 250) { rhSpawnItem(R, "obs"); R.nextObs = Math.max(2.5, rhRand(5, 8) - R.step * 0.3); }
   const mag = R.magnetT > 0 ? 170 : [0, 60, 100, 150][rhUpL("magnet")];
   for (const it of R.items) {
@@ -19975,6 +19980,8 @@ function rhDrawRoad(g, R) {
   for (const l of R.lines) { g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x, l.y + l.len); g.stroke(); }
   // ⬇️ warning arrows for cars about to drive in
   for (const w of R.warns) rhDrawImg(g, "rh-warn", rhLaneX(w.lane), 84, 26, 26, 0, Math.min(1, 0.35 + (0.8 - w.t) * 1.2));
+  const gw = rhGreenArrow();   // ⛽ the green arrow for fuel
+  if (gw) for (const w of R.fuelWarns) rhDrawImg(g, gw, rhLaneX(w.lane), 84, 30, 30, 0, Math.min(1, 0.4 + (0.8 - w.t) * 1.2));
 }
 function rhDrawImg(g, name, x, y, w, h, rot = 0, alpha = 1) {
   const im = name instanceof HTMLCanvasElement ? name : rhImg(name);
@@ -20049,6 +20056,17 @@ function rhDraw() {
 var rhT = (s) => (typeof t === "function" ? t(s) : s);   // canvas text goes through the translations by hand
 // the dent icon: the wrench + heart icon
 RH_IMG["rh-warn"] = (() => { const im = new Image(); im.src = "assets/bjm/bjm-turn.webp"; return im; })();   // the gold ⬇️ arrow
+// the same arrow, painted green (for fuel), made once
+var rhGreenArrowC = null;
+function rhGreenArrow() {
+  if (rhGreenArrowC) return rhGreenArrowC;
+  const im = rhImg("rh-warn"); if (!im.complete || !im.naturalWidth) return null;
+  const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+  const g = c.getContext("2d"); g.drawImage(im, 0, 0);
+  g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(40, 220, 100, 0.85)"; g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = "source-over"; g.globalAlpha = 0.35; g.drawImage(im, 0, 0);   // (keep a little of the shading)
+  return (rhGreenArrowC = c);
+}
 RH_IMG["rh-dent"] = (() => { const im = new Image(); im.src = "assets/icons/ico-rh-dents.webp"; return im; })();
 
 /* ----- 🕹️ CONTROLS ----- */
