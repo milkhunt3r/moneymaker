@@ -3730,6 +3730,7 @@ H("🏎️ Rush Hour: the Supercar now opens at 12 km in one run (was 15 km).", 
 H("🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed planet. Each car opens it at 10 km in one run with that car. The 🌙 Endless road achievement now asks for 12 km.", "🌌 Rush Hour: nueva pintura <b>Nebulosa</b>, una galaxia verde con un planeta con anillos. Cada coche la abre al recorrer 10 km en una carrera con ese coche. El logro 🌙 Carretera sin fin ahora pide 12 km.");
 H("⛽ Rush Hour: a green ⬇️ arrow now shows which lane the next fuel can comes down, just before it appears.", "⛽ Rush Hour: ahora una flecha ⬇️ verde indica por qué carril va a bajar la próxima lata de gasolina, justo antes de que aparezca.");
 H("👀 Rush Hour is calmer on the eyes: the roadside scenery is darker and softer, the night road's neon reflections are much fainter, the double-image blur is gone and there are fewer, fainter speed lines.", "👀 Rush Hour cansa menos la vista: el paisaje de los lados es más oscuro y suave, los reflejos de neón de la carretera de noche son mucho más tenues, ya no hay desenfoque doble y hay menos líneas de velocidad, y más suaves.");
+H("🛣️ Rush Hour: the lanes now have soft solid lines instead of white dashes, which flickered and caused most of the dizziness at speed.", "🛣️ Rush Hour: los carriles ahora tienen líneas continuas suaves en lugar de rayas blancas discontinuas, que parpadeaban y causaban casi todo el mareo a alta velocidad.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -14816,6 +14817,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "🛣️ Rush Hour: the lanes now have soft solid lines instead of white dashes, which flickered and caused most of the dizziness at speed.",
     "👀 Rush Hour is calmer on the eyes: the roadside scenery is darker and softer, the night road's neon reflections are much fainter, the double-image blur is gone and there are fewer, fainter speed lines.",
     "⛽ Rush Hour: a green ⬇️ arrow now shows which lane the next fuel can comes down, just before it appears.",
     "🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed planet. Each car opens it at 10 km in one run with that car. The 🌙 Endless road achievement now asks for 12 km.",
@@ -19724,7 +19726,7 @@ var rhBuyable = () => RH_CAR_IDS.some(id => !RH.owned.includes(id) && rhCarOpen(
 var RH_IMG = {};
 function rhImg(name) {
   let im = RH_IMG[name];
-  if (!im) { im = RH_IMG[name] = new Image(); im.src = `assets/rush/${name}.webp`; }
+  if (!im) { im = RH_IMG[name] = new Image(); im.src = `assets/rush/${name}.webp${name.startsWith("rh-road") ? "?v=2" : ""}`; }   // (?v: the roads were redrawn with solid lane lines)
   return im;
 }
 var RH_PAINTED = {};
