@@ -136,7 +136,7 @@ function renderFriends(row) {
       ${none ? "" : frCodeBox(row, false)}</div>`;
   const sent = outgoing.length ? `<div class="card profWrap"><h3 style="margin-top:0">⏳ Requests you sent</h3><div class="frList">${outgoing.map(r => frPersonRow(P(r),
       `<button class="btn ghost small" data-fr="cancel" data-rid="${r.id}">Cancel</button>`)).join("")}</div></div>` : "";
-  box.innerHTML = reqs + list + add + sent;
+  box.innerHTML = reqs + (typeof giftCardHtml === "function" ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
 }
 
 /* ----- 👤 a friend's profile ----- */

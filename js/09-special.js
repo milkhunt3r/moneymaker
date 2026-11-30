@@ -670,6 +670,7 @@ function renderSpecialBusinesses() {
     [PORT_PRICE, renderPort],              // 25M
     [GALLERY_PRICE, renderGalleryBiz],     // 50M
     [RECRUIT_PRICE, renderRecruit],        // 10 scoin
+    ...(typeof renderGiftFactory === "function" ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
   ].sort((a, b) => a[0] - b[0]);
   return `<h2 class="specialHead">⭐ Special businesses</h2>` + list.map(([, fn]) => fn()).join("");
 }

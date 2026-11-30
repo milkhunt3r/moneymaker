@@ -93,6 +93,8 @@ function doPrestige(id) {
     pet: state.pet,             // 🐾 the pet from the pirate loot box stays
     pip: state.pip,             // 🐾 Pip the painter stays too
     digy: state.digy,           // 🤖 Digy the mining robot stays too
+    bao: state.bao,             // 🐼 Bao the panda mail carrier stays too
+    gifts: state.gifts,         // 🎁 gift counts (the Gift Factory itself resets with the special buildings)
     taxHoliday: TAX_HOLIDAY,   // 🛡️ no tax inspections for the first 10 minutes
     recruitPlan: state.recruitPlan,   // 🧑‍💼 the Recruitment Agency's staffing plan (the building itself resets)
     // 🖼️ Art Gallery: stays unlocked and keeps its bought slots and all kept paintings

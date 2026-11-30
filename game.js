@@ -3731,6 +3731,52 @@ H("🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed p
 H("⛽ Rush Hour: a green ⬇️ arrow now shows which lane the next fuel can comes down, just before it appears.", "⛽ Rush Hour: ahora una flecha ⬇️ verde indica por qué carril va a bajar la próxima lata de gasolina, justo antes de que aparezca.");
 H("👀 Rush Hour is calmer on the eyes: the roadside scenery is darker and softer, the night road's neon reflections are much fainter, the double-image blur is gone and there are fewer, fainter speed lines.", "👀 Rush Hour cansa menos la vista: el paisaje de los lados es más oscuro y suave, los reflejos de neón de la carretera de noche son mucho más tenues, ya no hay desenfoque doble y hay menos líneas de velocidad, y más suaves.");
 H("🛣️ Rush Hour: the lanes now have soft solid lines instead of white dashes, which flickered and caused most of the dizziness at speed.", "🛣️ Rush Hour: los carriles ahora tienen líneas continuas suaves en lugar de rayas blancas discontinuas, que parpadeaban y causaban casi todo el mareo a alta velocidad.");
+// 🎁 Gifts, the Gift Factory and 🐼 Bao (js/38b-gifts.js)
+Object.assign(ES, { "Gift Factory": "Fábrica de regalos", "Gifts": "Regalos", "Gifts sent": "Regalos enviados", "opened": "abiertos", "Sent": "Enviados", "From": "De",
+  "Send each of your friends a gift box every 24 hours. Gifts hold minutes of income, and a tiny chance of a pet · no workers, HR manager or accountant · max 1":
+    "Envía a cada uno de tus amigos una caja de regalo cada 24 horas. Los regalos contienen minutos de ingresos y una pequeñísima probabilidad de una mascota · sin trabajadores, responsable de RR. HH. ni contable · máx. 1",
+  "Unlocks when you have a friend (👤 Profile → 👥 Friends)": "Se desbloquea cuando tienes un amigo (👤 Perfil → 👥 Amigos)", "Friend requests and gifts": "Solicitudes de amistad y regalos",
+  "Gift Factory built! Send your friends gifts in 👤 Profile → 👥 Friends.": "¡Fábrica de regalos construida! Envía regalos a tus amigos en 👤 Perfil → 👥 Amigos.",
+  "Send gifts →": "Enviar regalos →", "Send gifts": "Enviar regalos", "Send gift": "Enviar regalo", "Open one": "Abrir uno", "You have a gift waiting!": "¡Tienes un regalo esperando!",
+  "Each friend can get 1 gift from you every 24 hours. Gifts hold minutes of your income (Common, Rare, Epic or Legendary), and a tiny chance of a pet.":
+    "Cada amigo puede recibir 1 regalo tuyo cada 24 horas. Los regalos contienen minutos de tus ingresos (común, raro, épico o legendario) y una pequeñísima probabilidad de una mascota.",
+  "No gifts waiting. Gifts from your friends land here, and you can open them whenever you like.": "No tienes regalos esperando. Los regalos de tus amigos llegan aquí y puedes abrirlos cuando quieras.",
+  "Skip to the end": "Saltar al final", "Next…": "Siguiente…", "delivered by a panda": "entregado por un panda", "See all": "Ver todos", "Great!": "¡Genial!", "Bao!": "¡Bao!",
+  "A panda was hiding in the box!": "¡Había un panda escondido en la caja!", "A panda was hiding in a box!": "¡Había un panda escondido en una caja!",
+  "Meet Bao, your new mail carrier (🐾 Pets).": "Te presentamos a Bao, tu nuevo cartero (🐾 Mascotas).", "Repartiendo…": "Repartiendo…", "Out delivering…": "Repartiendo…",
+  "Gifts aren't switched on yet. Please try again later.": "Los regalos aún no están activados. Inténtalo más tarde.", "Add a friend to send gifts.": "Añade un amigo para enviar regalos.",
+  "You already sent this friend a gift in the last 24 hours.": "Ya le enviaste un regalo a este amigo en las últimas 24 horas.",
+  "This friend already got 10 gifts today. Try again later.": "Este amigo ya ha recibido 10 regalos hoy. Inténtalo más tarde.", "You can only send gifts to your friends.": "Solo puedes enviar regalos a tus amigos.",
+  "Lives in 👤 Profile → 👥 Friends → 🎁 Gifts and delivers a gift every 24 hours.": "Vive en 👤 Perfil → 👥 Amigos → 🎁 Regalos y entrega un regalo cada 24 horas.",
+  "Resting. He sleeps and doesn't deliver gifts.": "Descansando. Duerme y no entrega regalos.",
+  "Every 24 hours he takes a gift to the friend you haven't sent one to for the longest (that friend's 24-hour timer still counts). No Gift Factory needed.":
+    "Cada 24 horas lleva un regalo al amigo al que hace más tiempo que no envías uno (el temporizador de 24 horas de ese amigo sigue contando). No necesita la Fábrica de regalos.",
+  "Between deliveries he sleeps, breaks bamboo and eats it.": "Entre reparto y reparto duerme, parte bambú y se lo come.", "Click him to pet him.": "Haz clic en él para acariciarlo.",
+  "A gift from a friend": "Un regalo de un amigo", "Gifts from your friends have a tiny chance to hold a pet.": "Los regalos de tus amigos tienen una pequeñísima probabilidad de traer una mascota.",
+  "Bao the panda mail carrier": "Bao, el panda cartero" });
+rx(String.raw`Your panda mail carrier( · together since (.+))?`, (m, a, d) => `Tu panda cartero${a ? ` · juntos desde el ${d}` : ""}`);
+rx(String.raw`You have (\d+) gifts waiting!`, "¡Tienes $1 regalos esperando!");
+rx(String.raw`Open all \((\d+)\)`, "Abrir todos ($1)"); rx(String.raw`Send to all \((\d+)\)`, "Enviar a todos ($1)"); rx(String.raw`Open next \((\d+)\)`, "Abrir el siguiente ($1)");
+rx(String.raw`Gift (\d+) of (\d+)`, "Regalo $1 de $2"); rx(String.raw`(\d+) gifts opened`, "$1 regalos abiertos");
+rx(String.raw`Sent · again in (\d+) h (\d+) min`, "Enviado · otra vez en $1 h $2 min"); rx(String.raw`Sent · again in (\d+) min`, "Enviado · otra vez en $1 min");
+rx(String.raw`Gift sent to (.+)!`, "¡Regalo enviado a $1!"); rx(String.raw`(.+) delivered a gift to (.+)!`, "¡$1 ha entregado un regalo a $2!");
+rx(String.raw`Pet (.+)`, "Acariciar a $1");
+hrx(String.raw`Gifts sent: <b>(\d+)<\/b> · opened: <b>(\d+)<\/b>`, "Regalos enviados: <b>$1</b> · abiertos: <b>$2</b>");
+hrx(String.raw`Sent <b>(\d+)<\/b> · opened <b>(\d+)<\/b>`, "Enviados <b>$1</b> · abiertos <b>$2</b>");
+hrx(String.raw`\{i\}Gifts( <span>\d+<\/span>)?`, (m, n) => `{i}Regalos${n || ""}`);
+hrx(String.raw`From (.+)`, (m, x) => `De ${x.replace(" · 🐼 delivered by a panda", " · 🐼 entregado por un panda")}`);
+hrx(String.raw`🐼 <b>A panda was hiding in (the|a) box!<\/b> Meet Bao, your new mail carrier \(🐾 Pets\)\.`, (m, w) => `🐼 <b>¡Había un panda escondido en ${w === "the" ? "la" : "una"} caja!</b> Te presentamos a Bao, tu nuevo cartero (🐾 Mascotas).`);
+hrx(String.raw`\{i\}Build the \{i\}<b>Gift Factory<\/b> \(💰 Income → Special, (.+?)\) to send your friends a gift every 24 hours\.`, "{i}Construye la {i}<b>Fábrica de regalos</b> (💰 Ingresos → Especiales, $1) para enviar a tus amigos un regalo cada 24 horas.");
+hrx(String.raw`📮 <b>Ready to deliver\.<\/b> He takes a gift to a friend as soon as one can get one \(you need to be signed in\)\.`, "📮 <b>Listo para repartir.</b> Llevará un regalo a un amigo en cuanto alguno pueda recibirlo (tienes que haber iniciado sesión).");
+hrx(String.raw`\{i\} <b>At home\.<\/b> Next delivery in <b>(.+?)<\/b>\.`, (m, t) => `{i} <b>En casa.</b> Próximo reparto en <b>${t.replace(" min", " min")}</b>.`);
+hrx(String.raw`\{i\} <b>Resting\.<\/b> He doesn't deliver gifts\.`, "{i} <b>Descansando.</b> No entrega regalos.");
+hrx(String.raw`📮 Gifts delivered: <b>([\d.,]+)<\/b>`, "📮 Regalos entregados: <b>$1</b>"); hrx(String.raw`❤️ Petted: <b>([\d.,]+)<\/b>`, "❤️ Caricias: <b>$1</b>");
+H(`🎁 <b>Gift Factory</b> (⭐ Special building, 50 scoin, unlocks when you have a friend): send each of your friends a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts. Gifts wait in your friend's inbox (a red dot on 👤) until they open them, one by one or all in a row. Each gift holds minutes of the receiver's income: Common 50% (40–60 min), Rare 30% (60–90), Epic 14% (90–120), Legendary 5% (3 hours), and 1% hides 🐼 Bao the panda. A player can get up to 10 gifts a day.`,
+  "🎁 <b>Fábrica de regalos</b> (⭐ edificio especial, 50 scoin, se desbloquea cuando tienes un amigo): envía a cada uno de tus amigos un regalo cada 24 horas en 👤 Perfil → 👥 Amigos → 🎁 Regalos. Los regalos esperan en la bandeja de tu amigo (un punto rojo en 👤) hasta que los abre, de uno en uno o todos seguidos. Cada regalo contiene minutos de los ingresos de quien lo recibe: común 50 % (40–60 min), raro 30 % (60–90), épico 14 % (90–120), legendario 5 % (3 horas), y un 1 % esconde a 🐼 Bao, el panda. Cada jugador puede recibir hasta 10 regalos al día.");
+H(`🐼 <b>Bao</b> the panda mail carrier (a pet from gifts) lives at the top of 🎁 Gifts. Every 24 hours he takes a gift to the friend you haven't sent one to for the longest, without needing the Gift Factory. Between deliveries he sleeps, breaks bamboo and eats it, and he loves being petted.`,
+  "🐼 <b>Bao</b>, el panda cartero (una mascota de los regalos), vive arriba en 🎁 Regalos. Cada 24 horas lleva un regalo al amigo al que hace más tiempo que no envías uno, sin necesitar la Fábrica de regalos. Entre reparto y reparto duerme, parte bambú y se lo come, y le encanta que lo acaricien.");
+H("🎁 New special building: the <b>Gift Factory</b> (50 scoin, unlocks with your first friend). Send each friend a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts, and open the ones you get one by one or all in a row. Gifts hold minutes of income, and 1 in 100 hides a new pet: 🐼 <b>Bao</b> the panda mail carrier, who then delivers a gift for you every day.",
+  "🎁 Nuevo edificio especial: la <b>Fábrica de regalos</b> (50 scoin, se desbloquea con tu primer amigo). Envía a cada amigo un regalo cada 24 horas en 👤 Perfil → 👥 Amigos → 🎁 Regalos, y abre los que recibas de uno en uno o todos seguidos. Los regalos contienen minutos de ingresos, y 1 de cada 100 esconde una mascota nueva: 🐼 <b>Bao</b>, el panda cartero, que luego entrega un regalo por ti cada día.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -4978,6 +5024,7 @@ $("shop").addEventListener("click", (event) => {
     state.special.gallery = { bought: true };
     showNotice(`🏛️ Art Gallery opened! +${fmt(GALLERY_PER_PAINTING)} / sec for each painting in your collection.`);
   }
+  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 54 && typeof giftBuy === "function")) giftBuy();
   if (action === "buySpecial" && btn.dataset.special === "port") {
     if (state.special.port || tankersOwned() < 1 || state.money < PORT_PRICE) return;
     state.money -= PORT_PRICE;
@@ -9562,6 +9609,7 @@ function renderSpecialBusinesses() {
     [PORT_PRICE, renderPort],              // 25M
     [GALLERY_PRICE, renderGalleryBiz],     // 50M
     [RECRUIT_PRICE, renderRecruit],        // 10 scoin
+    ...((__eocLoaded >= 54 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
   ].sort((a, b) => a[0] - b[0]);
   return `<h2 class="specialHead">⭐ Special businesses</h2>` + list.map(([, fn]) => fn()).join("");
 }
@@ -11999,6 +12047,8 @@ function doPrestige(id) {
     pet: state.pet,             // 🐾 the pet from the pirate loot box stays
     pip: state.pip,             // 🐾 Pip the painter stays too
     digy: state.digy,           // 🤖 Digy the mining robot stays too
+    bao: state.bao,             // 🐼 Bao the panda mail carrier stays too
+    gifts: state.gifts,         // 🎁 gift counts (the Gift Factory itself resets with the special buildings)
     taxHoliday: TAX_HOLIDAY,   // 🛡️ no tax inspections for the first 10 minutes
     recruitPlan: state.recruitPlan,   // 🧑‍💼 the Recruitment Agency's staffing plan (the building itself resets)
     // 🖼️ Art Gallery: stays unlocked and keeps its bought slots and all kept paintings
@@ -12619,6 +12669,9 @@ function wikiArt() {
     <h3>🏛️ Art Gallery business</h3>
     <p>With ${GALLERY_NEED} paintings in your collection you can buy the 🏛️ Art Gallery special business (💰 Income tab) for ${fmt(GALLERY_PRICE)}.
       It earns ${fmt(GALLERY_PER_PAINTING)} / sec for every painting in your collection, up to ${fmt(GALLERY_MAX)} / sec. Selling paintings lowers it.</p>
+    <h2>🎁 Gifts</h2>
+    <p>🎁 <b>Gift Factory</b> (⭐ Special building, 50 scoin, unlocks when you have a friend): send each of your friends a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts. Gifts wait in your friend's inbox (a red dot on 👤) until they open them, one by one or all in a row. Each gift holds minutes of the receiver's income: Common 50% (40–60 min), Rare 30% (60–90), Epic 14% (90–120), Legendary 5% (3 hours), and 1% hides 🐼 Bao the panda. A player can get up to 10 gifts a day.</p>
+    <p>🐼 <b>Bao</b> the panda mail carrier (a pet from gifts) lives at the top of 🎁 Gifts. Every 24 hours he takes a gift to the friend you haven't sent one to for the longest, without needing the Gift Factory. Between deliveries he sleeps, breaks bamboo and eats it, and he loves being petted.</p>
     <h2>🏎️ Rush Hour</h2>
     <p>🏎️ <b>Rush Hour</b> (unlocks with your first 🔧 Car Repair Shop): a vertical car race. Steer in every direction (arrows / WASD, or drag on a phone) to dodge the traffic, grab coins and fuel, and go as far as you can. The speed steps up every 12 seconds and a new road comes every 1.5 km (city, highway, desert, night city). Close passes are <b>near misses</b> that score extra and build a combo. The run ends when your car has no dents left or the fuel runs out. Every coin pays 0.5 s of income and every 100 m pays 1 s of income.</p>
     <p>🛠️ <b>Garage</b>: 6 cars from the Hatchback to the Supercar, each with its own dents, steering and score multiplier, and 5 upgrades for every car (handling, armour, nitro, magnet, fuel tank), paid with minutes of income. Your car businesses help: every 🚗 Car Wash you own opens 3 paint colours, owning a 🔧 Car Repair Shop gives +1 dent, and every 🚘 Car Salon opens the next car (the Sports car and Supercar open at 8 km and 12 km in one run).</p>
@@ -14817,6 +14870,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "🎁 New special building: the <b>Gift Factory</b> (50 scoin, unlocks with your first friend). Send each friend a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts, and open the ones you get one by one or all in a row. Gifts hold minutes of income, and 1 in 100 hides a new pet: 🐼 <b>Bao</b> the panda mail carrier, who then delivers a gift for you every day.",
     "🛣️ Rush Hour: the lanes now have soft solid lines instead of white dashes, which flickered and caused most of the dizziness at speed.",
     "👀 Rush Hour is calmer on the eyes: the roadside scenery is darker and softer, the night road's neon reflections are much fainter, the double-image blur is gone and there are fewer, fainter speed lines.",
     "⛽ Rush Hour: a green ⬇️ arrow now shows which lane the next fuel can comes down, just before it appears.",
@@ -20465,7 +20519,7 @@ __eocLoaded = 44;
    - The page is built once; every second only the live parts (status, numbers) are updated, so taps on the
      switches are never lost and the pictures don't reload.
    ===================================================================== */
-var PET_SLOTS = 4;   // pets in the game (owned + still to find), for the "2 / 4" count
+var PET_SLOTS = 5;   // pets in the game (owned + still to find), for the "2 / 4" count
 var petPageSig = "", petEditing = "";
 
 var petHas = () => typeof petOwned === "function" && petOwned();
@@ -20473,6 +20527,7 @@ var pipHas = () => typeof pipOwned === "function" && pipOwned();
 var petOn = () => petHas() && !state.pet.hidden;
 var pipOn = () => pipHas() && !state.pip.off;
 var digyHas = () => typeof digyOwned === "function" && digyOwned();
+var baoHas = () => typeof baoOwned === "function" && baoOwned();
 
 // 🔴 live parts (keyed by data-pv)
 function petLive() {
@@ -20500,11 +20555,18 @@ function petLive() {
     v.dStatus = digyStatus();
     v.dStats = `<span>${pi("hauls", "⛏️")} Hauls: <b>${(D.hauls || 0).toLocaleString()}</b></span>${Object.keys(DIGY_HAUL).map(k => `<span class="digyOre">${oreIcon(k)}<b>${(o[k] || 0).toLocaleString()}</b></span>`).join("")}<span>${pi("heart", "❤️")} Petted: <b>${(D.pets || 0).toLocaleString()}</b></span><span>${pi("grumpy", "😤")} Disturbed: <b>${(D.pokes || 0).toLocaleString()}</b></span>`;
   }
+  if (baoHas()) {
+    const B = state.bao, left = (B.next || 0) - Date.now();
+    v.bStatus = B.off ? `${pi("resting", "💤")} <b>Resting.</b> He doesn't deliver gifts.`
+      : left > 0 ? `${pi("sleep", "😴")} <b>At home.</b> Next delivery in <b>${typeof giftClock === "function" ? giftClock(left) : ""}</b>.`
+      : `📮 <b>Ready to deliver.</b> He takes a gift to a friend as soon as one can get one (you need to be signed in).`;
+    v.bStats = `<span>📮 Gifts delivered: <b>${(B.sent || 0).toLocaleString()}</b></span><span>❤️ Petted: <b>${(B.petted || 0).toLocaleString()}</b></span>`;
+  }
   return v;
 }
 
 function petNameHtml(k, name) {
-  if (petEditing === k) return `<input class="petNameInput" id="${k === "pet" ? "petName" : k === "digy" ? "digyName" : "pipName"}" maxlength="16" value="${escapeHtml(name)}" aria-label="Name" data-noi18n>`;
+  if (petEditing === k) return `<input class="petNameInput" id="${k === "pet" ? "petName" : k === "digy" ? "digyName" : k === "bao" ? "baoName" : "pipName"}" maxlength="16" value="${escapeHtml(name)}" aria-label="Name" data-noi18n>`;
   return `<span data-noi18n>${escapeHtml(name)}</span><button class="petEdit" data-petedit="${k}" title="Rename" aria-label="Rename">✏️</button>`;
 }
 function petSwitchRow(attr, on, onText, offText) {
@@ -20516,7 +20578,8 @@ function renderPetPage() {
   const box = $("petPage"); if (!box) return;
   const has = petHas(), pip = pipHas(), P = state.pet || {}, Q = state.pip || {}, v = petLive();
   const dg = digyHas(), D = state.digy || {};
-  const owned = (has ? 1 : 0) + (pip ? 1 : 0) + (dg ? 1 : 0);
+  const bh = baoHas(), Bo = state.bao || {};
+  const owned = (has ? 1 : 0) + (pip ? 1 : 0) + (dg ? 1 : 0) + (bh ? 1 : 0);
   // 🐾 collection row
   const slot = (k, img, name, hint) => k ? `<button class="petPick" data-petgo="${k}"><img src="${img}" alt=""><span data-noi18n>${escapeHtml(name)}</span></button>`
     : `<div class="petPick unknown" title="${hint}"><span class="petQ">?</span><span>${hint}</span></div>`;
@@ -20526,11 +20589,13 @@ function renderPetPage() {
       ${slot(has && "pet", "assets/pet/pet-portrait.webp", petCleanName(P.name) || "Mochi", "🏴‍☠️ Pirate loot boxes")}
       ${slot(pip && "pip", "assets/pip/pip-portrait.webp", pipHas() ? pipName() : "", "🎨 An art-loving alien race")}
       ${slot(dg && "digy", "assets/digy/digy-portrait.webp", dg ? digyName() : "", "🗿 The rock-eating Kragg")}
-      ${Array.from({ length: PET_SLOTS - 3 }, () => slot(null, "", "", "Coming in a future update")).join("")}
+      ${slot(bh && "bao", "assets/icons/ico-pet-panda.webp", bh ? baoName() : "", "🎁 A gift from a friend")}
+      ${Array.from({ length: PET_SLOTS - 4 }, () => slot(null, "", "", "Coming in a future update")).join("")}
     </div>
-    ${owned < 3 ? `<div class="muted petFind">${!has ? "<span>🏴‍☠️ Open pirate loot boxes in 🎮 Mini-games → 🚀 Nebula Strike (levels 4 and 5, or the pirate chest in the hangar). Every box has a small chance to hold a pet.</span>" : ""}
+    ${owned < 4 ? `<div class="muted petFind">${!has ? "<span>🏴‍☠️ Open pirate loot boxes in 🎮 Mini-games → 🚀 Nebula Strike (levels 4 and 5, or the pirate chest in the hangar). Every box has a small chance to hold a pet.</span>" : ""}
       ${!pip ? "<span>🎨 Rumour has it an art-loving alien race has a painter who'd love a new home.</span>" : ""}
-      ${!dg ? "<span>🗿 The rock-eating Kragg are said to build little mining robots for their friends.</span>" : ""}</div>` : ""}</div>`;
+      ${!dg ? "<span>🗿 The rock-eating Kragg are said to build little mining robots for their friends.</span>" : ""}
+      ${!bh ? "<span>🎁 Gifts from your friends have a tiny chance to hold a pet.</span>" : ""}</div>` : ""}</div>`;
   const mine = has ? `<div class="card petCard" id="petCard-pet">
       <div class="petHero"><img class="petHeroPic" src="assets/pet/pet-portrait.webp" alt="">
         <div class="petHeroInfo"><h2 class="petNameH">${petNameHtml("pet", petCleanName(P.name) || "Mochi")}</h2>
@@ -20580,13 +20645,26 @@ function renderPetPage() {
       </ul></details></div>` : "";
   // keep the folded / unfolded "How it works" as it was
   const open = [...box.querySelectorAll("details.petHow")].map(d => d.open);
-  box.innerHTML = top + mine + pipCard + digyCard;
+  const baoCard = bh ? `<div class="card petCard" id="petCard-bao">
+      <div class="petHero"><img class="petHeroPic" src="assets/icons/ico-pet-panda.webp" alt="">
+        <div class="petHeroInfo"><h2 class="petNameH">${petNameHtml("bao", baoName())}</h2>
+          <div class="muted">Your panda mail carrier${Bo.at ? ` · together since ${new Date(Bo.at).toLocaleDateString()}` : ""}</div>
+          <div class="petStatus"><span data-pv="bStatus" data-noi18n>${v.bStatus}</span><button class="btn small" data-petvisit="bao">Go see him →</button></div>
+          <div class="petStats" data-pv="bStats">${v.bStats}</div></div></div>
+      ${petSwitchRow('data-bao="toggle"', !Bo.off, "Lives in 👤 Profile → 👥 Friends → 🎁 Gifts and delivers a gift every 24 hours.", "Resting. He sleeps and doesn't deliver gifts.")}
+      <details class="petHow"><summary>ℹ️ How it works</summary>
+      <ul class="petDoes">
+        <li>📮 Every 24 hours he takes a gift to the friend you haven't sent one to for the longest (that friend's 24-hour timer still counts). No Gift Factory needed.</li>
+        <li>🐼 Between deliveries he sleeps, breaks bamboo and eats it.</li>
+        <li>❤️ Click him to pet him.</li>
+      </ul></details></div>` : "";
+  box.innerHTML = top + mine + pipCard + digyCard + baoCard;
   box.querySelectorAll("details.petHow").forEach((d, i) => { if (open[i]) d.open = true; });
   petPageSig = petSig();
   const inp = box.querySelector(".petNameInput"); if (inp) { inp.focus(); inp.select(); }
 }
 // what decides the page's layout (anything else is a live part)
-var petSig = () => [petHas(), pipHas(), digyHas(), digyHas() && !state.digy.off, digyHas() && state.digy.name, petOn(), pipOn(), !!(state.pip && state.pip.sellAll), state.pet && state.pet.name, state.pip && state.pip.name, petEditing, LANG].join("|");
+var petSig = () => [baoHas(), baoHas() && !state.bao.off, baoHas() && state.bao.name, petHas(), pipHas(), digyHas(), digyHas() && !state.digy.off, digyHas() && state.digy.name, petOn(), pipOn(), !!(state.pip && state.pip.sellAll), state.pet && state.pet.name, state.pip && state.pip.name, petEditing, LANG].join("|");
 
 // every second: update the live parts only (or rebuild if the layout changed)
 setInterval(() => {
@@ -20603,7 +20681,7 @@ $("petPage").addEventListener("click", (e) => {
   const go = e.target.closest("[data-petgo]");
   if (go) { const c = $("petCard-" + go.dataset.petgo); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const vis = e.target.closest("[data-petvisit]");
-  if (vis) { if (vis.dataset.petvisit === "pet") showView("income"); else if (vis.dataset.petvisit === "digy") openGame("mine"); else openGame("art"); }
+  if (vis) { if (vis.dataset.petvisit === "bao") { prof.tab = "friends"; showView("profile"); } else if (vis.dataset.petvisit === "pet") showView("income"); else if (vis.dataset.petvisit === "digy") openGame("mine"); else openGame("art"); }
 });
 // ✏️ rename: Enter or leaving the field saves (the change handlers in js/33-pet.js and js/36-pip.js store the name)
 $("petPage").addEventListener("keydown", (e) => { if (e.target.classList.contains("petNameInput") && (e.key === "Enter" || e.key === "Escape")) e.target.blur(); });
@@ -22714,7 +22792,8 @@ var profShowcaseHtml = (ids, mine) => {
     ${mine ? `<button class="btn ghost small" data-prof="showcase">🏅 ${list.length ? "Change showcase" : "Pick up to 3 achievements to show off"}</button>` : ""}</div>`;
 };
 var profPetsNamed = () => [state.pet && state.pet.owned && !state.pet.pending ? { pic: PROF_PETS.mochi.pic, name: petCleanName(state.pet.name) || "Mochi" } : null,
-  state.pip && state.pip.owned ? { pic: PROF_PETS.pip.pic, name: pipName() } : null, state.digy && state.digy.owned ? { pic: PROF_PETS.digy.pic, name: digyName() } : null].filter(Boolean);
+  state.pip && state.pip.owned ? { pic: PROF_PETS.pip.pic, name: pipName() } : null, state.digy && state.digy.owned ? { pic: PROF_PETS.digy.pic, name: digyName() } : null,
+  state.bao && state.bao.owned ? { pic: PROF_PETS.bao.pic, name: baoName() } : null].filter(Boolean);
 // avatars: the emblems of the 🎁 reward collections you have unlocked (assets/col/<id>.webp)
 var profColOpen = (col) => COSMETICS.some(c => c.collection === col.id && state.cosmetics.owned[c.id]) || (() => { const p = rewardProgress(col); return p.total > 0 && p.done >= p.total; })();
 // 🐾 starter avatars every player can pick (assets/avatars/<name>.webp), shown before the collection emblems
@@ -22723,9 +22802,9 @@ var profAvatarIds = () => Object.keys(PROF_STARTERS).concat(COLLECTIONS.filter(c
 var profAvName = (id) => { if (PROF_STARTERS[id]) return PROF_STARTERS[id]; const c = COLLECTIONS.find(x => x.id === id); return c ? c.name.replace(/^\S+\s/, "") : ""; };
 var profAvatarImg = (id, cls = "") => PROF_STARTERS[id] ? `<img class="${cls}" src="assets/avatars/${id.slice(2)}.webp" alt="">` : id && COL_EMBLEMS.has(id) ? `<img class="${cls}" src="assets/col/${id}.webp" alt="">` : `<span class="${cls} profNoAv">👤</span>`;
 // 🐾 pets other players see on your profile
-var PROF_PETS = { mochi: { pic: "assets/pet/pet-portrait.webp", name: "Baby dragon-moth" }, pip: { pic: "assets/pip/pip-portrait.webp", name: "Pip the painter" }, digy: { pic: "assets/digy/digy-portrait.webp", name: "Digy the mining robot" } };
+var PROF_PETS = { bao: { pic: "assets/icons/ico-pet-panda.webp", name: "Bao the panda mail carrier" }, mochi: { pic: "assets/pet/pet-portrait.webp", name: "Baby dragon-moth" }, pip: { pic: "assets/pip/pip-portrait.webp", name: "Pip the painter" }, digy: { pic: "assets/digy/digy-portrait.webp", name: "Digy the mining robot" } };
 // "digy" only once the database accepts it (docs/supabase-profiles-extra.sql); an older database refuses the whole update, so it is left out after the first refusal
-var profPets = () => [state.pet && state.pet.owned && !state.pet.pending ? "mochi" : null, state.pip && state.pip.owned ? "pip" : null, state.digy && state.digy.owned && !prof.petsOld ? "digy" : null].filter(Boolean);
+var profPets = () => [state.pet && state.pet.owned && !state.pet.pending ? "mochi" : null, state.pip && state.pip.owned ? "pip" : null, state.digy && state.digy.owned && !prof.petsOld ? "digy" : null, state.bao && state.bao.owned && !prof.petsOld ? "bao" : null].filter(Boolean);
 // 🪙 the coin skin you use (assets/<id>-coin.webp; "" = the normal coin) and its picture
 var profCoin = () => { const c = COSMETICS.find(x => x.slot === "coin" && state.cosmetics.on[x.id]); return c ? c.id.replace(/Coin$/, "") : ""; };
 var profCoinImg = (id, cls = "profCoinI") => `<img class="${cls}" src="assets/${/^[a-z0-9]{1,20}$/.test(id || "") && COSMETICS.some(x => x.id === id + "Coin") ? id + "-coin" : "coin"}.webp" alt="">`;
@@ -22833,7 +22912,7 @@ function renderProfile() {
   if (prof.user !== cloud.user.id && !prof.loading) { prof.row = null; profLoad(); }
   else if (prof.fetched !== cloud.user.id && !prof.loading && !prof.err) profLoad();
   const row = prof.user === cloud.user.id ? prof.row : null;
-  const inc = typeof frIncoming === "function" ? frIncoming() : 0;
+  const inc = (typeof frIncoming === "function" ? frIncoming() : 0) + (typeof giftWaiting === "function" ? giftWaiting() : 0);   // requests + 🎁 gifts waiting
   // 👈 Profile / Friends on the left, like the other pages (.subLayout)
   const tabs = `<div class="subLayout"><nav class="subNav"><button class="subTab ${prof.tab !== "friends" ? "active" : ""}" data-prof="tab-me">👤 Profile</button>
     <button class="subTab ${prof.tab === "friends" ? "active" : ""}" data-prof="tab-friends">${acI("friends")}Friends${inc ? ` <span class="profBadge">${inc}</span>` : ""}</button></nav><div class="subMain">`;
@@ -22872,8 +22951,8 @@ function profUi() {
   if (b) {
     const av = profSignedIn() && prof.user === cloud.user.id && prof.row ? prof.row.avatar : "";
     const html = av ? profAvatarImg(av, "profBtnAv") : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;
-    const inc = typeof frIncoming === "function" ? frIncoming() : 0, key = (av || "-") + "|" + inc;
-    if (b.dataset.av !== key) { b.innerHTML = html + (inc ? `<span class="profBtnDot" aria-label="Friend requests">${inc}</span>` : ""); b.dataset.av = key; }
+    const inc = (typeof frIncoming === "function" ? frIncoming() : 0) + (typeof giftWaiting === "function" ? giftWaiting() : 0), key = (av || "-") + "|" + inc;
+    if (b.dataset.av !== key) { b.innerHTML = html + (inc ? `<span class="profBtnDot" aria-label="Friend requests and gifts">${inc}</span>` : ""); b.dataset.av = key; }
   }
   const typing = document.activeElement && ["profNick", "frSearch"].includes(document.activeElement.id);   // don't rebuild the page under the player's fingers
   if (state.view === "profile" && !typing) renderProfile();
@@ -23058,7 +23137,7 @@ function frCodeBox(row, big) {
 }
 // ⚔️ challenge a friend: opens 🎰 Casino → ⚔️ Online casino with this friend picked (choose a game and a bet there)
 function frChallengeBtn(p) {
-  return (__eocLoaded >= 54 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
+  return (__eocLoaded >= 55 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
 }
 function renderFriends(row) {
   const box = $("friendsBox"); if (!box) return;
@@ -23087,7 +23166,7 @@ function renderFriends(row) {
       ${none ? "" : frCodeBox(row, false)}</div>`;
   const sent = outgoing.length ? `<div class="card profWrap"><h3 style="margin-top:0">⏳ Requests you sent</h3><div class="frList">${outgoing.map(r => frPersonRow(P(r),
       `<button class="btn ghost small" data-fr="cancel" data-rid="${r.id}">Cancel</button>`)).join("")}</div></div>` : "";
-  box.innerHTML = reqs + list + add + sent;
+  box.innerHTML = reqs + ((__eocLoaded >= 54 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
 }
 
 /* ----- 👤 a friend's profile ----- */
@@ -23122,7 +23201,7 @@ document.addEventListener("click", (e) => {
   if (k === "duel") {   // ⚔️ to the Online casino lobby with this friend picked
     if (inModal) hideModal();
     if (typeof DU === "object") DU.pick = b.dataset.id;
-    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 54 && typeof duApplyPage === "function")) duApplyPage();
+    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 55 && typeof duApplyPage === "function")) duApplyPage();
     setTimeout(() => { const el = document.querySelector(".frRow.pick"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
   }
   if (k === "add") { if (inModal) hideModal(); frAdd(b.dataset.id); }
@@ -23153,8 +23232,289 @@ setInterval(() => { if (state.view === "profile" && prof.tab === "friends" && !d
 var frProfLoadOrig = profLoad;
 profLoad = async function () { await frProfLoadOrig(); if (prof.row && prof.friendsOn) frLoad(true); };
 
-// ===== js/39-duels.js =====
+// ===== js/38b-gifts.js =====
 __eocLoaded = 54;
+/* =====================================================================
+   🎁 GIFTS (👤 Profile → 👥 Friends → 🎁 Gifts) and 🐼 BAO the panda mail carrier.
+   · 🎁 Gift Factory (⭐ special building, 50 scoin, unlocks with your first friend): send each friend 1 gift every 24 hours.
+   · Gifts wait in the friend's inbox (a red dot on 👤) until they open them, one by one or all in a row.
+     The database rolls each gift (docs/supabase-gifts.sql): Common 50% · Rare 30% · Epic 14% · Legendary 5% · 🐼 Bao 1%.
+     The rarity pays minutes of the receiver's own income, like the pirate loot box. A player gets at most 10 gifts a day.
+   · 🐼 Bao (a pet, stays through prestige): lives at the top of the Gifts section. Every 24 hours he takes a gift to the
+     friend you haven't sent one to for the longest (no Gift Factory needed). Click him to pet him.
+   ===================================================================== */
+var GIFT_PRICE = 50000000;   // 50 scoin
+var GIFT_TIERS = {
+  common:    { name: "Common",    min: [40, 60] },
+  rare:      { name: "Rare",      min: [60, 90] },
+  epic:      { name: "Epic",      min: [90, 120] },
+  legendary: { name: "Legendary", min: [180, 180] },
+  pet:       { name: "Bao!" },
+};
+if (!state.gifts || typeof state.gifts !== "object") state.gifts = {};
+for (const k of ["sent", "opened", "earned"]) state.gifts[k] = state.gifts[k] || 0;
+if (!state.bao || typeof state.bao !== "object") state.bao = {};
+var GF = { inbox: [], sent: {}, loaded: false, loading: false, off: false, busy: false, err: "", at: 0, skew: 0 };
+var giftRpc = async (fn, args) => { const { data, error } = await cloud.sb.rpc(fn, args || {}); if (error) throw error; return data; };
+var giftOwned = () => !!(state.special && state.special.giftfactory);
+var giftSignedIn = () => typeof profSignedIn === "function" && profSignedIn() && prof.row && prof.friendsOn !== false;
+var giftFriends = () => (typeof fr === "object" ? fr.rows.filter(r => r.status === "accepted").map(r => fr.people[frOther(r)] || { user_id: frOther(r), nickname: "…" }) : []);
+function giftUnlocked() {
+  if (!state.gifts.hadFriend && giftFriends().length) { state.gifts.hadFriend = true; save(); }
+  return giftOwned() || !!state.gifts.hadFriend;
+}
+var giftWaiting = () => GF.inbox.length;
+var baoOwned = () => !!state.bao.owned;
+var baoOn = () => baoOwned() && !state.bao.off;
+var baoName = () => String(state.bao.name || "").replace(/[<>"'`&]/g, "").trim().slice(0, 16) || "Bao";
+// when you can send this friend the next gift (local time; the database's clock decides)
+var giftNextAt = (uid) => GF.sent[uid] ? Date.parse(GF.sent[uid]) - GF.skew + 864e5 : 0;
+var giftReady = (uid) => giftNextAt(uid) <= Date.now();
+var giftClock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return h ? `${h} h ${m} min` : `${Math.max(1, m)} min`; };
+function giftErr(e) {
+  const m = (e && e.message) || "";
+  if (/cooldown/.test(m)) return "You already sent this friend a gift in the last 24 hours.";
+  if (/their_inbox_full/.test(m)) return "This friend already got 10 gifts today. Try again later.";
+  if (/not_friends/.test(m)) return "You can only send gifts to your friends.";
+  if (e && (e.code === "PGRST202" || e.code === "42883" || e.code === "42P01")) return "Gifts aren't switched on yet. Please try again later.";
+  return "Something went wrong. Please try again.";
+}
+
+/* ----- 🔄 the inbox and the 24-hour timers ----- */
+async function giftLoad() {
+  if (!giftSignedIn() || GF.loading) return;
+  GF.loading = true;
+  try {
+    const s = await giftRpc("gift_status");
+    if (s) {
+      GF.inbox = s.inbox || []; GF.sent = s.sent || {};
+      if (s.now) GF.skew = Date.parse(s.now) - Date.now();
+      GF.loaded = true; GF.off = false; GF.at = Date.now();
+    }
+  } catch (e) { if (/switched on/.test(giftErr(e))) GF.off = true; else console.warn("Gifts load failed:", e); }
+  GF.loading = false;
+  if ((__eocLoaded >= 52 && typeof profUi === "function")) profUi();
+}
+async function giftSend(uid, byBao) {
+  const p = (typeof fr === "object" && fr.people[uid]) || {};
+  try {
+    await giftRpc("gift_send", { p_to: uid, p_bao: !!byBao });
+    GF.sent[uid] = new Date(Date.now() + GF.skew).toISOString();
+    state.gifts.sent++;
+    if (byBao) state.bao.sent = (state.bao.sent || 0) + 1;
+    save();
+    if (baoOn()) baoDeliver();
+    showNotice(byBao ? `🐼 ${baoName()} delivered a gift to ${p.nickname || "a friend"}!` : `🎁 Gift sent to ${p.nickname || "your friend"}!`);
+    if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
+    return true;
+  } catch (e) {
+    if (!byBao) GF.err = giftErr(e);
+    if (/cooldown/.test((e && e.message) || "")) GF.sent[uid] = GF.sent[uid] || new Date(Date.now() + GF.skew).toISOString();
+    return false;
+  }
+}
+async function giftSendMany(uids) {
+  if (GF.busy) return;
+  GF.busy = true; GF.err = ""; profUi();
+  for (const id of uids) await giftSend(id, false);
+  GF.busy = false; profUi();
+}
+
+/* ----- 🎁 opening: the database rolls them all at once, then they're opened on screen one after another ----- */
+async function giftOpen(n, fast) {
+  if (GF.busy || !GF.inbox.length) return;
+  GF.busy = true; GF.err = ""; profUi();
+  const ids = GF.inbox.slice(0, n).map(g => g.id);
+  let res;
+  try { res = await giftRpc("gift_open", { p_ids: ids, p_has_pet: baoOwned() }); }
+  catch (e) { GF.err = giftErr(e); GF.busy = false; return profUi(); }
+  GF.inbox = GF.inbox.filter(g => !ids.includes(g.id));
+  // 💰 everything is paid right away (closing the window early loses nothing)
+  const base = mineBase();
+  for (const r of res || []) {
+    const T = GIFT_TIERS[r.tier] || GIFT_TIERS.common;
+    if (r.tier === "pet") { r.money = 0; if (!baoOwned()) { Object.assign(state.bao, { owned: true, at: Date.now(), next: Date.now() + 60e3 }); } }
+    else { const m = T.min[0] + Math.random() * (T.min[1] - T.min[0]); r.money = Math.round(m * 60 * base); state.money += r.money; state.gifts.earned += r.money; }
+    state.gifts.opened++;
+  }
+  updateCounter(); save(); flushSave();
+  if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
+  GF.busy = false; profUi();
+  if (res && res.length) giftShow(res, 0, fast);
+}
+var giftCard = (r) => r.tier === "pet"
+  ? `<div class="shCard pet giftWon"><img src="assets/icons/ico-pet-panda.webp" alt=""><span>Bao!</span></div>`
+  : `<div class="shCard ${r.tier} giftWon"><img src="assets/shooter/loot-${r.tier}.webp" alt=""><span>${GIFT_TIERS[r.tier].name}</span></div>`;
+var giftT = [];
+function giftShow(res, i, fast) {
+  giftT.forEach(clearTimeout); giftT = [];
+  if (i >= res.length) return giftSummary(res);
+  const r = res[i], left = res.length - i - 1;
+  const from = `<div class="muted giftFrom">From <b data-noi18n>${escapeHtml(r.nick || "?")}</b>${r.by_bao ? " · 🐼 delivered by a panda" : ""}</div>`;
+  showModal(`<div class="giftOpen"><div class="giftCount muted">${res.length > 1 ? `Gift ${i + 1} of ${res.length}` : ""}</div>
+    <div class="giftStage"><img class="giftBox shake" id="giftBox" src="assets/gift/gift-shake.webp" alt=""></div>${from}
+    <div class="giftOut" id="giftOut"></div>
+    <div class="row giftBtns" id="giftBtns" style="justify-content:center;gap:10px"></div></div>`);
+  const step = (ms, fn) => giftT.push(setTimeout(fn, fast ? ms * 0.55 : ms));
+  step(700, () => { const b = $("giftBox"); if (b) { b.src = "assets/gift/gift-burst.webp"; b.className = "giftBox burst"; } });
+  step(1050, () => {
+    const b = $("giftBox"); if (!b) return;
+    b.src = "assets/gift/gift-open.webp"; b.className = "giftBox open";
+    $("giftOut").innerHTML = `<img class="giftConfetti" src="assets/gift/gift-confetti.webp" alt="">${giftCard(r)}
+      <div class="giftPrize ${r.tier === "pet" ? "petTxt" : ""}">${r.tier === "pet" ? `🐼 <b>A panda was hiding in the box!</b> Meet Bao, your new mail carrier (🐾 Pets).` : `${ico("money")}<b>+${fmt(r.money)}</b>`}</div>`;
+    $("giftBtns").innerHTML = left ? `<button class="btn ghost" data-gift="skip">Skip to the end</button><button class="btn big" data-gift="next">${fast ? "Next…" : `Open next (${left})`}</button>`
+      : `<button class="btn big" data-gift="done">${res.length > 1 ? "See all" : "Great!"}</button>`;
+    GF.show = { res, i, fast };
+    if (fast && left) step(1300, () => giftShow(res, i + 1, true));
+  });
+}
+function giftSummary(res) {
+  giftT.forEach(clearTimeout); giftT = [];
+  if (res.length === 1) { hideModal(); return; }
+  const total = res.reduce((a, r) => a + (r.money || 0), 0), cnt = {};
+  res.forEach(r => cnt[r.tier] = (cnt[r.tier] || 0) + 1);
+  showModal(`<div class="giftOpen"><h2>🎁 ${res.length} gifts opened</h2>
+    <div class="giftSum">${["pet", "legendary", "epic", "rare", "common"].filter(k => cnt[k]).map(k => `<div class="giftSumRow"><img src="${k === "pet" ? "assets/icons/ico-pet-panda.webp" : `assets/shooter/loot-${k}.webp`}" alt=""><span>${GIFT_TIERS[k].name}</span><b>× ${cnt[k]}</b></div>`).join("")}</div>
+    <div class="giftPrize">${ico("money")}<b>+${fmt(total)}</b></div>
+    ${cnt.pet ? `<p>🐼 <b>A panda was hiding in a box!</b> Meet Bao, your new mail carrier (🐾 Pets).</p>` : ""}
+    <div class="row" style="justify-content:center"><button class="btn big" data-gift="done">Great!</button></div></div>`);
+  GF.show = null;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-gift]"); if (!b) return;
+  const k = b.dataset.gift, S = GF.show;
+  if (k === "next" && S) giftShow(S.res, S.i + 1, S.fast);
+  if (k === "skip" && S) giftSummary(S.res);
+  if (k === "done") { GF.show = null; hideModal(); }
+  if (k === "open1") giftOpen(1);
+  if (k === "openAll") giftOpen(GF.inbox.length, true);
+  if (k === "send") giftSendMany([b.dataset.id]);
+  if (k === "sendAll") giftSendMany(giftFriends().filter(p => giftReady(p.user_id)).map(p => p.user_id));
+  if (k === "go") { prof.tab = "friends"; showView("profile"); }
+  if (k === "baoPet") baoPet();
+});
+
+/* ----- 🖼️ the Gifts section (👤 Profile → 👥 Friends) ----- */
+function giftCardHtml(friends) {
+  if (GF.off) return `<div class="card profWrap giftCard"><h3 style="margin-top:0" class="giftH"><img src="assets/gift/gift-closed.webp" alt="">Gifts</h3><p class="muted">Gifts aren't switched on yet. Please try again later.</p></div>`;
+  if (!GF.loaded && !GF.loading) giftLoad();
+  const n = GF.inbox.length, ready = friends.filter(p => giftReady(p.user_id));
+  const inbox = n ? `<div class="giftInbox"><div class="giftPile">${GF.inbox.slice(0, 5).map((g, i) => `<img src="assets/gift/gift-closed.webp" alt="" style="--i:${i}">`).join("")}</div>
+      <div><b>${n === 1 ? "You have a gift waiting!" : `You have ${n} gifts waiting!`}</b><div class="muted">From ${[...new Set(GF.inbox.map(g => g.nick || "?"))].slice(0, 3).map(s => `<span data-noi18n>${escapeHtml(s)}</span>`).join(", ")}${new Set(GF.inbox.map(g => g.nick)).size > 3 ? "…" : ""}</div>
+      <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button class="btn" data-gift="open1" ${GF.busy ? "disabled" : ""}><img class="ico" src="assets/gift/gift-closed.webp" alt="">Open one</button>
+        ${n > 1 ? `<button class="btn big" data-gift="openAll" ${GF.busy ? "disabled" : ""}><img class="ico" src="assets/gift/gift-burst.webp" alt="">Open all (${n})</button>` : ""}</div></div></div>`
+    : `<p class="muted giftNone"><img class="ico" src="assets/gift/gift-letter.webp" alt="">No gifts waiting. Gifts from your friends land here, and you can open them whenever you like.</p>`;
+  let send;
+  if (!giftOwned()) send = `<p class="muted">${ico("lock", "lockS")}Build the ${bizIco("giftfactory")}<b>Gift Factory</b> (💰 Income → Special, ${fmt(GIFT_PRICE)}) to send your friends a gift every 24 hours.</p>`;
+  else if (!friends.length) send = `<p class="muted">Add a friend to send gifts.</p>`;
+  else send = `<div class="row"><b>Send gifts</b>${ready.length > 1 ? `<button class="btn small" data-gift="sendAll" ${GF.busy ? "disabled" : ""}><img class="ico" src="assets/gift/gift-mailbag.webp" alt="">Send to all (${ready.length})</button>` : ""}</div>
+    <div class="frList">${friends.map(p => frPersonRow(p, giftReady(p.user_id)
+      ? `<button class="btn small" data-gift="send" data-id="${p.user_id}" ${GF.busy || !GF.loaded ? "disabled" : ""}><img class="ico" src="assets/gift/gift-closed.webp" alt="">Send gift</button>`
+      : `<span class="muted giftWait"><img class="ico" src="assets/gift/gift-stamp.webp" alt="">Sent · again in ${giftClock(giftNextAt(p.user_id) - Date.now())}</span>`)).join("")}</div>`;
+  return `<div class="card profWrap giftCard"><div class="row"><h3 style="margin:0" class="giftH"><img src="assets/gift/gift-closed.webp" alt="">Gifts${n ? ` <span class="profBadge">${n}</span>` : ""}</h3>
+      <span class="muted">Sent <b>${state.gifts.sent}</b> · opened <b>${state.gifts.opened}</b></span></div>
+    ${baoOwned() ? baoSceneHtml() : ""}
+    ${GF.err ? `<div class="profErr">${acI("error")}${GF.err}</div>` : ""}
+    ${inbox}${send}
+    <p class="muted giftRules">Each friend can get 1 gift from you every 24 hours. Gifts hold minutes of your income (Common, Rare, Epic or Legendary), and a tiny chance of a pet.</p></div>`;
+}
+
+/* ----- ⭐ the Gift Factory (💰 Income → Special) ----- */
+function renderGiftFactory() {
+  const desc = `<div class="muted">Send each of your friends a gift box every 24 hours. Gifts hold minutes of income, and a tiny chance of a pet · no workers, HR manager or accountant · max 1</div>`;
+  if (giftOwned()) return `<div class="card specialCard"><div class="row"><div><h3>${bizIco("giftfactory")}Gift Factory</h3>
+      <div class="muted">Gifts sent: <b>${state.gifts.sent}</b> · opened: <b>${state.gifts.opened}</b></div></div>
+    <button class="btn" data-gift="go"><img class="ico" src="assets/gift/gift-closed.webp" alt="">Send gifts →</button></div></div>`;
+  if (giftUnlocked()) return `<div class="card specialCard"><div class="row"><div><h3>${bizIco("giftfactory")}Gift Factory</h3>${desc}</div>
+    <button class="btn" data-action="buySpecial" data-special="giftfactory" data-cost="${GIFT_PRICE}">Buy ${fmt(GIFT_PRICE)}</button></div></div>`;
+  return `<div class="card specialCard" style="opacity:0.6"><div class="row"><div><h3>${ico("lock", "lockS")}${bizIco("giftfactory")}Gift Factory</h3>${desc}
+      <div class="muted">Unlocks when you have a friend (👤 Profile → 👥 Friends)</div></div>
+    <span class="muted">${fmt(GIFT_PRICE)}</span></div></div>`;
+}
+function giftBuy() {
+  if (giftOwned() || !giftUnlocked() || state.money < GIFT_PRICE) return;
+  state.money -= GIFT_PRICE;
+  state.special.giftfactory = { bought: true };
+  showNotice("🎁 Gift Factory built! Send your friends gifts in 👤 Profile → 👥 Friends.");
+}
+
+/* ===================================================================
+   🐼 BAO: sleeps, breaks and eats bamboo, loves being petted, and goes out to deliver a gift
+   =================================================================== */
+var BAO = { mode: "sleep", t0: Date.now(), dur: 12000, i: 0 };
+// what he does on his own, round and round (ms)
+var BAO_IDLE = [["sleep", 12000], ["bamboo", 1600], ["eat", 6000], ["sleep", 14000], ["bamboo", 1600], ["eat", 4000]];
+var BAO_NEXT = { pet: "sleep", pack: "walk", walk: "away", away: "back", back: "eat" };
+var BAO_DUR = { pet: 2400, pack: 1400, walk: 2600, away: 6000, back: 1800, eat: 4000 };
+function baoSceneHtml() {
+  return `<div class="baoScene"><img class="baoHome" src="assets/panda/panda-home.webp" alt="">
+    <button class="baoBtn" data-gift="baoPet" aria-label="Pet ${escapeHtml(baoName())}"><img class="baoPanda" src="assets/panda/panda-sleep-1.webp" alt=""></button>
+    <span class="baoSign"></span><span class="baoName" data-noi18n>${escapeHtml(baoName())}</span></div>`;
+}
+function baoSet(mode, dur) { BAO.mode = mode; BAO.t0 = Date.now(); BAO.dur = dur || BAO_DUR[mode] || 8000; baoFrame(); }
+function baoPet() {
+  if (!baoOwned() || ["pack", "walk", "away", "back"].includes(BAO.mode)) return;
+  if (BAO.mode !== "pet") state.bao.petted = (state.bao.petted || 0) + 1;
+  baoSet("pet");
+}
+function baoDeliver() { baoSet("pack"); }
+function baoFrame() {
+  const t = Date.now() - BAO.t0;
+  if (t >= BAO.dur) {   // the next thing to do
+    if (BAO_NEXT[BAO.mode]) return baoSet(BAO_NEXT[BAO.mode]);
+    BAO.i = (BAO.i + 1) % BAO_IDLE.length; const [m, d] = BAO_IDLE[BAO.i]; return baoSet(m, d);
+  }
+  const els = document.querySelectorAll(".baoScene"); if (!els.length) return;
+  const f = (a, b, ms) => Math.floor(t / ms) % 2 ? b : a;
+  const M = !baoOn() && !["pack", "walk", "away", "back"].includes(BAO.mode) ? "sleep" : BAO.mode;   // (resting: he just sleeps)
+  let src = "", x = 0, op = 1, sign = "";
+  if (M === "sleep") src = f("sleep-1", "sleep-2", 1100);
+  else if (M === "bamboo") src = t < 800 ? "bamboo-1" : "bamboo-2";
+  else if (M === "eat") src = f("eat-1", "eat-2", 450);
+  else if (M === "pet") src = f("pet-1", "pet-2", 350);
+  else if (M === "pack") src = "pack";
+  else if (M === "walk") { src = f("walk-1", "walk-2", 260); x = Math.min(1, t / 2600) * 160; op = 1 - Math.max(0, (t - 1800) / 800); }
+  else if (M === "away") sign = "📮 Out delivering…";
+  else if (M === "back") src = "back";
+  els.forEach(el => {
+    const im = el.querySelector(".baoPanda"), sg = el.querySelector(".baoSign");
+    const want = src ? `assets/panda/panda-${src}.webp` : "";
+    if (im) { if (want && !im.src.endsWith(want)) im.src = want; im.style.visibility = src ? "" : "hidden"; im.style.transform = `translateX(${x}%)`; im.style.opacity = op; }
+    if (sg) { if (sg.dataset.s !== sign) { sg.dataset.s = sign; sg.textContent = sign ? (LANG === "es" ? "📮 Repartiendo…" : sign) : ""; } }
+    el.classList.toggle("resting", !baoOn());
+  });
+}
+setInterval(() => { if (!document.hidden) baoFrame(); }, 120);
+
+// 📮 every 24 hours Bao takes a gift to the friend you haven't sent one to for the longest
+setInterval(() => {
+  if (!baoOn() || document.hidden || !giftSignedIn() || !GF.loaded || !(typeof fr === "object" && fr.loaded) || GF.busy) return;
+  if (Date.now() < (state.bao.next || 0)) return;
+  const pick = giftFriends().filter(p => giftReady(p.user_id)).sort((a, b) => (Date.parse(GF.sent[a.user_id] || 0) || 0) - (Date.parse(GF.sent[b.user_id] || 0) || 0))[0];
+  state.bao.next = Date.now() + (pick ? 864e5 : 10 * 60e3);   // nobody ready: he looks again in 10 minutes
+  save();
+  if (pick) giftSend(pick.user_id, true).then(ok => { if (!ok) { state.bao.next = Date.now() + 10 * 60e3; save(); } profUi(); });
+}, 20e3);
+document.addEventListener("click", (e) => {   // 🐾 Pets page: Active / Resting
+  const b = e.target.closest('[data-bao="toggle"]'); if (!b || !baoOwned()) return;
+  state.bao.off = !state.bao.off; save(); if ((__eocLoaded >= 44 && typeof renderPetPage === "function")) renderPetPage();
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id !== "baoName" || !baoOwned()) return;
+  state.bao.name = petCleanName(e.target.value) || "Bao"; e.target.value = state.bao.name; save();
+});
+
+/* ----- ⏱️ checking for new gifts (the red dot on 👤) ----- */
+setInterval(() => {
+  if (document.hidden || !giftSignedIn()) return;
+  const onPage = state.view === "profile" && prof.tab === "friends";
+  if (Date.now() - GF.at > (onPage ? 45e3 : 120e3)) giftLoad();
+}, 15e3);
+var giftProfLoadOrig = profLoad;
+profLoad = async function () { await giftProfLoadOrig(); if (prof.row && prof.friendsOn) giftLoad(); };
+
+// ===== js/39-duels.js =====
+__eocLoaded = 55;
 /* =====================================================================
    ⚔️ ONLINE CASINO: duels against friends (🎰 Casino → ⚔️ Online casino on the left).
    · ✊✋✌️ Rock Paper Scissors (best of 3) and 🎲 Dice Battle (each round both secretly pick 2–5 dice; any 1 scores 0; best of 3 or 5); a tie is played again.
@@ -23749,7 +24109,7 @@ function ocApplyTab() {
   $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
   ocNav();
   if (state.casinoPage !== "online") return;
-  if (tog) { if ((__eocLoaded >= 55 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
+  if (tog) { if ((__eocLoaded >= 56 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
   else { renderDuels(); duPending(); }
 }
 (function duSetup() {
@@ -23790,7 +24150,7 @@ function duMoneyTick() { const m = $("duMoney"); if (m) { const t = fmt(state.mo
 setInterval(duMoneyTick, 500);
 
 // ===== js/39b-bj-table.js =====
-__eocLoaded = 55;
+__eocLoaded = 56;
 /* =====================================================================
    🃏 PLAY TOGETHER: a 7-seat blackjack table with your friends (Casino → Online casino → Play together)
    The database is the dealer (docs/supabase-bj.sql): it shuffles, deals, keeps the hole card secret,
@@ -24266,7 +24626,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/39c-uth-table.js =====
-__eocLoaded = 56;
+__eocLoaded = 57;
 /* =====================================================================
    🤠 PLAY TOGETHER: Ultimate Texas Hold'em with friends (5 seats, up to 3 players, 1–2 seats each)
    The database is the dealer (docs/supabase-uth.sql); this page shows the table and sends your decisions.
@@ -24612,7 +24972,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/40-coin-input.js =====
-__eocLoaded = 57;
+__eocLoaded = 58;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount

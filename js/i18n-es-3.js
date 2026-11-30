@@ -2353,6 +2353,52 @@ H("🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed p
 H("⛽ Rush Hour: a green ⬇️ arrow now shows which lane the next fuel can comes down, just before it appears.", "⛽ Rush Hour: ahora una flecha ⬇️ verde indica por qué carril va a bajar la próxima lata de gasolina, justo antes de que aparezca.");
 H("👀 Rush Hour is calmer on the eyes: the roadside scenery is darker and softer, the night road's neon reflections are much fainter, the double-image blur is gone and there are fewer, fainter speed lines.", "👀 Rush Hour cansa menos la vista: el paisaje de los lados es más oscuro y suave, los reflejos de neón de la carretera de noche son mucho más tenues, ya no hay desenfoque doble y hay menos líneas de velocidad, y más suaves.");
 H("🛣️ Rush Hour: the lanes now have soft solid lines instead of white dashes, which flickered and caused most of the dizziness at speed.", "🛣️ Rush Hour: los carriles ahora tienen líneas continuas suaves en lugar de rayas blancas discontinuas, que parpadeaban y causaban casi todo el mareo a alta velocidad.");
+// 🎁 Gifts, the Gift Factory and 🐼 Bao (js/38b-gifts.js)
+Object.assign(ES, { "Gift Factory": "Fábrica de regalos", "Gifts": "Regalos", "Gifts sent": "Regalos enviados", "opened": "abiertos", "Sent": "Enviados", "From": "De",
+  "Send each of your friends a gift box every 24 hours. Gifts hold minutes of income, and a tiny chance of a pet · no workers, HR manager or accountant · max 1":
+    "Envía a cada uno de tus amigos una caja de regalo cada 24 horas. Los regalos contienen minutos de ingresos y una pequeñísima probabilidad de una mascota · sin trabajadores, responsable de RR. HH. ni contable · máx. 1",
+  "Unlocks when you have a friend (👤 Profile → 👥 Friends)": "Se desbloquea cuando tienes un amigo (👤 Perfil → 👥 Amigos)", "Friend requests and gifts": "Solicitudes de amistad y regalos",
+  "Gift Factory built! Send your friends gifts in 👤 Profile → 👥 Friends.": "¡Fábrica de regalos construida! Envía regalos a tus amigos en 👤 Perfil → 👥 Amigos.",
+  "Send gifts →": "Enviar regalos →", "Send gifts": "Enviar regalos", "Send gift": "Enviar regalo", "Open one": "Abrir uno", "You have a gift waiting!": "¡Tienes un regalo esperando!",
+  "Each friend can get 1 gift from you every 24 hours. Gifts hold minutes of your income (Common, Rare, Epic or Legendary), and a tiny chance of a pet.":
+    "Cada amigo puede recibir 1 regalo tuyo cada 24 horas. Los regalos contienen minutos de tus ingresos (común, raro, épico o legendario) y una pequeñísima probabilidad de una mascota.",
+  "No gifts waiting. Gifts from your friends land here, and you can open them whenever you like.": "No tienes regalos esperando. Los regalos de tus amigos llegan aquí y puedes abrirlos cuando quieras.",
+  "Skip to the end": "Saltar al final", "Next…": "Siguiente…", "delivered by a panda": "entregado por un panda", "See all": "Ver todos", "Great!": "¡Genial!", "Bao!": "¡Bao!",
+  "A panda was hiding in the box!": "¡Había un panda escondido en la caja!", "A panda was hiding in a box!": "¡Había un panda escondido en una caja!",
+  "Meet Bao, your new mail carrier (🐾 Pets).": "Te presentamos a Bao, tu nuevo cartero (🐾 Mascotas).", "Repartiendo…": "Repartiendo…", "Out delivering…": "Repartiendo…",
+  "Gifts aren't switched on yet. Please try again later.": "Los regalos aún no están activados. Inténtalo más tarde.", "Add a friend to send gifts.": "Añade un amigo para enviar regalos.",
+  "You already sent this friend a gift in the last 24 hours.": "Ya le enviaste un regalo a este amigo en las últimas 24 horas.",
+  "This friend already got 10 gifts today. Try again later.": "Este amigo ya ha recibido 10 regalos hoy. Inténtalo más tarde.", "You can only send gifts to your friends.": "Solo puedes enviar regalos a tus amigos.",
+  "Lives in 👤 Profile → 👥 Friends → 🎁 Gifts and delivers a gift every 24 hours.": "Vive en 👤 Perfil → 👥 Amigos → 🎁 Regalos y entrega un regalo cada 24 horas.",
+  "Resting. He sleeps and doesn't deliver gifts.": "Descansando. Duerme y no entrega regalos.",
+  "Every 24 hours he takes a gift to the friend you haven't sent one to for the longest (that friend's 24-hour timer still counts). No Gift Factory needed.":
+    "Cada 24 horas lleva un regalo al amigo al que hace más tiempo que no envías uno (el temporizador de 24 horas de ese amigo sigue contando). No necesita la Fábrica de regalos.",
+  "Between deliveries he sleeps, breaks bamboo and eats it.": "Entre reparto y reparto duerme, parte bambú y se lo come.", "Click him to pet him.": "Haz clic en él para acariciarlo.",
+  "A gift from a friend": "Un regalo de un amigo", "Gifts from your friends have a tiny chance to hold a pet.": "Los regalos de tus amigos tienen una pequeñísima probabilidad de traer una mascota.",
+  "Bao the panda mail carrier": "Bao, el panda cartero" });
+rx(String.raw`Your panda mail carrier( · together since (.+))?`, (m, a, d) => `Tu panda cartero${a ? ` · juntos desde el ${d}` : ""}`);
+rx(String.raw`You have (\d+) gifts waiting!`, "¡Tienes $1 regalos esperando!");
+rx(String.raw`Open all \((\d+)\)`, "Abrir todos ($1)"); rx(String.raw`Send to all \((\d+)\)`, "Enviar a todos ($1)"); rx(String.raw`Open next \((\d+)\)`, "Abrir el siguiente ($1)");
+rx(String.raw`Gift (\d+) of (\d+)`, "Regalo $1 de $2"); rx(String.raw`(\d+) gifts opened`, "$1 regalos abiertos");
+rx(String.raw`Sent · again in (\d+) h (\d+) min`, "Enviado · otra vez en $1 h $2 min"); rx(String.raw`Sent · again in (\d+) min`, "Enviado · otra vez en $1 min");
+rx(String.raw`Gift sent to (.+)!`, "¡Regalo enviado a $1!"); rx(String.raw`(.+) delivered a gift to (.+)!`, "¡$1 ha entregado un regalo a $2!");
+rx(String.raw`Pet (.+)`, "Acariciar a $1");
+hrx(String.raw`Gifts sent: <b>(\d+)<\/b> · opened: <b>(\d+)<\/b>`, "Regalos enviados: <b>$1</b> · abiertos: <b>$2</b>");
+hrx(String.raw`Sent <b>(\d+)<\/b> · opened <b>(\d+)<\/b>`, "Enviados <b>$1</b> · abiertos <b>$2</b>");
+hrx(String.raw`\{i\}Gifts( <span>\d+<\/span>)?`, (m, n) => `{i}Regalos${n || ""}`);
+hrx(String.raw`From (.+)`, (m, x) => `De ${x.replace(" · 🐼 delivered by a panda", " · 🐼 entregado por un panda")}`);
+hrx(String.raw`🐼 <b>A panda was hiding in (the|a) box!<\/b> Meet Bao, your new mail carrier \(🐾 Pets\)\.`, (m, w) => `🐼 <b>¡Había un panda escondido en ${w === "the" ? "la" : "una"} caja!</b> Te presentamos a Bao, tu nuevo cartero (🐾 Mascotas).`);
+hrx(String.raw`\{i\}Build the \{i\}<b>Gift Factory<\/b> \(💰 Income → Special, (.+?)\) to send your friends a gift every 24 hours\.`, "{i}Construye la {i}<b>Fábrica de regalos</b> (💰 Ingresos → Especiales, $1) para enviar a tus amigos un regalo cada 24 horas.");
+hrx(String.raw`📮 <b>Ready to deliver\.<\/b> He takes a gift to a friend as soon as one can get one \(you need to be signed in\)\.`, "📮 <b>Listo para repartir.</b> Llevará un regalo a un amigo en cuanto alguno pueda recibirlo (tienes que haber iniciado sesión).");
+hrx(String.raw`\{i\} <b>At home\.<\/b> Next delivery in <b>(.+?)<\/b>\.`, (m, t) => `{i} <b>En casa.</b> Próximo reparto en <b>${t.replace(" min", " min")}</b>.`);
+hrx(String.raw`\{i\} <b>Resting\.<\/b> He doesn't deliver gifts\.`, "{i} <b>Descansando.</b> No entrega regalos.");
+hrx(String.raw`📮 Gifts delivered: <b>([\d.,]+)<\/b>`, "📮 Regalos entregados: <b>$1</b>"); hrx(String.raw`❤️ Petted: <b>([\d.,]+)<\/b>`, "❤️ Caricias: <b>$1</b>");
+H(`🎁 <b>Gift Factory</b> (⭐ Special building, 50 scoin, unlocks when you have a friend): send each of your friends a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts. Gifts wait in your friend's inbox (a red dot on 👤) until they open them, one by one or all in a row. Each gift holds minutes of the receiver's income: Common 50% (40–60 min), Rare 30% (60–90), Epic 14% (90–120), Legendary 5% (3 hours), and 1% hides 🐼 Bao the panda. A player can get up to 10 gifts a day.`,
+  "🎁 <b>Fábrica de regalos</b> (⭐ edificio especial, 50 scoin, se desbloquea cuando tienes un amigo): envía a cada uno de tus amigos un regalo cada 24 horas en 👤 Perfil → 👥 Amigos → 🎁 Regalos. Los regalos esperan en la bandeja de tu amigo (un punto rojo en 👤) hasta que los abre, de uno en uno o todos seguidos. Cada regalo contiene minutos de los ingresos de quien lo recibe: común 50 % (40–60 min), raro 30 % (60–90), épico 14 % (90–120), legendario 5 % (3 horas), y un 1 % esconde a 🐼 Bao, el panda. Cada jugador puede recibir hasta 10 regalos al día.");
+H(`🐼 <b>Bao</b> the panda mail carrier (a pet from gifts) lives at the top of 🎁 Gifts. Every 24 hours he takes a gift to the friend you haven't sent one to for the longest, without needing the Gift Factory. Between deliveries he sleeps, breaks bamboo and eats it, and he loves being petted.`,
+  "🐼 <b>Bao</b>, el panda cartero (una mascota de los regalos), vive arriba en 🎁 Regalos. Cada 24 horas lleva un regalo al amigo al que hace más tiempo que no envías uno, sin necesitar la Fábrica de regalos. Entre reparto y reparto duerme, parte bambú y se lo come, y le encanta que lo acaricien.");
+H("🎁 New special building: the <b>Gift Factory</b> (50 scoin, unlocks with your first friend). Send each friend a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts, and open the ones you get one by one or all in a row. Gifts hold minutes of income, and 1 in 100 hides a new pet: 🐼 <b>Bao</b> the panda mail carrier, who then delivers a gift for you every day.",
+  "🎁 Nuevo edificio especial: la <b>Fábrica de regalos</b> (50 scoin, se desbloquea con tu primer amigo). Envía a cada amigo un regalo cada 24 horas en 👤 Perfil → 👥 Amigos → 🎁 Regalos, y abre los que recibas de uno en uno o todos seguidos. Los regalos contienen minutos de ingresos, y 1 de cada 100 esconde una mascota nueva: 🐼 <b>Bao</b>, el panda cartero, que luego entrega un regalo por ti cada día.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

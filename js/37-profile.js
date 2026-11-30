@@ -56,7 +56,8 @@ const profShowcaseHtml = (ids, mine) => {
     ${mine ? `<button class="btn ghost small" data-prof="showcase">🏅 ${list.length ? "Change showcase" : "Pick up to 3 achievements to show off"}</button>` : ""}</div>`;
 };
 const profPetsNamed = () => [state.pet && state.pet.owned && !state.pet.pending ? { pic: PROF_PETS.mochi.pic, name: petCleanName(state.pet.name) || "Mochi" } : null,
-  state.pip && state.pip.owned ? { pic: PROF_PETS.pip.pic, name: pipName() } : null, state.digy && state.digy.owned ? { pic: PROF_PETS.digy.pic, name: digyName() } : null].filter(Boolean);
+  state.pip && state.pip.owned ? { pic: PROF_PETS.pip.pic, name: pipName() } : null, state.digy && state.digy.owned ? { pic: PROF_PETS.digy.pic, name: digyName() } : null,
+  state.bao && state.bao.owned ? { pic: PROF_PETS.bao.pic, name: baoName() } : null].filter(Boolean);
 // avatars: the emblems of the 🎁 reward collections you have unlocked (assets/col/<id>.webp)
 const profColOpen = (col) => COSMETICS.some(c => c.collection === col.id && state.cosmetics.owned[c.id]) || (() => { const p = rewardProgress(col); return p.total > 0 && p.done >= p.total; })();
 // 🐾 starter avatars every player can pick (assets/avatars/<name>.webp), shown before the collection emblems
@@ -65,9 +66,9 @@ const profAvatarIds = () => Object.keys(PROF_STARTERS).concat(COLLECTIONS.filter
 const profAvName = (id) => { if (PROF_STARTERS[id]) return PROF_STARTERS[id]; const c = COLLECTIONS.find(x => x.id === id); return c ? c.name.replace(/^\S+\s/, "") : ""; };
 const profAvatarImg = (id, cls = "") => PROF_STARTERS[id] ? `<img class="${cls}" src="assets/avatars/${id.slice(2)}.webp" alt="">` : id && COL_EMBLEMS.has(id) ? `<img class="${cls}" src="assets/col/${id}.webp" alt="">` : `<span class="${cls} profNoAv">👤</span>`;
 // 🐾 pets other players see on your profile
-const PROF_PETS = { mochi: { pic: "assets/pet/pet-portrait.webp", name: "Baby dragon-moth" }, pip: { pic: "assets/pip/pip-portrait.webp", name: "Pip the painter" }, digy: { pic: "assets/digy/digy-portrait.webp", name: "Digy the mining robot" } };
+const PROF_PETS = { bao: { pic: "assets/icons/ico-pet-panda.webp", name: "Bao the panda mail carrier" }, mochi: { pic: "assets/pet/pet-portrait.webp", name: "Baby dragon-moth" }, pip: { pic: "assets/pip/pip-portrait.webp", name: "Pip the painter" }, digy: { pic: "assets/digy/digy-portrait.webp", name: "Digy the mining robot" } };
 // "digy" only once the database accepts it (docs/supabase-profiles-extra.sql); an older database refuses the whole update, so it is left out after the first refusal
-const profPets = () => [state.pet && state.pet.owned && !state.pet.pending ? "mochi" : null, state.pip && state.pip.owned ? "pip" : null, state.digy && state.digy.owned && !prof.petsOld ? "digy" : null].filter(Boolean);
+const profPets = () => [state.pet && state.pet.owned && !state.pet.pending ? "mochi" : null, state.pip && state.pip.owned ? "pip" : null, state.digy && state.digy.owned && !prof.petsOld ? "digy" : null, state.bao && state.bao.owned && !prof.petsOld ? "bao" : null].filter(Boolean);
 // 🪙 the coin skin you use (assets/<id>-coin.webp; "" = the normal coin) and its picture
 const profCoin = () => { const c = COSMETICS.find(x => x.slot === "coin" && state.cosmetics.on[x.id]); return c ? c.id.replace(/Coin$/, "") : ""; };
 const profCoinImg = (id, cls = "profCoinI") => `<img class="${cls}" src="assets/${/^[a-z0-9]{1,20}$/.test(id || "") && COSMETICS.some(x => x.id === id + "Coin") ? id + "-coin" : "coin"}.webp" alt="">`;
@@ -175,7 +176,7 @@ function renderProfile() {
   if (prof.user !== cloud.user.id && !prof.loading) { prof.row = null; profLoad(); }
   else if (prof.fetched !== cloud.user.id && !prof.loading && !prof.err) profLoad();
   const row = prof.user === cloud.user.id ? prof.row : null;
-  const inc = typeof frIncoming === "function" ? frIncoming() : 0;
+  const inc = (typeof frIncoming === "function" ? frIncoming() : 0) + (typeof giftWaiting === "function" ? giftWaiting() : 0);   // requests + 🎁 gifts waiting
   // 👈 Profile / Friends on the left, like the other pages (.subLayout)
   const tabs = `<div class="subLayout"><nav class="subNav"><button class="subTab ${prof.tab !== "friends" ? "active" : ""}" data-prof="tab-me">👤 Profile</button>
     <button class="subTab ${prof.tab === "friends" ? "active" : ""}" data-prof="tab-friends">${acI("friends")}Friends${inc ? ` <span class="profBadge">${inc}</span>` : ""}</button></nav><div class="subMain">`;
@@ -214,8 +215,8 @@ function profUi() {
   if (b) {
     const av = profSignedIn() && prof.user === cloud.user.id && prof.row ? prof.row.avatar : "";
     const html = av ? profAvatarImg(av, "profBtnAv") : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;
-    const inc = typeof frIncoming === "function" ? frIncoming() : 0, key = (av || "-") + "|" + inc;
-    if (b.dataset.av !== key) { b.innerHTML = html + (inc ? `<span class="profBtnDot" aria-label="Friend requests">${inc}</span>` : ""); b.dataset.av = key; }
+    const inc = (typeof frIncoming === "function" ? frIncoming() : 0) + (typeof giftWaiting === "function" ? giftWaiting() : 0), key = (av || "-") + "|" + inc;
+    if (b.dataset.av !== key) { b.innerHTML = html + (inc ? `<span class="profBtnDot" aria-label="Friend requests and gifts">${inc}</span>` : ""); b.dataset.av = key; }
   }
   const typing = document.activeElement && ["profNick", "frSearch"].includes(document.activeElement.id);   // don't rebuild the page under the player's fingers
   if (state.view === "profile" && !typing) renderProfile();
