@@ -16,7 +16,8 @@ const BJT_SPOTS = {
   high:  [[14.1, 51.2], [25.1, 62.3], [37.4, 68.3], [50, 70.8], [62.6, 68.1], [74.9, 62.3], [85.8, 51.2]],
   super: [[15.5, 58.4], [25.8, 67.1], [37.6, 72.4], [50, 74.4], [62.5, 72.3], [74.3, 66.8], [84.5, 58.1]],
 };
-const BJT_XP = 0.25;   // ⭐ Gambler XP: 1/4 of everything you bet in a round
+// ⭐ Gambler XP: the same as the solo table of that game and tier (bet × its XP multiplier, 🔥 hot table bonus included)
+const ptXp = (game, tier, wager) => Math.floor((wager || 0) * xpMult(game + ({ low: "Low", high: "High", super: "Super" }[tier] || "Low")));
 const bjtSpot = (tier, seat) => (BJT_SPOTS[tier] || BJT_SPOTS.low)[7 - seat];
 const bjtCard = (n) => ({ r: RANKS[n % 13], s: SUITS[Math.floor(n / 13) % 4] });
 const bjtCv = (n) => (n % 13 === 0 ? 11 : n % 13 >= 9 ? 10 : n % 13 + 1);
@@ -132,7 +133,7 @@ async function bjtSettle(id) {   // collect one round's result once
     if (r.net > 0) { state.money += r.net; st.won += r.net; }
     else if (r.net < 0) { const lose = Math.min(-r.net, Math.max(0, state.money)); state.money -= lose; st.lost += lose; }
     st.rounds++;
-    const xp = Math.floor((r.wager || 0) * BJT_XP);
+    const xp = ptXp("bj", r.tier, r.wager);
     if (xp > 0 && typeof addXpRaw === "function") addXpRaw(xp);
     updateCounter(); save(); flushSave();
     if (!bjtVisible() || !BJT.t) showNotice(r.net > 0 ? `🃏 Blackjack table: you won +${fmt(r.net)}!` : r.net < 0 ? `🃏 Blackjack table: you lost −${fmt(-r.net)}.` : "🃏 Blackjack table: you broke even.");

@@ -3565,8 +3565,8 @@ H(`🃏 <b>Play together</b> (the second page of the Online casino): a real 7-se
   "🃏 <b>Jugar juntos</b> (la segunda página del Casino online): una mesa de blackjack de verdad con 7 plazas para ti y tus amigos. Elige una mesa (Clásica, Apuestas altas o Apuestas súper altas, con los mismos límites que las mesas individuales), ábrela e invita a amigos que estén 🟢 en línea; cualquiera en la mesa puede invitar a sus amigos, hasta 7 jugadores.");
 H(`Each player takes 1 to 3 seats and plays against the dealer. Each round gives 30 seconds to bet; press Ready when you're done, and when everyone at the table is ready, the cards come at once. Decisions go in seat order, starting on the dealer's left, with 15 seconds each: if time runs out, the hand stands.`,
   "Cada jugador ocupa de 1 a 3 plazas y juega contra la banca. Cada ronda da 30 segundos para apostar; pulsa Listo cuando termines y, cuando todos los de la mesa estén listos, se reparten las cartas al momento. Se decide por orden de plaza, empezando a la izquierda de la banca, con 15 segundos cada uno: si se acaba el tiempo, la mano se planta.");
-H(`Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the dealer stands on soft 17 and checks for blackjack. Insurance (pays 2:1) when the dealer shows an Ace, double on any two cards, split up to 4 hands (split aces get one card each) and surrender for half your bet back. Every round gives Gambler XP worth a quarter of what you bet. The server deals and keeps the hidden cards secret, so nobody can cheat.`,
-  "Reglas de casino de verdad: 6 barajas (zapato nuevo al llegar al 75 %), el blackjack paga 3:2, la banca se planta con 17 blando y comprueba si tiene blackjack. Seguro (paga 2:1) cuando la banca muestra un as, doblar con dos cartas cualesquiera, separar hasta 4 manos (los ases separados reciben una carta cada uno) y rendirse para recuperar la mitad de la apuesta. Cada ronda da XP de jugador igual a una cuarta parte de lo apostado. El servidor reparte y guarda en secreto las cartas ocultas, así que nadie puede hacer trampa.");
+H(`Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the dealer stands on soft 17 and checks for blackjack. Insurance (pays 2:1) when the dealer shows an Ace, double on any two cards, split up to 4 hands (split aces get one card each) and surrender for half your bet back. Every round gives the same Gambler XP as the solo blackjack tables (including the 🔥 hot table bonus). The server deals and keeps the hidden cards secret, so nobody can cheat.`,
+  "Reglas de casino de verdad: 6 barajas (zapato nuevo al llegar al 75 %), el blackjack paga 3:2, la banca se planta con 17 blando y comprueba si tiene blackjack. Seguro (paga 2:1) cuando la banca muestra un as, doblar con dos cartas cualesquiera, separar hasta 4 manos (los ases separados reciben una carta cada uno) y rendirse para recuperar la mitad de la apuesta. Cada ronda da la misma XP de jugador que las mesas individuales de blackjack (bonificación de 🔥 mesa caliente incluida). El servidor reparte y guarda en secreto las cartas ocultas, así que nadie puede hacer trampa.");
 H("🃏 New in the Online casino: <b>Play together</b>! Sit at a real 7-seat blackjack table with your friends and play against the dealer. Open a Classic, High-roller or Super high-roller table, invite your friends and take 1 to 3 seats each. Decisions go in seat order with 15 seconds each, with real casino rules: blackjack pays 3:2, insurance, doubles, splits and surrender. The old online games are now under <b>Duels</b>.",
   "🃏 Novedad en el Casino online: ¡<b>Jugar juntos</b>! Siéntate con tus amigos en una mesa de blackjack de verdad con 7 plazas y jugad contra la banca. Abre una mesa Clásica, de Apuestas altas o de Apuestas súper altas, invita a tus amigos y ocupad de 1 a 3 plazas cada uno. Se decide por orden de plaza con 15 segundos cada uno y reglas de casino de verdad: el blackjack paga 3:2, con seguro, doblar, separar y rendirse. Los juegos online de antes están ahora en <b>Duelos</b>.");
 // 🤠 Play together: Ultimate Texas Hold'em
@@ -3712,6 +3712,7 @@ Object.assign(ES, { "Road tripper": "De viaje", "Drive 5 km in one Rush Hour rac
   "Play 50 Ultimate Texas Hold'em rounds with friends": "Juega 50 rondas de Ultimate Texas Hold'em con amigos", "Hold'em legends": "Leyendas del Hold'em", "Play 100 Ultimate Texas Hold'em rounds with friends": "Juega 100 rondas de Ultimate Texas Hold'em con amigos" });
 H("🏆 New achievements: 9 for 🏎️ Rush Hour (distance, races, a fully tuned car and Flames paint) and 7 for 🃏 Play together (a table with 2 friends, and 10 / 50 / 100 rounds with friends in blackjack and in Hold'em).",
   "🏆 Nuevos logros: 9 de 🏎️ Rush Hour (distancia, carreras, coche tuneado al máximo y pintura de llamas) y 7 de 🃏 Jugar juntos (una mesa con 2 amigos, y 10 / 50 / 100 rondas con amigos en blackjack y en Hold'em).");
+H("🃏 Play together tables now give the same Gambler XP as the matching solo tables (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), including the 🔥 hot table bonus.", "🃏 Las mesas de Jugar juntos ahora dan la misma XP de jugador que sus mesas individuales (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), bonificación de 🔥 mesa caliente incluida.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -12372,7 +12373,7 @@ function wikiCasino() {
     <p>💰 <b>Bluff Chest</b>: each round one player hides the coin in one of 3 chests and may put a sparkle on any chest (a tip or a trick); then the other guesses (roles swap every round). Found: the guesser scores; missed: the hider scores. First to 3 wins, but both always hide equally often: if the score is tied after a pair of rounds, keep going.</p>
     <p>🃏 <b>Play together</b> (the second page of the Online casino): a real 7-seat blackjack table for you and your friends. Choose a table (Classic, High rollers or Super high rollers, with the same limits as the solo tables), open it and invite friends who are 🟢 online; anyone at the table can invite their own friends, up to 7 players.</p>
     <p>Each player takes 1 to 3 seats and plays against the dealer. Each round gives 30 seconds to bet; press Ready when you're done, and when everyone at the table is ready, the cards come at once. Decisions go in seat order, starting on the dealer's left, with 15 seconds each: if time runs out, the hand stands.</p>
-    <p>Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the dealer stands on soft 17 and checks for blackjack. Insurance (pays 2:1) when the dealer shows an Ace, double on any two cards, split up to 4 hands (split aces get one card each) and surrender for half your bet back. Every round gives Gambler XP worth a quarter of what you bet. The server deals and keeps the hidden cards secret, so nobody can cheat.</p>
+    <p>Real casino rules: 6 decks (a fresh shoe after 75%), blackjack pays 3:2, the dealer stands on soft 17 and checks for blackjack. Insurance (pays 2:1) when the dealer shows an Ace, double on any two cards, split up to 4 hands (split aces get one card each) and surrender for half your bet back. Every round gives the same Gambler XP as the solo blackjack tables (including the 🔥 hot table bonus). The server deals and keeps the hidden cards secret, so nobody can cheat.</p>
     <p>🤠 <b>Ultimate Texas Hold'em</b> can also be played together: a 5-seat table for up to 3 friends, 1 or 2 seats each, with the same rules and pay tables as the solo table. Each round gives 30 seconds to bet the Ante (the Blind matches it) and optional Trips; press Ready to deal early. Then each seat in turn checks or bets: 3× or 4× before the flop, 2× after the flop, 1× or fold after the river (15 seconds each; if time runs out the hand checks, or folds on the river). Everyone at the table sees all players' cards; only the dealer's stay hidden until the showdown.</p>
     <p>🏁 <b>Race to 42</b>: take turns. On your turn, roll the die as often as you like and press <b>Bank</b> to add the turn's points to your total. Rolling a 1 loses this turn's points and ends your turn. The first to 42 wins. To keep it fair, the second to roll starts with 4 points. If your 15 seconds run out, you bank automatically.</p>
     ${wt(["Game", "Classic", "High rollers", "Super high rollers"], [
@@ -14787,6 +14788,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "🃏 Play together tables now give the same Gambler XP as the matching solo tables (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), including the 🔥 hot table bonus.",
     "🏆 New achievements: 9 for 🏎️ Rush Hour (distance, races, a fully tuned car and Flames paint) and 7 for 🃏 Play together (a table with 2 friends, and 10 / 50 / 100 rounds with friends in blackjack and in Hold'em).",
     "✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.",
     "🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. Drive 5 km in one run with a car to open its Flames.",
@@ -23711,7 +23713,8 @@ var BJT_SPOTS = {
   high:  [[14.1, 51.2], [25.1, 62.3], [37.4, 68.3], [50, 70.8], [62.6, 68.1], [74.9, 62.3], [85.8, 51.2]],
   super: [[15.5, 58.4], [25.8, 67.1], [37.6, 72.4], [50, 74.4], [62.5, 72.3], [74.3, 66.8], [84.5, 58.1]],
 };
-var BJT_XP = 0.25;   // ⭐ Gambler XP: 1/4 of everything you bet in a round
+// ⭐ Gambler XP: the same as the solo table of that game and tier (bet × its XP multiplier, 🔥 hot table bonus included)
+var ptXp = (game, tier, wager) => Math.floor((wager || 0) * xpMult(game + ({ low: "Low", high: "High", super: "Super" }[tier] || "Low")));
 var bjtSpot = (tier, seat) => (BJT_SPOTS[tier] || BJT_SPOTS.low)[7 - seat];
 var bjtCard = (n) => ({ r: RANKS[n % 13], s: SUITS[Math.floor(n / 13) % 4] });
 var bjtCv = (n) => (n % 13 === 0 ? 11 : n % 13 >= 9 ? 10 : n % 13 + 1);
@@ -23827,7 +23830,7 @@ async function bjtSettle(id) {   // collect one round's result once
     if (r.net > 0) { state.money += r.net; st.won += r.net; }
     else if (r.net < 0) { const lose = Math.min(-r.net, Math.max(0, state.money)); state.money -= lose; st.lost += lose; }
     st.rounds++;
-    const xp = Math.floor((r.wager || 0) * BJT_XP);
+    const xp = ptXp("bj", r.tier, r.wager);
     if (xp > 0 && (__eocLoaded >= 8 && typeof addXpRaw === "function")) addXpRaw(xp);
     updateCounter(); save(); flushSave();
     if (!bjtVisible() || !BJT.t) showNotice(r.net > 0 ? `🃏 Blackjack table: you won +${fmt(r.net)}!` : r.net < 0 ? `🃏 Blackjack table: you lost −${fmt(-r.net)}.` : "🃏 Blackjack table: you broke even.");
@@ -24283,7 +24286,7 @@ async function uthmSettle(id) {
     else if (r.net < 0) { const lose = Math.min(-r.net, Math.max(0, state.money)); state.money -= lose; st.lost += lose; }
     st.rounds++;
     if (r.best === 9) state.stats.royal = true;
-    const xp = Math.floor((r.wager || 0) * BJT_XP);
+    const xp = ptXp("uth", r.tier, r.wager);
     if (xp > 0 && (__eocLoaded >= 8 && typeof addXpRaw === "function")) addXpRaw(xp);
     updateCounter(); save(); flushSave();
     if (!uthmVisible() || !UTHM.t) showNotice(r.net > 0 ? `🃏 Hold'em table: you won +${fmt(r.net)}!` : r.net < 0 ? `🃏 Hold'em table: you lost −${fmt(-r.net)}.` : "🃏 Hold'em table: you broke even.");

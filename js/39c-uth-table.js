@@ -113,7 +113,7 @@ async function uthmSettle(id) {
     else if (r.net < 0) { const lose = Math.min(-r.net, Math.max(0, state.money)); state.money -= lose; st.lost += lose; }
     st.rounds++;
     if (r.best === 9) state.stats.royal = true;
-    const xp = Math.floor((r.wager || 0) * BJT_XP);
+    const xp = ptXp("uth", r.tier, r.wager);
     if (xp > 0 && typeof addXpRaw === "function") addXpRaw(xp);
     updateCounter(); save(); flushSave();
     if (!uthmVisible() || !UTHM.t) showNotice(r.net > 0 ? `🃏 Hold'em table: you won +${fmt(r.net)}!` : r.net < 0 ? `🃏 Hold'em table: you lost −${fmt(-r.net)}.` : "🃏 Hold'em table: you broke even.");
