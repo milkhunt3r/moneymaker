@@ -28,7 +28,7 @@ const RH_CARS = {
   pickup: { name: "Pickup",      img: 3, steer: 0.88, dents: 6, score: 1.15, w: 56, price: 20, needs: { salons: 2 }, desc: "Big and tough, but slower to steer." },
   coupe:  { name: "Coupe",       img: 4, steer: 1.15, dents: 3, score: 1.3, w: 54, price: 40,  needs: { salons: 3 }, desc: "Sporty handling and a better score." },
   sports: { name: "Sports car",  img: 5, steer: 1.25, dents: 3, score: 1.5, w: 54, price: 80,  needs: { km: 8 }, desc: "Quick on its wheels, with racing stripes." },
-  super:  { name: "Supercar",    img: 6, steer: 1.4,  dents: 4, score: 2.0, w: 58, price: 150, needs: { km: 15 }, desc: "The fastest, toughest car: double score." },
+  super:  { name: "Supercar",    img: 6, steer: 1.4,  dents: 4, score: 2.0, w: 58, price: 150, needs: { km: 12 }, desc: "The fastest, toughest car: double score." },
 };
 const RH_CAR_IDS = Object.keys(RH_CARS);
 // 🎨 paint colours: every Car Wash you own opens the next 3 (hue shift of the red paint, s = saturation ×, l = lightness ±)
