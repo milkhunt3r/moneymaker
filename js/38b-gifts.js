@@ -4,7 +4,7 @@
    · 🎁 Gift Factory (⭐ special building, 50 scoin, unlocks with your first friend): send each friend 1 gift every 24 hours.
    · Gifts wait in the friend's inbox (a red dot on 👤) until they open them, one by one or all in a row.
      The database rolls each gift (docs/supabase-gifts.sql): Common 50% · Rare 30% · Epic 14% · Legendary 5% · 🐼 Bao 1%.
-     The rarity pays minutes of the receiver's own income, like the pirate loot box. A player gets at most 10 gifts a day.
+     The rarity pays minutes of the receiver's own income, like the pirate loot box. A player gets at most 20 gifts a day.
    · 🐼 Bao (a pet, stays through prestige): lives at the top of the Gifts section. Every 24 hours he takes a gift to the
      friend you haven't sent one to for the longest (no Gift Factory needed). Click him to pet him.
    ===================================================================== */
@@ -39,7 +39,7 @@ const giftClock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Mat
 function giftErr(e) {
   const m = (e && e.message) || "";
   if (/cooldown/.test(m)) return "You already sent this friend a gift in the last 24 hours.";
-  if (/their_inbox_full/.test(m)) return "This friend already got 10 gifts today. Try again later.";
+  if (/their_inbox_full/.test(m)) return "This friend already got 20 gifts today. Try again later.";
   if (/not_friends/.test(m)) return "You can only send gifts to your friends.";
   if (e && (e.code === "PGRST202" || e.code === "42883" || e.code === "42P01")) return "Gifts aren't switched on yet. Please try again later.";
   return "Something went wrong. Please try again.";
@@ -107,34 +107,73 @@ async function giftOpen(n, fast) {
   GF.busy = false; profUi();
   if (res && res.length) giftShow(res, 0, fast);
 }
-const giftCard = (r) => r.tier === "pet"
-  ? `<div class="shCard pet giftWon"><img src="assets/icons/ico-pet-panda.webp" alt=""><span>Bao!</span></div>`
-  : `<div class="shCard ${r.tier} giftWon"><img src="assets/shooter/loot-${r.tier}.webp" alt=""><span>${GIFT_TIERS[r.tier].name}</span></div>`;
-let giftT = [];
+const giftCardK = (k) => k === "pet"
+  ? `<div class="shCard pet"><img src="assets/icons/ico-pet-panda.webp" alt=""><span>Bao!</span></div>`
+  : `<div class="shCard ${k}"><img src="assets/shooter/loot-${k}.webp" alt=""><span>${GIFT_TIERS[k].name}</span></div>`;
+const giftCard = (r) => giftCardK(r.tier).replace('class="shCard', 'class="shCard giftWon');
+// 🎰 gacha reel, like the pirate loot box: random cards fly past and slow down onto the prize the server rolled
+// (the panda shows up a little more often on the strip than its real 1%, to tease it; once you own Bao it's left out)
+const GIFT_REEL = { len: 54, win: 46, gap: 8, ms: 5200, fastMs: 2300 };
+function giftReelCards(win) {
+  const odds = [["common", 50], ["rare", 30], ["epic", 14], ["legendary", 5], ["pet", baoOwned() ? 0 : 3]].filter(o => o[1] > 0);
+  const sum = odds.reduce((a, o) => a + o[1], 0);
+  const pick = () => { let r = Math.random() * sum; for (const o of odds) if ((r -= o[1]) < 0) return o[0]; return "common"; };
+  const cards = Array.from({ length: GIFT_REEL.len }, pick);
+  cards[GIFT_REEL.win] = win;
+  // a "near miss": often put something better right next to the prize (the panda is the big tease)
+  const better = { common: "rare", rare: "epic", epic: "legendary", legendary: baoOwned() ? "epic" : "pet", pet: "legendary" };
+  if (Math.random() < 0.6) cards[GIFT_REEL.win + (Math.random() < 0.5 ? 1 : -1)] = better[win];
+  return cards;
+}
+let giftT = [], giftAnim = null;
+function giftStop() { giftT.forEach(clearTimeout); giftT = []; if (giftAnim) { giftAnim.onfinish = null; giftAnim.cancel(); giftAnim = null; } }
 function giftShow(res, i, fast) {
-  giftT.forEach(clearTimeout); giftT = [];
+  giftStop();
   if (i >= res.length) return giftSummary(res);
   const r = res[i], left = res.length - i - 1;
   const from = `<div class="muted giftFrom">From <b data-noi18n>${escapeHtml(r.nick || "?")}</b>${r.by_bao ? " · 🐼 delivered by a panda" : ""}</div>`;
   showModal(`<div class="giftOpen"><div class="giftCount muted">${res.length > 1 ? `Gift ${i + 1} of ${res.length}` : ""}</div>
-    <div class="giftStage"><img class="giftBox shake" id="giftBox" src="assets/gift/gift-shake.webp" alt=""></div>${from}
+    <div class="giftStage" id="giftStage"><img class="giftBox shake" id="giftBox" src="assets/gift/gift-shake.webp" alt=""></div>${from}
     <div class="giftOut" id="giftOut"></div>
-    <div class="row giftBtns" id="giftBtns" style="justify-content:center;gap:10px"></div></div>`);
-  const step = (ms, fn) => giftT.push(setTimeout(fn, fast ? ms * 0.55 : ms));
-  step(700, () => { const b = $("giftBox"); if (b) { b.src = "assets/gift/gift-burst.webp"; b.className = "giftBox burst"; } });
-  step(1050, () => {
-    const b = $("giftBox"); if (!b) return;
-    b.src = "assets/gift/gift-open.webp"; b.className = "giftBox open";
-    $("giftOut").innerHTML = `<img class="giftConfetti" src="assets/gift/gift-confetti.webp" alt="">${giftCard(r)}
-      <div class="giftPrize ${r.tier === "pet" ? "petTxt" : ""}">${r.tier === "pet" ? `🐼 <b>A panda was hiding in the box!</b> Meet Bao, your new mail carrier (🐾 Pets).` : `${ico("money")}<b>+${fmt(r.money)}</b>`}</div>`;
-    $("giftBtns").innerHTML = left ? `<button class="btn ghost" data-gift="skip">Skip to the end</button><button class="btn big" data-gift="next">${fast ? "Next…" : `Open next (${left})`}</button>`
-      : `<button class="btn big" data-gift="done">${res.length > 1 ? "See all" : "Great!"}</button>`;
-    GF.show = { res, i, fast };
-    if (fast && left) step(1300, () => giftShow(res, i + 1, true));
-  });
+    <div class="row giftBtns" id="giftBtns" style="justify-content:center;gap:10px">${left ? `<button class="btn ghost" data-gift="skip">Skip to the end</button>` : ""}<button class="btn" data-gift="reveal">⏩ Skip</button></div></div>`);
+  GF.show = { res, i, fast, r, stage: "shake" };
+  const step = (ms, fn) => giftT.push(setTimeout(() => { if (!$("modal").hidden) fn(); }, fast ? ms * 0.55 : ms));
+  step(650, () => { const b = $("giftBox"); if (b) { b.src = "assets/gift/gift-burst.webp"; b.className = "giftBox burst"; } });
+  step(950, () => giftSpin(GF.show));
+}
+function giftSpin(S) {
+  const st = $("giftStage"); if (!st || !S || GF.show !== S) return;
+  S.stage = "reel";
+  const cards = giftReelCards(S.r.tier);
+  st.classList.add("reel");
+  st.innerHTML = `<div class="shReel giftReel"><div class="shReelStrip" id="giftStrip">${cards.map(giftCardK).join("")}</div><div class="shReelPointer"></div></div>`;
+  const strip = $("giftStrip"), c0 = strip.children[0];
+  const box = strip.parentElement.clientWidth, cw = c0.offsetWidth, step = cw + GIFT_REEL.gap;
+  const inside = (Math.random() - 0.5) * cw * 0.8;
+  const to = -(GIFT_REEL.win * step + cw / 2 + inside) + box / 2;
+  giftAnim = strip.animate([{ transform: "translateX(0)" }, { transform: `translateX(${to}px)` }],
+    { duration: S.fast ? GIFT_REEL.fastMs : GIFT_REEL.ms, easing: "cubic-bezier(0.08, 0.6, 0.12, 1)", fill: "forwards" });
+  giftAnim.onfinish = () => {
+    giftAnim = null;
+    const w = strip.children[GIFT_REEL.win]; if (w) w.classList.add("won");
+    giftT.push(setTimeout(() => { if (!$("modal").hidden) giftReveal(S); }, S.fast ? 450 : 850));
+  };
+}
+function giftReveal(S) {
+  if (!S || GF.show !== S || S.stage === "done") return;
+  giftStop(); S.stage = "done";
+  const { res, i, fast, r } = S, left = res.length - i - 1;
+  const st = $("giftStage");
+  if (st) { st.classList.remove("reel"); st.innerHTML = `<img class="giftBox open" src="assets/gift/gift-open.webp" alt="">`; }
+  $("giftOut").innerHTML = `<img class="giftConfetti" src="assets/gift/gift-confetti.webp" alt="">${giftCard(r)}
+    <div class="giftPrize ${r.tier === "pet" ? "petTxt" : ""}">${r.tier === "pet" ? `🐼 <b>A panda was hiding in the box!</b> Meet Bao, your new mail carrier (🐾 Pets).` : `${ico("money")}<b>+${fmt(r.money)}</b>`}</div>`;
+  $("giftBtns").innerHTML = left ? `<button class="btn ghost" data-gift="skip">Skip to the end</button><button class="btn big" data-gift="next">${fast ? "Next…" : `Open next (${left})`}</button>`
+    : `<button class="btn big" data-gift="done">${res.length > 1 ? "See all" : "Great!"}</button>`;
+  // ⏸️ in "open all" a panda (or a legendary) pauses the run, so the big moment isn't rushed past
+  if (fast && left && r.tier !== "pet" && r.tier !== "legendary") giftT.push(setTimeout(() => { if (!$("modal").hidden) giftShow(res, i + 1, true); }, 1100));
 }
 function giftSummary(res) {
-  giftT.forEach(clearTimeout); giftT = [];
+  giftStop();
   if (res.length === 1) { hideModal(); return; }
   const total = res.reduce((a, r) => a + (r.money || 0), 0), cnt = {};
   res.forEach(r => cnt[r.tier] = (cnt[r.tier] || 0) + 1);
@@ -150,7 +189,8 @@ document.addEventListener("click", (e) => {
   const k = b.dataset.gift, S = GF.show;
   if (k === "next" && S) giftShow(S.res, S.i + 1, S.fast);
   if (k === "skip" && S) giftSummary(S.res);
-  if (k === "done") { GF.show = null; hideModal(); }
+  if (k === "reveal" && S) giftReveal(S);
+  if (k === "done") { giftStop(); GF.show = null; hideModal(); }
   if (k === "open1") giftOpen(1);
   if (k === "openAll") giftOpen(GF.inbox.length, true);
   if (k === "send") giftSendMany([b.dataset.id]);

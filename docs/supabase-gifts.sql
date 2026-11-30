@@ -2,7 +2,7 @@
 -- Run AFTER supabase-friends.sql. Paste all of this into Supabase → SQL Editor → New query, and click "Run". It is safe to run again.
 --
 -- · You can send each friend 1 gift every 24 hours (Bao the panda sends them for you too).
--- · A player can receive at most 10 gifts in 24 hours (so gifts can't be farmed with extra accounts).
+-- · A player can receive at most 20 gifts in 24 hours (so gifts can't be farmed with extra accounts).
 -- · Gifts wait in the friend's inbox until they open them. The database rolls what's inside when a gift is opened
 --   (Common 50% · Rare 30% · Epic 14% · Legendary 5% · 🐼 Bao 1%), so nobody can pick their reward.
 --   The game turns the rarity into minutes of the receiver's own income.
@@ -37,7 +37,7 @@ begin
   if exists (select 1 from public.gifts where from_u = me and to_u = p_to and created_at > now() - interval '24 hours') then
     raise exception 'cooldown' using errcode = 'P0001';
   end if;
-  if (select count(*) from public.gifts where to_u = p_to and created_at > now() - interval '24 hours') >= 10 then
+  if (select count(*) from public.gifts where to_u = p_to and created_at > now() - interval '24 hours') >= 20 then
     raise exception 'their_inbox_full' using errcode = 'P0001';
   end if;
   insert into public.gifts (from_u, to_u, by_bao) values (me, p_to, coalesce(p_bao, false)) returning id into new_id;
