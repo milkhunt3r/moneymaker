@@ -326,8 +326,15 @@ function rhHud(g, R) {
   // coins
   rhDrawImg(g, "rh-coin", RHW - 150, 18, 22, 22); g.font = "800 16px system-ui, sans-serif"; g.fillStyle = "#fff"; g.fillText(String(R.coins), RHW - 136, 19);
   // dents
-  const dw = 18; for (let i = 0; i < R.maxDents; i++) { g.globalAlpha = i < R.dents ? 1 : 0.22; rhDrawImg(g, "rh-dent", RHW - 14 - i * (dw + 3) - dw / 2, 42, dw, dw); }
-  g.globalAlpha = 1;
+  // (the left ones are the dents you have left; lost ones fade out, and the icons pulse red right after a hit)
+  const dw = 18, hit = R.hurtT > 0 && Math.floor(R.hurtT * 8) % 2;
+  for (let i = 0; i < R.maxDents; i++) {
+    const x = RHW - 14 - (R.maxDents - 1 - i) * (dw + 3) - dw / 2, left = i < R.dents;
+    rhDrawImg(g, "rh-dent", x, 42, left && hit ? dw * 1.2 : dw, left && hit ? dw * 1.2 : dw, 0, left ? 1 : 0.18);
+  }
+  g.font = "900 13px system-ui, sans-serif"; g.textAlign = "right"; g.fillStyle = R.dents <= 1 ? "#ff5d6c" : "#fff";
+  g.fillText(`${R.dents}/${R.maxDents}`, RHW - 14 - R.maxDents * (dw + 3) - 2, 43);
+  g.textAlign = "left";
   // fuel bar
   const fw = 120, fx = RHW - 150 + 52, fy = 12, f = R.fuel / R.fuelMax;
   g.fillStyle = "rgba(255,255,255,0.15)"; g.fillRect(fx, fy, fw, 12);
