@@ -599,6 +599,8 @@ Object.assign(ES, {
     "Muévete con las flechas o WASD, 🛡️ escudo con Shift o K, 🚀 arma especial con X o L, ⏸️ pausa con P o Esc. Puedes cambiar las teclas del escudo y del arma especial en el hangar. El disparo automático está activado por defecto (desactívalo en el hangar para disparar con la barra espaciadora). 📱 En el móvil, arrastra el dedo por la pantalla para volar y toca los botones del escudo y del arma especial.",
   "Art Gallery: copy paintings and sell them or keep them · ⛏️ Gold Mine Dig: dig for ore (needs a gold mine) · 🚀 Nebula Strike: space shooter (needs the Space Mission Center)":
     "Galería de arte: copia cuadros y véndelos o guárdalos · ⛏️ Excavación en la mina de oro: excava en busca de mineral (necesita una mina de oro) · 🚀 Nebula Strike: matamarcianos espacial (necesita el Centro de misiones espaciales)",
+  "Art Gallery: copy paintings and sell them or keep them · ⛏️ Gold Mine Dig: dig for ore (needs a gold mine) · 🚀 Nebula Strike: space shooter (needs the Space Mission Center) · 🏎️ Rush Hour: car race (needs a Car Repair Shop)":
+    "Galería de arte: copia cuadros y véndelos o guárdalos · ⛏️ Excavación en la mina de oro: excava en busca de mineral (necesita una mina de oro) · 🚀 Nebula Strike: matamarcianos espacial (necesita el Centro de misiones espaciales) · 🏎️ Rush Hour: carreras de coches (necesita un taller mecánico)",
 });
 const shEsName = (n) => ES[n] || n;
 H("🛡️ <b>Shield:</b> every 15 sec. It stays up 1.5 sec and blocks the next hit, so time it well. 📦 Shoot the glowing supply ships for special weapons: 🚀 homing missiles, ⚡ laser beam and 💠 nova spread.",
@@ -2263,6 +2265,59 @@ Object.assign(ES, { "Got it": "Entendido", "Read more": "Más información", "Tu
     "Con el juego cerrado ganas al 50% durante un máximo de 8 horas. Mantén el juego abierto (aunque sea en una pestaña de fondo) para ganar a toda velocidad.",
   "Achievements track your milestones in every part of the game. The counter on the tab shows how many you have.":
     "Los logros siguen tus hitos en todas las partes del juego. El contador de la pestaña muestra cuántos tienes." });
+// 🏎️ Rush Hour (js/32b-rush.js)
+Object.assign(ES, { "Rush Hour": "Rush Hour", "You can buy a new car": "Puedes comprar un coche nuevo",
+  "Race through endless traffic, dodge the cars, grab coins and fuel, and drive as far as you can.": "Corre entre tráfico sin fin, esquiva los coches, coge monedas y gasolina y llega lo más lejos que puedas.",
+  "Buy your first 🔧 Car Repair Shop (💰 Income → Businesses)": "Compra tu primer 🔧 taller mecánico (💰 Ingresos → Negocios)",
+  "Buy your first 🔧 Car Repair Shop (💰 Income → Businesses) first.": "Compra primero tu primer 🔧 taller mecánico (💰 Ingresos → Negocios).",
+  "race in progress": "carrera en curso", "Garage": "Garaje", "Race": "Carrera", "Start the race": "Empezar la carrera", "Best distance": "Mejor distancia", "Races": "Carreras",
+  "Near misses": "Por los pelos", "Near miss!": "¡Por los pelos!", "Speed up!": "¡Más rápido!", "NITRO!": "¡NITRO!", "Shield!": "¡Escudo!", "Shield": "Escudo", "Magnet": "Imán",
+  "+Fuel": "+Gasolina", "+Nitro": "+Nitro", "Slippery!": "¡Resbala!", "Bump! −Fuel": "¡Bache! −Gasolina", "Combo": "Combo", "Paused": "En pausa", "Press P or tap ▶ to go on": "Pulsa P o toca la carretera para seguir",
+  "Out of fuel!": "¡Sin gasolina!", "Crashed!": "¡Accidente!", "Race over": "Carrera terminada", "New best!": "¡Nuevo récord!", "Record": "Récord", "Distance bonus": "Bonus de distancia", "Race again": "Otra carrera",
+  "Driving": "Conduciendo", "Drive": "Conducir", "Arrows / WASD": "Flechas / WASD", "or drag to steer": "o arrastra para conducir", "nitro": "nitro", "pause": "pausa", "Give up": "Abandonar",
+  "Hatchback": "Utilitario", "Sedan": "Berlina", "Pickup": "Pick-up", "Coupe": "Cupé", "Sports car": "Deportivo", "Supercar": "Superdeportivo",
+  "A nimble little starter car.": "Un cochecito ágil para empezar.", "Comfortable and sturdy: one more dent.": "Cómodo y resistente: aguanta un golpe más.",
+  "Big and tough, but slower to steer.": "Grande y duro, pero gira más despacio.", "Sporty handling and a better score.": "Manejo deportivo y mejor puntuación.",
+  "Quick on its wheels, with racing stripes.": "Rápido sobre ruedas, con franjas de carreras.", "The fastest, toughest car: double score.": "El coche más rápido y resistente: puntuación doble.",
+  "Red": "Rojo", "Blue": "Azul", "Green": "Verde", "Yellow": "Amarillo", "Orange": "Naranja", "Purple": "Morado", "Pink": "Rosa", "Black": "Negro", "White": "Blanco", "Gold": "Dorado",
+  "Every Car Salon you own opens the next car. 🔧 Owning a Car Repair Shop gives every car +1 dent.": "Cada concesionario que tienes abre el siguiente coche. 🔧 Tener un taller mecánico da a todos los coches +1 golpe.",
+  "Upgrades work for every car. They cost minutes of your income, so they stay fair as you grow.": "Las mejoras sirven para todos los coches. Cuestan minutos de tus ingresos, así que siguen siendo justas a medida que creces.",
+  "Handling": "Manejo", "Armour": "Blindaje", "Nitro": "Nitro", "Fuel tank": "Depósito", "no nitro": "sin nitro", "no magnet": "sin imán",
+  "Race through endless traffic: city streets, the highway, the desert and the neon city at night. Steer in every direction to dodge the cars, grab": "Corre entre tráfico sin fin: calles de la ciudad, la autopista, el desierto y la ciudad de neón de noche. Muévete en todas direcciones para esquivar los coches, coge",
+  "coins and ⛽ fuel, and go as far as you can. The speed steps up every 12 seconds.": "monedas y ⛽ gasolina, y llega lo más lejos que puedas. La velocidad sube cada 12 segundos.",
+  "The run ends when your car has no dents left or the fuel runs out. Coins and distance pay money, scaled to your income.": "La carrera termina cuando tu coche no aguanta más golpes o se acaba la gasolina. Las monedas y la distancia pagan dinero, según tus ingresos." });
+hrx(String.raw`Passing a car very closely is a <b>near miss<\/b>: it scores extra and builds a combo\. 🛢️ Oil makes you slide, potholes cost fuel, roadworks block a lane\. Pick-ups: 🛡️ shield \(blocks one hit\), 🧲 magnet, and nitro \(Space\): a few seconds of super speed in which nothing can hit you\.`,
+  "Pasar muy cerca de un coche es un <b>por los pelos</b>: da puntos extra y suma un combo. 🛢️ El aceite te hace resbalar, los baches gastan gasolina y las obras cierran un carril. Objetos: 🛡️ escudo (para un golpe), 🧲 imán y nitro (Espacio): unos segundos de supervelocidad en los que nada te puede golpear.");
+hrx(String.raw`\{i\}(Race|Garage|Upgrades)( <span>!<\/span>)?`, (m, n, x) => `{i}${es(n)}${x || ""}`);
+hrx(String.raw`Rush Hour <span>!<\/span>`, "Rush Hour <span>!</span>");
+rx(String.raw`Best score ([\d.,]+) · 🏁 ([\d.,]+ k?m)( · 🏎️ race in progress)?`, (m, a, d, p) => `Mejor puntuación ${a} · 🏁 ${d}${p ? " · 🏎️ carrera en curso" : ""}`);
+rx(String.raw`(\d+) dents?( \(\+1 from your 🔧 Car Repair Shop\))?`, (m, n, x) => `${n} golpe${n === "1" ? "" : "s"}${x ? " (+1 por tu 🔧 taller mecánico)" : ""}`);
+rx(String.raw`steering ×([\d.,]+) · score ×([\d.,]+)`, "manejo ×$1 · puntuación ×$2");
+rx(String.raw`Every coin pays ([\d.,]+) seconds of income and every 100 m pays (\d+) seconds? of income\.`, "Cada moneda paga $1 segundos de ingresos y cada 100 m, $2 segundo de ingresos.");
+hrx(String.raw`(🏁 Best distance|🏎️ Races|⚡ Near misses|🏁 Distance|📏 Distance bonus) <b>(.+?)<\/b>( <span>Record<\/span>)?`, (m, k, v, r) => `${{ "🏁 Best distance": "🏁 Mejor distancia", "🏎️ Races": "🏎️ Carreras", "⚡ Near misses": "⚡ Por los pelos", "🏁 Distance": "🏁 Distancia", "📏 Distance bonus": "📏 Bonus de distancia" }[k]} <b>${v}</b>${r ? " <span>Récord</span>" : ""}`);
+rx(String.raw`Paint: (.+)`, (m, c) => `Pintura: ${ES[c] || c}`);
+rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3).");
+rx(String.raw`Buy · (.+)`, "Comprar · $1"); rx(String.raw`Upgrade · (.+)`, "Mejorar · $1");
+rx(String.raw`Own (\d) Car Salons? \(you have (\d+)\)`, (m, n, h) => `Ten ${n} concesionario${n === "1" ? "" : "s"} (tienes ${h})`);
+rx(String.raw`Reach (\d+) km in one run \(best: ([\d.,]+) km\)`, "Llega a $1 km en una carrera (récord: $2 km)");
+rx(String.raw`Lv (\d+) \/ (\d+)`, "Nv. $1 / $2");
+const RH_EFF_ES = (s) => s.replace(/^\+(\d+)% steering$/, "+$1% de manejo").replace(/^\+(\d+) dents?$/, (m, n) => `+${n} golpe${n === "1" ? "" : "s"}`).replace(/^\+(\d+)% fuel$/, "+$1% de gasolina")
+  .replace(/^(\d) boosts? per run \((\d) s\)$/, (m, n, t) => `${n} turbo${n === "1" ? "" : "s"} por carrera (${t} s)`).replace(/^(small|medium|large) coin pull range$/, (m, k) => `imán de monedas ${{ small: "pequeño", medium: "mediano", large: "grande" }[k]}`)
+  .replace(/^no nitro$/, "sin nitro").replace(/^no magnet$/, "sin imán");
+const RH_EFF_RX = String.raw`(\+\d+% steering|\+\d+ dents?|\+\d+% fuel|\d boosts? per run \(\d s\)|(?:small|medium|large) coin pull range|no nitro|no magnet)`;
+hrx(`${RH_EFF_RX} → <b>${RH_EFF_RX}<\\/b>`, (m, a, b) => `${RH_EFF_ES(a)} → <b>${RH_EFF_ES(b)}</b>`);
+rx(RH_EFF_RX, (m, a) => RH_EFF_ES(a));
+rx(`${RH_EFF_RX} →`, (m, a) => `${RH_EFF_ES(a)} →`);
+rx(String.raw`¡Por los pelos! ×(\d+)`, "¡Por los pelos! ×$1");
+rx(String.raw`(\d+)\.(\d\d) km(!?)`, "$1,$2 km$3");
+rx(String.raw`You bought the (.+)!`, (m, c) => `¡Has comprado el ${(ES[c] || c).toLowerCase()}!`);
+H(`🏎️ <b>Rush Hour</b> (unlocks with your first 🔧 Car Repair Shop): a vertical car race. Steer in every direction (arrows / WASD, or drag on a phone) to dodge the traffic, grab coins and fuel, and go as far as you can. The speed steps up every 12 seconds and a new road comes every 1.5 km (city, highway, desert, night city). Close passes are <b>near misses</b> that score extra and build a combo. The run ends when your car has no dents left or the fuel runs out. Every coin pays 0.5 s of income and every 100 m pays 1 s of income.`,
+  "🏎️ <b>Rush Hour</b> (se desbloquea con tu primer 🔧 taller mecánico): una carrera de coches en vertical. Muévete en todas direcciones (flechas / WASD, o arrastrando en el móvil) para esquivar el tráfico, coge monedas y gasolina y llega lo más lejos que puedas. La velocidad sube cada 12 segundos y cada 1,5 km cambia la carretera (ciudad, autopista, desierto, ciudad de noche). Pasar muy cerca de un coche es un <b>por los pelos</b> que da puntos extra y suma un combo. La carrera termina cuando tu coche no aguanta más golpes o se acaba la gasolina. Cada moneda paga 0,5 s de ingresos y cada 100 m, 1 s de ingresos.");
+H(`🛠️ <b>Garage</b>: 6 cars from the Hatchback to the Supercar, each with its own dents, steering and score multiplier, and 5 upgrades for every car (handling, armour, nitro, magnet, fuel tank), paid with minutes of income. Your car businesses help: every 🚗 Car Wash you own opens 3 paint colours, owning a 🔧 Car Repair Shop gives +1 dent, and every 🚘 Car Salon opens the next car (the Sports car and Supercar open at 8 km and 15 km in one run).`,
+  "🛠️ <b>Garaje</b>: 6 coches, del utilitario al superdeportivo, cada uno con sus golpes, manejo y multiplicador de puntuación, y 5 mejoras para todos (manejo, blindaje, nitro, imán y depósito), que se pagan con minutos de ingresos. Tus negocios de coches ayudan: cada 🚗 lavadero que tienes abre 3 colores de pintura, tener un 🔧 taller mecánico da +1 golpe y cada 🚘 concesionario abre el siguiente coche (el deportivo y el superdeportivo se abren al llegar a 8 km y 15 km en una carrera).");
+H("🏎️ New mini-game: <b>Rush Hour</b>! Race a car through endless traffic, dodge, grab coins and fuel and chase your high score. It unlocks with your first 🔧 Car Repair Shop. Buy cars and upgrades in the garage: Car Washes open paint colours, a Repair Shop gives +1 dent and Car Salons open new cars.",
+  "🏎️ Nuevo minijuego: ¡<b>Rush Hour</b>! Conduce entre tráfico sin fin, esquiva, coge monedas y gasolina y bate tu récord. Se desbloquea con tu primer 🔧 taller mecánico. Compra coches y mejoras en el garaje: los lavaderos abren colores de pintura, un taller da +1 golpe y los concesionarios abren coches nuevos.");
+H("✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.", "✨ El polvo estelar ahora muestra el mismo frasco pintado en todas partes: Nebula Strike, la lista de minijuegos y el Espacio.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

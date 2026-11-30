@@ -89,6 +89,7 @@ function doPrestige(id) {
       lifts: state.mine.lifts, liftsUsed: state.mine.liftsUsed, chests: state.mine.chests, jackpots: state.mine.jackpots, vault: (state.mine.pending ? state.mine.pending.bag : []).reduce((v, k) => (v[k] = (v[k] || 0) + 1, v), { ...(state.mine.vault || {}) }) } : undefined,
     genetics: state.genetics,   // 🧬 Gene Splicer: everything stays (species, DNA, hints)
     shooter: state.shooter,     // 🚀 Nebula Strike: levels, ships, upgrades and stardust stay
+    rush: state.rush,           // 🏎️ Rush Hour: cars, paint, upgrades and records stay
     pet: state.pet,             // 🐾 the pet from the pirate loot box stays
     pip: state.pip,             // 🐾 Pip the painter stays too
     digy: state.digy,           // 🤖 Digy the mining robot stays too

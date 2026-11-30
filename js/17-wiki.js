@@ -26,7 +26,7 @@ function wikiGeneral() {
       ["🎰 Casino", "Bet your money on table games"],
       ["📈 Investing", "Real estate, ETFs, gold, Broker ETF and live crypto trading"],
       ["🚢 Logistics", "Trucks, oil tankers and cargo planes on contracts, with a world map"],
-      ["🎮 Mini-games", "🖼️ Art Gallery: copy paintings and sell them or keep them · ⛏️ Gold Mine Dig: dig for ore (needs a gold mine) · 🚀 Nebula Strike: space shooter (needs the Space Mission Center)"],
+      ["🎮 Mini-games", "🖼️ Art Gallery: copy paintings and sell them or keep them · ⛏️ Gold Mine Dig: dig for ore (needs a gold mine) · 🚀 Nebula Strike: space shooter (needs the Space Mission Center) · 🏎️ Rush Hour: car race (needs a Car Repair Shop)"],
       ["🏆 Achievements", "Goals across the whole game"], ["🐾 Pet", "Your pet and how to find one"], ["📖 Wiki", "This guide"]])}
     <h3>🧾 Taxes</h3>
     <p>Every second there is a 1 in ${Math.round(1 / TAX_CHANCE).toLocaleString()} chance of a tax inspection (and always after ${TAX_FORCED_AFTER / 60} minutes without one).
@@ -365,6 +365,9 @@ function wikiArt() {
     <h3>🏛️ Art Gallery business</h3>
     <p>With ${GALLERY_NEED} paintings in your collection you can buy the 🏛️ Art Gallery special business (💰 Income tab) for ${fmt(GALLERY_PRICE)}.
       It earns ${fmt(GALLERY_PER_PAINTING)} / sec for every painting in your collection, up to ${fmt(GALLERY_MAX)} / sec. Selling paintings lowers it.</p>
+    <h2>🏎️ Rush Hour</h2>
+    <p>🏎️ <b>Rush Hour</b> (unlocks with your first 🔧 Car Repair Shop): a vertical car race. Steer in every direction (arrows / WASD, or drag on a phone) to dodge the traffic, grab coins and fuel, and go as far as you can. The speed steps up every 12 seconds and a new road comes every 1.5 km (city, highway, desert, night city). Close passes are <b>near misses</b> that score extra and build a combo. The run ends when your car has no dents left or the fuel runs out. Every coin pays 0.5 s of income and every 100 m pays 1 s of income.</p>
+    <p>🛠️ <b>Garage</b>: 6 cars from the Hatchback to the Supercar, each with its own dents, steering and score multiplier, and 5 upgrades for every car (handling, armour, nitro, magnet, fuel tank), paid with minutes of income. Your car businesses help: every 🚗 Car Wash you own opens 3 paint colours, owning a 🔧 Car Repair Shop gives +1 dent, and every 🚘 Car Salon opens the next car (the Sports car and Supercar open at 8 km and 15 km in one run).</p>
     ${typeof SH_LEVELS === "object" ? `<h2>🚀 Nebula Strike</h2>
     <p>A side-scrolling space shooter. It opens when you build the 🚀 Space Mission Center (🔬 Science) and stays open for good, even after a prestige.
       Fly your ship through 5 levels of enemy waves; levels 1–4 end with a boss (level 4 has two), and in level 5 you must survive for 5 minutes. Beating a level opens the next one. Levels are free to play,

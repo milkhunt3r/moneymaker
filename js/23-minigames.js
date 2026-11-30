@@ -928,6 +928,8 @@ function renderGames() {
   $("gamesHub").hidden = !!page; $("mineView").hidden = page !== "mine";
   const gv = $("geneView"); if (gv) gv.hidden = page !== "gene";
   const sv = $("shooterView"); if (sv) sv.hidden = page !== "shooter";
+  const rv = $("rushView"); if (rv) rv.hidden = page !== "rush";
+  if (page === "rush" && typeof renderRush === "function") return renderRush();
   if (page === "mine") return renderMine();
   if (page === "shooter" && typeof renderShooter === "function") return renderShooter();
   if (page === "gene" && typeof renderGene === "function") return renderGene();
@@ -935,6 +937,13 @@ function renderGames() {
   $("gamesHub").innerHTML = `<h2 class="gamesTitle">🎮 Mini-games</h2>
     <p class="muted">Unlock mini-games with your buildings and achievements, then play them to earn extra money.</p>
     <div class="gamesGrid">
+      ${typeof RH !== "undefined" ? (() => { const on = rhUnlocked(), going = typeof rhR !== "undefined" && rhR && !rhR.end; return `<div class="card gameCard ${on ? "" : "locked"}">
+        <img class="gameIcon gameIconImg" src="assets/icons/ico-rh-game.webp" alt=""><h3>Rush Hour${mgBang(rd.rush)}</h3>
+        <p class="muted">Race through endless traffic, dodge the cars, grab coins and fuel, and drive as far as you can.</p>
+        ${mgWhy(rd.rush)}
+        <div class="gameStatus">${on ? `🏆 Best score ${RH.best.toLocaleString()} · 🏁 ${rhFmtM(RH.bestM)}${going ? " · 🏎️ race in progress" : ""}` : "🔒 Buy your first 🔧 Car Repair Shop (💰 Income → Businesses)"}</div>
+        <button class="btn" data-game="rush" ${on ? "" : "disabled"}>${going ? "▶ Continue" : "▶ Play"}</button>
+      </div>`; })() : ""}
       <div class="card gameCard">
         <img class="gameIcon gameIconImg" src="assets/icons/ico-artgallery.webp" alt=""><h3>Art Gallery${mgBang(rd.art)}</h3>
         <p class="muted">Copy paintings as closely as you can. Sell them or keep them in your collection.</p>
@@ -974,6 +983,7 @@ function mgReady() {
   if (mineUnlocked() && !M.run && mineEnergy() >= energyMax() && !(typeof digyOn === "function" && digyOn())) r.mine = "⚡ Energy full: time to dig!";
   if (typeof G !== "undefined" && G.unlocked && geneFound() < GENE_TOTAL && G.known.length && G.known.every(k => (G.dna[k] || 0) >= GENE_DNA_MAX)) r.gene = "🧬 DNA is full: splice before new DNA goes to waste";
   if (typeof SH !== "undefined" && shUnlocked() && (shShipBuyable() || shUpBuyable())) r.shooter = "⬆️ You can buy a ship or an upgrade";
+  if (typeof RH !== "undefined" && rhUnlocked() && rhBuyable()) r.rush = "🏎️ You can buy a new car";
   // 🔕 opening a game silences its alert for 20 minutes (even if you don't play), so it doesn't nag
   const sn = state.mgSnooze || {}, now = Date.now();
   for (const k in r) if (sn[k] > now) delete r[k];
