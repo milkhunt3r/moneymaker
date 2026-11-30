@@ -3169,3 +3169,5 @@ body.phone .baoScene { height: 170px; } body.phone .baoHome { height: 150px; lef
 .giftStage.reel { height: auto; min-height: 160px; }
 .giftReel { width: min(460px, 82vw); }
 .giftReel .shCard.pet img { width: 70%; }
+.shCard.giftRar img { width: 86%; margin-top: -4px; }
+.giftReel .shCard.pet img { width: 86%; }

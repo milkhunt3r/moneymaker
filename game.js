@@ -23342,9 +23342,8 @@ async function giftOpen(n, fast) {
   GF.busy = false; profUi();
   if (res && res.length) giftShow(res, 0, fast);
 }
-var giftCardK = (k) => k === "pet"
-  ? `<div class="shCard pet"><img src="assets/icons/ico-pet-panda.webp" alt=""><span>Bao!</span></div>`
-  : `<div class="shCard ${k}"><img src="assets/shooter/loot-${k}.webp" alt=""><span>${GIFT_TIERS[k].name}</span></div>`;
+var giftRarImg = (k) => `assets/gift/rar-${k === "pet" ? "bao" : k}.webp`;
+var giftCardK = (k) => `<div class="shCard ${k} giftRar"><img src="${giftRarImg(k)}" alt=""><span>${GIFT_TIERS[k].name}</span></div>`;
 var giftCard = (r) => giftCardK(r.tier).replace('class="shCard', 'class="shCard giftWon');
 // 🎰 gacha reel, like the pirate loot box: random cards fly past and slow down onto the prize the server rolled
 // (the panda shows up a little more often on the strip than its real 1%, to tease it; once you own Bao it's left out)
@@ -23413,7 +23412,7 @@ function giftSummary(res) {
   const total = res.reduce((a, r) => a + (r.money || 0), 0), cnt = {};
   res.forEach(r => cnt[r.tier] = (cnt[r.tier] || 0) + 1);
   showModal(`<div class="giftOpen"><h2>🎁 ${res.length} gifts opened</h2>
-    <div class="giftSum">${["pet", "legendary", "epic", "rare", "common"].filter(k => cnt[k]).map(k => `<div class="giftSumRow"><img src="${k === "pet" ? "assets/icons/ico-pet-panda.webp" : `assets/shooter/loot-${k}.webp`}" alt=""><span>${GIFT_TIERS[k].name}</span><b>× ${cnt[k]}</b></div>`).join("")}</div>
+    <div class="giftSum">${["pet", "legendary", "epic", "rare", "common"].filter(k => cnt[k]).map(k => `<div class="giftSumRow"><img src="${giftRarImg(k)}" alt=""><span>${GIFT_TIERS[k].name}</span><b>× ${cnt[k]}</b></div>`).join("")}</div>
     <div class="giftPrize">${ico("money")}<b>+${fmt(total)}</b></div>
     ${cnt.pet ? `<p>🐼 <b>A panda was hiding in a box!</b> Meet Bao, your new mail carrier (🐾 Pets).</p>` : ""}
     <div class="row" style="justify-content:center"><button class="btn big" data-gift="done">Great!</button></div></div>`);
