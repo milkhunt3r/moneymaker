@@ -3713,6 +3713,7 @@ Object.assign(ES, { "Road tripper": "De viaje", "Drive 5 km in one Rush Hour rac
 H("🏆 New achievements: 9 for 🏎️ Rush Hour (distance, races, a fully tuned car and Flames paint) and 7 for 🃏 Play together (a table with 2 friends, and 10 / 50 / 100 rounds with friends in blackjack and in Hold'em).",
   "🏆 Nuevos logros: 9 de 🏎️ Rush Hour (distancia, carreras, coche tuneado al máximo y pintura de llamas) y 7 de 🃏 Jugar juntos (una mesa con 2 amigos, y 10 / 50 / 100 rondas con amigos en blackjack y en Hold'em).");
 H("🃏 Play together tables now give the same Gambler XP as the matching solo tables (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), including the 🔥 hot table bonus.", "🃏 Las mesas de Jugar juntos ahora dan la misma XP de jugador que sus mesas individuales (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), bonificación de 🔥 mesa caliente incluida.");
+H("👀 Rush Hour is easier on the eyes: the road scrolls more smoothly (your speed shows as speed lines and a blur on the lane lines), ⬇️ arrows warn you before a car drives in, your car stays in the lower half of the screen, and the flashing and shaking effects are softer.", "👀 Rush Hour cansa menos la vista: la carretera se desplaza con más suavidad (tu velocidad se nota con líneas de velocidad y un desenfoque en las líneas del carril), unas flechas ⬇️ avisan antes de que entre un coche, tu coche se queda en la mitad inferior de la pantalla y los destellos y temblores son más suaves.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -14788,6 +14789,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "👀 Rush Hour is easier on the eyes: the road scrolls more smoothly (your speed shows as speed lines and a blur on the lane lines), ⬇️ arrows warn you before a car drives in, your car stays in the lower half of the screen, and the flashing and shaking effects are softer.",
     "🃏 Play together tables now give the same Gambler XP as the matching solo tables (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), including the 🔥 hot table bonus.",
     "🏆 New achievements: 9 for 🏎️ Rush Hour (distance, races, a fully tuned car and Flames paint) and 7 for 🃏 Play together (a table with 2 friends, and 10 / 50 / 100 rounds with friends in blackjack and in Hold'em).",
     "✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.",
@@ -19750,7 +19752,7 @@ function rhStart() {
   const car = RH_CARS[RH.car];
   const im = rhImg(`rh-car-${car.img}`), asp = im.naturalWidth ? im.naturalHeight / im.naturalWidth : 1.45;
   rhR = {
-    t: 0, m: 0, speed: 520, base: 520, step: 0, stage: 0, fade: 0, scroll: 0,
+    t: 0, m: 0, speed: 520, base: 520, vis: 520, step: 0, warns: [], lines: [], stage: 0, fade: 0, scroll: 0,
     x: RHW / 2, y: RHH - 150, vx: 0, vy: 0, w: car.w, h: car.w * asp,
     dents: rhDents(), maxDents: rhDents(), fuel: 100 * (1 + rhUpL("fuel") * 0.2), fuelMax: 100 * (1 + rhUpL("fuel") * 0.2),
     nitro: rhUpL("nitro"), nitroT: 0, shieldT: 0, magnetT: 0, slipT: 0, hurtT: 0, shake: 0,
@@ -19768,12 +19770,16 @@ function rhSpawnCar(R) {
   const k = rhPick(types), T = RH_TRAFFIC[k], im = rhImg(`rh-traffic-${k}`);
   const w = rhLaneW() * T.w, h = im.naturalWidth ? w * im.naturalHeight / im.naturalWidth : w * 1.75;
   // a lane where the newest car is far enough away, and never all 4 lanes blocked near the top
-  const lanes = [0, 1, 2, 3].filter(l => !R.cars.some(c => c.lane === l && c.y < h + 60));
-  const busy = new Set(R.cars.filter(c => c.y < 260).map(c => c.lane));
+  const all = [...R.cars, ...R.warns.map(w => w.car)];   // (cars still waiting behind their warning arrow count too)
+  const lanes = [0, 1, 2, 3].filter(l => !all.some(c => c.lane === l && c.y < h + 60));
+  const busy = new Set(all.filter(c => c.y < 260).map(c => c.lane));
   const free = lanes.filter(l => busy.has(l) || busy.size < 3);
   if (!free.length) return;
   const lane = rhPick(free);
-  R.cars.push({ k, lane, x: rhLaneX(lane), y: -h, w, h, sp: R.base * rhRand(T.sp[0], T.sp[1]), tx: rhLaneX(lane), passed: false, flash: Math.random() * 6, wob: Math.random() * 6 });
+  // its own speed: a share of the road speed, a little lower as your speed climbs (so it comes at you faster)
+  const sp = R.base * rhRand(T.sp[0], T.sp[1]) * Math.max(0.55, 1 - R.step * 0.035);
+  // ⬇️ a warning arrow shows at the top of the lane first, then the car drives in
+  R.warns.push({ t: 0.8, lane, car: { k, lane, x: rhLaneX(lane), y: -h, w, h, sp, tx: rhLaneX(lane), passed: false, flash: Math.random() * 6, wob: Math.random() * 6 } });
 }
 function rhSpawnItem(R, kind) {
   const lane = Math.floor(Math.random() * 4), x = rhLaneX(lane);
@@ -19801,12 +19807,15 @@ function rhStep(dt) {
   R.t += dt;
   // ⏫ the speed steps up every 12 seconds
   const step = Math.floor(R.t / 12);
-  if (step > R.step) { R.step = step; R.base = Math.min(1500, 520 * Math.pow(1.11, step)); rhText(RHW / 2, RHH * 0.36, "Speed up!", "#ffd34d", true); }
-  const target = R.base * (R.nitroT > 0 ? 1.6 : 1);
+  if (step > R.step) { R.step = step; R.vis = Math.min(1500, 520 * Math.pow(1.11, step)); rhText(RHW / 2, RHH * 0.36, "Speed up!", "#ffd34d", true); }
+  // 👀 easy on the eyes: the road itself scrolls on a gentle curve up to 900 px/s; your real speed (R.vis: km/h, distance)
+  // keeps climbing and shows as speed lines and a blur instead
+  R.base = 520 + 380 * (1 - Math.exp(-R.t / 80));
+  const target = R.base * (R.nitroT > 0 ? 1.35 : 1);
   R.speed += (target - R.speed) * Math.min(1, dt * 3);
   R.scroll += R.speed * dt;
   const mPerPx = 1 / 23;   // a lane is about 3.5 m
-  R.m += R.speed * dt * mPerPx;
+  R.m += R.speed * dt * mPerPx * (R.vis / R.base);
   const stage = Math.floor(R.m / RH_STAGE_M);
   if (stage > R.stage) { R.prevStage = R.stage; R.stage = stage; R.fade = 1; rhText(RHW / 2, RHH * 0.28, `${rhFmtM(stage * RH_STAGE_M)}!`, "#fff", true); }
   R.fade = Math.max(0, R.fade - dt);
@@ -19822,10 +19831,17 @@ function rhStep(dt) {
   R.x += R.vx * dt; R.y += R.vy * dt;
   const Rd = rhRoad(R.stage), minX = Rd.l * RHW + R.w / 2 + 4, maxX = Rd.r * RHW - R.w / 2 - 4;
   if (R.x < minX || R.x > maxX) { R.x = Math.max(minX, Math.min(maxX, R.x)); R.vx *= -0.3; }
-  R.y = Math.max(RHH * 0.32, Math.min(RHH - R.h / 2 - 12, R.y));
+  R.y = Math.max(RHH * 0.5, Math.min(RHH - R.h / 2 - 12, R.y));   // (the lower half: more time to see what's coming)
   for (const k of ["nitroT", "shieldT", "magnetT", "slipT", "hurtT", "shake"]) R[k] = Math.max(0, R[k] - dt);
   R.comboT -= dt; if (R.comboT <= 0) R.combo = 0;
   // 🚗 traffic
+  for (const w of R.warns) { w.t -= dt; if (w.t <= 0) R.cars.push(w.car); }
+  R.warns = R.warns.filter(w => w.t > 0);
+  // 💨 speed lines along the road edges, more the faster you go
+  const fast = Math.max(0, (R.vis - 560) / 940);
+  if (fast > 0 && Math.random() < dt * 30 * fast) { const Rd2 = rhRoad(R.stage), side = Math.random() < 0.5; R.lines.push({ x: side ? Rd2.l * RHW + rhRand(4, 26) : Rd2.r * RHW - rhRand(4, 26), y: -60, len: rhRand(40, 90) }); }
+  for (const l of R.lines) l.y += (R.speed * 2.4) * dt;
+  R.lines = R.lines.filter(l => l.y < RHH + 100);
   R.nextCar -= dt;
   if (R.nextCar <= 0) { rhSpawnCar(R); R.nextCar = Math.max(0.3, 0.95 - R.t * 0.005) * rhRand(0.7, 1.3); }   // (more traffic as you go)
   const pw = R.w * 0.42, ph = R.h * 0.44;
@@ -19912,10 +19928,23 @@ function rhDrawRoad(g, R) {
     const th = im.naturalHeight * RHW / im.naturalWidth, off = R.scroll % th;
     g.globalAlpha = alpha;
     for (let y = off - th; y < RHH; y += th) g.drawImage(im, 0, y, RHW, th + 1);
+    // a light motion blur at speed: the lane dashes streak instead of strobing
+    const blur = Math.min(12, Math.max(0, (R.speed - 560) / 30));
+    if (blur > 1) {   // (only on the asphalt: blurred buildings and trees would look doubled)
+      const Rb = rhRoad(stage); g.save(); g.beginPath(); g.rect(Rb.l * RHW + 3, 0, (Rb.r - Rb.l) * RHW - 6, RHH); g.clip();
+      for (const [o, a] of [[blur, 0.32], [blur * 2, 0.18]]) { g.globalAlpha = alpha * a; for (let y = off - th; y < RHH; y += th) g.drawImage(im, 0, y + o, RHW, th + 1); }
+      g.restore();
+    }
     g.globalAlpha = 1;
   };
   draw(R.stage, 1);
   if (R.fade > 0 && R.prevStage != null) draw(R.prevStage, R.fade);
+  const Rd = rhRoad(R.stage);   // softer contrast on the asphalt and its white lines
+  g.fillStyle = "rgba(24, 26, 36, 0.14)"; g.fillRect(Rd.l * RHW, 0, (Rd.r - Rd.l) * RHW, RHH);
+  g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 2;
+  for (const l of R.lines) { g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x, l.y + l.len); g.stroke(); }
+  // ⬇️ warning arrows for cars about to drive in
+  for (const w of R.warns) rhDrawImg(g, "rh-warn", rhLaneX(w.lane), 84, 26, 26, 0, Math.min(1, 0.35 + (0.8 - w.t) * 1.2));
 }
 function rhDrawImg(g, name, x, y, w, h, rot = 0, alpha = 1) {
   const im = name instanceof HTMLCanvasElement ? name : rhImg(name);
@@ -19929,7 +19958,7 @@ function rhHud(g, R) {
   g.textBaseline = "middle"; g.font = "900 22px system-ui, sans-serif"; g.fillStyle = "#ffd34d"; g.textAlign = "left";
   g.fillText(R.score.toLocaleString(), 12, 18);
   g.font = "700 13px system-ui, sans-serif"; g.fillStyle = "#cfd3ff";
-  g.fillText(`${rhFmtM(R.m)} · ${Math.round(R.speed * 3.6 / 23 * 1.6)} km/h`, 12, 42);
+  g.fillText(`${rhFmtM(R.m)} · ${Math.round(R.vis * (R.speed / R.base) * 3.6 / 23 * 1.6)} km/h`, 12, 42);
   // coins
   rhDrawImg(g, "rh-coin", RHW - 150, 18, 22, 22); g.font = "800 16px system-ui, sans-serif"; g.fillStyle = "#fff"; g.fillText(String(R.coins), RHW - 136, 19);
   // dents
@@ -19950,14 +19979,14 @@ function rhHud(g, R) {
   // nitro charges (bottom left) and power-ups
   for (let i = 0; i < R.nitro; i++) rhDrawImg(g, "rh-nitro", 26 + i * 30, RHH - 30, 26, 26);
   let px = RHW - 30;
-  for (const [k, t] of [["shield", R.shieldT], ["magnet", R.magnetT]]) if (t > 0) { rhDrawImg(g, `rh-${k}`, px, RHH - 30, 28, 28, 0, t < 2 ? 0.5 + 0.5 * Math.sin(t * 20) : 1); px -= 34; }
+  for (const [k, t] of [["shield", R.shieldT], ["magnet", R.magnetT]]) if (t > 0) { rhDrawImg(g, `rh-${k}`, px, RHH - 30, 28, 28, 0, t < 2 ? 0.55 : 1); px -= 34; }   // (fading = running out; no flicker)
   if (R.combo > 1) { g.font = "900 18px system-ui, sans-serif"; g.textAlign = "center"; g.fillStyle = "#ffe66b"; g.fillText(`${rhT("Combo")} ×${Math.min(10, R.combo)}`, RHW / 2, 76); }
 }
 function rhDraw() {
   const cv = $("rhCanvas"); if (!cv || !rhR) return;
   const g = cv.getContext("2d"), R = rhR;
   g.save();
-  if (R.shake > 0) g.translate(rhRand(-6, 6) * R.shake * 3, rhRand(-6, 6) * R.shake * 3);
+  if (R.shake > 0) g.translate(rhRand(-6, 6) * R.shake, rhRand(-6, 6) * R.shake);   // (a small shake)
   rhDrawRoad(g, R);
   for (const it of R.items) {
     const sz = { coin: 30, fuel: 36, shield: 36, magnet: 34, nitro: 34, oil: 54, pothole: 50, cone: 30, barrier: rhLaneW() * 0.95 }[it.k] || 34;
@@ -19965,12 +19994,13 @@ function rhDraw() {
   }
   for (const c of R.cars) {
     rhDrawImg(g, `rh-traffic-${c.k}`, c.x, c.y, c.w, c.h, (c.tx - c.x) * 0.004);
-    if (c.k === "police" && Math.floor(c.flash * 6) % 2) { g.fillStyle = "rgba(80,140,255,0.35)"; g.beginPath(); g.arc(c.x, c.y - c.h * 0.05, c.w * 0.8, 0, Math.PI * 2); g.fill(); }
+    if (c.k === "police" && Math.floor(c.flash * 2) % 2) { g.fillStyle = "rgba(80,140,255,0.22)"; /* (a slow, soft flash) */ g.beginPath(); g.arc(c.x, c.y - c.h * 0.05, c.w * 0.8, 0, Math.PI * 2); g.fill(); }
   }
   // your car (blinks after a hit), nitro flame, shield bubble
   const pic = rhPainted(RH.car, RH.paint[RH.car] || "red");
   if (R.nitroT > 0) rhDrawImg(g, "rh-flame", R.x, R.y + R.h * 0.62, R.w * 0.75, R.h * 0.6);
-  if (!(R.hurtT > 0 && Math.floor(R.hurtT * 12) % 2)) rhDrawImg(g, pic || `rh-car-${RH_CARS[RH.car].img}`, R.x, R.y, R.w, R.h, R.vx * 0.0006 + (R.slipT > 0 ? Math.sin(R.t * 20) * 0.12 : 0));
+  const hurtA = R.hurtT > 0 ? 0.5 + 0.5 * (0.5 + 0.5 * Math.cos(R.hurtT * Math.PI * 5)) : 1;   // (after a hit the car gently fades in and out)
+  rhDrawImg(g, pic || `rh-car-${RH_CARS[RH.car].img}`, R.x, R.y, R.w, R.h, R.vx * 0.0006 + (R.slipT > 0 ? Math.sin(R.t * 20) * 0.12 : 0), hurtA);
   if (R.shieldT > 0) rhDrawImg(g, "rh-shield", R.x, R.y, R.h * 1.25, R.h * 1.25, 0, 0.45);
   for (const f of R.fx) rhDrawImg(g, `rh-${f.k}`, f.x, f.y - f.t * 40, f.k === "near" ? 60 : 90, null, 0, 1 - f.t / 0.6);
   for (const t of R.texts) {
@@ -19988,6 +20018,7 @@ function rhDraw() {
 }
 var rhT = (s) => (typeof t === "function" ? t(s) : s);   // canvas text goes through the translations by hand
 // the dent icon: the wrench + heart icon
+RH_IMG["rh-warn"] = (() => { const im = new Image(); im.src = "assets/bjm/bjm-turn.webp"; return im; })();   // the gold ⬇️ arrow
 RH_IMG["rh-dent"] = (() => { const im = new Image(); im.src = "assets/icons/ico-rh-dents.webp"; return im; })();
 
 /* ----- 🕹️ CONTROLS ----- */

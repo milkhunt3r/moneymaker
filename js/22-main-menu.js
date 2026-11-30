@@ -65,6 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "👀 Rush Hour is easier on the eyes: the road scrolls more smoothly (your speed shows as speed lines and a blur on the lane lines), ⬇️ arrows warn you before a car drives in, your car stays in the lower half of the screen, and the flashing and shaking effects are softer.",
     "🃏 Play together tables now give the same Gambler XP as the matching solo tables (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), including the 🔥 hot table bonus.",
     "🏆 New achievements: 9 for 🏎️ Rush Hour (distance, races, a fully tuned car and Flames paint) and 7 for 🃏 Play together (a table with 2 friends, and 10 / 50 / 100 rounds with friends in blackjack and in Hold'em).",
     "✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.",
