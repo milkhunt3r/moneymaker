@@ -11374,7 +11374,7 @@ var ACH_CATEGORIES = [
   { id: "genetics", name: "🧬 Genetics", hidden: () => !((state.legacy && state.legacy.count) >= 2) },
 ];
 // 🎨 painted category icons (assets/icons/ico-ui-*.webp); the name's emoji stays for plain text
-var ACH_CAT_PIC = { online: "online", space: "space", general: "general", income: "income", casino: "casino", invest: "invest", logistics: "logistics", art: "art", mine: "mining", secret: "secrets", genetics: "genetics", shooter: "nebula" };
+var ACH_CAT_PIC = { online: "online", space: "space", general: "general", income: "income", casino: "casino", invest: "invest", logistics: "logistics", art: "art", mine: "mining", secret: "secrets", genetics: "genetics", shooter: "nebula", rush: "rush" };
 var catLabel = (c) => ACH_CAT_PIC[c.id] ? ico("ui-" + ACH_CAT_PIC[c.id]) + c.name.replace(/^\S+\s/, "") : c.name;
 var achCatsShown = () => ACH_CATEGORIES.filter(c => !(c.hidden && c.hidden()));
 // an achievement with a tier stays hidden until that many prestiges (🌌🌌 second-tier secrets: 2)
@@ -11692,7 +11692,7 @@ if (state.achievements.bigWin) { if (!state.achievements.royal) state.achievemen
 
 // 🏅 painted achievement badges (assets/ach/<id>.webp); achievements without one keep their emoji
 var petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned].filter(Boolean).length;
-var ACH_PICS = new Set(["pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
+var ACH_PICS = new Set(["rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
   "tax10", "tax100", "tax1000", "cosmetic1", "emperor", "fullSet",
   "click100", "click1k", "click10k", "click100k", "inc5k", "inc10k", "nobel1", "nobel5", "nobel10", "sciSpace", "spaceOk", "spaceFail",
   "glevel5", "bet1s", "glevel25", "bet100s", "glevel50", "glevel99", "bj500", "casinoUp", "vp500", "uth500", "plinko250", "rouNumber",
