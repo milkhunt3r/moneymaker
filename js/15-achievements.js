@@ -290,7 +290,7 @@ ACHIEVEMENTS.push(...(() => {
   return [
     { id: "rhKm5",    icon: "🛣️", name: "Road tripper",      desc: "Drive 5 km in one Rush Hour race",            goal: 5,   get: () => Math.floor(km() * 10) / 10 },
     { id: "rhKm10",   icon: "🏁", name: "Highway star",      desc: "Drive 10 km in one Rush Hour race",           goal: 10,  get: () => Math.floor(km() * 10) / 10 },
-    { id: "rhKm15",   icon: "🌙", name: "Endless road",      desc: "Drive 15 km in one Rush Hour race",           goal: 15,  get: () => Math.floor(km() * 10) / 10 },
+    { id: "rhKm15",   icon: "🌙", name: "Endless road",      desc: "Drive 12 km in one Rush Hour race",           goal: 12,  get: () => Math.floor(km() * 10) / 10 },
     { id: "rhRuns10", icon: "🚗", name: "Weekend racer",     desc: "Play 10 Rush Hour races",                     goal: 10,  get: runs },
     { id: "rhRuns50", icon: "🏎️", name: "Rush hour regular", desc: "Play 50 Rush Hour races",                     goal: 50,  get: runs },
     { id: "rhRuns100", icon: "🏆", name: "Road legend",      desc: "Play 100 Rush Hour races",                    goal: 100, get: runs },

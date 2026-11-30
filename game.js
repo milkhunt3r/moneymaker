@@ -3675,8 +3675,11 @@ rx(String.raw`Every coin pays ([\d.,]+) seconds of income and every 100 m pays (
 hrx(String.raw`(🏁 Best distance|🏎️ Races|⚡ Near misses|🏁 Distance|📏 Distance bonus) <b>(.+?)<\/b>( <span>Record<\/span>)?`, (m, k, v, r) => `${{ "🏁 Best distance": "🏁 Mejor distancia", "🏎️ Races": "🏎️ Carreras", "⚡ Near misses": "⚡ Por los pelos", "🏁 Distance": "🏁 Distancia", "📏 Distance bonus": "📏 Bonus de distancia" }[k]} <b>${v}</b>${r ? " <span>Récord</span>" : ""}`);
 rx(String.raw`Paint: (.+)`, (m, c) => `Pintura: ${ES[c] || c}`);
 rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3).");
-rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\. 🔥 Flames: drive 5 km in one run with this car \(best: ([\d.,]+ k?m)\)\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3). 🔥 Llamas: recorre 5 km en una carrera con este coche (récord: $2).");
-rx(String.raw`(?:🔥 )?Flames paint unlocked for your (.+)! \(🛠️ Garage\)`, (m, c) => `🔥 ¡Pintura de llamas desbloqueada para tu ${(ES[c] || c).toLowerCase()}! (🛠️ Garaje)`);
+rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\. 🔥 Flames: drive 5 km in one run with this car, 🌌 Nebula: 10 km \(best: ([\d.,]+ k?m)\)\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3). 🔥 Llamas: recorre 5 km en una carrera con este coche, 🌌 Nebulosa: 10 km (récord: $2).");
+rx(String.raw`(?:🌌 )?Nebula paint unlocked for your (.+)! \(🛠️ Garage\)`, (m, c) => `¡Pintura nebulosa desbloqueada para tu ${(ES[c] || c).toLowerCase()}! (🛠️ Garaje)`);
+rx(String.raw`(?:🌌 )?¡Pintura nebulosa desbloqueada para tu (.+)! \(🛠️ Garaje\)`, (m) => m);
+Object.assign(ES, { "Nebula": "Nebulosa", "5 km": "5 km", "10 km": "10 km" });
+rx(String.raw`(?:🔥 )?Flames paint unlocked for your (.+)! \(🛠️ Garage\)`, (m, c) => `¡Pintura de llamas desbloqueada para tu ${(ES[c] || c).toLowerCase()}! (🛠️ Garaje)`);
 rx(String.raw`(?:🔥 )?¡Pintura de llamas desbloqueada para tu (.+)! \(🛠️ Garaje\)`, (m) => m);
 Object.assign(ES, { "Flames": "Llamas" });
 rx(String.raw`Buy · (.+)`, "Comprar · $1"); rx(String.raw`Upgrade · (.+)`, "Mejorar · $1");
@@ -3702,7 +3705,7 @@ H("🏎️ New mini-game: <b>Rush Hour</b>! Race a car through endless traffic, 
 H("✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.", "✨ El polvo estelar ahora muestra el mismo frasco pintado en todas partes: Nebula Strike, la lista de minijuegos y el Espacio.");
 H("🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. Drive 5 km in one run with a car to open its Flames.", "🔥 Rush Hour: nueva pintura <b>Llamas</b> para todos los coches: un hot rod negro con llamas y llantas doradas. Recorre 5 km en una carrera con un coche para abrir sus llamas.");
 Object.assign(ES, { "Road tripper": "De viaje", "Drive 5 km in one Rush Hour race": "Recorre 5 km en una carrera de Rush Hour", "Highway star": "Estrella de la autopista",
-  "Drive 10 km in one Rush Hour race": "Recorre 10 km en una carrera de Rush Hour", "Endless road": "Carretera sin fin", "Drive 15 km in one Rush Hour race": "Recorre 15 km en una carrera de Rush Hour",
+  "Drive 10 km in one Rush Hour race": "Recorre 10 km en una carrera de Rush Hour", "Endless road": "Carretera sin fin", "Drive 12 km in one Rush Hour race": "Recorre 12 km en una carrera de Rush Hour",
   "Weekend racer": "Piloto de fin de semana", "Play 10 Rush Hour races": "Juega 10 carreras de Rush Hour", "Rush hour regular": "Habitual de la hora punta", "Play 50 Rush Hour races": "Juega 50 carreras de Rush Hour",
   "Road legend": "Leyenda de la carretera", "Play 100 Rush Hour races": "Juega 100 carreras de Rush Hour", "Fully tuned": "Tuneado al máximo", "Max out every Rush Hour upgrade": "Sube al máximo todas las mejoras de Rush Hour",
   "Hot rod": "Hot rod", "Unlock the Flames paint for a car (5 km with it)": "Desbloquea la pintura de llamas de un coche (5 km con él)", "On fire": "En llamas", "Unlock the Flames paint for 3 cars": "Desbloquea la pintura de llamas de 3 coches",
@@ -3724,6 +3727,7 @@ Object.assign(ES, { "Unlock 🏴‍☠️ Pirate's bane and 🛸 Full hangar": "
 H("🎁 Two new reward collections (background, coin and profile picture): <b>🏴‍☠️ The Space Battle Collection</b> for 🏴‍☠️ Pirate's bane and 🛸 Full hangar, and <b>👽 The Space Council Collection</b> for 👑 Friends forever.",
   "🎁 Dos colecciones de recompensa nuevas (fondo, moneda e imagen de perfil): <b>🏴‍☠️ Colección de la Batalla espacial</b> por 🏴‍☠️ Azote de piratas y 🛸 Hangar completo, y <b>👽 Colección del Gran Consejo espacial</b> por 👑 Amigos para siempre.");
 H("🏎️ Rush Hour: the Supercar now opens at 12 km in one run (was 15 km).", "🏎️ Rush Hour: el superdeportivo ahora se abre al llegar a 12 km en una carrera (antes 15 km).");
+H("🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed planet. Each car opens it at 10 km in one run with that car. The 🌙 Endless road achievement now asks for 12 km.", "🌌 Rush Hour: nueva pintura <b>Nebulosa</b>, una galaxia verde con un planeta con anillos. Cada coche la abre al recorrer 10 km en una carrera con ese coche. El logro 🌙 Carretera sin fin ahora pide 12 km.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -11668,7 +11672,7 @@ ACHIEVEMENTS.push(...(() => {
   return [
     { id: "rhKm5",    icon: "🛣️", name: "Road tripper",      desc: "Drive 5 km in one Rush Hour race",            goal: 5,   get: () => Math.floor(km() * 10) / 10 },
     { id: "rhKm10",   icon: "🏁", name: "Highway star",      desc: "Drive 10 km in one Rush Hour race",           goal: 10,  get: () => Math.floor(km() * 10) / 10 },
-    { id: "rhKm15",   icon: "🌙", name: "Endless road",      desc: "Drive 15 km in one Rush Hour race",           goal: 15,  get: () => Math.floor(km() * 10) / 10 },
+    { id: "rhKm15",   icon: "🌙", name: "Endless road",      desc: "Drive 12 km in one Rush Hour race",           goal: 12,  get: () => Math.floor(km() * 10) / 10 },
     { id: "rhRuns10", icon: "🚗", name: "Weekend racer",     desc: "Play 10 Rush Hour races",                     goal: 10,  get: runs },
     { id: "rhRuns50", icon: "🏎️", name: "Rush hour regular", desc: "Play 50 Rush Hour races",                     goal: 50,  get: runs },
     { id: "rhRuns100", icon: "🏆", name: "Road legend",      desc: "Play 100 Rush Hour races",                    goal: 100, get: runs },
@@ -14810,6 +14814,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed planet. Each car opens it at 10 km in one run with that car. The 🌙 Endless road achievement now asks for 12 km.",
     "🏎️ Rush Hour: the Supercar now opens at 12 km in one run (was 15 km).",
     "🎁 Two new reward collections (background, coin and profile picture): <b>🏴‍☠️ The Space Battle Collection</b> for 🏴‍☠️ Pirate's bane and 🛸 Full hangar, and <b>👽 The Space Council Collection</b> for 👑 Friends forever.",
     "👀 Rush Hour is easier on the eyes: the road scrolls more smoothly (your speed shows as speed lines and a blur on the lane lines), ⬇️ arrows warn you before a car drives in, your car stays in the lower half of the screen, and the flashing and shaking effects are softer.",
@@ -19676,6 +19681,7 @@ var RH_PAINTS = [
   { id: "white",  name: "White",  h: 0,    s: 0.05, l: 0.36, wash: 3 },
   { id: "gold",   name: "Gold",   h: 44,   s: 0.9, l: 0.02,  wash: 3, gold: true },
   { id: "flames", name: "Flames", wash: 0, carKm: 5, sprite: "flames" },   // 🔥 a painted hot-rod job (its own pictures): 5 km in one run with that car
+  { id: "nebula", name: "Nebula", wash: 0, carKm: 10, sprite: "nebula" },  // 🌌 a green galaxy job: 10 km in one run with that car
 ];
 /* ----- ⬆️ UPGRADES (for every car; cost = minutes of income, per level) ----- */
 var RH_UPS = {
@@ -19938,6 +19944,7 @@ function rhEnd(why) {
   const was = RH.carBest[RH.car] || 0;
   if (R.m > was) RH.carBest[RH.car] = Math.floor(R.m);
   R.end.flames = was < 5000 && R.m >= 5000;   // 🔥 this car's Flames paint just opened
+  R.end.nebula = was < 10000 && R.m >= 10000;  // 🌌 …and its Nebula paint
   if ((__eocLoaded >= 7 && typeof updateCounter === "function")) updateCounter();
   save();
   if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
@@ -20116,7 +20123,7 @@ function rhGarageHtml() {
   const paints = RH_PAINTS.map(p => { const open = rhPaintOpen(p); return `<button class="rhPaint ${cur === p.id ? "on" : ""}" data-rh="paint" data-id="${p.id}" ${open ? "" : "disabled"} title="${p.name}">
       <img src="${open ? rhCarSrc(RH.car, p.id) : p.sprite ? `assets/rush/rh-car-${RH_CARS[RH.car].img}-${p.sprite}.webp` : rhCarImg(RH.car)}" alt=""><span>${open ? p.name : p.carKm ? `🔒 ${p.carKm} km` : `🔒 ${p.wash}`}</span></button>`; }).join("");
   return `<div class="card"><h3 style="margin-top:0">🎨 Paint: ${RH_CARS[RH.car].name}</h3>
-      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3). 🔥 Flames: drive 5 km in one run with this car (best: ${rhFmtM(RH.carBest[RH.car] || 0)}).</p><div class="rhPaints">${paints}</div></div>
+      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3). 🔥 Flames: drive 5 km in one run with this car, 🌌 Nebula: 10 km (best: ${rhFmtM(RH.carBest[RH.car] || 0)}).</p><div class="rhPaints">${paints}</div></div>
     <div class="rhCars">${cars}</div>
     <p class="muted">🚘 Every Car Salon you own opens the next car. 🔧 Owning a Car Repair Shop gives every car +1 dent.</p>`;
 }
@@ -20137,6 +20144,7 @@ function rhEndHtml() {
       <span><img class="ico" src="assets/rush/rh-coin.webp" alt="">Coins <b>${R.coins}</b> → <b>${fmt(E.coinMoney)}</b></span><span>📏 Distance bonus <b>${fmt(E.distMoney)}</b></span></div>
     <div class="rhEndMoney">${ico("money")}+${fmt(E.money)}</div>
     ${E.flames ? `<p class="rhNewPaint">🔥 Flames paint unlocked for your ${RH_CARS[RH.car].name}! (🛠️ Garage)</p>` : ""}
+    ${E.nebula ? `<p class="rhNewPaint nebula">🌌 Nebula paint unlocked for your ${RH_CARS[RH.car].name}! (🛠️ Garage)</p>` : ""}
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-rh="leave">🛠️ Garage</button><button class="btn big" data-rh="start">🔁 Race again</button></div></div>`;
 }
 function renderRush() {
@@ -20169,7 +20177,7 @@ function renderRush() {
     <div ${mgSec("rh", "ups", tab)}>${rhUpsHtml()}</div></div></div>`;
 }
 // the garage pictures are recoloured once their car pictures have loaded
-for (let i = 1; i <= 6; i++) rhImg(`rh-car-${i}-flames`);
+for (let i = 1; i <= 6; i++) { rhImg(`rh-car-${i}-flames`); rhImg(`rh-car-${i}-nebula`); }
 for (let i = 1; i <= 6; i++) rhImg(`rh-car-${i}`).addEventListener("load", () => { if (state.view === "games" && state.gamePage === "rush" && !rhR) renderRush(); }, { once: true });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-rh]"); if (!b || !$("rushView").contains(b) || b.disabled) return;

@@ -44,6 +44,7 @@ const RH_PAINTS = [
   { id: "white",  name: "White",  h: 0,    s: 0.05, l: 0.36, wash: 3 },
   { id: "gold",   name: "Gold",   h: 44,   s: 0.9, l: 0.02,  wash: 3, gold: true },
   { id: "flames", name: "Flames", wash: 0, carKm: 5, sprite: "flames" },   // 🔥 a painted hot-rod job (its own pictures): 5 km in one run with that car
+  { id: "nebula", name: "Nebula", wash: 0, carKm: 10, sprite: "nebula" },  // 🌌 a green galaxy job: 10 km in one run with that car
 ];
 /* ----- ⬆️ UPGRADES (for every car; cost = minutes of income, per level) ----- */
 const RH_UPS = {
@@ -306,6 +307,7 @@ function rhEnd(why) {
   const was = RH.carBest[RH.car] || 0;
   if (R.m > was) RH.carBest[RH.car] = Math.floor(R.m);
   R.end.flames = was < 5000 && R.m >= 5000;   // 🔥 this car's Flames paint just opened
+  R.end.nebula = was < 10000 && R.m >= 10000;  // 🌌 …and its Nebula paint
   if (typeof updateCounter === "function") updateCounter();
   save();
   if (typeof checkAchievements === "function") checkAchievements();
@@ -484,7 +486,7 @@ function rhGarageHtml() {
   const paints = RH_PAINTS.map(p => { const open = rhPaintOpen(p); return `<button class="rhPaint ${cur === p.id ? "on" : ""}" data-rh="paint" data-id="${p.id}" ${open ? "" : "disabled"} title="${p.name}">
       <img src="${open ? rhCarSrc(RH.car, p.id) : p.sprite ? `assets/rush/rh-car-${RH_CARS[RH.car].img}-${p.sprite}.webp` : rhCarImg(RH.car)}" alt=""><span>${open ? p.name : p.carKm ? `🔒 ${p.carKm} km` : `🔒 ${p.wash}`}</span></button>`; }).join("");
   return `<div class="card"><h3 style="margin-top:0">🎨 Paint: ${RH_CARS[RH.car].name}</h3>
-      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3). 🔥 Flames: drive 5 km in one run with this car (best: ${rhFmtM(RH.carBest[RH.car] || 0)}).</p><div class="rhPaints">${paints}</div></div>
+      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3). 🔥 Flames: drive 5 km in one run with this car, 🌌 Nebula: 10 km (best: ${rhFmtM(RH.carBest[RH.car] || 0)}).</p><div class="rhPaints">${paints}</div></div>
     <div class="rhCars">${cars}</div>
     <p class="muted">🚘 Every Car Salon you own opens the next car. 🔧 Owning a Car Repair Shop gives every car +1 dent.</p>`;
 }
@@ -505,6 +507,7 @@ function rhEndHtml() {
       <span><img class="ico" src="assets/rush/rh-coin.webp" alt="">Coins <b>${R.coins}</b> → <b>${fmt(E.coinMoney)}</b></span><span>📏 Distance bonus <b>${fmt(E.distMoney)}</b></span></div>
     <div class="rhEndMoney">${ico("money")}+${fmt(E.money)}</div>
     ${E.flames ? `<p class="rhNewPaint">🔥 Flames paint unlocked for your ${RH_CARS[RH.car].name}! (🛠️ Garage)</p>` : ""}
+    ${E.nebula ? `<p class="rhNewPaint nebula">🌌 Nebula paint unlocked for your ${RH_CARS[RH.car].name}! (🛠️ Garage)</p>` : ""}
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-rh="leave">🛠️ Garage</button><button class="btn big" data-rh="start">🔁 Race again</button></div></div>`;
 }
 function renderRush() {
@@ -537,7 +540,7 @@ function renderRush() {
     <div ${mgSec("rh", "ups", tab)}>${rhUpsHtml()}</div></div></div>`;
 }
 // the garage pictures are recoloured once their car pictures have loaded
-for (let i = 1; i <= 6; i++) rhImg(`rh-car-${i}-flames`);
+for (let i = 1; i <= 6; i++) { rhImg(`rh-car-${i}-flames`); rhImg(`rh-car-${i}-nebula`); }
 for (let i = 1; i <= 6; i++) rhImg(`rh-car-${i}`).addEventListener("load", () => { if (state.view === "games" && state.gamePage === "rush" && !rhR) renderRush(); }, { once: true });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-rh]"); if (!b || !$("rushView").contains(b) || b.disabled) return;
