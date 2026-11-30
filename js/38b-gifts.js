@@ -282,7 +282,7 @@ function baoFrame() {
   else if (M === "back") src = "back";
   els.forEach(el => {
     const im = el.querySelector(".baoPanda"), sg = el.querySelector(".baoSign");
-    const want = src ? `assets/panda/panda-${src}.webp` : "";
+    const want = src ? `assets/panda/panda-${src}.webp${/^pet-/.test(src) ? "?v=2" : ""}` : "";
     if (im) { if (want && !im.src.endsWith(want)) im.src = want; im.style.visibility = src ? "" : "hidden"; im.style.transform = `translateX(${x}%)`; im.style.opacity = op; }
     if (sg) { if (sg.dataset.s !== sign) { sg.dataset.s = sign; sg.textContent = sign ? (LANG === "es" ? "📮 Repartiendo…" : sign) : ""; } }
     el.classList.toggle("resting", !baoOn());
