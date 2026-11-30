@@ -3714,6 +3714,15 @@ H("🏆 New achievements: 9 for 🏎️ Rush Hour (distance, races, a fully tune
   "🏆 Nuevos logros: 9 de 🏎️ Rush Hour (distancia, carreras, coche tuneado al máximo y pintura de llamas) y 7 de 🃏 Jugar juntos (una mesa con 2 amigos, y 10 / 50 / 100 rondas con amigos en blackjack y en Hold'em).");
 H("🃏 Play together tables now give the same Gambler XP as the matching solo tables (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), including the 🔥 hot table bonus.", "🃏 Las mesas de Jugar juntos ahora dan la misma XP de jugador que sus mesas individuales (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), bonificación de 🔥 mesa caliente incluida.");
 H("👀 Rush Hour is easier on the eyes: the road scrolls more smoothly (your speed shows as speed lines and a blur on the lane lines), ⬇️ arrows warn you before a car drives in, your car stays in the lower half of the screen, and the flashing and shaking effects are softer.", "👀 Rush Hour cansa menos la vista: la carretera se desplaza con más suavidad (tu velocidad se nota con líneas de velocidad y un desenfoque en las líneas del carril), unas flechas ⬇️ avisan antes de que entre un coche, tu coche se queda en la mitad inferior de la pantalla y los destellos y temblores son más suaves.");
+// 🏴‍☠️ 👽 Space Battle and Space Council collections
+rx(String.raw`(?:The )?(Space Battle|Space Council) (Collection|Background|Coin)`, (m, n, k) => `${{ Collection: "Colección", Background: "Fondo", Coin: "Moneda" }[k]} ${{ "Space Battle": "de la Batalla espacial", "Space Council": "del Gran Consejo espacial" }[n]}`);
+Object.assign(ES, { "Unlock 🏴‍☠️ Pirate's bane and 🛸 Full hangar": "Desbloquea 🏴‍☠️ Azote de piratas y 🛸 Hangar completo", "Unlock 👑 Friends forever": "Desbloquea 👑 Amigos para siempre",
+  "A brave starfighter takes on the space pirate fleet and its golden-skull flagship, behind the whole game.": "Un valiente caza estelar se enfrenta a la flota de piratas espaciales y a su buque insignia de calavera dorada, detrás de todo el juego.",
+  "Replaces the coin you click with the space pirates' golden skull doubloon.": "Cambia la moneda en la que haces clic por el doblón de calavera dorada de los piratas espaciales.",
+  "The alien races of Space Logistics meet around the galaxy table of the Big Space Council, behind the whole game.": "Las razas alienígenas de la Logística espacial se reúnen alrededor de la mesa galáctica del Gran Consejo espacial, detrás de todo el juego.",
+  "Replaces the coin you click with the council's golden galaxy-table medallion.": "Cambia la moneda en la que haces clic por el medallón dorado de la mesa galáctica del consejo." });
+H("🎁 Two new reward collections (background, coin and profile picture): <b>🏴‍☠️ The Space Battle Collection</b> for 🏴‍☠️ Pirate's bane and 🛸 Full hangar, and <b>👽 The Space Council Collection</b> for 👑 Friends forever.",
+  "🎁 Dos colecciones de recompensa nuevas (fondo, moneda e imagen de perfil): <b>🏴‍☠️ Colección de la Batalla espacial</b> por 🏴‍☠️ Azote de piratas y 🛸 Hangar completo, y <b>👽 Colección del Gran Consejo espacial</b> por 👑 Amigos para siempre.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -9885,10 +9894,12 @@ var COLLECTIONS = [
   { id: "rat", name: "🐀 Rat Hacker Deck", reward: { ids: ["play-vp-1000"], text: "Unlock 🎴 Video Poker veteran (1,000 hands)" } },
   { id: "cowboy", name: "🤠 Cat Cowboy Deck", reward: { ids: ["play-uth-1000"], text: "Unlock 🤠 Ultimate Texas Hold'em veteran (500 hands)" } },
   { id: "strongman", name: "🦛 The Strongman Collection", reward: { ids: ["boost-energy-100", "click100k"], text: "Unlock ⚡ Wired for life and 🦾 Iron finger" } },
+  { id: "spacebattle", name: "🏴‍☠️ The Space Battle Collection", reward: { ids: ["shLv4", "shFleet"], text: "Unlock 🏴‍☠️ Pirate's bane and 🛸 Full hangar" } },
+  { id: "council", name: "👽 The Space Council Collection", reward: { ids: ["spAllies3"], text: "Unlock 👑 Friends forever" } },
 ];
 // 🛡️ painted collection emblems (assets/col/<id>.webp): the title shows the emblem instead of the leading emoji
 var COL_EMBLEMS = new Set(["wow", "ahead", "royal", "rain", "emperor", "artist", "bull", "shark",
-  "space", "global", "jackpot", "goldrush", "gambler99", "investor99", "logistics99", "strongman", "mutant", "snake", "dragon", "rat", "cowboy"]);
+  "space", "global", "jackpot", "goldrush", "gambler99", "investor99", "logistics99", "strongman", "mutant", "snake", "dragon", "rat", "cowboy", "spacebattle", "council"]);
 var colTitle = (col) => COL_EMBLEMS.has(col.id)
   ? `<img class="colEmblem" src="assets/col/${col.id}.webp" alt="">${col.name.replace(/^\S+\s/, "")}` : col.name;
 var COSMETICS = [
@@ -9968,6 +9979,14 @@ var COSMETICS = [
     preview: `<div class="preview"><img src="assets/investor99-coin.webp" alt="Master Investor coin"></div>` },
   { id: "logistics99Coin", collection: "logistics99", slot: "coin", name: "Master Logistics Coin", price: 0, desc: "A sapphire and silver badge with the captain sea eagle over a compass rose. Only for Logistics level 99.",
     preview: `<div class="preview"><img src="assets/logistics99-coin.webp" alt="Master Logistics coin"></div>` },
+  { id: "spacebattleBg", collection: "spacebattle", slot: "background", name: "Space Battle Background", price: 0, desc: "A brave starfighter takes on the space pirate fleet and its golden-skull flagship, behind the whole game.",
+    preview: `<div class="preview" style="background-image:url('assets/spacebattle-background-thumb.jpg')"></div>` },
+  { id: "spacebattleCoin", collection: "spacebattle", slot: "coin", name: "Space Battle Coin", price: 0, desc: "Replaces the coin you click with the space pirates' golden skull doubloon.",
+    preview: `<div class="preview"><img src="assets/spacebattle-coin.webp" alt="Space Battle coin"></div>` },
+  { id: "councilBg", collection: "council", slot: "background", name: "Space Council Background", price: 0, desc: "The alien races of Space Logistics meet around the galaxy table of the Big Space Council, behind the whole game.",
+    preview: `<div class="preview" style="background-image:url('assets/council-background-thumb.jpg')"></div>` },
+  { id: "councilCoin", collection: "council", slot: "coin", name: "Space Council Coin", price: 0, desc: "Replaces the coin you click with the council's golden galaxy-table medallion.",
+    preview: `<div class="preview"><img src="assets/council-coin.webp" alt="Space Council coin"></div>` },
   { id: "strongmanBg", collection: "strongman", slot: "background", name: "Strongman Background", price: 0, desc: "A hippo strongman loads the last Atlas stone onto its pillar while the crowd roars, behind the whole game.",
     preview: `<div class="preview" style="background-image:url('assets/strongman-background-thumb.jpg')"></div>` },
   { id: "strongmanCoin", collection: "strongman", slot: "coin", name: "Strongman Coin", price: 0, desc: "Replaces the coin you click with the hippo strongman's hammered iron medallion.",
@@ -10005,6 +10024,7 @@ function applyCosmetics() {
   document.body.classList.toggle("mutantBg", !!state.cosmetics.on.mutantBg);
   $("coin").classList.toggle("mutantCoin", !!state.cosmetics.on.mutantCoin);
   document.body.classList.toggle("strongmanBg", !!state.cosmetics.on.strongmanBg);
+  for (const n of ["spacebattle", "council"]) { document.body.classList.toggle(n + "Bg", !!state.cosmetics.on[n + "Bg"]); $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]); }
   ["gambler99", "investor99", "logistics99"].forEach(n => $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]));
   $("coin").classList.toggle("strongmanCoin", !!state.cosmetics.on.strongmanCoin);
   $("coin").classList.toggle("jackpotCoin", !!state.cosmetics.on.jackpotCoin);
@@ -14789,6 +14809,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "🎁 Two new reward collections (background, coin and profile picture): <b>🏴‍☠️ The Space Battle Collection</b> for 🏴‍☠️ Pirate's bane and 🛸 Full hangar, and <b>👽 The Space Council Collection</b> for 👑 Friends forever.",
     "👀 Rush Hour is easier on the eyes: the road scrolls more smoothly (your speed shows as speed lines and a blur on the lane lines), ⬇️ arrows warn you before a car drives in, your car stays in the lower half of the screen, and the flashing and shaking effects are softer.",
     "🃏 Play together tables now give the same Gambler XP as the matching solo tables (blackjack ×2 / ×4 / ×8, Hold'em ×5 / ×5 / ×10), including the 🔥 hot table bonus.",
     "🏆 New achievements: 9 for 🏎️ Rush Hour (distance, races, a fully tuned car and Flames paint) and 7 for 🃏 Play together (a table with 2 friends, and 10 / 50 / 100 rounds with friends in blackjack and in Hold'em).",

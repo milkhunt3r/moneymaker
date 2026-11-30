@@ -33,10 +33,12 @@ const COLLECTIONS = [
   { id: "rat", name: "🐀 Rat Hacker Deck", reward: { ids: ["play-vp-1000"], text: "Unlock 🎴 Video Poker veteran (1,000 hands)" } },
   { id: "cowboy", name: "🤠 Cat Cowboy Deck", reward: { ids: ["play-uth-1000"], text: "Unlock 🤠 Ultimate Texas Hold'em veteran (500 hands)" } },
   { id: "strongman", name: "🦛 The Strongman Collection", reward: { ids: ["boost-energy-100", "click100k"], text: "Unlock ⚡ Wired for life and 🦾 Iron finger" } },
+  { id: "spacebattle", name: "🏴‍☠️ The Space Battle Collection", reward: { ids: ["shLv4", "shFleet"], text: "Unlock 🏴‍☠️ Pirate's bane and 🛸 Full hangar" } },
+  { id: "council", name: "👽 The Space Council Collection", reward: { ids: ["spAllies3"], text: "Unlock 👑 Friends forever" } },
 ];
 // 🛡️ painted collection emblems (assets/col/<id>.webp): the title shows the emblem instead of the leading emoji
 const COL_EMBLEMS = new Set(["wow", "ahead", "royal", "rain", "emperor", "artist", "bull", "shark",
-  "space", "global", "jackpot", "goldrush", "gambler99", "investor99", "logistics99", "strongman", "mutant", "snake", "dragon", "rat", "cowboy"]);
+  "space", "global", "jackpot", "goldrush", "gambler99", "investor99", "logistics99", "strongman", "mutant", "snake", "dragon", "rat", "cowboy", "spacebattle", "council"]);
 const colTitle = (col) => COL_EMBLEMS.has(col.id)
   ? `<img class="colEmblem" src="assets/col/${col.id}.webp" alt="">${col.name.replace(/^\S+\s/, "")}` : col.name;
 const COSMETICS = [
@@ -116,6 +118,14 @@ const COSMETICS = [
     preview: `<div class="preview"><img src="assets/investor99-coin.webp" alt="Master Investor coin"></div>` },
   { id: "logistics99Coin", collection: "logistics99", slot: "coin", name: "Master Logistics Coin", price: 0, desc: "A sapphire and silver badge with the captain sea eagle over a compass rose. Only for Logistics level 99.",
     preview: `<div class="preview"><img src="assets/logistics99-coin.webp" alt="Master Logistics coin"></div>` },
+  { id: "spacebattleBg", collection: "spacebattle", slot: "background", name: "Space Battle Background", price: 0, desc: "A brave starfighter takes on the space pirate fleet and its golden-skull flagship, behind the whole game.",
+    preview: `<div class="preview" style="background-image:url('assets/spacebattle-background-thumb.jpg')"></div>` },
+  { id: "spacebattleCoin", collection: "spacebattle", slot: "coin", name: "Space Battle Coin", price: 0, desc: "Replaces the coin you click with the space pirates' golden skull doubloon.",
+    preview: `<div class="preview"><img src="assets/spacebattle-coin.webp" alt="Space Battle coin"></div>` },
+  { id: "councilBg", collection: "council", slot: "background", name: "Space Council Background", price: 0, desc: "The alien races of Space Logistics meet around the galaxy table of the Big Space Council, behind the whole game.",
+    preview: `<div class="preview" style="background-image:url('assets/council-background-thumb.jpg')"></div>` },
+  { id: "councilCoin", collection: "council", slot: "coin", name: "Space Council Coin", price: 0, desc: "Replaces the coin you click with the council's golden galaxy-table medallion.",
+    preview: `<div class="preview"><img src="assets/council-coin.webp" alt="Space Council coin"></div>` },
   { id: "strongmanBg", collection: "strongman", slot: "background", name: "Strongman Background", price: 0, desc: "A hippo strongman loads the last Atlas stone onto its pillar while the crowd roars, behind the whole game.",
     preview: `<div class="preview" style="background-image:url('assets/strongman-background-thumb.jpg')"></div>` },
   { id: "strongmanCoin", collection: "strongman", slot: "coin", name: "Strongman Coin", price: 0, desc: "Replaces the coin you click with the hippo strongman's hammered iron medallion.",
@@ -153,6 +163,7 @@ function applyCosmetics() {
   document.body.classList.toggle("mutantBg", !!state.cosmetics.on.mutantBg);
   $("coin").classList.toggle("mutantCoin", !!state.cosmetics.on.mutantCoin);
   document.body.classList.toggle("strongmanBg", !!state.cosmetics.on.strongmanBg);
+  for (const n of ["spacebattle", "council"]) { document.body.classList.toggle(n + "Bg", !!state.cosmetics.on[n + "Bg"]); $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]); }
   ["gambler99", "investor99", "logistics99"].forEach(n => $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]));
   $("coin").classList.toggle("strongmanCoin", !!state.cosmetics.on.strongmanCoin);
   $("coin").classList.toggle("jackpotCoin", !!state.cosmetics.on.jackpotCoin);

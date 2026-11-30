@@ -328,6 +328,12 @@ body.goldrushBg {   /* already a dark picture: lighter overlay */
 #coin.investor99Coin::after { content: none; }
 #coin.logistics99Coin { background: url("../assets/logistics99-coin.webp") center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); }
 #coin.logistics99Coin::after { content: none; }
+body.spacebattleBg { background: linear-gradient(rgba(12, 12, 22, 0.66), rgba(12, 12, 22, 0.82)), url("../assets/spacebattle-background.jpg") center / cover fixed; }
+#coin.spacebattleCoin { background: url("../assets/spacebattle-coin.webp") center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); }
+#coin.spacebattleCoin::after { content: none; }
+body.councilBg { background: linear-gradient(rgba(12, 12, 22, 0.7), rgba(12, 12, 22, 0.84)), url("../assets/council-background.jpg") center / cover fixed; }
+#coin.councilCoin { background: url("../assets/council-coin.webp") center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); }
+#coin.councilCoin::after { content: none; }
 body.strongmanBg {   /* muted, grey picture: medium overlay */
   background: linear-gradient(rgba(12, 12, 22, 0.66), rgba(12, 12, 22, 0.8)), url("../assets/strongman-background.jpg") center / cover fixed;
 }
