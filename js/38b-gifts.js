@@ -258,7 +258,9 @@ function baoSceneHtml() {
 function baoSet(mode, dur) { BAO.mode = mode; BAO.t0 = Date.now(); BAO.dur = dur || BAO_DUR[mode] || 8000; baoFrame(); }
 function baoPet() {
   if (!baoOwned() || ["pack", "walk", "away", "back"].includes(BAO.mode)) return;
-  if (BAO.mode !== "pet") state.bao.petted = (state.bao.petted || 0) + 1;
+  // 💕 every pat counts (with a short pause between them, so a burst of clicks isn't 10 pets)
+  const now = Date.now();
+  if (now - (BAO.lastPat || 0) > 600) { BAO.lastPat = now; state.bao.petted = (state.bao.petted || 0) + 1; if (typeof checkAchievements === "function") checkAchievements(); }
   baoSet("pet");
 }
 function baoDeliver() { baoSet("pack"); }

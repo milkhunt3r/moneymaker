@@ -64,6 +64,14 @@ const ACHIEVEMENTS = [
   // 🐾 pets you own (Mochi, Pip, Digy)
   { id: "pets2",      cat: "general", icon: "🐾", name: "Pet lover",          desc: "Have 2 pets", goal: 2, get: () => petCount() },
   { id: "pets3",      cat: "general", icon: "🏡", name: "Full house",         desc: "Have 3 pets", goal: 3, get: () => petCount() },
+  // 🎁 gifts and 🐼 Bao (Bao's deliveries count for both the "send" ones and his own)
+  { id: "giftSend10", cat: "general", icon: "🎁", name: "Thoughtful friend",   desc: "Send 10 gifts to friends (Bao's deliveries count too)", goal: 10, get: () => (state.gifts && state.gifts.sent) || 0 },
+  { id: "giftSend50", cat: "general", icon: "🎀", name: "Generous soul",       desc: "Send 50 gifts to friends (Bao's deliveries count too)", goal: 50, get: () => (state.gifts && state.gifts.sent) || 0 },
+  { id: "giftOpen20", cat: "general", icon: "📦", name: "Unwrapping spree",    desc: "Open 20 gifts from friends", goal: 20, get: () => (state.gifts && state.gifts.opened) || 0 },
+  { id: "baoFind",    cat: "general", icon: "🐼", name: "Special delivery",    desc: "Find Bao the panda in a gift", goal: 1, get: () => state.bao && state.bao.owned ? 1 : 0 },
+  { id: "baoPet100",  cat: "general", icon: "💕", name: "Panda whisperer",     desc: "Pet Bao 100 times", goal: 100, get: () => (state.bao && state.bao.petted) || 0 },
+  { id: "baoSent10",  cat: "general", icon: "📮", name: "Mail on time",        desc: "Bao delivers 10 gifts for you", goal: 10, get: () => (state.bao && state.bao.sent) || 0 },
+  { id: "baoSent50",  cat: "general", icon: "🏅", name: "Employee of the month", desc: "Bao delivers 50 gifts for you", goal: 50, get: () => (state.bao && state.bao.sent) || 0 },
   { id: "fullSet",    cat: "general", icon: "🎨", name: "Dressed to impress", desc: "Wear the coin and background from the same collection", goal: 1, get: () => matchingSet() ? 1 : 0 },
   // Income
   { id: "click100",   cat: "income", icon: "👆", name: "Warming up",         desc: "Click the coin 100 times",            goal: 100,    get: () => state.stats.clicks },

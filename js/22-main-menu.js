@@ -65,6 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 and 50 gifts, open 20, find Bao, pet him 100 times, and let him deliver 10 and 50 gifts. Bao's deliveries count for the sending ones too.",
     "🎁 New special building: the <b>Gift Factory</b> (50 scoin, unlocks with your first friend). Send each friend a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts, and open the ones you get one by one or all in a row with a loot-reel spin. Gifts hold minutes of income, and 1 in 100 hides a new pet: 🐼 <b>Bao</b> the panda mail carrier, who then delivers a gift for you every day.",
     "🛣️ Rush Hour: the lanes now have soft solid lines instead of white dashes, which flickered and caused most of the dizziness at speed.",
     "👀 Rush Hour is calmer on the eyes: the roadside scenery is darker and softer, the night road's neon reflections are much fainter, the double-image blur is gone and there are fewer, fainter speed lines.",

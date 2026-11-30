@@ -3777,6 +3777,16 @@ H(`🐼 <b>Bao</b> the panda mail carrier (a pet from gifts) lives at the top of
   "🐼 <b>Bao</b>, el panda cartero (una mascota de los regalos), vive arriba en 🎁 Regalos. Cada 24 horas lleva un regalo al amigo al que hace más tiempo que no envías uno, sin necesitar la Fábrica de regalos. Entre reparto y reparto duerme, parte bambú y se lo come, y le encanta que lo acaricien.");
 H("🎁 New special building: the <b>Gift Factory</b> (50 scoin, unlocks with your first friend). Send each friend a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts, and open the ones you get one by one or all in a row with a loot-reel spin. Gifts hold minutes of income, and 1 in 100 hides a new pet: 🐼 <b>Bao</b> the panda mail carrier, who then delivers a gift for you every day.",
   "🎁 Nuevo edificio especial: la <b>Fábrica de regalos</b> (50 scoin, se desbloquea con tu primer amigo). Envía a cada amigo un regalo cada 24 horas en 👤 Perfil → 👥 Amigos → 🎁 Regalos, y abre los que recibas de uno en uno o todos seguidos con una tirada de cartas, como el cofre pirata. Los regalos contienen minutos de ingresos, y 1 de cada 100 esconde una mascota nueva: 🐼 <b>Bao</b>, el panda cartero, que luego entrega un regalo por ti cada día.");
+// 🎁 gift and 🐼 Bao achievements
+Object.assign(ES, { "Thoughtful friend": "Amigo detallista", "Send 10 gifts to friends (Bao's deliveries count too)": "Envía 10 regalos a tus amigos (las entregas de Bao también cuentan)",
+  "Generous soul": "Alma generosa", "Send 50 gifts to friends (Bao's deliveries count too)": "Envía 50 regalos a tus amigos (las entregas de Bao también cuentan)",
+  "Unwrapping spree": "Fiebre de desenvolver", "Open 20 gifts from friends": "Abre 20 regalos de tus amigos",
+  "Special delivery": "Entrega especial", "Find Bao the panda in a gift": "Encuentra a Bao, el panda, en un regalo",
+  "Panda whisperer": "Encantador de pandas", "Pet Bao 100 times": "Acaricia a Bao 100 veces",
+  "Mail on time": "Correo puntual", "Bao delivers 10 gifts for you": "Bao entrega 10 regalos por ti",
+  "Employee of the month": "Empleado del mes", "Bao delivers 50 gifts for you": "Bao entrega 50 regalos por ti" });
+H("🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 and 50 gifts, open 20, find Bao, pet him 100 times, and let him deliver 10 and 50 gifts. Bao's deliveries count for the sending ones too.",
+  "🏆 7 logros nuevos de 🎁 regalos y 🐼 Bao en ⭐ General: envía 10 y 50 regalos, abre 20, encuentra a Bao, acarícialo 100 veces y deja que entregue 10 y 50 regalos. Las entregas de Bao también cuentan para los de enviar.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -11497,6 +11507,14 @@ var ACHIEVEMENTS = [
   // 🐾 pets you own (Mochi, Pip, Digy)
   { id: "pets2",      cat: "general", icon: "🐾", name: "Pet lover",          desc: "Have 2 pets", goal: 2, get: () => petCount() },
   { id: "pets3",      cat: "general", icon: "🏡", name: "Full house",         desc: "Have 3 pets", goal: 3, get: () => petCount() },
+  // 🎁 gifts and 🐼 Bao (Bao's deliveries count for both the "send" ones and his own)
+  { id: "giftSend10", cat: "general", icon: "🎁", name: "Thoughtful friend",   desc: "Send 10 gifts to friends (Bao's deliveries count too)", goal: 10, get: () => (state.gifts && state.gifts.sent) || 0 },
+  { id: "giftSend50", cat: "general", icon: "🎀", name: "Generous soul",       desc: "Send 50 gifts to friends (Bao's deliveries count too)", goal: 50, get: () => (state.gifts && state.gifts.sent) || 0 },
+  { id: "giftOpen20", cat: "general", icon: "📦", name: "Unwrapping spree",    desc: "Open 20 gifts from friends", goal: 20, get: () => (state.gifts && state.gifts.opened) || 0 },
+  { id: "baoFind",    cat: "general", icon: "🐼", name: "Special delivery",    desc: "Find Bao the panda in a gift", goal: 1, get: () => state.bao && state.bao.owned ? 1 : 0 },
+  { id: "baoPet100",  cat: "general", icon: "💕", name: "Panda whisperer",     desc: "Pet Bao 100 times", goal: 100, get: () => (state.bao && state.bao.petted) || 0 },
+  { id: "baoSent10",  cat: "general", icon: "📮", name: "Mail on time",        desc: "Bao delivers 10 gifts for you", goal: 10, get: () => (state.bao && state.bao.sent) || 0 },
+  { id: "baoSent50",  cat: "general", icon: "🏅", name: "Employee of the month", desc: "Bao delivers 50 gifts for you", goal: 50, get: () => (state.bao && state.bao.sent) || 0 },
   { id: "fullSet",    cat: "general", icon: "🎨", name: "Dressed to impress", desc: "Wear the coin and background from the same collection", goal: 1, get: () => matchingSet() ? 1 : 0 },
   // Income
   { id: "click100",   cat: "income", icon: "👆", name: "Warming up",         desc: "Click the coin 100 times",            goal: 100,    get: () => state.stats.clicks },
@@ -14870,6 +14888,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 and 50 gifts, open 20, find Bao, pet him 100 times, and let him deliver 10 and 50 gifts. Bao's deliveries count for the sending ones too.",
     "🎁 New special building: the <b>Gift Factory</b> (50 scoin, unlocks with your first friend). Send each friend a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts, and open the ones you get one by one or all in a row with a loot-reel spin. Gifts hold minutes of income, and 1 in 100 hides a new pet: 🐼 <b>Bao</b> the panda mail carrier, who then delivers a gift for you every day.",
     "🛣️ Rush Hour: the lanes now have soft solid lines instead of white dashes, which flickered and caused most of the dizziness at speed.",
     "👀 Rush Hour is calmer on the eyes: the roadside scenery is darker and softer, the night road's neon reflections are much fainter, the double-image blur is gone and there are fewer, fainter speed lines.",
@@ -23493,7 +23512,9 @@ function baoSceneHtml() {
 function baoSet(mode, dur) { BAO.mode = mode; BAO.t0 = Date.now(); BAO.dur = dur || BAO_DUR[mode] || 8000; baoFrame(); }
 function baoPet() {
   if (!baoOwned() || ["pack", "walk", "away", "back"].includes(BAO.mode)) return;
-  if (BAO.mode !== "pet") state.bao.petted = (state.bao.petted || 0) + 1;
+  // 💕 every pat counts (with a short pause between them, so a burst of clicks isn't 10 pets)
+  const now = Date.now();
+  if (now - (BAO.lastPat || 0) > 600) { BAO.lastPat = now; state.bao.petted = (state.bao.petted || 0) + 1; if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements(); }
   baoSet("pet");
 }
 function baoDeliver() { baoSet("pack"); }
