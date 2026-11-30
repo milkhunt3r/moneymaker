@@ -3675,6 +3675,8 @@ rx(String.raw`Every coin pays ([\d.,]+) seconds of income and every 100 m pays (
 hrx(String.raw`(🏁 Best distance|🏎️ Races|⚡ Near misses|🏁 Distance|📏 Distance bonus) <b>(.+?)<\/b>( <span>Record<\/span>)?`, (m, k, v, r) => `${{ "🏁 Best distance": "🏁 Mejor distancia", "🏎️ Races": "🏎️ Carreras", "⚡ Near misses": "⚡ Por los pelos", "🏁 Distance": "🏁 Distancia", "📏 Distance bonus": "📏 Bonus de distancia" }[k]} <b>${v}</b>${r ? " <span>Récord</span>" : ""}`);
 rx(String.raw`Paint: (.+)`, (m, c) => `Pintura: ${ES[c] || c}`);
 rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3).");
+rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\. 🔥 Flames: 3 Car Washes and 5 km in one run\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3). 🔥 Llamas: 3 lavaderos y 5 km en una carrera.");
+Object.assign(ES, { "Flames": "Llamas" });
 rx(String.raw`Buy · (.+)`, "Comprar · $1"); rx(String.raw`Upgrade · (.+)`, "Mejorar · $1");
 rx(String.raw`Own (\d) Car Salons? \(you have (\d+)\)`, (m, n, h) => `Ten ${n} concesionario${n === "1" ? "" : "s"} (tienes ${h})`);
 rx(String.raw`Reach (\d+) km in one run \(best: ([\d.,]+) km\)`, "Llega a $1 km en una carrera (récord: $2 km)");
@@ -3696,6 +3698,7 @@ H(`🛠️ <b>Garage</b>: 6 cars from the Hatchback to the Supercar, each with i
 H("🏎️ New mini-game: <b>Rush Hour</b>! Race a car through endless traffic, dodge, grab coins and fuel and chase your high score. It unlocks with your first 🔧 Car Repair Shop. Buy cars and upgrades in the garage: Car Washes open paint colours, a Repair Shop gives +1 dent and Car Salons open new cars.",
   "🏎️ Nuevo minijuego: ¡<b>Rush Hour</b>! Conduce entre tráfico sin fin, esquiva, coge monedas y gasolina y bate tu récord. Se desbloquea con tu primer 🔧 taller mecánico. Compra coches y mejoras en el garaje: los lavaderos abren colores de pintura, un taller da +1 golpe y los concesionarios abren coches nuevos.");
 H("✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.", "✨ El polvo estelar ahora muestra el mismo frasco pintado en todas partes: Nebula Strike, la lista de minijuegos y el Espacio.");
+H("🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. It opens with 3 Car Washes and 5 km in one run.", "🔥 Rush Hour: nueva pintura <b>Llamas</b> para todos los coches: un hot rod negro con llamas y llantas doradas. Se abre con 3 lavaderos y 5 km en una carrera.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -14744,6 +14747,7 @@ addEventListener("resize", fitBrand); fitBrand();
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
     "✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.",
+    "🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. It opens with 3 Car Washes and 5 km in one run.",
     "🏎️ New mini-game: <b>Rush Hour</b>! Race a car through endless traffic, dodge, grab coins and fuel and chase your high score. It unlocks with your first 🔧 Car Repair Shop. Buy cars and upgrades in the garage: Car Washes open paint colours, a Repair Shop gives +1 dent and Car Salons open new cars.",
   ] },
   { date: "29 November 2026", title: "Empire of Coins", items: [
@@ -19601,6 +19605,7 @@ var RH_PAINTS = [
   { id: "black",  name: "Black",  h: 0,    s: 0.05, l: -0.3, wash: 3 },
   { id: "white",  name: "White",  h: 0,    s: 0.05, l: 0.36, wash: 3 },
   { id: "gold",   name: "Gold",   h: 44,   s: 0.9, l: 0.02,  wash: 3, gold: true },
+  { id: "flames", name: "Flames", wash: 3, km: 5, sprite: "flames" },   // 🔥 a painted hot-rod job (its own pictures): 3 Car Washes + 5 km in one run
 ];
 /* ----- ⬆️ UPGRADES (for every car; cost = minutes of income, per level) ----- */
 var RH_UPS = {
@@ -19623,7 +19628,7 @@ function rhCarOpen(id) {   // can this car be bought?
   return RH.bestM >= n.km * 1000;
 }
 var rhCarNeed = (id) => { const n = RH_CARS[id].needs; return !n ? "" : n.salons ? `Own ${n.salons} Car Salon${n.salons > 1 ? "s" : ""} (you have ${rhSalons()})` : `Reach ${n.km} km in one run (best: ${(RH.bestM / 1000).toFixed(1)} km)`; };
-var rhPaintOpen = (p) => rhWashes() >= p.wash;
+var rhPaintOpen = (p) => rhWashes() >= p.wash && (!p.km || RH.bestM >= p.km * 1000);
 function rhUnlocked() {
   if (!RH.unlocked && typeof ownedOf === "function" && ownedOf("repair") > 0) RH.unlocked = true;
   return !!RH.unlocked;
@@ -19643,13 +19648,13 @@ function rhImg(name) {
 }
 var RH_PAINTED = {};
 function rhPainted(id, paint) {
-  const key = id + ":" + paint, im = rhImg(`rh-car-${RH_CARS[id].img}`);
+  const P = RH_PAINTS.find(p => p.id === paint) || RH_PAINTS[0];
+  const key = id + ":" + paint, im = rhImg(`rh-car-${RH_CARS[id].img}${P.sprite ? "-" + P.sprite : ""}`);
   if (RH_PAINTED[key]) return RH_PAINTED[key];
   if (!im.complete || !im.naturalWidth) return null;
-  const P = RH_PAINTS.find(p => p.id === paint) || RH_PAINTS[0];
   const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
   const g = c.getContext("2d"); g.drawImage(im, 0, 0);
-  if (P.id !== "red") {
+  if (P.id !== "red" && !P.sprite) {
     let d; try { d = g.getImageData(0, 0, c.width, c.height); } catch (e) { return (RH_PAINTED[key] = c); }   // (a page opened from a file can't read pictures: red then)
     const a = d.data;
     for (let i = 0; i < a.length; i += 4) {
@@ -19671,6 +19676,8 @@ function rhPainted(id, paint) {
 // a car picture for the garage page (with its paint), as a data URL
 function rhCarSrc(id, paint) {
   const c = rhPainted(id, paint || "red");
+  const P = RH_PAINTS.find(p => p.id === paint);
+  if (P && P.sprite) return `assets/rush/rh-car-${RH_CARS[id].img}-${P.sprite}.webp`;
   try { return c && (paint || "red") !== "red" ? (c.dataUrl || (c.dataUrl = c.toDataURL())) : rhCarImg(id); } catch (e) { return rhCarImg(id); }
 }
 
@@ -19993,9 +20000,9 @@ function rhGarageHtml() {
   }).join("");
   const cur = RH.paint[RH.car] || "red";
   const paints = RH_PAINTS.map(p => { const open = rhPaintOpen(p); return `<button class="rhPaint ${cur === p.id ? "on" : ""}" data-rh="paint" data-id="${p.id}" ${open ? "" : "disabled"} title="${p.name}">
-      <img src="${open ? rhCarSrc(RH.car, p.id) : rhCarImg(RH.car)}" alt=""><span>${open ? p.name : `🔒 ${p.wash}`}</span></button>`; }).join("");
+      <img src="${open ? rhCarSrc(RH.car, p.id) : p.sprite ? `assets/rush/rh-car-${RH_CARS[RH.car].img}-${p.sprite}.webp` : rhCarImg(RH.car)}" alt=""><span>${open ? p.name : `🔒 ${p.wash}${p.km ? ` · ${p.km} km` : ""}`}</span></button>`; }).join("");
   return `<div class="card"><h3 style="margin-top:0">🎨 Paint: ${RH_CARS[RH.car].name}</h3>
-      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3).</p><div class="rhPaints">${paints}</div></div>
+      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3). 🔥 Flames: 3 Car Washes and 5 km in one run.</p><div class="rhPaints">${paints}</div></div>
     <div class="rhCars">${cars}</div>
     <p class="muted">🚘 Every Car Salon you own opens the next car. 🔧 Owning a Car Repair Shop gives every car +1 dent.</p>`;
 }
@@ -20047,6 +20054,7 @@ function renderRush() {
     <div ${mgSec("rh", "ups", tab)}>${rhUpsHtml()}</div></div></div>`;
 }
 // the garage pictures are recoloured once their car pictures have loaded
+for (let i = 1; i <= 6; i++) rhImg(`rh-car-${i}-flames`);
 for (let i = 1; i <= 6; i++) rhImg(`rh-car-${i}`).addEventListener("load", () => { if (state.view === "games" && state.gamePage === "rush" && !rhR) renderRush(); }, { once: true });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-rh]"); if (!b || !$("rushView").contains(b) || b.disabled) return;

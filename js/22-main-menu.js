@@ -66,6 +66,7 @@ addEventListener("resize", fitBrand); fitBrand();
 const PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
     "✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.",
+    "🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. It opens with 3 Car Washes and 5 km in one run.",
     "🏎️ New mini-game: <b>Rush Hour</b>! Race a car through endless traffic, dodge, grab coins and fuel and chase your high score. It unlocks with your first 🔧 Car Repair Shop. Buy cars and upgrades in the garage: Car Washes open paint colours, a Repair Shop gives +1 dent and Car Salons open new cars.",
   ] },
   { date: "29 November 2026", title: "Empire of Coins", items: [

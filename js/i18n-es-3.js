@@ -2297,6 +2297,8 @@ rx(String.raw`Every coin pays ([\d.,]+) seconds of income and every 100 m pays (
 hrx(String.raw`(🏁 Best distance|🏎️ Races|⚡ Near misses|🏁 Distance|📏 Distance bonus) <b>(.+?)<\/b>( <span>Record<\/span>)?`, (m, k, v, r) => `${{ "🏁 Best distance": "🏁 Mejor distancia", "🏎️ Races": "🏎️ Carreras", "⚡ Near misses": "⚡ Por los pelos", "🏁 Distance": "🏁 Distancia", "📏 Distance bonus": "📏 Bonus de distancia" }[k]} <b>${v}</b>${r ? " <span>Récord</span>" : ""}`);
 rx(String.raw`Paint: (.+)`, (m, c) => `Pintura: ${ES[c] || c}`);
 rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3).");
+rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\. 🔥 Flames: 3 Car Washes and 5 km in one run\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3). 🔥 Llamas: 3 lavaderos y 5 km en una carrera.");
+Object.assign(ES, { "Flames": "Llamas" });
 rx(String.raw`Buy · (.+)`, "Comprar · $1"); rx(String.raw`Upgrade · (.+)`, "Mejorar · $1");
 rx(String.raw`Own (\d) Car Salons? \(you have (\d+)\)`, (m, n, h) => `Ten ${n} concesionario${n === "1" ? "" : "s"} (tienes ${h})`);
 rx(String.raw`Reach (\d+) km in one run \(best: ([\d.,]+) km\)`, "Llega a $1 km en una carrera (récord: $2 km)");
@@ -2318,6 +2320,7 @@ H(`🛠️ <b>Garage</b>: 6 cars from the Hatchback to the Supercar, each with i
 H("🏎️ New mini-game: <b>Rush Hour</b>! Race a car through endless traffic, dodge, grab coins and fuel and chase your high score. It unlocks with your first 🔧 Car Repair Shop. Buy cars and upgrades in the garage: Car Washes open paint colours, a Repair Shop gives +1 dent and Car Salons open new cars.",
   "🏎️ Nuevo minijuego: ¡<b>Rush Hour</b>! Conduce entre tráfico sin fin, esquiva, coge monedas y gasolina y bate tu récord. Se desbloquea con tu primer 🔧 taller mecánico. Compra coches y mejoras en el garaje: los lavaderos abren colores de pintura, un taller da +1 golpe y los concesionarios abren coches nuevos.");
 H("✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.", "✨ El polvo estelar ahora muestra el mismo frasco pintado en todas partes: Nebula Strike, la lista de minijuegos y el Espacio.");
+H("🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. It opens with 3 Car Washes and 5 km in one run.", "🔥 Rush Hour: nueva pintura <b>Llamas</b> para todos los coches: un hot rod negro con llamas y llantas doradas. Se abre con 3 lavaderos y 5 km en una carrera.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
