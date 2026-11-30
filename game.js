@@ -3602,6 +3602,43 @@ H("🤠 Play together now has <b>Ultimate Texas Hold'em</b>! A real 5-seat table
 Object.assign(ES, { "Pays when you beat the dealer with a Straight or better; any other win pushes.": "Paga cuando ganas a la banca con escalera o más; cualquier otra victoria es empate.",
   "Pays on your own hand, whatever the dealer has (even if you fold).": "Paga por tu propia mano, tenga lo que tenga la banca (aunque te retires)." });
 rx(String.raw`up to (\d+):1`, "hasta $1:1");
+// 💡 one-time tips (js/20-tips.js)
+Object.assign(ES, { "Got it": "Entendido", "Read more": "Más información", "Turn tips off": "Desactivar consejos",
+  "Hiring staff": "Contratar personal", "The casino": "El casino", "A truck broke down": "Un camión se ha averiado", "Logistics agents": "Agentes de logística", "A new painting tier": "Un nuevo nivel de cuadros",
+  "Bigger businesses need an accountant and an HR manager before they can hire workers. Pick the ones whose bonus suits you; you can't change them later.":
+    "Los negocios más grandes necesitan un contable y un responsable de RR. HH. antes de poder contratar trabajadores. Elige los que tengan la bonificación que más te convenga; luego no se pueden cambiar.",
+  "Special businesses need no workers. Most have a requirement first; they show 🔒 until you meet it, so check this page as you grow.":
+    "Los negocios especiales no necesitan trabajadores. La mayoría tienen antes un requisito; muestran 🔒 hasta que lo cumples, así que vuelve a esta página a medida que creces.",
+  "Your income is taxed. When a tax bill comes you have time to pay it; unpaid bills become debt that grows. Pay with the red banner at the top.":
+    "Tus ingresos pagan impuestos. Cuando llega una factura tienes tiempo para pagarla; las facturas sin pagar se convierten en una deuda que crece. Paga con el aviso rojo de arriba.",
+  "Pick a table and bet straight from your money. Bets give Gambler XP, and every Gambler level gives cashback on lost bets.":
+    "Elige una mesa y apuesta directamente con tu dinero. Las apuestas dan XP de jugador, y cada nivel de jugador te devuelve una parte de las apuestas perdidas.",
+  "Right now one game gets +10 on its XP multiplier for 10 minutes (+20 from Gambler level 50, +40 from level 75). The card under your Gambler level shows which game and how long.":
+    "Ahora mismo un juego recibe +10 en su multiplicador de XP durante 10 minutos (+20 desde el nivel de jugador 50 y +40 desde el 75). La tarjeta bajo tu nivel de jugador muestra qué juego es y cuánto falta.",
+  "You earn free chips on a timer. Place them on Roulette, Blackjack, Video Poker or Hold'em: you keep what they win, not the chip itself.":
+    "Ganas fichas gratis cada cierto tiempo. Ponlas en la Ruleta, el Blackjack, el Videopóquer o el Hold'em: te quedas con lo que ganen, no con la ficha.",
+  "Real estate pays rent and can be sold for profit, ETFs grow (and dip) over time, gold is a safe store of value. Money invested also earns Investor XP.":
+    "Los inmuebles pagan alquiler y se pueden vender con beneficio, los ETF crecen (y bajan) con el tiempo y el oro es un valor refugio. El dinero invertido también da XP de inversor.",
+  "These are real crypto prices. Long wins when the price goes up, Short when it goes down. Leverage multiplies profit AND loss: watch the liquidation price.":
+    "Son precios reales de criptomonedas. Largo gana cuando el precio sube y Corto cuando baja. El apalancamiento multiplica las ganancias Y las pérdidas: vigila el precio de liquidación.",
+  "Buy a truck, pick one of its contracts, and it pays when it arrives. Delivering earns Logistics XP, which unlocks agents and more.":
+    "Compra un camión, elige uno de sus contratos y cobrarás cuando llegue. Las entregas dan XP de logística, que desbloquea agentes y más cosas.",
+  "Broken trucks can't take contracts until repaired: pay the repair on the red truck. Later, a 🛰️ satellite repairs them for free.":
+    "Los camiones averiados no pueden aceptar contratos hasta que se reparan: paga la reparación en el camión rojo. Más adelante, un 🛰️ satélite los repara gratis.",
+  "Agents pick a contract for you a few seconds after a truck is free, for a small fee. Turn them on per vehicle type in Logistics.":
+    "Los agentes eligen un contrato por ti unos segundos después de que un camión quede libre, a cambio de una pequeña comisión. Actívalos por tipo de vehículo en Logística.",
+  "Copy the painting on the left. The Fill bucket and shape tools (Shift = perfect square/circle) are the fastest way to a high match %.":
+    "Copia el cuadro de la izquierda. El bote de Relleno y las herramientas de formas (Mayús = cuadrado o círculo perfecto) son la forma más rápida de conseguir un buen % de parecido.",
+  "Harder paintings are worth much more, but are also judged on more detail. Keep practicing on the easier tier if your match drops.":
+    "Los cuadros más difíciles valen mucho más, pero también se juzgan con más detalle. Sigue practicando en el nivel más fácil si tu parecido baja.",
+  "Start with the University: it costs money until it has 50 scientists, then earns. The Research lab and Space Mission Center come after it.":
+    "Empieza por la Universidad: cuesta dinero hasta que tiene 50 científicos y después gana. El Laboratorio de investigación y el Centro de Misiones Espaciales vienen después.",
+  "You can now reset the game for a permanent Legacy bonus. Achievements, levels, cosmetics and your paintings are kept. There's no rush.":
+    "Ya puedes reiniciar la partida a cambio de una bonificación de Legado permanente. Conservas los logros, los niveles, los cosméticos y tus cuadros. No hay prisa.",
+  "While the game is closed you earn at 50% for up to 8 hours. Keep the game open (even in a background tab) to earn at full speed.":
+    "Con el juego cerrado ganas al 50% durante un máximo de 8 horas. Mantén el juego abierto (aunque sea en una pestaña de fondo) para ganar a toda velocidad.",
+  "Achievements track your milestones in every part of the game. The counter on the tab shows how many you have.":
+    "Los logros siguen tus hitos en todas las partes del juego. El contador de la pestaña muestra cuántos tienes." });
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
