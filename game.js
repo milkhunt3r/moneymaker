@@ -19859,9 +19859,13 @@ function rhStep(dt) {
   if (R.nextObs <= 0 && R.m > 250) { rhSpawnItem(R, "obs"); R.nextObs = Math.max(2.5, rhRand(5, 8) - R.step * 0.3); }
   const mag = R.magnetT > 0 ? 170 : [0, 60, 100, 150][rhUpL("magnet")];
   for (const it of R.items) {
-    it.y += R.speed * dt;
+    // 🧲 a coin in magnet range flies straight to the car (and stops scrolling, so it can't get stuck trailing behind at high speed)
+    if (it.k === "coin" && mag && (it.mag || Math.hypot(it.x - R.x, it.y - R.y) < mag)) {
+      it.mag = true;
+      const ddx = R.x - it.x, ddy = R.y - it.y, dd = Math.hypot(ddx, ddy) || 1, stepLen = Math.min(dd, (900 + R.speed) * dt);
+      it.x += ddx / dd * stepLen; it.y += ddy / dd * stepLen;
+    } else it.y += R.speed * dt;
     const dx = it.x - R.x, dy = it.y - R.y, d = Math.hypot(dx, dy);
-    if (it.k === "coin" && mag && d < mag) { it.x -= dx * Math.min(1, dt * 8); it.y -= dy * Math.min(1, dt * 8); }
     const hitR = it.wide ? Math.abs(dx) < rhLaneW() * 0.48 + pw && Math.abs(dy) < 22 + ph : d < it.r + Math.min(pw, ph) + 6;
     if (it.gone || !hitR) continue;
     if (it.k === "coin") { it.gone = true; R.coins++; rhText(it.x, it.y - 20, "+1", "#ffd34d"); }
