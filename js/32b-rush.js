@@ -231,7 +231,7 @@ function rhStep(dt) {
   R.warns = R.warns.filter(w => w.t > 0);
   // 💨 speed lines along the road edges, more the faster you go
   const fast = Math.max(0, (R.vis - 560) / 940);
-  if (fast > 0 && Math.random() < dt * 30 * fast) { const Rd2 = rhRoad(R.stage), side = Math.random() < 0.5; R.lines.push({ x: side ? Rd2.l * RHW + rhRand(4, 26) : Rd2.r * RHW - rhRand(4, 26), y: -60, len: rhRand(40, 90) }); }
+  if (fast > 0 && Math.random() < dt * 9 * fast) { const Rd2 = rhRoad(R.stage), side = Math.random() < 0.5; R.lines.push({ x: side ? Rd2.l * RHW + rhRand(4, 26) : Rd2.r * RHW - rhRand(4, 26), y: -60, len: rhRand(40, 90) }); }
   for (const l of R.lines) l.y += (R.speed * 2.4) * dt;
   R.lines = R.lines.filter(l => l.y < RHH + 100);
   R.nextCar -= dt;
@@ -324,21 +324,21 @@ function rhDrawRoad(g, R) {
     const th = im.naturalHeight * RHW / im.naturalWidth, off = R.scroll % th;
     g.globalAlpha = alpha;
     for (let y = off - th; y < RHH; y += th) g.drawImage(im, 0, y, RHW, th + 1);
-    // a light motion blur at speed: the lane dashes streak instead of strobing
-    const blur = Math.min(12, Math.max(0, (R.speed - 560) / 30));
-    if (blur > 1) {   // (only on the asphalt: blurred buildings and trees would look doubled)
-      const Rb = rhRoad(stage); g.save(); g.beginPath(); g.rect(Rb.l * RHW + 3, 0, (Rb.r - Rb.l) * RHW - 6, RHH); g.clip();
-      for (const [o, a] of [[blur, 0.32], [blur * 2, 0.18]]) { g.globalAlpha = alpha * a; for (let y = off - th; y < RHH; y += th) g.drawImage(im, 0, y + o, RHW, th + 1); }
-      g.restore();
-    }
     g.globalAlpha = 1;
   };
   draw(R.stage, 1);
   if (R.fade > 0 && R.prevStage != null) draw(R.prevStage, R.fade);
-  const Rd = rhRoad(R.stage);   // softer contrast on the asphalt and its white lines
-  g.fillStyle = "rgba(24, 26, 36, 0.14)"; g.fillRect(Rd.l * RHW, 0, (Rd.r - Rd.l) * RHW, RHH);
-  g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 2;
-  for (const l of R.lines) { g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x, l.y + l.len); g.stroke(); }
+  // 👀 easy on the eyes: softer asphalt (much darker on the night road, so its neon reflections calm down),
+  // and darker, softer roadside strips, so the scenery rushing past the edges of your view moves less
+  const Rd = rhRoad(R.stage), night = Rd.n === "night", L = Rd.l * RHW, Rr = Rd.r * RHW;
+  g.fillStyle = night ? "rgba(14, 14, 30, 0.5)" : "rgba(24, 26, 36, 0.14)"; g.fillRect(L, 0, Rr - L, RHH);
+  const side = (x0, x1, inward) => {
+    const gr = g.createLinearGradient(x0, 0, x1, 0);
+    gr.addColorStop(0, `rgba(10, 12, 22, ${night ? 0.68 : 0.55})`); gr.addColorStop(inward ? 0.75 : 0.25, `rgba(10, 12, 22, ${night ? 0.6 : 0.46})`); gr.addColorStop(1, "rgba(10, 12, 22, 0.25)");
+    g.fillStyle = gr; g.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), RHH);
+  };
+  side(0, L, true); side(RHW, Rr, true);
+  if (!night) { g.strokeStyle = "rgba(255,255,255,0.16)"; g.lineWidth = 1.5; for (const l of R.lines) { g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x, l.y + l.len); g.stroke(); } }
   // ⬇️ warning arrows for cars about to drive in
   for (const w of R.warns) rhDrawImg(g, "rh-warn", rhLaneX(w.lane), 84, 26, 26, 0, Math.min(1, 0.35 + (0.8 - w.t) * 1.2));
   const gw = rhGreenArrow();   // ⛽ the green arrow for fuel

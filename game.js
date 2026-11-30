@@ -3729,6 +3729,7 @@ H("🎁 Two new reward collections (background, coin and profile picture): <b>�
 H("🏎️ Rush Hour: the Supercar now opens at 12 km in one run (was 15 km).", "🏎️ Rush Hour: el superdeportivo ahora se abre al llegar a 12 km en una carrera (antes 15 km).");
 H("🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed planet. Each car opens it at 10 km in one run with that car. The 🌙 Endless road achievement now asks for 12 km.", "🌌 Rush Hour: nueva pintura <b>Nebulosa</b>, una galaxia verde con un planeta con anillos. Cada coche la abre al recorrer 10 km en una carrera con ese coche. El logro 🌙 Carretera sin fin ahora pide 12 km.");
 H("⛽ Rush Hour: a green ⬇️ arrow now shows which lane the next fuel can comes down, just before it appears.", "⛽ Rush Hour: ahora una flecha ⬇️ verde indica por qué carril va a bajar la próxima lata de gasolina, justo antes de que aparezca.");
+H("👀 Rush Hour is calmer on the eyes: the roadside scenery is darker and softer, the night road's neon reflections are much fainter, the double-image blur is gone and there are fewer, fainter speed lines.", "👀 Rush Hour cansa menos la vista: el paisaje de los lados es más oscuro y suave, los reflejos de neón de la carretera de noche son mucho más tenues, ya no hay desenfoque doble y hay menos líneas de velocidad, y más suaves.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -14815,6 +14816,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "👀 Rush Hour is calmer on the eyes: the roadside scenery is darker and softer, the night road's neon reflections are much fainter, the double-image blur is gone and there are fewer, fainter speed lines.",
     "⛽ Rush Hour: a green ⬇️ arrow now shows which lane the next fuel can comes down, just before it appears.",
     "🌌 Rush Hour: a new <b>Nebula</b> paint job, a green galaxy with a ringed planet. Each car opens it at 10 km in one run with that car. The 🌙 Endless road achievement now asks for 12 km.",
     "🏎️ Rush Hour: the Supercar now opens at 12 km in one run (was 15 km).",
@@ -19870,7 +19872,7 @@ function rhStep(dt) {
   R.warns = R.warns.filter(w => w.t > 0);
   // 💨 speed lines along the road edges, more the faster you go
   const fast = Math.max(0, (R.vis - 560) / 940);
-  if (fast > 0 && Math.random() < dt * 30 * fast) { const Rd2 = rhRoad(R.stage), side = Math.random() < 0.5; R.lines.push({ x: side ? Rd2.l * RHW + rhRand(4, 26) : Rd2.r * RHW - rhRand(4, 26), y: -60, len: rhRand(40, 90) }); }
+  if (fast > 0 && Math.random() < dt * 9 * fast) { const Rd2 = rhRoad(R.stage), side = Math.random() < 0.5; R.lines.push({ x: side ? Rd2.l * RHW + rhRand(4, 26) : Rd2.r * RHW - rhRand(4, 26), y: -60, len: rhRand(40, 90) }); }
   for (const l of R.lines) l.y += (R.speed * 2.4) * dt;
   R.lines = R.lines.filter(l => l.y < RHH + 100);
   R.nextCar -= dt;
@@ -19963,21 +19965,21 @@ function rhDrawRoad(g, R) {
     const th = im.naturalHeight * RHW / im.naturalWidth, off = R.scroll % th;
     g.globalAlpha = alpha;
     for (let y = off - th; y < RHH; y += th) g.drawImage(im, 0, y, RHW, th + 1);
-    // a light motion blur at speed: the lane dashes streak instead of strobing
-    const blur = Math.min(12, Math.max(0, (R.speed - 560) / 30));
-    if (blur > 1) {   // (only on the asphalt: blurred buildings and trees would look doubled)
-      const Rb = rhRoad(stage); g.save(); g.beginPath(); g.rect(Rb.l * RHW + 3, 0, (Rb.r - Rb.l) * RHW - 6, RHH); g.clip();
-      for (const [o, a] of [[blur, 0.32], [blur * 2, 0.18]]) { g.globalAlpha = alpha * a; for (let y = off - th; y < RHH; y += th) g.drawImage(im, 0, y + o, RHW, th + 1); }
-      g.restore();
-    }
     g.globalAlpha = 1;
   };
   draw(R.stage, 1);
   if (R.fade > 0 && R.prevStage != null) draw(R.prevStage, R.fade);
-  const Rd = rhRoad(R.stage);   // softer contrast on the asphalt and its white lines
-  g.fillStyle = "rgba(24, 26, 36, 0.14)"; g.fillRect(Rd.l * RHW, 0, (Rd.r - Rd.l) * RHW, RHH);
-  g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 2;
-  for (const l of R.lines) { g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x, l.y + l.len); g.stroke(); }
+  // 👀 easy on the eyes: softer asphalt (much darker on the night road, so its neon reflections calm down),
+  // and darker, softer roadside strips, so the scenery rushing past the edges of your view moves less
+  const Rd = rhRoad(R.stage), night = Rd.n === "night", L = Rd.l * RHW, Rr = Rd.r * RHW;
+  g.fillStyle = night ? "rgba(14, 14, 30, 0.5)" : "rgba(24, 26, 36, 0.14)"; g.fillRect(L, 0, Rr - L, RHH);
+  const side = (x0, x1, inward) => {
+    const gr = g.createLinearGradient(x0, 0, x1, 0);
+    gr.addColorStop(0, `rgba(10, 12, 22, ${night ? 0.68 : 0.55})`); gr.addColorStop(inward ? 0.75 : 0.25, `rgba(10, 12, 22, ${night ? 0.6 : 0.46})`); gr.addColorStop(1, "rgba(10, 12, 22, 0.25)");
+    g.fillStyle = gr; g.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), RHH);
+  };
+  side(0, L, true); side(RHW, Rr, true);
+  if (!night) { g.strokeStyle = "rgba(255,255,255,0.16)"; g.lineWidth = 1.5; for (const l of R.lines) { g.beginPath(); g.moveTo(l.x, l.y); g.lineTo(l.x, l.y + l.len); g.stroke(); } }
   // ⬇️ warning arrows for cars about to drive in
   for (const w of R.warns) rhDrawImg(g, "rh-warn", rhLaneX(w.lane), 84, 26, 26, 0, Math.min(1, 0.35 + (0.8 - w.t) * 1.2));
   const gw = rhGreenArrow();   // ⛽ the green arrow for fuel
