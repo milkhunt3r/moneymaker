@@ -12,6 +12,7 @@ const ACH_CATEGORIES = [
   { id: "shooter", name: "🚀 Nebula Strike" },
   { id: "space", name: "🪐 Space Logistics" },
   { id: "online", name: "⚔️ Online casino" },
+  { id: "rush", name: "🏎️ Rush Hour" },
   // 🌌 secret: invisible (also not counted) until the 1st prestige
   { id: "secret", name: "🌌 Secrets", hidden: () => !((state.legacy && state.legacy.count) >= 1) },
   // 🧬 Gene Splicer: invisible (also not counted) until the 2nd prestige
@@ -281,6 +282,33 @@ const ACHIEVEMENTS = [
   { id: "satellite", cat: "logistics", icon: "🛰️", name: "Eye in the sky", desc: "Launch a satellite", goal: 1, get: () => state.science && state.science.satellite ? 1 : 0 },
   { id: "logi100s",   cat: "logistics", icon: "💎", name: "Shipping tycoon",  desc: "Earn 100 scoin from logistics",      goal: 100 * SC, get: () => logi.earned, money: true },
 ];
+// 🏎️ Rush Hour (js/32b-rush.js loads later, so every check is guarded)
+ACHIEVEMENTS.push(...(() => {
+  const R = () => state.rush || {}, km = () => (R().bestM || 0) / 1000, runs = () => R().runs || 0;
+  const flames = () => Object.values(R().carBest || {}).filter(m => m >= 5000).length;
+  const maxed = () => typeof RH_UPS === "object" && Object.keys(RH_UPS).every(k => ((R().up || {})[k] || 0) >= RH_UPS[k].costs.length) ? 1 : 0;
+  return [
+    { id: "rhKm5",    icon: "🛣️", name: "Road tripper",      desc: "Drive 5 km in one Rush Hour race",            goal: 5,   get: () => Math.floor(km() * 10) / 10 },
+    { id: "rhKm10",   icon: "🏁", name: "Highway star",      desc: "Drive 10 km in one Rush Hour race",           goal: 10,  get: () => Math.floor(km() * 10) / 10 },
+    { id: "rhKm15",   icon: "🌙", name: "Endless road",      desc: "Drive 15 km in one Rush Hour race",           goal: 15,  get: () => Math.floor(km() * 10) / 10 },
+    { id: "rhRuns10", icon: "🚗", name: "Weekend racer",     desc: "Play 10 Rush Hour races",                     goal: 10,  get: runs },
+    { id: "rhRuns50", icon: "🏎️", name: "Rush hour regular", desc: "Play 50 Rush Hour races",                     goal: 50,  get: runs },
+    { id: "rhRuns100", icon: "🏆", name: "Road legend",      desc: "Play 100 Rush Hour races",                    goal: 100, get: runs },
+    { id: "rhMaxed",  icon: "🔧", name: "Fully tuned",       desc: "Max out every Rush Hour upgrade",             goal: 1,   get: maxed },
+    { id: "rhFlame1", icon: "🔥", name: "Hot rod",           desc: "Unlock the Flames paint for a car (5 km with it)", goal: 1, get: flames },
+    { id: "rhFlame3", icon: "🔥", name: "On fire",           desc: "Unlock the Flames paint for 3 cars",          goal: 3,   get: flames },
+  ].map(a => ({ ...a, cat: "rush" }));
+})());
+// 🃏 Online casino: Play together tables (js/39b-bj-table.js, js/39c-uth-table.js)
+ACHIEVEMENTS.push(...[
+  { id: "ptTrio",   icon: "👥", name: "Full house",        desc: "Play a round at a table with 2 friends at the same time", goal: 1, get: flag("ptTrio") },
+  { id: "ptBj10",   icon: "🃏", name: "Blackjack buddies", desc: "Play 10 blackjack rounds with friends",       goal: 10,  get: () => (state.bjt || {}).withFr || 0 },
+  { id: "ptBj50",   icon: "🃏", name: "Table regulars",    desc: "Play 50 blackjack rounds with friends",       goal: 50,  get: () => (state.bjt || {}).withFr || 0 },
+  { id: "ptBj100",  icon: "👑", name: "Blackjack club",    desc: "Play 100 blackjack rounds with friends",      goal: 100, get: () => (state.bjt || {}).withFr || 0 },
+  { id: "ptUth10",  icon: "🤠", name: "Poker night",       desc: "Play 10 Ultimate Texas Hold'em rounds with friends",  goal: 10,  get: () => (state.uthm || {}).withFr || 0 },
+  { id: "ptUth50",  icon: "🤠", name: "Ante up",           desc: "Play 50 Ultimate Texas Hold'em rounds with friends",  goal: 50,  get: () => (state.uthm || {}).withFr || 0 },
+  { id: "ptUth100", icon: "👑", name: "Hold'em legends",   desc: "Play 100 Ultimate Texas Hold'em rounds with friends", goal: 100, get: () => (state.uthm || {}).withFr || 0 },
+].map(a => ({ ...a, cat: "online" })));
 // ⚔️ Online casino: duels against friends (js/39-duels.js)
 ACHIEVEMENTS.push(...[
   { id: "duelRps1",   icon: "✊", name: "First blood",        desc: "Win a Rock Paper Scissors duel against a friend", goal: 1,  get: () => ((state.duels || {}).rps || {}).w || 0 },

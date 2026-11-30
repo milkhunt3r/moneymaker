@@ -3117,3 +3117,4 @@ body.phone #casTabs:not(.onl) .subSub, body.phone #casTabs.onl [data-caspage=onl
 .rhUpIco { width: 54px; height: 54px; flex: none; }
 .rhPips { display: flex; gap: 4px; margin: 6px 0; } .rhPips i { width: 18px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.15); } .rhPips i.on { background: #ffd34d; }
 .mgNav .subTab .ico { width: 1.4em; height: 1.4em; }
+.rhNewPaint { color: #ffb347; font-weight: 800; margin: 0 0 10px; }

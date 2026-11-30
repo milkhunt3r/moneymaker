@@ -16,6 +16,7 @@ RH.car = RH.car || "hatch";
 RH.owned = RH.owned || ["hatch"];
 RH.up = RH.up || {};
 RH.paint = RH.paint || {};          // { car: colour id }
+RH.carBest = RH.carBest || (RH.bestM ? { [RH.car]: RH.bestM } : {});   // 🏁 best distance with each car (m): 5 km opens its 🔥 Flames paint
 for (const k of ["runs", "best", "bestM", "coins", "earned", "near", "km", "crashes"]) RH[k] = RH[k] || 0;
 const RH_COIN_SEC = 0.5, RH_M100_SEC = 1;
 
@@ -42,7 +43,7 @@ const RH_PAINTS = [
   { id: "black",  name: "Black",  h: 0,    s: 0.05, l: -0.3, wash: 3 },
   { id: "white",  name: "White",  h: 0,    s: 0.05, l: 0.36, wash: 3 },
   { id: "gold",   name: "Gold",   h: 44,   s: 0.9, l: 0.02,  wash: 3, gold: true },
-  { id: "flames", name: "Flames", wash: 3, km: 5, sprite: "flames" },   // 🔥 a painted hot-rod job (its own pictures): 3 Car Washes + 5 km in one run
+  { id: "flames", name: "Flames", wash: 0, carKm: 5, sprite: "flames" },   // 🔥 a painted hot-rod job (its own pictures): 5 km in one run with that car
 ];
 /* ----- ⬆️ UPGRADES (for every car; cost = minutes of income, per level) ----- */
 const RH_UPS = {
@@ -65,7 +66,8 @@ function rhCarOpen(id) {   // can this car be bought?
   return RH.bestM >= n.km * 1000;
 }
 const rhCarNeed = (id) => { const n = RH_CARS[id].needs; return !n ? "" : n.salons ? `Own ${n.salons} Car Salon${n.salons > 1 ? "s" : ""} (you have ${rhSalons()})` : `Reach ${n.km} km in one run (best: ${(RH.bestM / 1000).toFixed(1)} km)`; };
-const rhPaintOpen = (p) => rhWashes() >= p.wash && (!p.km || RH.bestM >= p.km * 1000);
+const rhPaintOpen = (p, car = RH.car) => p.carKm ? (RH.carBest[car] || 0) >= p.carKm * 1000 : rhWashes() >= p.wash;
+const rhFlames = () => RH_CAR_IDS.filter(id => (RH.carBest[id] || 0) >= 5000).length;   // cars with 🔥 Flames open
 function rhUnlocked() {
   if (!RH.unlocked && typeof ownedOf === "function" && ownedOf("repair") > 0) RH.unlocked = true;
   return !!RH.unlocked;
@@ -283,6 +285,9 @@ function rhEnd(why) {
   state.money += money; RH.earned += money; RH.coins += R.coins; RH.near += R.near; RH.km += R.m / 1000;
   if (newBest) RH.best = score;
   if (newBestM) RH.bestM = Math.floor(R.m);
+  const was = RH.carBest[RH.car] || 0;
+  if (R.m > was) RH.carBest[RH.car] = Math.floor(R.m);
+  R.end.flames = was < 5000 && R.m >= 5000;   // 🔥 this car's Flames paint just opened
   if (typeof updateCounter === "function") updateCounter();
   save();
   if (typeof checkAchievements === "function") checkAchievements();
@@ -437,9 +442,9 @@ function rhGarageHtml() {
   }).join("");
   const cur = RH.paint[RH.car] || "red";
   const paints = RH_PAINTS.map(p => { const open = rhPaintOpen(p); return `<button class="rhPaint ${cur === p.id ? "on" : ""}" data-rh="paint" data-id="${p.id}" ${open ? "" : "disabled"} title="${p.name}">
-      <img src="${open ? rhCarSrc(RH.car, p.id) : p.sprite ? `assets/rush/rh-car-${RH_CARS[RH.car].img}-${p.sprite}.webp` : rhCarImg(RH.car)}" alt=""><span>${open ? p.name : `🔒 ${p.wash}${p.km ? ` · ${p.km} km` : ""}`}</span></button>`; }).join("");
+      <img src="${open ? rhCarSrc(RH.car, p.id) : p.sprite ? `assets/rush/rh-car-${RH_CARS[RH.car].img}-${p.sprite}.webp` : rhCarImg(RH.car)}" alt=""><span>${open ? p.name : p.carKm ? `🔒 ${p.carKm} km` : `🔒 ${p.wash}`}</span></button>`; }).join("");
   return `<div class="card"><h3 style="margin-top:0">🎨 Paint: ${RH_CARS[RH.car].name}</h3>
-      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3). 🔥 Flames: 3 Car Washes and 5 km in one run.</p><div class="rhPaints">${paints}</div></div>
+      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3). 🔥 Flames: drive 5 km in one run with this car (best: ${rhFmtM(RH.carBest[RH.car] || 0)}).</p><div class="rhPaints">${paints}</div></div>
     <div class="rhCars">${cars}</div>
     <p class="muted">🚘 Every Car Salon you own opens the next car. 🔧 Owning a Car Repair Shop gives every car +1 dent.</p>`;
 }
@@ -459,6 +464,7 @@ function rhEndHtml() {
     <div class="rhEndRows"><span>🏁 Distance <b>${rhFmtM(R.m)}</b>${E.newBestM ? ` <span class="rhNew">Record</span>` : ""}</span><span>⚡ Near misses <b>${R.near}</b></span>
       <span><img class="ico" src="assets/rush/rh-coin.webp" alt="">Coins <b>${R.coins}</b> → <b>${fmt(E.coinMoney)}</b></span><span>📏 Distance bonus <b>${fmt(E.distMoney)}</b></span></div>
     <div class="rhEndMoney">${ico("money")}+${fmt(E.money)}</div>
+    ${E.flames ? `<p class="rhNewPaint">🔥 Flames paint unlocked for your ${RH_CARS[RH.car].name}! (🛠️ Garage)</p>` : ""}
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-rh="leave">🛠️ Garage</button><button class="btn big" data-rh="start">🔁 Race again</button></div></div>`;
 }
 function renderRush() {

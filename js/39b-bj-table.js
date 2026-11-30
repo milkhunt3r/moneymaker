@@ -110,7 +110,10 @@ function bjtUpdate(v) {
     if (Object.keys(last).length) { BJT.last = last; state.bjtLast = { tier: v.tier, bets: last }; }
     BJT.pend = {};
   }
-  if (old && old.phase !== "done" && v.phase === "done") setTimeout(bjtPending, 1500);   // 💰 collect this round's result
+  if (old && old.phase !== "done" && v.phase === "done") {
+    setTimeout(bjtPending, 1500);   // 💰 collect this round's result
+    ptCountRound(state.bjt, v, v.seats.some(s => s.user === v.me && (s.hands || []).length));
+  }
   if (v.phase === "done") { const n = bjtMyResult(v); if (n != null) BJT.lastRes = { round: v.round, net: n }; }
   if (v.status === "closed") { BJT.t = null; if (bjtVisible()) renderBjt(); return; }
   bjtLandTimes(v);
@@ -166,6 +169,15 @@ async function bjtSendBet(seat) {
 }
 
 /* ----- 📨 an invite for you (pop-up anywhere in the game) ----- */
+// 🏆 a round you played with friends at the table (for the achievements): 2+ players, and 3 = you and 2 friends
+function ptCountRound(st, v, played) {
+  const n = (v.members || []).length;
+  if (!played || n < 2) return;
+  st.withFr = (st.withFr || 0) + 1;
+  if (n >= 3) state.stats.ptTrio = true;
+  save();
+  if (typeof checkAchievements === "function") checkAchievements();
+}
 const ptInvites = () => [...BJT.invites.map(i => ({ ...i, game: "bj" })), ...(typeof UTHM === "object" ? UTHM.invites : [])];   // 🃏 blackjack and 🤠 Hold'em invites
 const ptAtTable = () => !!(BJT.t || (typeof UTHM === "object" && UTHM.t));
 const PT_GAME = { bj: { name: "Blackjack", ico: "assets/duel/ico-bjm.webp", pic: "bjm/bjm" }, uth: { name: "Ultimate Texas Hold'em", ico: "assets/duel/ico-uthm.webp", pic: "uthm/uthm" } };

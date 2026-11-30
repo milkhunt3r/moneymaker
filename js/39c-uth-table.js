@@ -92,7 +92,7 @@ function uthmUpdate(v) {
     if (Object.keys(last).length) state.uthmLast = { tier: v.tier, bets: last };
     UTHM.pend = {};
   }
-  if (old && old.phase !== "done" && v.phase === "done") setTimeout(uthmPending, 1500);
+  if (old && old.phase !== "done" && v.phase === "done") { setTimeout(uthmPending, 1500); ptCountRound(state.uthm, v, v.seats.some(s => s.user === v.me && s.dealt)); }
   if (v.phase === "done") { const n = uthmMyNet(v); if (n != null) UTHM.lastRes = { round: v.round, net: n }; }
   if (v.status === "closed") { UTHM.t = null; if (uthmVisible()) renderBjt(); return; }
   uthmLandTimes(v);

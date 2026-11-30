@@ -3675,7 +3675,9 @@ rx(String.raw`Every coin pays ([\d.,]+) seconds of income and every 100 m pays (
 hrx(String.raw`(🏁 Best distance|🏎️ Races|⚡ Near misses|🏁 Distance|📏 Distance bonus) <b>(.+?)<\/b>( <span>Record<\/span>)?`, (m, k, v, r) => `${{ "🏁 Best distance": "🏁 Mejor distancia", "🏎️ Races": "🏎️ Carreras", "⚡ Near misses": "⚡ Por los pelos", "🏁 Distance": "🏁 Distancia", "📏 Distance bonus": "📏 Bonus de distancia" }[k]} <b>${v}</b>${r ? " <span>Récord</span>" : ""}`);
 rx(String.raw`Paint: (.+)`, (m, c) => `Pintura: ${ES[c] || c}`);
 rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3).");
-rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\. 🔥 Flames: 3 Car Washes and 5 km in one run\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3). 🔥 Llamas: 3 lavaderos y 5 km en una carrera.");
+rx(String.raw`Every 🚗 Car Wash you own opens 3 more colours \(you own (\d) \/ 3\)\. 🔥 Flames: drive 5 km in one run with this car \(best: ([\d.,]+ k?m)\)\.`, "Cada 🚗 lavadero de coches que tienes abre 3 colores más (tienes $1 / 3). 🔥 Llamas: recorre 5 km en una carrera con este coche (récord: $2).");
+rx(String.raw`(?:🔥 )?Flames paint unlocked for your (.+)! \(🛠️ Garage\)`, (m, c) => `🔥 ¡Pintura de llamas desbloqueada para tu ${(ES[c] || c).toLowerCase()}! (🛠️ Garaje)`);
+rx(String.raw`(?:🔥 )?¡Pintura de llamas desbloqueada para tu (.+)! \(🛠️ Garaje\)`, (m) => m);
 Object.assign(ES, { "Flames": "Llamas" });
 rx(String.raw`Buy · (.+)`, "Comprar · $1"); rx(String.raw`Upgrade · (.+)`, "Mejorar · $1");
 rx(String.raw`Own (\d) Car Salons? \(you have (\d+)\)`, (m, n, h) => `Ten ${n} concesionario${n === "1" ? "" : "s"} (tienes ${h})`);
@@ -3698,7 +3700,18 @@ H(`🛠️ <b>Garage</b>: 6 cars from the Hatchback to the Supercar, each with i
 H("🏎️ New mini-game: <b>Rush Hour</b>! Race a car through endless traffic, dodge, grab coins and fuel and chase your high score. It unlocks with your first 🔧 Car Repair Shop. Buy cars and upgrades in the garage: Car Washes open paint colours, a Repair Shop gives +1 dent and Car Salons open new cars.",
   "🏎️ Nuevo minijuego: ¡<b>Rush Hour</b>! Conduce entre tráfico sin fin, esquiva, coge monedas y gasolina y bate tu récord. Se desbloquea con tu primer 🔧 taller mecánico. Compra coches y mejoras en el garaje: los lavaderos abren colores de pintura, un taller da +1 golpe y los concesionarios abren coches nuevos.");
 H("✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.", "✨ El polvo estelar ahora muestra el mismo frasco pintado en todas partes: Nebula Strike, la lista de minijuegos y el Espacio.");
-H("🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. It opens with 3 Car Washes and 5 km in one run.", "🔥 Rush Hour: nueva pintura <b>Llamas</b> para todos los coches: un hot rod negro con llamas y llantas doradas. Se abre con 3 lavaderos y 5 km en una carrera.");
+H("🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. Drive 5 km in one run with a car to open its Flames.", "🔥 Rush Hour: nueva pintura <b>Llamas</b> para todos los coches: un hot rod negro con llamas y llantas doradas. Recorre 5 km en una carrera con un coche para abrir sus llamas.");
+Object.assign(ES, { "Road tripper": "De viaje", "Drive 5 km in one Rush Hour race": "Recorre 5 km en una carrera de Rush Hour", "Highway star": "Estrella de la autopista",
+  "Drive 10 km in one Rush Hour race": "Recorre 10 km en una carrera de Rush Hour", "Endless road": "Carretera sin fin", "Drive 15 km in one Rush Hour race": "Recorre 15 km en una carrera de Rush Hour",
+  "Weekend racer": "Piloto de fin de semana", "Play 10 Rush Hour races": "Juega 10 carreras de Rush Hour", "Rush hour regular": "Habitual de la hora punta", "Play 50 Rush Hour races": "Juega 50 carreras de Rush Hour",
+  "Road legend": "Leyenda de la carretera", "Play 100 Rush Hour races": "Juega 100 carreras de Rush Hour", "Fully tuned": "Tuneado al máximo", "Max out every Rush Hour upgrade": "Sube al máximo todas las mejoras de Rush Hour",
+  "Hot rod": "Hot rod", "Unlock the Flames paint for a car (5 km with it)": "Desbloquea la pintura de llamas de un coche (5 km con él)", "On fire": "En llamas", "Unlock the Flames paint for 3 cars": "Desbloquea la pintura de llamas de 3 coches",
+  "Play a round at a table with 2 friends at the same time": "Juega una ronda en una mesa con 2 amigos a la vez", "Blackjack buddies": "Colegas del blackjack", "Play 10 blackjack rounds with friends": "Juega 10 rondas de blackjack con amigos",
+  "Table regulars": "Fijos de la mesa", "Play 50 blackjack rounds with friends": "Juega 50 rondas de blackjack con amigos", "Blackjack club": "Club del blackjack", "Play 100 blackjack rounds with friends": "Juega 100 rondas de blackjack con amigos",
+  "Poker night": "Noche de póquer", "Play 10 Ultimate Texas Hold'em rounds with friends": "Juega 10 rondas de Ultimate Texas Hold'em con amigos", "Ante up": "Suban el Ante",
+  "Play 50 Ultimate Texas Hold'em rounds with friends": "Juega 50 rondas de Ultimate Texas Hold'em con amigos", "Hold'em legends": "Leyendas del Hold'em", "Play 100 Ultimate Texas Hold'em rounds with friends": "Juega 100 rondas de Ultimate Texas Hold'em con amigos" });
+H("🏆 New achievements: 9 for 🏎️ Rush Hour (distance, races, a fully tuned car and Flames paint) and 7 for 🃏 Play together (a table with 2 friends, and 10 / 50 / 100 rounds with friends in blackjack and in Hold'em).",
+  "🏆 Nuevos logros: 9 de 🏎️ Rush Hour (distancia, carreras, coche tuneado al máximo y pintura de llamas) y 7 de 🃏 Jugar juntos (una mesa con 2 amigos, y 10 / 50 / 100 rondas con amigos en blackjack y en Hold'em).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -11354,6 +11367,7 @@ var ACH_CATEGORIES = [
   { id: "shooter", name: "🚀 Nebula Strike" },
   { id: "space", name: "🪐 Space Logistics" },
   { id: "online", name: "⚔️ Online casino" },
+  { id: "rush", name: "🏎️ Rush Hour" },
   // 🌌 secret: invisible (also not counted) until the 1st prestige
   { id: "secret", name: "🌌 Secrets", hidden: () => !((state.legacy && state.legacy.count) >= 1) },
   // 🧬 Gene Splicer: invisible (also not counted) until the 2nd prestige
@@ -11623,6 +11637,33 @@ var ACHIEVEMENTS = [
   { id: "satellite", cat: "logistics", icon: "🛰️", name: "Eye in the sky", desc: "Launch a satellite", goal: 1, get: () => state.science && state.science.satellite ? 1 : 0 },
   { id: "logi100s",   cat: "logistics", icon: "💎", name: "Shipping tycoon",  desc: "Earn 100 scoin from logistics",      goal: 100 * SC, get: () => logi.earned, money: true },
 ];
+// 🏎️ Rush Hour (js/32b-rush.js loads later, so every check is guarded)
+ACHIEVEMENTS.push(...(() => {
+  const R = () => state.rush || {}, km = () => (R().bestM || 0) / 1000, runs = () => R().runs || 0;
+  const flames = () => Object.values(R().carBest || {}).filter(m => m >= 5000).length;
+  const maxed = () => typeof RH_UPS === "object" && Object.keys(RH_UPS).every(k => ((R().up || {})[k] || 0) >= RH_UPS[k].costs.length) ? 1 : 0;
+  return [
+    { id: "rhKm5",    icon: "🛣️", name: "Road tripper",      desc: "Drive 5 km in one Rush Hour race",            goal: 5,   get: () => Math.floor(km() * 10) / 10 },
+    { id: "rhKm10",   icon: "🏁", name: "Highway star",      desc: "Drive 10 km in one Rush Hour race",           goal: 10,  get: () => Math.floor(km() * 10) / 10 },
+    { id: "rhKm15",   icon: "🌙", name: "Endless road",      desc: "Drive 15 km in one Rush Hour race",           goal: 15,  get: () => Math.floor(km() * 10) / 10 },
+    { id: "rhRuns10", icon: "🚗", name: "Weekend racer",     desc: "Play 10 Rush Hour races",                     goal: 10,  get: runs },
+    { id: "rhRuns50", icon: "🏎️", name: "Rush hour regular", desc: "Play 50 Rush Hour races",                     goal: 50,  get: runs },
+    { id: "rhRuns100", icon: "🏆", name: "Road legend",      desc: "Play 100 Rush Hour races",                    goal: 100, get: runs },
+    { id: "rhMaxed",  icon: "🔧", name: "Fully tuned",       desc: "Max out every Rush Hour upgrade",             goal: 1,   get: maxed },
+    { id: "rhFlame1", icon: "🔥", name: "Hot rod",           desc: "Unlock the Flames paint for a car (5 km with it)", goal: 1, get: flames },
+    { id: "rhFlame3", icon: "🔥", name: "On fire",           desc: "Unlock the Flames paint for 3 cars",          goal: 3,   get: flames },
+  ].map(a => ({ ...a, cat: "rush" }));
+})());
+// 🃏 Online casino: Play together tables (js/39b-bj-table.js, js/39c-uth-table.js)
+ACHIEVEMENTS.push(...[
+  { id: "ptTrio",   icon: "👥", name: "Full house",        desc: "Play a round at a table with 2 friends at the same time", goal: 1, get: flag("ptTrio") },
+  { id: "ptBj10",   icon: "🃏", name: "Blackjack buddies", desc: "Play 10 blackjack rounds with friends",       goal: 10,  get: () => (state.bjt || {}).withFr || 0 },
+  { id: "ptBj50",   icon: "🃏", name: "Table regulars",    desc: "Play 50 blackjack rounds with friends",       goal: 50,  get: () => (state.bjt || {}).withFr || 0 },
+  { id: "ptBj100",  icon: "👑", name: "Blackjack club",    desc: "Play 100 blackjack rounds with friends",      goal: 100, get: () => (state.bjt || {}).withFr || 0 },
+  { id: "ptUth10",  icon: "🤠", name: "Poker night",       desc: "Play 10 Ultimate Texas Hold'em rounds with friends",  goal: 10,  get: () => (state.uthm || {}).withFr || 0 },
+  { id: "ptUth50",  icon: "🤠", name: "Ante up",           desc: "Play 50 Ultimate Texas Hold'em rounds with friends",  goal: 50,  get: () => (state.uthm || {}).withFr || 0 },
+  { id: "ptUth100", icon: "👑", name: "Hold'em legends",   desc: "Play 100 Ultimate Texas Hold'em rounds with friends", goal: 100, get: () => (state.uthm || {}).withFr || 0 },
+].map(a => ({ ...a, cat: "online" })));
 // ⚔️ Online casino: duels against friends (js/39-duels.js)
 ACHIEVEMENTS.push(...[
   { id: "duelRps1",   icon: "✊", name: "First blood",        desc: "Win a Rock Paper Scissors duel against a friend", goal: 1,  get: () => ((state.duels || {}).rps || {}).w || 0 },
@@ -14746,8 +14787,9 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "30 November 2026", title: "Empire of Coins", items: [
+    "🏆 New achievements: 9 for 🏎️ Rush Hour (distance, races, a fully tuned car and Flames paint) and 7 for 🃏 Play together (a table with 2 friends, and 10 / 50 / 100 rounds with friends in blackjack and in Hold'em).",
     "✨ Stardust now shows the same painted stardust vial everywhere: Nebula Strike, the Mini-games list and Space.",
-    "🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. It opens with 3 Car Washes and 5 km in one run.",
+    "🔥 Rush Hour: a new <b>Flames</b> paint job for every car: a black hot rod with flame decals and gold rims. Drive 5 km in one run with a car to open its Flames.",
     "🏎️ New mini-game: <b>Rush Hour</b>! Race a car through endless traffic, dodge, grab coins and fuel and chase your high score. It unlocks with your first 🔧 Car Repair Shop. Buy cars and upgrades in the garage: Car Washes open paint colours, a Repair Shop gives +1 dent and Car Salons open new cars.",
   ] },
   { date: "29 November 2026", title: "Empire of Coins", items: [
@@ -19579,6 +19621,7 @@ RH.car = RH.car || "hatch";
 RH.owned = RH.owned || ["hatch"];
 RH.up = RH.up || {};
 RH.paint = RH.paint || {};          // { car: colour id }
+RH.carBest = RH.carBest || (RH.bestM ? { [RH.car]: RH.bestM } : {});   // 🏁 best distance with each car (m): 5 km opens its 🔥 Flames paint
 for (const k of ["runs", "best", "bestM", "coins", "earned", "near", "km", "crashes"]) RH[k] = RH[k] || 0;
 var RH_COIN_SEC = 0.5, RH_M100_SEC = 1;
 
@@ -19605,7 +19648,7 @@ var RH_PAINTS = [
   { id: "black",  name: "Black",  h: 0,    s: 0.05, l: -0.3, wash: 3 },
   { id: "white",  name: "White",  h: 0,    s: 0.05, l: 0.36, wash: 3 },
   { id: "gold",   name: "Gold",   h: 44,   s: 0.9, l: 0.02,  wash: 3, gold: true },
-  { id: "flames", name: "Flames", wash: 3, km: 5, sprite: "flames" },   // 🔥 a painted hot-rod job (its own pictures): 3 Car Washes + 5 km in one run
+  { id: "flames", name: "Flames", wash: 0, carKm: 5, sprite: "flames" },   // 🔥 a painted hot-rod job (its own pictures): 5 km in one run with that car
 ];
 /* ----- ⬆️ UPGRADES (for every car; cost = minutes of income, per level) ----- */
 var RH_UPS = {
@@ -19628,7 +19671,8 @@ function rhCarOpen(id) {   // can this car be bought?
   return RH.bestM >= n.km * 1000;
 }
 var rhCarNeed = (id) => { const n = RH_CARS[id].needs; return !n ? "" : n.salons ? `Own ${n.salons} Car Salon${n.salons > 1 ? "s" : ""} (you have ${rhSalons()})` : `Reach ${n.km} km in one run (best: ${(RH.bestM / 1000).toFixed(1)} km)`; };
-var rhPaintOpen = (p) => rhWashes() >= p.wash && (!p.km || RH.bestM >= p.km * 1000);
+var rhPaintOpen = (p, car = RH.car) => p.carKm ? (RH.carBest[car] || 0) >= p.carKm * 1000 : rhWashes() >= p.wash;
+var rhFlames = () => RH_CAR_IDS.filter(id => (RH.carBest[id] || 0) >= 5000).length;   // cars with 🔥 Flames open
 function rhUnlocked() {
   if (!RH.unlocked && typeof ownedOf === "function" && ownedOf("repair") > 0) RH.unlocked = true;
   return !!RH.unlocked;
@@ -19846,6 +19890,9 @@ function rhEnd(why) {
   state.money += money; RH.earned += money; RH.coins += R.coins; RH.near += R.near; RH.km += R.m / 1000;
   if (newBest) RH.best = score;
   if (newBestM) RH.bestM = Math.floor(R.m);
+  const was = RH.carBest[RH.car] || 0;
+  if (R.m > was) RH.carBest[RH.car] = Math.floor(R.m);
+  R.end.flames = was < 5000 && R.m >= 5000;   // 🔥 this car's Flames paint just opened
   if ((__eocLoaded >= 7 && typeof updateCounter === "function")) updateCounter();
   save();
   if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
@@ -20000,9 +20047,9 @@ function rhGarageHtml() {
   }).join("");
   const cur = RH.paint[RH.car] || "red";
   const paints = RH_PAINTS.map(p => { const open = rhPaintOpen(p); return `<button class="rhPaint ${cur === p.id ? "on" : ""}" data-rh="paint" data-id="${p.id}" ${open ? "" : "disabled"} title="${p.name}">
-      <img src="${open ? rhCarSrc(RH.car, p.id) : p.sprite ? `assets/rush/rh-car-${RH_CARS[RH.car].img}-${p.sprite}.webp` : rhCarImg(RH.car)}" alt=""><span>${open ? p.name : `🔒 ${p.wash}${p.km ? ` · ${p.km} km` : ""}`}</span></button>`; }).join("");
+      <img src="${open ? rhCarSrc(RH.car, p.id) : p.sprite ? `assets/rush/rh-car-${RH_CARS[RH.car].img}-${p.sprite}.webp` : rhCarImg(RH.car)}" alt=""><span>${open ? p.name : p.carKm ? `🔒 ${p.carKm} km` : `🔒 ${p.wash}`}</span></button>`; }).join("");
   return `<div class="card"><h3 style="margin-top:0">🎨 Paint: ${RH_CARS[RH.car].name}</h3>
-      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3). 🔥 Flames: 3 Car Washes and 5 km in one run.</p><div class="rhPaints">${paints}</div></div>
+      <p class="muted">Every 🚗 Car Wash you own opens 3 more colours (you own ${rhWashes()} / 3). 🔥 Flames: drive 5 km in one run with this car (best: ${rhFmtM(RH.carBest[RH.car] || 0)}).</p><div class="rhPaints">${paints}</div></div>
     <div class="rhCars">${cars}</div>
     <p class="muted">🚘 Every Car Salon you own opens the next car. 🔧 Owning a Car Repair Shop gives every car +1 dent.</p>`;
 }
@@ -20022,6 +20069,7 @@ function rhEndHtml() {
     <div class="rhEndRows"><span>🏁 Distance <b>${rhFmtM(R.m)}</b>${E.newBestM ? ` <span class="rhNew">Record</span>` : ""}</span><span>⚡ Near misses <b>${R.near}</b></span>
       <span><img class="ico" src="assets/rush/rh-coin.webp" alt="">Coins <b>${R.coins}</b> → <b>${fmt(E.coinMoney)}</b></span><span>📏 Distance bonus <b>${fmt(E.distMoney)}</b></span></div>
     <div class="rhEndMoney">${ico("money")}+${fmt(E.money)}</div>
+    ${E.flames ? `<p class="rhNewPaint">🔥 Flames paint unlocked for your ${RH_CARS[RH.car].name}! (🛠️ Garage)</p>` : ""}
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-rh="leave">🛠️ Garage</button><button class="btn big" data-rh="start">🔁 Race again</button></div></div>`;
 }
 function renderRush() {
@@ -23757,7 +23805,10 @@ function bjtUpdate(v) {
     if (Object.keys(last).length) { BJT.last = last; state.bjtLast = { tier: v.tier, bets: last }; }
     BJT.pend = {};
   }
-  if (old && old.phase !== "done" && v.phase === "done") setTimeout(bjtPending, 1500);   // 💰 collect this round's result
+  if (old && old.phase !== "done" && v.phase === "done") {
+    setTimeout(bjtPending, 1500);   // 💰 collect this round's result
+    ptCountRound(state.bjt, v, v.seats.some(s => s.user === v.me && (s.hands || []).length));
+  }
   if (v.phase === "done") { const n = bjtMyResult(v); if (n != null) BJT.lastRes = { round: v.round, net: n }; }
   if (v.status === "closed") { BJT.t = null; if (bjtVisible()) renderBjt(); return; }
   bjtLandTimes(v);
@@ -23813,6 +23864,15 @@ async function bjtSendBet(seat) {
 }
 
 /* ----- 📨 an invite for you (pop-up anywhere in the game) ----- */
+// 🏆 a round you played with friends at the table (for the achievements): 2+ players, and 3 = you and 2 friends
+function ptCountRound(st, v, played) {
+  const n = (v.members || []).length;
+  if (!played || n < 2) return;
+  st.withFr = (st.withFr || 0) + 1;
+  if (n >= 3) state.stats.ptTrio = true;
+  save();
+  if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
+}
 var ptInvites = () => [...BJT.invites.map(i => ({ ...i, game: "bj" })), ...(typeof UTHM === "object" ? UTHM.invites : [])];   // 🃏 blackjack and 🤠 Hold'em invites
 var ptAtTable = () => !!(BJT.t || (typeof UTHM === "object" && UTHM.t));
 var PT_GAME = { bj: { name: "Blackjack", ico: "assets/duel/ico-bjm.webp", pic: "bjm/bjm" }, uth: { name: "Ultimate Texas Hold'em", ico: "assets/duel/ico-uthm.webp", pic: "uthm/uthm" } };
@@ -24202,7 +24262,7 @@ function uthmUpdate(v) {
     if (Object.keys(last).length) state.uthmLast = { tier: v.tier, bets: last };
     UTHM.pend = {};
   }
-  if (old && old.phase !== "done" && v.phase === "done") setTimeout(uthmPending, 1500);
+  if (old && old.phase !== "done" && v.phase === "done") { setTimeout(uthmPending, 1500); ptCountRound(state.uthm, v, v.seats.some(s => s.user === v.me && s.dealt)); }
   if (v.phase === "done") { const n = uthmMyNet(v); if (n != null) UTHM.lastRes = { round: v.round, net: n }; }
   if (v.status === "closed") { UTHM.t = null; if (uthmVisible()) renderBjt(); return; }
   uthmLandTimes(v);
