@@ -2020,6 +2020,7 @@ hrx(String.raw`🔒 Beat level (\d) · <span>✨<\/span> ([\d.,]+)`, "🔒 Super
 hrx(String.raw`Buy · <span>✨<\/span> ([\d.,]+)`, "Comprar · <span>✨</span> $1");
 hrx(String.raw`⬆️ Upgrade · <span>✨<\/span> ([\d.,]+)`, "⬆️ Mejorar · <span>✨</span> $1");
 rx(String.raw`(\d) \/ (\d) levels cleared · ✨ ([\d.,]+)( · 🚀 level in progress)?`, (m, n, tot, d, p) => `${n} / ${tot} niveles superados · ✨ ${d}${p ? " · 🚀 nivel en curso" : ""}`);
+hrx(String.raw`(🏁 )?(\d) \/ (\d) levels cleared · <span>✨<\/span> ([\d.,]+)( · 🚀 level in progress)?`, (m, f, n, tot, d, p) => `${f || ""}${n} / ${tot} niveles superados · <span>✨</span> ${d}${p ? " · 🚀 nivel en curso" : ""}`);
 rx(String.raw`Runs: (\d+) · Levels won: (\d+) · Enemies destroyed: ([\d.,]+) · Hits blocked: (\d+) · Stardust earned: ([\d.,]+) · Money earned: (${NUM})`,
   "Partidas: $1 · Niveles ganados: $2 · Enemigos destruidos: $3 · Golpes bloqueados: $4 · Polvo estelar ganado: $5 · Dinero ganado: $6");
 rx(String.raw`You bought the (Sparrow|Dart|Bulwark|Sovereign)!`, "¡Has comprado la $1!");
@@ -2032,10 +2033,11 @@ rx(String.raw`Level (\d) cleared!`, "¡Nivel $1 superado!");
 hrx(String.raw`<b>(Scrap Crab|Hive Queen|The Taxman|Captain Cutlass|Admiral Dreadmaw)<\/b> was defeated in (\d+:\d\d)\.`, (m, n, tm) => `<b>${shEsName(n)}</b> ha sido derrotado en ${tm}.`);
 rx(String.raw`was defeated in (\d+:\d\d)\.`, "ha sido derrotado en $1.");
 hrx(String.raw`✨ <b>\+([\d.,]+)<\/b> stardust`, "✨ <b>+$1</b> de polvo estelar");
+hrx(String.raw`<span>✨<\/span> <b>\+([\d.,]+)<\/b> stardust`, "<span>✨</span> <b>+$1</b> de polvo estelar");
 rx(String.raw`First clear! Level (\d) is now open\.`, "¡Primera victoria! El nivel $1 ya está abierto.");
 rx(String.raw`First clear! You beat every level!`, "¡Primera victoria! ¡Has superado todos los niveles!");
 rx(String.raw`You made it (\d+)% of the way through level (\d)\. The level starts over from the beginning\.`, "Has llegado al $1% del nivel $2. El nivel empieza de nuevo desde el principio.");
-hrx(String.raw`✨ You keep the <b>([\d.,]+)<\/b> stardust you collected\. Spend it on upgrades in the hangar\.`, "✨ Conservas los <b>$1</b> de polvo estelar que has recogido. Gástalos en mejoras en el hangar.");
+hrx(String.raw`<span>✨<\/span> You keep the <b>([\d.,]+)<\/b> stardust you collected\. Spend it on upgrades in the hangar\.`, "<span>✨</span> Conservas los <b>$1</b> de polvo estelar que has recogido. Gástalos en mejoras en el hangar.");
 rx(String.raw`(\d+) min of income \+ ✨ (\d+)`, "$1 min de ingresos + ✨ $2");
 rx(String.raw`([\d.,]+) \(after level (\d)\)`, "$1 (tras el nivel $2)");
 rx(String.raw`(Sparrow|Dart|Bulwark|Sovereign): (Damage|Fire rate|Hull armour|Shield recharge|Shield time|Special ammo|Stardust magnet) level (\d): (.+)!`, (m, s, u, l, e) => {
@@ -2872,7 +2874,7 @@ hrx(String.raw`A strange glittering cloud at the edge of your scanners\. Send a 
 rx(String.raw`(🚀 )?A courier ship is on its way to explore the strange signal \((\d+) min there, (\d+) min back\)\.`, (m, e, a, b) => `${e || ""}Una nave mensajera va de camino a explorar la extraña señal (${a} min de ida, ${b} min de vuelta).`);
 rx(String.raw`(🌫️ )?Your courier ship found the <b>Stardust Drift<\/b>: a glittering cloud full of stardust, and full of pirates\. (Send a ✨ Stardust Harvester to farm it!|Research ✨ Stardust Harvesters \(🌌 Space → Research\) to farm it\.)`, (m, e, x) =>
   `${e || ""}Tu nave mensajera ha encontrado la <b>Deriva de Polvo Estelar</b>: una nube brillante llena de polvo estelar… y de piratas. ${x.startsWith("Send") ? "¡Envía una ✨ cosechadora de polvo estelar a recogerlo!" : "Investiga ✨ Cosechadoras de polvo estelar (🌌 Espacio → Investigación) para recogerlo."}`);
-hrx(String.raw`Stardust Drift<small>(\{i\}Pirate space|(✨|🔁) (\d+) harvesting)<\/small>`, (m, x, e, n) => `Deriva de Polvo Estelar<small>${n ? `${e} ${n} cosechando` : "{i}Espacio pirata"}</small>`);
+hrx(String.raw`Stardust Drift<small>(\{i\}Pirate space|(✨|🔁|<span>✨<\/span>) (\d+) harvesting)<\/small>`, (m, x, e, n) => `Deriva de Polvo Estelar<small>${n ? `${e} ${n} cosechando` : "{i}Espacio pirata"}</small>`);
 rx(String.raw`(\d+) harvesting`, "$1 cosechando");
 hrx(String.raw`(\{i\}|🌫️ )?Stardust Drift <span>· Pirate space<\/span>`, (m, i) => `${i || ""}Deriva de Polvo Estelar <span>· Espacio pirata</span>`);
 hrx(String.raw`<b>Distance:<\/b> (\d+) min each way · farming takes 1 hour`, "<b>Distancia:</b> $1 min por trayecto · la cosecha dura 1 hora");
@@ -2890,7 +2892,7 @@ rx(String.raw`All your frigates are busy\.`, "Todas tus fragatas están ocupadas
 rx(String.raw`No frigates: build one for (${NUM}) at 🌍 Home\.`, "No tienes fragatas: construye una por $1 en 🌍 Hogar.");
 rx(String.raw`Research 🛡️ Escort Frigates \(🌌 Space → Research\) to protect your harvesters\.`, "Investiga 🛡️ Fragatas de escolta (🌌 Espacio → Investigación) para proteger tus cosechadoras.");
 rx(String.raw`(✨ )?A Stardust Harvester is on its way to the Stardust Drift( with a 🛡️ frigate escort| \(no escort: watch out for pirates!\))\.`, (m, e, x) => `${e || ""}Una cosechadora de polvo estelar va de camino a la Deriva de Polvo Estelar${x.includes("with") ? " con una 🛡️ fragata de escolta" : " (sin escolta: ¡cuidado con los piratas!)"}.`);
-hrx(String.raw`(\S+|\{i\}) Harvester( \+ (?:\S+|\{i\}) escort| · <span>no escort<\/span>) · (flying there · farming starts in|farming · ✨ <b>[\d.,]+<\/b> so far · done in|coming home · back in) <b>([\d:]+)<\/b>( with ✨ <b>[\d.,]+<\/b>)?`, (m, i, esc, st, t, w) => {
+hrx(String.raw`(\S+|\{i\}) Harvester( \+ (?:\S+|\{i\}) escort| · <span>no escort<\/span>) · (flying there · farming starts in|farming · (?:✨|<span>✨<\/span>) <b>[\d.,]+<\/b> so far · done in|coming home · back in) <b>([\d:]+)<\/b>( with (?:✨|<span>✨<\/span>) <b>[\d.,]+<\/b>)?`, (m, i, esc, st, t, w) => {
   const e2 = esc.includes("no escort") ? " · <span>sin escolta</span>" : esc.replace(" escort", " escolta");
   const st2 = st.startsWith("flying") ? "de camino · la cosecha empieza en" : st.startsWith("coming") ? "volviendo · llega en" : st.replace("farming · ", "cosechando · ").replace(" so far · done in", " hasta ahora · termina en");
   return `${i} Cosechadora${e2} · ${st2} <b>${t}</b>${w ? w.replace(" with ", " con ") : ""}`; });
@@ -16022,7 +16024,7 @@ function renderGames() {
         <img class="gameIcon gameIconImg shGameIcon" src="assets/icons/ico-sh-game.webp" alt=""><h3>Nebula Strike${mgBang(rd.shooter)}</h3>
         <p class="muted">Fly a spaceship through 5 levels of enemy waves, defeat the bosses and survive the pirates' graveyard.</p>
         ${mgWhy(rd.shooter)}
-        <div class="gameStatus">${on ? `🏁 ${SH.done} / ${SH_LEVELS.length} levels cleared · ✨ ${SH.dust.toLocaleString()}${typeof shR !== "undefined" && shR && !shR.end ? " · 🚀 level in progress" : ""}` : "🔒 Build the 🚀 Space Mission Center (💰 Income → 🔬 Science)"}</div>
+        <div class="gameStatus">${on ? `🏁 ${SH.done} / ${SH_LEVELS.length} levels cleared · ${shDustIco} ${SH.dust.toLocaleString()}${typeof shR !== "undefined" && shR && !shR.end ? " · 🚀 level in progress" : ""}` : "🔒 Build the 🚀 Space Mission Center (💰 Income → 🔬 Science)"}</div>
         <button class="btn" data-game="shooter" ${on ? "" : "disabled"}>${typeof shR !== "undefined" && shR && !shR.end ? "▶ Continue" : "▶ Play"}</button>
       </div>`; })() : ""}
     </div>`;
@@ -19003,7 +19005,7 @@ var SH_EN_PIC = { weaver: ["enemy-spinner", 50], drone: ["enemy-saucer", 58], da
 var SH_ICON = {};
 function shIcon(n) {
   let im = SH_ICON[n];
-  if (!im) { im = SH_ICON[n] = new Image(); im.src = `assets/icons/ico-sh-${n}.webp`; }
+  if (!im) { im = SH_ICON[n] = new Image(); im.src = n === "dust" ? "assets/space/sp-kind-dust.webp" : `assets/icons/ico-sh-${n}.webp`; }   // (stardust: the same vial as everywhere else)
   return im.complete && im.naturalWidth ? im : null;
 }
 ["dust", "pk-missile", "pk-laser", "pk-spread", "pk-heart", "btn-shield"].forEach(shIcon);
@@ -19259,7 +19261,7 @@ function shShowEnd() {
         ${R.cfg.survive ? `<p>You survived <b>${shClock(R.cfg.survive)}</b> in the pirates' graveyard!</p>` : `<p><b>${R.L.boss}</b> was defeated in ${shClock(R.t)}.</p>`}
         <div class="shScore">⭐ Score: <b>${R.score.toLocaleString()}</b>${R.newBest ? ` <span class="shNewBest">${sxI("newbest")}New best score!</span>` : ""}</div>
         <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>${sxI("lives")}Lives lost: <b>${R.hits}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span></div>
-        ${E.loot ? shLootHtml(E) : `<div class="shEndReward"><span>💰 <b>+${fmt(E.money)}</b></span><span>✨ <b>+${R.dust.toLocaleString()}</b> stardust</span></div>`}
+        ${E.loot ? shLootHtml(E) : `<div class="shEndReward"><span>💰 <b>+${fmt(E.money)}</b></span><span>${shDustIco} <b>+${R.dust.toLocaleString()}</b> stardust</span></div>`}
         ${E.first ? `<p class="shFirst">⭐ First clear!${R.lv < SH_LEVELS.length ? ` Level ${R.lv + 1} is now open.` : " You beat every level!"}</p>` : ""}
         <div class="moneyRow" style="justify-content:center" ${E.loot && !E.opened ? "hidden" : ""}>
           ${R.lv < SH_LEVELS.length ? `<button class="btn big" data-shp="next">▶ Level ${R.lv + 1}</button>` : ""}
@@ -19268,7 +19270,7 @@ function shShowEnd() {
         <p>You made it ${E.pct}% of the way through level ${R.lv}. The level starts over from the beginning.</p>
         <div class="shScore">⭐ Score: <b>${R.score.toLocaleString()}</b>${R.newBest ? ` <span class="shNewBest">${sxI("newbest")}New best score!</span>` : ""}</div>
         <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span></div>
-        <p>✨ You keep the <b>${R.dust.toLocaleString()}</b> stardust you collected. Spend it on upgrades in the hangar.</p>
+        <p>${shDustIco} You keep the <b>${R.dust.toLocaleString()}</b> stardust you collected. Spend it on upgrades in the hangar.</p>
         <div class="moneyRow" style="justify-content:center"><button class="btn big" data-shp="again">${sxI("again")}<span>Try again</span></button>
           <button class="btn ghost" data-shp="hangar">🛸 Hangar</button></div></div>`;
 }
@@ -19291,13 +19293,13 @@ function shLootHtml(E) {
   if (E.reel) return `<div class="shReel"><div class="shReelStrip" id="shReelStrip">${E.reel.map(shLootCard).join("")}</div><div class="shReelPointer"></div></div>
     <button class="btn small" data-shp="lootskip">⏩ Skip</button>`;
   if (!E.opened) return `<div class="shLoot"><img class="shChest" src="assets/shooter/chest-closed.webp" alt="Loot box">
-    <button class="btn big" data-shp="loot">🏴‍☠️ Open the loot box</button><div class="shEndReward small"><span>✨ <b>+${shR.dust.toLocaleString()}</b> stardust</span></div></div>`;
+    <button class="btn big" data-shp="loot">🏴‍☠️ Open the loot box</button><div class="shEndReward small"><span>${shDustIco} <b>+${shR.dust.toLocaleString()}</b> stardust</span></div></div>`;
   return `<div class="shLoot open"><div class="shWinCard">${shLootCard(L.k)}</div>
     <div class="shLootTier ${L.k}">${L.k === "pet" ? "🐾 Pet" : L.name}</div>
     ${L.k === "pet"
       ? `<div class="shPetWin"><img src="assets/pet/pet-portrait.webp" alt="Pet"><div><b>You found a pet!</b><br>Your new friend now lives on your 💰 Income page. It drinks the ⚡ energy drink and taps the coin for you!</div></div>`
       : `<div class="shEndReward"><span>💰 <b>+${fmt(E.money)}</b></span><span class="muted">${L.min} min of income</span></div>`}
-    <div class="shEndReward small"><span>✨ <b>+${shR.dust.toLocaleString()}</b> stardust</span></div></div>`;
+    <div class="shEndReward small"><span>${shDustIco} <b>+${shR.dust.toLocaleString()}</b> stardust</span></div></div>`;
 }
 function shOpenLoot() {
   const E = shR && shR.end; if (!E || !E.loot || E.opened || E.opening || E.reel) return;
@@ -20443,7 +20445,7 @@ function spResHtml() {
   if (spKindOpen.ore()) ORE_KEYS.forEach(o => earth.push(it(oreIcon(o), (state.mine.vault || {})[o] || 0, ORES[o].name)));
   if (spKindOpen.dna()) earth.push(it("🧬", Object.values(state.genetics.dna || {}).reduce((a, b) => a + b, 0), "DNA samples"));
   if (spKindOpen.art()) earth.push(it("🖼️", (state.art.items || []).length, "Paintings"));
-  if (spKindOpen.dust()) earth.push(it("✨", (state.shooter.dust || 0).toLocaleString(), "Stardust"));
+  if (spKindOpen.dust()) earth.push(it(shDustIco, (state.shooter.dust || 0).toLocaleString(), "Stardust"));
   const goods = Object.keys(SP_GOODS).filter(g => SP.goods[g]);
   return `<div class="spResRow"><span class="spResLbl">Money:</span>${it("💰", fmt(state.money), "Money")}</div>
     <div class="spResRow"><span class="spResLbl">Earth resources:</span>${earth.join("")}</div>
@@ -21287,7 +21289,7 @@ function spDriftLine() {
 }
 function spDriftNode() {
   const f = SP.drift.found, n = SP.harvest.length;
-  const lbl = f ? `Stardust Drift<small>${n ? `${SP.fleet.auto ? "🔁" : "✨"} ${n} harvesting` : `${lgxI("pirates")}Pirate space`}</small>` : `Unknown signal<small>❓ Explore</small>`;
+  const lbl = f ? `Stardust Drift<small>${n ? `${SP.fleet.auto ? "🔁" : shDustIco} ${n} harvesting` : `${lgxI("pirates")}Pirate space`}</small>` : `Unknown signal<small>❓ Explore</small>`;
   return `<button class="spNode ${f ? "found" : "fog"} spDrift ${spSel === "drift" ? "sel" : ""}" data-sp="drift" style="left:${SP_DRIFT.pos[0]}%;top:${SP_DRIFT.pos[1]}%">
     <img src="assets/space/${f ? "sys-drift" : "sys-unknown"}.webp" alt="" draggable="false" ${f ? `onerror="this.src='assets/space/sys-stardust.webp';this.classList.add('spDriftTmp')"` : ""}><span class="spLbl">${lbl}</span></button>`;
 }
@@ -21296,8 +21298,8 @@ function spDriftNode() {
 function spHarvLine(h) {
   const now = Date.now();
   const st = now < h.f0 ? `flying there · farming starts in <b data-spt="${h.f0}">${spClock(h.f0 - now)}</b>`
-    : now < h.f1 ? `farming · ✨ <b>${Math.max(0, spFarmed(h, now) - h.lost).toLocaleString()}</b> so far · done in <b data-spt="${h.f1}">${spClock(h.f1 - now)}</b>`
-    : `coming home · back in <b data-spt="${h.t2}">${spClock(h.t2 - now)}</b> with ✨ <b>${Math.max(0, spFarmed(h, h.f1) - h.lost).toLocaleString()}</b>`;
+    : now < h.f1 ? `farming · ${shDustIco} <b>${Math.max(0, spFarmed(h, now) - h.lost).toLocaleString()}</b> so far · done in <b data-spt="${h.f1}">${spClock(h.f1 - now)}</b>`
+    : `coming home · back in <b data-spt="${h.t2}">${spClock(h.t2 - now)}</b> with ${shDustIco} <b>${Math.max(0, spFarmed(h, h.f1) - h.lost).toLocaleString()}</b>`;
   return `<div class="spTrip">${spSI("harvester")} Harvester${h.escort ? ` + ${spSI("frigate")} escort` : " · <span class=\"spWarnTxt\">no escort</span>"} · ${st}</div>`;
 }
 function spDriftPanel() {
@@ -21325,7 +21327,7 @@ function spDriftPanel() {
           ${SP.fleet.auto ? `<label class="spCheck">${lgxI("escort")}Escort: <select data-spf="automode">${[["free", "when a frigate is free"], ["only", "always (wait for a free frigate)"], ["none", "never"]].map(([v, t]) => `<option value="${v}" ${spAutoMode() === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
             ${spAutoMode() === "only" && spHarvFree() && !spFrigFree() ? `<div class="muted">⏳ Waiting for a free frigate.</div>` : ""}` : ""}</div></div>`
       : `<div class="spRoute locked spRow">${spSI("harvester")}<span>Research <b>✨ Stardust Harvesters</b> (🌌 Space → Research) to farm stardust here.</span></div>`}
-    <div class="spStats"><span>✨ Farmed: <b>${(SP.stats.dustFarmed || 0).toLocaleString()}</b></span><span>${lgxI("pirates")}Attacks: <b>${SP.stats.raids || 0}</b></span><span>${lgxI("escort")}Driven off: <b>${SP.stats.raidsWon || 0}</b></span><span>💥 Frigates lost: <b>${SP.fleet.lost || 0}</b></span></div>`;
+    <div class="spStats"><span>${shDustIco} Farmed: <b>${(SP.stats.dustFarmed || 0).toLocaleString()}</b></span><span>${lgxI("pirates")}Attacks: <b>${SP.stats.raids || 0}</b></span><span>${lgxI("escort")}Driven off: <b>${SP.stats.raidsWon || 0}</b></span><span>💥 Frigates lost: <b>${SP.fleet.lost || 0}</b></span></div>`;
 }
 // 🌍 Home panel: the whole fleet
 function spFleetHtml() {

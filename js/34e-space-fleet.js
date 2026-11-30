@@ -133,7 +133,7 @@ function spDriftLine() {
 }
 function spDriftNode() {
   const f = SP.drift.found, n = SP.harvest.length;
-  const lbl = f ? `Stardust Drift<small>${n ? `${SP.fleet.auto ? "🔁" : "✨"} ${n} harvesting` : `${lgxI("pirates")}Pirate space`}</small>` : `Unknown signal<small>❓ Explore</small>`;
+  const lbl = f ? `Stardust Drift<small>${n ? `${SP.fleet.auto ? "🔁" : shDustIco} ${n} harvesting` : `${lgxI("pirates")}Pirate space`}</small>` : `Unknown signal<small>❓ Explore</small>`;
   return `<button class="spNode ${f ? "found" : "fog"} spDrift ${spSel === "drift" ? "sel" : ""}" data-sp="drift" style="left:${SP_DRIFT.pos[0]}%;top:${SP_DRIFT.pos[1]}%">
     <img src="assets/space/${f ? "sys-drift" : "sys-unknown"}.webp" alt="" draggable="false" ${f ? `onerror="this.src='assets/space/sys-stardust.webp';this.classList.add('spDriftTmp')"` : ""}><span class="spLbl">${lbl}</span></button>`;
 }
@@ -142,8 +142,8 @@ function spDriftNode() {
 function spHarvLine(h) {
   const now = Date.now();
   const st = now < h.f0 ? `flying there · farming starts in <b data-spt="${h.f0}">${spClock(h.f0 - now)}</b>`
-    : now < h.f1 ? `farming · ✨ <b>${Math.max(0, spFarmed(h, now) - h.lost).toLocaleString()}</b> so far · done in <b data-spt="${h.f1}">${spClock(h.f1 - now)}</b>`
-    : `coming home · back in <b data-spt="${h.t2}">${spClock(h.t2 - now)}</b> with ✨ <b>${Math.max(0, spFarmed(h, h.f1) - h.lost).toLocaleString()}</b>`;
+    : now < h.f1 ? `farming · ${shDustIco} <b>${Math.max(0, spFarmed(h, now) - h.lost).toLocaleString()}</b> so far · done in <b data-spt="${h.f1}">${spClock(h.f1 - now)}</b>`
+    : `coming home · back in <b data-spt="${h.t2}">${spClock(h.t2 - now)}</b> with ${shDustIco} <b>${Math.max(0, spFarmed(h, h.f1) - h.lost).toLocaleString()}</b>`;
   return `<div class="spTrip">${spSI("harvester")} Harvester${h.escort ? ` + ${spSI("frigate")} escort` : " · <span class=\"spWarnTxt\">no escort</span>"} · ${st}</div>`;
 }
 function spDriftPanel() {
@@ -171,7 +171,7 @@ function spDriftPanel() {
           ${SP.fleet.auto ? `<label class="spCheck">${lgxI("escort")}Escort: <select data-spf="automode">${[["free", "when a frigate is free"], ["only", "always (wait for a free frigate)"], ["none", "never"]].map(([v, t]) => `<option value="${v}" ${spAutoMode() === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>
             ${spAutoMode() === "only" && spHarvFree() && !spFrigFree() ? `<div class="muted">⏳ Waiting for a free frigate.</div>` : ""}` : ""}</div></div>`
       : `<div class="spRoute locked spRow">${spSI("harvester")}<span>Research <b>✨ Stardust Harvesters</b> (🌌 Space → Research) to farm stardust here.</span></div>`}
-    <div class="spStats"><span>✨ Farmed: <b>${(SP.stats.dustFarmed || 0).toLocaleString()}</b></span><span>${lgxI("pirates")}Attacks: <b>${SP.stats.raids || 0}</b></span><span>${lgxI("escort")}Driven off: <b>${SP.stats.raidsWon || 0}</b></span><span>💥 Frigates lost: <b>${SP.fleet.lost || 0}</b></span></div>`;
+    <div class="spStats"><span>${shDustIco} Farmed: <b>${(SP.stats.dustFarmed || 0).toLocaleString()}</b></span><span>${lgxI("pirates")}Attacks: <b>${SP.stats.raids || 0}</b></span><span>${lgxI("escort")}Driven off: <b>${SP.stats.raidsWon || 0}</b></span><span>💥 Frigates lost: <b>${SP.fleet.lost || 0}</b></span></div>`;
 }
 // 🌍 Home panel: the whole fleet
 function spFleetHtml() {

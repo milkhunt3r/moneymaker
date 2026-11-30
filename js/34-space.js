@@ -570,7 +570,7 @@ function spResHtml() {
   if (spKindOpen.ore()) ORE_KEYS.forEach(o => earth.push(it(oreIcon(o), (state.mine.vault || {})[o] || 0, ORES[o].name)));
   if (spKindOpen.dna()) earth.push(it("🧬", Object.values(state.genetics.dna || {}).reduce((a, b) => a + b, 0), "DNA samples"));
   if (spKindOpen.art()) earth.push(it("🖼️", (state.art.items || []).length, "Paintings"));
-  if (spKindOpen.dust()) earth.push(it("✨", (state.shooter.dust || 0).toLocaleString(), "Stardust"));
+  if (spKindOpen.dust()) earth.push(it(shDustIco, (state.shooter.dust || 0).toLocaleString(), "Stardust"));
   const goods = Object.keys(SP_GOODS).filter(g => SP.goods[g]);
   return `<div class="spResRow"><span class="spResLbl">Money:</span>${it("💰", fmt(state.money), "Money")}</div>
     <div class="spResRow"><span class="spResLbl">Earth resources:</span>${earth.join("")}</div>
