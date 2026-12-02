@@ -3044,7 +3044,8 @@ body.phone #casTabs:not(.onl) .subSub, body.phone #casTabs.onl [data-caspage=onl
 .ptGames { grid-template-columns: 1fr 1fr; }
 .frMini .ico { width: 1.2em; height: 1.2em; }
 .uthStage .pcard.uthC { translate: -50% -50%; rotate: var(--r, 0deg); width: 5cqw; height: 8.06cqw; border-radius: 0.5cqw; box-shadow: 0 0.3cqw 0.7cqw rgba(0,0,0,0.5); z-index: 2; }
-.uthStage .pcard.uthC.big { width: 6.4cqw; height: 10.32cqw; border-radius: 0.6cqw; }
+.uthStage .pcard.uthC.big { width: 5.7cqw; height: 9.19cqw; border-radius: 0.55cqw; }
+.uthStage .pcard.uthC.big.dlr { width: 4.5cqw; height: 7.26cqw; border-radius: 0.45cqw; }   /* (the dealer row and the board row are close: together they must fit the gap) */
 .uthStage .pcard.uthC.folded { filter: grayscale(0.7) brightness(0.55); }
 .uthC.deal { animation: bjtDeal 0.35s ease-out backwards; animation-delay: var(--d, 0ms); }
 .uthC.flip { animation: bjtFlip 0.35s ease-out backwards; animation-delay: var(--d, 0ms); }

@@ -25093,7 +25093,7 @@ function uthmPlayersHtml(v) {
 function uthmTableHtml(v) {
   const T = BJT_TIERS[v.tier] || BJT_TIERS.low, G = UTHM_GEO[v.tier] || UTHM_GEO.low;
   let cards = "";
-  (v.dealer || []).forEach((c, i) => { cards += uthmCard(uthmKey(v, "d", i, c), c, uq(G.dealer[i][0]), uq(G.dealer[i][1]), "big"); });
+  (v.dealer || []).forEach((c, i) => { cards += uthmCard(uthmKey(v, "d", i, c), c, uq(G.dealer[i][0]), uq(G.dealer[i][1]), "big dlr"); });
   (v.board || []).forEach((c, i) => { cards += uthmCard(uthmKey(v, "b", i, c), c, uq(G.board[i][0]), uq(G.board[i][1]), "big"); });
   const seats = (v.seats || []).map(s => uthmSeatHtml(v, s, G)).join("");
   const dlab = v.phase === "done" && uthmBoardLanded(v) && v.dcat != null ? `<span class="bjtTot uthDLab" style="left:${uq(G.dealer[1][0] + 110)}cqw;top:${uq(G.dealer[1][1] - 14)}cqw">${PK_NAMES[v.dcat]}</span>` : "";
