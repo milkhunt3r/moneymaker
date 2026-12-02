@@ -383,7 +383,7 @@ function rhHud(g, R) {
 function rhDraw() {
   const cv = $("rhCanvas"); if (!cv || !rhR) return;
   const g = cv.getContext("2d"), R = rhR;
-  g.save();
+  g.save(); g.setTransform(cv.width / RHW, 0, 0, cv.height / RHH, 0, 0);   // (⛶ full screen draws the canvas sharper)
   if (R.shake > 0) g.translate(rhRand(-6, 6) * R.shake, rhRand(-6, 6) * R.shake);   // (a small shake)
   rhDrawRoad(g, R);
   for (const it of R.items) {
@@ -439,7 +439,7 @@ document.addEventListener("keydown", (e) => {
   if (!rhR || rhR.end || !rhVisible() || e.target.closest("input, textarea, select")) return;
   if (RH_KEYMAP[e.code]) { RH_KEYS[RH_KEYMAP[e.code]] = true; e.preventDefault(); }
   if (e.code === "Space" || e.code === "KeyN") { e.preventDefault(); rhNitro(); }
-  if (e.code === "KeyP" || e.code === "Escape") { e.preventDefault(); rhR.paused = !rhR.paused; renderRush(); }
+  if ((e.code === "KeyP" || e.code === "Escape") && !gfEscEaten(e)) { e.preventDefault(); rhR.paused = !rhR.paused; renderRush(); }
 });
 document.addEventListener("keyup", (e) => { if (RH_KEYMAP[e.code]) RH_KEYS[RH_KEYMAP[e.code]] = false; });
 function rhCanvasXY(e) { const cv = $("rhCanvas"), r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * RHW / r.width, (e.clientY - r.top) * RHH / r.height]; }
@@ -485,7 +485,7 @@ function rhRaceHtml() {
       <div><h3 style="margin:0 0 4px">${car.name}</h3>
         <div class="muted">${rhIco("dents")}${rhDents()} dents${rhRepairBonus() ? " (+1 from your 🔧 Car Repair Shop)" : ""} · ${rhIco("handling")}steering ×${(car.steer * (1 + rhUpL("handling") * 0.08)).toFixed(2)} · score ×${car.score}</div>
         <div class="muted">💰 Every coin pays ${RH_COIN_SEC} seconds of income and every 100 m pays ${RH_M100_SEC} second of income.</div>
-        <button class="btn big rhGo" data-rh="start">🏁 Start the race</button></div></div>
+        <button class="btn big rhGo" data-rh="start">🏁 Start the race</button>${gfRememberHtml()}</div></div>
     ${rhStatsHtml()}`;
 }
 function rhGarageHtml() {
@@ -526,6 +526,14 @@ function rhEndHtml() {
     ${E.nebula ? `<p class="rhNewPaint nebula">🌌 Nebula paint unlocked for your ${RH_CARS[RH.car].name}! (🛠️ Garage)</p>` : ""}
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-rh="leave">🛠️ Garage</button><button class="btn big" data-rh="start">🔁 Race again</button></div></div>`;
 }
+// 🖥️ canvas resolution: 480×800 in the window; in ⛶ full screen as sharp as the screen (up to 1440 px tall)
+function rhSizeCanvas() {
+  const cv = $("rhCanvas"); if (!cv) return;
+  const k = gfOn === "rh" ? Math.min(1440 / RHH, Math.max(1, cv.clientHeight * (window.devicePixelRatio || 1) / RHH)) : 1;
+  const w = Math.round(RHW * k), h = Math.round(RHH * k);
+  if (Math.abs(cv.width - w) < 2) return;
+  cv.width = w; cv.height = h; if (rhR) rhDraw();
+}
 function renderRush() {
   const v = $("rushView"); if (!v) return;
   const head = (stat) => mgHead(`<img class="mgIco" src="assets/icons/ico-rh-game.webp" alt="">`, "Rush Hour", stat);
@@ -535,10 +543,11 @@ function renderRush() {
     const R = rhR;
     if (!v.querySelector("#rhCanvas") || !!R.end !== !!v.dataset.end) {
       v.dataset.end = R.end ? "1" : "";
-      v.innerHTML = `${head(stat)}<div class="rhPlay"><div class="rhStage"><canvas id="rhCanvas" width="${RHW}" height="${RHH}"></canvas>
+      v.innerHTML = `${head(stat)}<div class="rhPlay"><div class="rhStage"><canvas id="rhCanvas" width="${RHW}" height="${RHH}"></canvas>${gfBtnHtml("rh", "rhFsBtn")}
         ${R.end ? `<div class="rhOver">${rhEndHtml()}</div>` : `<div class="rhBtns"><button class="rhBtn" data-rh="pause" aria-label="Pause">⏸</button>
           <button class="rhBtn nitro" data-rh="nitro" aria-label="Nitro">${rhIco("nitro")}</button></div>`}</div>
-        <div class="rhSide muted">${R.end ? "" : `<b>Arrows / WASD</b> or drag to steer · <b>Space</b> nitro · <b>P</b> pause`}${R.end ? "" : ` · <button class="btn ghost small" data-rh="quit">Give up</button>`}</div></div>`;
+        <div class="rhSide muted">${R.end ? "" : `<b>Arrows / WASD</b> or drag to steer · <b>Space</b> nitro · <b>P</b> pause${gfCan() ? " · <b>F</b> full screen" : ""}`}${R.end ? "" : ` · <button class="btn ghost small" data-rh="quit">Give up</button>`}</div></div>`;
+      rhSizeCanvas();
     }
     rhDraw();
     return;
@@ -561,11 +570,11 @@ for (let i = 1; i <= 6; i++) rhImg(`rh-car-${i}`).addEventListener("load", () =>
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-rh]"); if (!b || !$("rushView").contains(b) || b.disabled) return;
   const k = b.dataset.rh, id = b.dataset.id;
-  if (k === "start") rhStart();
+  if (k === "start") { if (state.gameFull) gfEnter("rh"); rhStart(); }
   if (k === "pause" && rhR) { rhR.paused = !rhR.paused; }
   if (k === "nitro") rhNitro();
   if (k === "quit" && rhR) rhEnd("quit");
-  if (k === "leave") { rhR = null; state.mgTabs = state.mgTabs || {}; state.mgTabs.rh = "garage"; renderRush(); }
+  if (k === "leave") { gfExit(); rhR = null; state.mgTabs = state.mgTabs || {}; state.mgTabs.rh = "garage"; renderRush(); }
   if (k === "car" && RH.owned.includes(id)) { RH.car = id; save(); renderRush(); }
   if (k === "buy" && !RH.owned.includes(id) && rhCarOpen(id)) {
     const c = rhCarCost(id); if (state.money < c) return;

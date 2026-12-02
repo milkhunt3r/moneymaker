@@ -3789,6 +3789,9 @@ H("🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 a
   "🏆 7 logros nuevos de 🎁 regalos y 🐼 Bao en ⭐ General: envía 10 y 50 regalos, abre 20, encuentra a Bao, acarícialo 100 veces y deja que entregue 10 y 50 regalos. Las entregas de Bao también cuentan para los de enviar.");
 H("🏅 A Nobel Prize no longer pops up in the middle of a mini-game. If a breakthrough happens during Nebula Strike, Rush Hour, a Gold Mine dig, a duel or a play-together table, it waits and appears once you finish, and the game keeps running until then.",
   "🏅 El Premio Nobel ya no aparece en mitad de un minijuego. Si hay un avance durante Nebula Strike, Rush Hour, una excavación en la mina de oro, un duelo o una mesa de jugar juntos, espera y aparece cuando terminas, y el juego sigue funcionando hasta entonces.");
+Object.assign(ES, { "F": "F", "Play in full screen": "Jugar en pantalla completa", "Full screen": "Pantalla completa", "full screen": "pantalla completa", "Full screen (F)": "Pantalla completa (F)" });
+H("⛶ Full screen for 🚀 Nebula Strike and 🚗 Rush Hour on PC: press the button in the corner of the game or <b>F</b>. Esc leaves it and pauses the run. The picture is drawn sharper in full screen. Tick <b>Play in full screen</b> next to the Start button to go full screen every time you play.",
+  "⛶ Pantalla completa para 🚀 Nebula Strike y 🚗 Rush Hour en PC: pulsa el botón de la esquina del juego o <b>F</b>. Esc la cierra y pausa la partida. La imagen se ve más nítida en pantalla completa. Marca <b>Jugar en pantalla completa</b> junto al botón de empezar para entrar en pantalla completa cada vez que juegues.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -4114,7 +4117,7 @@ var STAFF_PICS = ["numbers", "criminal", "embezzler", "gambler", "motivator", "f
 var staffIco = (key, o, cls = "staffI") => STAFF_PICS.includes(key) ? ico("st-" + key, cls) : (o ? o.emoji + " " : "");
 // 🧬 Gene Splicer species bonuses: +1% per discovered species of a category (geneCatCount lives in js/24-genetics.js)
 // 👽 alliance bonuses from 🌌 Space (js/34-space.js loads later)
-var alienBonus = (key) => ((__eocLoaded >= 45 && typeof spAllyBonus === "function") ? spAllyBonus(key) : 0);
+var alienBonus = (key) => ((__eocLoaded >= 46 && typeof spAllyBonus === "function") ? spAllyBonus(key) : 0);
 var geneBonus = (cat) => (typeof geneCatCount === "function" ? geneCatCount(cat) * 0.01 : 0);
 var PREF_KEYS = ["view", "coinUnit", "casinoPage", "logiPage", "rewardType", "rewardState", "gamePage", "incomePage", "achPage", "achHideDone", "achCat", "bgBright", "mapShow", "mapHidden", "cryptoChart", "cryptoTf", "cryptoMA", "investPage", "cryptoSel", "ivCard", "logiFleet", "mapBig", "mapHelp",
                    "vpPayHidden", "uthPayHidden", "groupCollapsed", "wikiPage", "numFmt", "lowFx", "popups", "mgTabs", "orDispOpen", "mgSnooze"];
@@ -5036,7 +5039,7 @@ $("shop").addEventListener("click", (event) => {
     state.special.gallery = { bought: true };
     showNotice(`🏛️ Art Gallery opened! +${fmt(GALLERY_PER_PAINTING)} / sec for each painting in your collection.`);
   }
-  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 54 && typeof giftBuy === "function")) giftBuy();
+  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 55 && typeof giftBuy === "function")) giftBuy();
   if (action === "buySpecial" && btn.dataset.special === "port") {
     if (state.special.port || tankersOwned() < 1 || state.money < PORT_PRICE) return;
     state.money -= PORT_PRICE;
@@ -5525,12 +5528,12 @@ function showView(view) {
   $("investView").hidden = view !== "invest";
   if (view === "shop") view = state.view = "pet";   // the old Shop page became the 🐾 Pet page
   $("petView").hidden = view !== "pet";
-  if (view === "pet" && (__eocLoaded >= 44 && typeof renderPetPage === "function")) renderPetPage();
+  if (view === "pet" && (__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
   $("logisticsView").hidden = view !== "logistics";
   $("achievementsView").hidden = view !== "achievements";
   $("wikiView").hidden = view !== "wiki";
   if ($("profileView")) $("profileView").hidden = view !== "profile";
-  if (view === "profile" && (__eocLoaded >= 52 && typeof renderProfile === "function")) renderProfile();
+  if (view === "profile" && (__eocLoaded >= 53 && typeof renderProfile === "function")) renderProfile();
   if ($("profileBtn")) $("profileBtn").classList.toggle("on", view === "profile");
   // 🎮 Mini-games: the hub, or one game page (state.gamePage: null = hub, "art", "mine")
   const gp = view === "games" ? (state.gamePage || null) : undefined;
@@ -9621,7 +9624,7 @@ function renderSpecialBusinesses() {
     [PORT_PRICE, renderPort],              // 25M
     [GALLERY_PRICE, renderGalleryBiz],     // 50M
     [RECRUIT_PRICE, renderRecruit],        // 10 scoin
-    ...((__eocLoaded >= 54 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
+    ...((__eocLoaded >= 55 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
   ].sort((a, b) => a[0] - b[0]);
   return `<h2 class="specialHead">⭐ Special businesses</h2>` + list.map(([, fn]) => fn()).join("");
 }
@@ -13843,7 +13846,7 @@ function showArtPage(p) {
 }
 function updateArtTab() {   // the 🎮 Mini-games tab shows 🔒 until at least one mini-game is open
   const tab = document.querySelector('.tab[data-view="games"]');
-  const any = state.art.unlocked || (typeof mineUnlocked === "function" && mineUnlocked()) || ((__eocLoaded >= 42 && typeof rhUnlocked === "function") && rhUnlocked());
+  const any = state.art.unlocked || (typeof mineUnlocked === "function" && mineUnlocked()) || ((__eocLoaded >= 43 && typeof rhUnlocked === "function") && rhUnlocked());
   const ready = any && (__eocLoaded >= 31 && typeof mgReady === "function") && Object.keys(mgReady()).length;   // ❗ a game wants your attention
   const html = (any ? "" : ico("lock", "lockS")) + '<img class="tabIco" src="assets/icons/tab-games.webp" alt="">Mini-games' + (ready ? ' <span class="tabWarn gold">!</span>' : "");
   if (tab && tab.innerHTML !== html) tab.innerHTML = html;
@@ -14504,7 +14507,7 @@ function refreshUnlocks(first) {
   const broken = open && (logi.trucks || []).some(v => v.broken);
   const sos = open && state.space && state.space.sos;   // 🆘 an alien race needs scientists (🌌 Space)
   const html = (open ? "" : ico("lock", "lockS")) + '<img class="tabIco" src="assets/icons/tab-logistics.webp" alt="">Logistics' + (broken ? ' <span class="tabWarn" title="A truck is broken down: repair it in 🚢 Logistics">!</span>' : sos ? ' <span class="tabWarn" title="An alien race needs help: see 🚢 Logistics → 🌌 Space">!</span>'
-    : open && (__eocLoaded >= 48 && typeof spTabAlerts === "function") && spOpen() && Object.values(spTabAlerts()).some(a => a.length) ? ' <span class="tabWarn gold" title="Something is ready in 🌌 Space">!</span>' : "");
+    : open && (__eocLoaded >= 49 && typeof spTabAlerts === "function") && spOpen() && Object.values(spTabAlerts()).some(a => a.length) ? ' <span class="tabWarn gold" title="Something is ready in 🌌 Space">!</span>' : "");
   if (tab && tab.innerHTML !== html) tab.innerHTML = html;
   $("logisticsView").classList.toggle("locked", !open);
   $("logiLocked").hidden = open;
@@ -14904,6 +14907,9 @@ addEventListener("resize", fitBrand); fitBrand();
 
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
+  { date: "2 December 2026", title: "Empire of Coins", items: [
+    "⛶ Full screen for 🚀 Nebula Strike and 🚗 Rush Hour on PC: press the button in the corner of the game or <b>F</b>. Esc leaves it and pauses the run. The picture is drawn sharper in full screen. Tick <b>Play in full screen</b> next to the Start button to go full screen every time you play.",
+  ] },
   { date: "30 November 2026", title: "Empire of Coins", items: [
     "🏅 A Nobel Prize no longer pops up in the middle of a mini-game. If a breakthrough happens during Nebula Strike, Rush Hour, a Gold Mine dig, a duel or a play-together table, it waits and appears once you finish, and the game keeps running until then.",
     "🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 and 50 gifts, open 20, find Bao, pet him 100 times, and let him deliver 10 and 50 gifts. Bao's deliveries count for the sending ones too.",
@@ -16229,7 +16235,7 @@ function renderGames() {
   const gv = $("geneView"); if (gv) gv.hidden = page !== "gene";
   const sv = $("shooterView"); if (sv) sv.hidden = page !== "shooter";
   const rv = $("rushView"); if (rv) rv.hidden = page !== "rush";
-  if (page === "rush" && (__eocLoaded >= 42 && typeof renderRush === "function")) return renderRush();
+  if (page === "rush" && (__eocLoaded >= 43 && typeof renderRush === "function")) return renderRush();
   if (page === "mine") return renderMine();
   if (page === "shooter" && (__eocLoaded >= 39 && typeof renderShooter === "function")) return renderShooter();
   if (page === "gene" && (__eocLoaded >= 32 && typeof renderGene === "function")) return renderGene();
@@ -16256,7 +16262,7 @@ function renderGames() {
         <p class="muted">Dig 250 m deep for coal, copper, silver, gold, diamonds, rubies and treasure chests before your lamp runs out.</p>
         ${mgWhy(rd.mine)}
         <div class="gameStatus">${mine ? `${energyIcons(e)}${M.run ? " · ⛏️ run in progress" : ""}` : "🔒 Buy your first ⛏️ gold mine (💰 Income → ⭐ Special)"}</div>
-        ${mine && (__eocLoaded >= 51 && typeof digyHubLine === "function") ? digyHubLine() : ""}
+        ${mine && (__eocLoaded >= 52 && typeof digyHubLine === "function") ? digyHubLine() : ""}
         ${mine ? vaultLine("small") : ""}
         <button class="btn" data-game="mine" ${mine ? "" : "disabled"}>${M.run ? "▶ Continue" : "▶ Play"}</button>
       </div>
@@ -18027,6 +18033,7 @@ function renderShooter() {
       return `<div class="card shNext"><img src="assets/shooter/${L.img}.webp" alt=""><div><div class="muted">${all ? "All levels cleared! Play again for more stardust:" : `Next: level ${L.n} of ${SH_LEVELS.length}`}</div>
         <h3>Level ${L.n}: ${L.name}</h3><div class="muted">${L.diff} · ${L.time}${L.boss ? ` · Boss: <b>${L.boss}</b>` : ""}</div></div>
         <button class="btn big" data-sh-play="${L.n}">▶ ${all ? "Play again" : SH.done ? "Continue" : "Start"}</button></div>`; })()}
+    ${gfRememberHtml()}
     ${shChestCard()}
     <div class="shLevels">${SH_LEVELS.map(L => {
       const open = SH.done >= L.n - 1, done = SH.done >= L.n;
@@ -18352,8 +18359,73 @@ function shPlanet(lv, r) {
   });
 }
 
-// ===== js/32-shooter-game.js =====
+// ===== js/31b-fullscreen.js =====
 __eocLoaded = 41;
+// =====================================================================
+// ⛶ Full screen for the arcade mini-games (🚀 Nebula Strike, 🚗 Rush Hour), PC / browser only
+//   - the whole page goes full screen and everything but the game is hidden (so pop-ups still show on top)
+//   - the canvas is drawn sharper while full screen (up to 1440p)
+//   - leaving full screen (Esc or the button) pauses a run; leaving the game exits full screen
+//   - "Play in full screen" (state.gameFull) enters it by itself when you press Play / Start
+// =====================================================================
+var gfOn = null, gfExitAt = 0;   // "sh" | "rh" while full screen; when we last left it
+var gfCan = () => !!(document.fullscreenEnabled && document.documentElement.requestFullscreen)
+  && !(typeof isPhone === "function" && isPhone()) && !matchMedia("(pointer: coarse)").matches;
+var GF_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+  d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>`;
+var GF_SVG_OUT = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+  d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>`;
+var gfBtnHtml = (g, cls) => gfCan() ? `<button class="${cls} gfBtn" data-gfbtn="${g}" aria-label="Full screen (F)" title="Full screen (F)">${gfOn ? GF_SVG_OUT : GF_SVG}</button>` : "";
+var gfRememberHtml = () => gfCan() ? `<label class="gfRemember"><input type="checkbox" data-gf="remember" ${state.gameFull ? "checked" : ""}> ${GF_SVG} Play in full screen</label>` : "";
+function gfEnter(g) {
+  if (!gfCan() || gfOn) return;
+  gfOn = g; document.body.classList.add("gameFull", "gf-" + g); gfRefresh();
+  const p = document.fullscreenElement ? Promise.resolve() : document.documentElement.requestFullscreen({ navigationUI: "hide" });
+  p.catch(() => gfClear());   // the browser said no (e.g. no click): stay in the window
+}
+function gfExit() { const was = gfOn; gfClear(); if (was && document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function gfClear() {
+  if (!gfOn) return;
+  document.body.classList.remove("gameFull", "gf-sh", "gf-rh"); gfOn = null; gfExitAt = Date.now(); gfRefresh();
+}
+function gfRefresh() {
+  document.querySelectorAll("[data-gfbtn]").forEach(b => b.innerHTML = gfOn ? GF_SVG_OUT : GF_SVG);
+  requestAnimationFrame(() => { if ((__eocLoaded >= 42 && typeof shSizeCanvas === "function")) shSizeCanvas(); if ((__eocLoaded >= 43 && typeof rhSizeCanvas === "function")) rhSizeCanvas(); });
+}
+// a run that's still going is paused when you leave full screen (Esc, the button, or switching windows)
+function gfPauseRun(g) {
+  if (g === "sh" && typeof shR !== "undefined" && shR && !shR.end && !shR.paused) shPause(true);
+  if (g === "rh" && typeof rhR !== "undefined" && rhR && !rhR.end && !rhR.paused) { rhR.paused = true; renderRush(); }
+}
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && gfOn) { const g = gfOn; gfClear(); gfPauseRun(g); }
+});
+window.addEventListener("resize", () => { if (gfOn) gfRefresh(); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-gfbtn]"); if (!b) return;
+  const g = b.dataset.gfbtn;
+  if (gfOn) { gfExit(); gfPauseRun(g); } else gfEnter(g);
+});
+document.addEventListener("change", (e) => {
+  const c = e.target.closest("[data-gf=remember]"); if (!c) return;
+  state.gameFull = c.checked; save();
+  document.querySelectorAll("[data-gf=remember]").forEach(x => x.checked = c.checked);
+});
+// ⌨️ F: full screen on / off during a run (unless F is one of your Nebula Strike keys)
+document.addEventListener("keydown", (e) => {
+  if (e.code !== "KeyF" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select") || !gfCan()) return;
+  let g = null;
+  if (typeof shR !== "undefined" && shR && shVisible() && !shBindCodes("shield").includes("KeyF") && !shBindCodes("special").includes("KeyF")) g = "sh";
+  else if (typeof rhR !== "undefined" && rhR && rhVisible()) g = "rh";
+  if (!g) return;
+  e.preventDefault();
+  if (gfOn) { gfExit(); gfPauseRun(g); } else gfEnter(g);
+});
+// Esc while full screen only leaves full screen (the pause comes from that), so it doesn't also toggle the pause twice
+var gfEscEaten = (e) => e.code === "Escape" && (!!gfOn || Date.now() - gfExitAt < 500);
+
+// ===== js/32-shooter-game.js =====
+__eocLoaded = 42;
 /* =====================================================================
    🚀 NEBULA STRIKE: the game (canvas 960 × 540, fixed 60 steps per second).
    - A level is a stream of enemy waves (picked at random from the level's list, closer together as it goes on),
@@ -18422,6 +18494,7 @@ function shStats() {
    --------------------------------------------------------------------- */
 function shStart(lv) {
   if (!shUnlocked() || lv < 1 || lv > SH_LEVELS.length || lv > SH.done + 1) return;
+  if (state.gameFull) gfEnter("sh");   // ⛶ "Play in full screen" (Play is a click, so the browser allows it)
   const st = shStats(), L = SH_LEVELS[lv - 1], cfg = SH_CFG[lv - 1];
   shR = { lv, L, cfg, st, t: 0, phase: "intro", bgX: 0,
     p: { x: 150, y: SHH / 2, hearts: st.hearts, inv: 2, cool: 0, shield: 0, shieldCd: 0, special: null, ammo: 0, spCool: 0, tdx: 0, tdy: 0 },
@@ -18443,6 +18516,7 @@ function shRecordScore(R) {
   if (R.newBest) SH.bestScore[R.lv] = R.score;
 }
 function shQuit() {
+  gfExit();
   shRecordScore(shR);
   shR = null; shStop(); save(); renderShooter();
 }
@@ -19496,7 +19570,7 @@ function shPause(on) {
       <div class="shPauseKeys">${shTouchUI
         ? `<span>👆 Drag anywhere to fly</span><span>🛡️ Shield button</span><span>🚀 Special weapon button</span><span>⏸️ Pause button</span>`
         : `<span><b>⬆️⬇️⬅️➡️ / WASD</b> Move</span><span><b>${shBindLabel("shield")}</b> 🛡️ Shield</span><span><b>${shBindLabel("special")}</b> 🚀 Special weapon</span>
-           <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>`}</div>
+           <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>${gfCan() ? `<span><b>F</b> ${GF_SVG} Full screen</span>` : ""}`}</div>
       <p class="muted">If you quit, you keep the stardust you collected.</p></div>`;
   }
   if (on) { shDraw(); save(); } else shKick();
@@ -19574,7 +19648,7 @@ function shSpinReel(E) {
 function shReelDone(E) {
   if (!E || E.opened) return;
   if (E.anim) { E.anim.onfinish = null; E.anim.cancel(); }
-  E.reel = null; E.opened = true; if ((__eocLoaded >= 43 && typeof petReveal === "function")) petReveal();
+  E.reel = null; E.opened = true; if ((__eocLoaded >= 44 && typeof petReveal === "function")) petReveal();
   if (shR && shR.end === E) shShowEnd();
 }
 function shRenderPlay() {
@@ -19582,7 +19656,7 @@ function shRenderPlay() {
   v.innerHTML = `<div class="shPlay">
       <div class="shStage" id="shStage">
         <canvas id="shCanvas" width="${SHW}" height="${SHH}"></canvas>
-        <button class="shPauseBtn" data-shp="pause" aria-label="Pause">⏸️</button>
+        <button class="shPauseBtn" data-shp="pause" aria-label="Pause">⏸️</button>${gfBtnHtml("sh", "shFsBtn")}
         <div class="shTouch ${shTouchUI ? "" : "off"}">
           <button class="shTBtn sp" data-shp="special" aria-label="Special weapon">${ico("sh-btn-special")}</button>
           <button class="shTBtn sh" data-shp="shield" aria-label="Shield">${ico("sh-btn-shield")}</button>
@@ -19591,14 +19665,21 @@ function shRenderPlay() {
       </div>
       <p class="muted shRotate">📱 Turn your phone sideways for a bigger screen.</p>
     </div>`;
-  shCanvas = $("shCanvas");
-  const k = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
-  shCanvas.width = SHW * k; shCanvas.height = SHH * k;
-  shCtx = shCanvas.getContext("2d"); shCtx.setTransform(k, 0, 0, k, 0, 0);
+  shCanvas = $("shCanvas"); shSizeCanvas(true);
   shBindTouch();
-  if (shR.end) { shDraw(); if (shR.end.reel) { shR.end.reel = null; shR.end.opened = true; if ((__eocLoaded >= 43 && typeof petReveal === "function")) petReveal(); } shShowEnd(); }
+  if (shR.end) { shDraw(); if (shR.end.reel) { shR.end.reel = null; shR.end.opened = true; if ((__eocLoaded >= 44 && typeof petReveal === "function")) petReveal(); } shShowEnd(); }
   else if (shR.paused) { shR.paused = false; shPause(true); }
   else shKick();
+}
+// 🖥️ canvas resolution: the screen's pixel ratio (max 2) in the window; in ⛶ full screen as sharp as the screen, up to 1440p
+function shSizeCanvas(force) {
+  if (!shCanvas || !shCanvas.isConnected) return;
+  const dpr = window.devicePixelRatio || 1;
+  const k = gfOn === "sh" ? Math.min(2560 / SHW, Math.max(1, shCanvas.clientWidth * dpr / SHW)) : Math.min(2, Math.max(1, dpr));
+  if (!force && Math.abs(shCanvas.width - Math.round(SHW * k)) < 2) return;
+  shCanvas.width = Math.round(SHW * k); shCanvas.height = Math.round(SHH * k);
+  shCtx = shCanvas.getContext("2d"); shCtx.setTransform(shCanvas.width / SHW, 0, 0, shCanvas.height / SHH, 0, 0);
+  if (!force && shR && (shR.paused || shR.end)) shDraw();
 }
 function shBindTouch() {
   const c = shCanvas; let last = null;
@@ -19641,7 +19722,7 @@ document.addEventListener("keydown", (e) => {
   const isShield = shBindCodes("shield").includes(e.code), isSpecial = shBindCodes("special").includes(e.code);
   if (!shR || !shVisible() || !(SH_GAME_KEYS.has(e.code) || isShield || isSpecial) || e.target.closest("input, textarea, select")) return;
   e.preventDefault();
-  if (e.code === "KeyP" || e.code === "Escape") { if (!e.repeat && !shR.end) shPause(!shR.paused); return; }
+  if (e.code === "KeyP" || e.code === "Escape") { if (!e.repeat && !shR.end && !gfEscEaten(e)) shPause(!shR.paused); return; }
   if (shR.paused || shR.end) return;
   shKeys[e.code] = true;
   if (e.repeat) return;
@@ -19712,7 +19793,7 @@ function shChestSpin() {
 function shChestDone() {
   const C = shChest; if (!C || C.stage === "done") return;
   if (C.anim) { C.anim.onfinish = null; C.anim.cancel(); }
-  clearTimeout(C.doneT); C.stage = "done"; if ((__eocLoaded >= 43 && typeof petReveal === "function")) petReveal(); shChestShow();
+  clearTimeout(C.doneT); C.stage = "done"; if ((__eocLoaded >= 44 && typeof petReveal === "function")) petReveal(); shChestShow();
 }
 $("modalBox").addEventListener("click", (e) => {
   const b = e.target.closest("[data-shc]"); if (!b || !shChest) return;
@@ -19732,7 +19813,7 @@ document.addEventListener("click", (e) => { if (e.target.closest("[data-sh-chest
 if (state.view === "games" && state.gamePage === "shooter") renderGames();
 
 // ===== js/32b-rush.js =====
-__eocLoaded = 42;
+__eocLoaded = 43;
 /* =====================================================================
    🏎️ RUSH HOUR (🎮 Mini-games): a vertical car race. Dodge the traffic, grab coins and fuel, go as far as you can.
    - Unlock: buy your first 🔧 Car Repair Shop. It stays unlocked for good (also after a prestige).
@@ -20117,7 +20198,7 @@ function rhHud(g, R) {
 function rhDraw() {
   const cv = $("rhCanvas"); if (!cv || !rhR) return;
   const g = cv.getContext("2d"), R = rhR;
-  g.save();
+  g.save(); g.setTransform(cv.width / RHW, 0, 0, cv.height / RHH, 0, 0);   // (⛶ full screen draws the canvas sharper)
   if (R.shake > 0) g.translate(rhRand(-6, 6) * R.shake, rhRand(-6, 6) * R.shake);   // (a small shake)
   rhDrawRoad(g, R);
   for (const it of R.items) {
@@ -20173,7 +20254,7 @@ document.addEventListener("keydown", (e) => {
   if (!rhR || rhR.end || !rhVisible() || e.target.closest("input, textarea, select")) return;
   if (RH_KEYMAP[e.code]) { RH_KEYS[RH_KEYMAP[e.code]] = true; e.preventDefault(); }
   if (e.code === "Space" || e.code === "KeyN") { e.preventDefault(); rhNitro(); }
-  if (e.code === "KeyP" || e.code === "Escape") { e.preventDefault(); rhR.paused = !rhR.paused; renderRush(); }
+  if ((e.code === "KeyP" || e.code === "Escape") && !gfEscEaten(e)) { e.preventDefault(); rhR.paused = !rhR.paused; renderRush(); }
 });
 document.addEventListener("keyup", (e) => { if (RH_KEYMAP[e.code]) RH_KEYS[RH_KEYMAP[e.code]] = false; });
 function rhCanvasXY(e) { const cv = $("rhCanvas"), r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * RHW / r.width, (e.clientY - r.top) * RHH / r.height]; }
@@ -20219,7 +20300,7 @@ function rhRaceHtml() {
       <div><h3 style="margin:0 0 4px">${car.name}</h3>
         <div class="muted">${rhIco("dents")}${rhDents()} dents${rhRepairBonus() ? " (+1 from your 🔧 Car Repair Shop)" : ""} · ${rhIco("handling")}steering ×${(car.steer * (1 + rhUpL("handling") * 0.08)).toFixed(2)} · score ×${car.score}</div>
         <div class="muted">💰 Every coin pays ${RH_COIN_SEC} seconds of income and every 100 m pays ${RH_M100_SEC} second of income.</div>
-        <button class="btn big rhGo" data-rh="start">🏁 Start the race</button></div></div>
+        <button class="btn big rhGo" data-rh="start">🏁 Start the race</button>${gfRememberHtml()}</div></div>
     ${rhStatsHtml()}`;
 }
 function rhGarageHtml() {
@@ -20260,6 +20341,14 @@ function rhEndHtml() {
     ${E.nebula ? `<p class="rhNewPaint nebula">🌌 Nebula paint unlocked for your ${RH_CARS[RH.car].name}! (🛠️ Garage)</p>` : ""}
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-rh="leave">🛠️ Garage</button><button class="btn big" data-rh="start">🔁 Race again</button></div></div>`;
 }
+// 🖥️ canvas resolution: 480×800 in the window; in ⛶ full screen as sharp as the screen (up to 1440 px tall)
+function rhSizeCanvas() {
+  const cv = $("rhCanvas"); if (!cv) return;
+  const k = gfOn === "rh" ? Math.min(1440 / RHH, Math.max(1, cv.clientHeight * (window.devicePixelRatio || 1) / RHH)) : 1;
+  const w = Math.round(RHW * k), h = Math.round(RHH * k);
+  if (Math.abs(cv.width - w) < 2) return;
+  cv.width = w; cv.height = h; if (rhR) rhDraw();
+}
 function renderRush() {
   const v = $("rushView"); if (!v) return;
   const head = (stat) => mgHead(`<img class="mgIco" src="assets/icons/ico-rh-game.webp" alt="">`, "Rush Hour", stat);
@@ -20269,10 +20358,11 @@ function renderRush() {
     const R = rhR;
     if (!v.querySelector("#rhCanvas") || !!R.end !== !!v.dataset.end) {
       v.dataset.end = R.end ? "1" : "";
-      v.innerHTML = `${head(stat)}<div class="rhPlay"><div class="rhStage"><canvas id="rhCanvas" width="${RHW}" height="${RHH}"></canvas>
+      v.innerHTML = `${head(stat)}<div class="rhPlay"><div class="rhStage"><canvas id="rhCanvas" width="${RHW}" height="${RHH}"></canvas>${gfBtnHtml("rh", "rhFsBtn")}
         ${R.end ? `<div class="rhOver">${rhEndHtml()}</div>` : `<div class="rhBtns"><button class="rhBtn" data-rh="pause" aria-label="Pause">⏸</button>
           <button class="rhBtn nitro" data-rh="nitro" aria-label="Nitro">${rhIco("nitro")}</button></div>`}</div>
-        <div class="rhSide muted">${R.end ? "" : `<b>Arrows / WASD</b> or drag to steer · <b>Space</b> nitro · <b>P</b> pause`}${R.end ? "" : ` · <button class="btn ghost small" data-rh="quit">Give up</button>`}</div></div>`;
+        <div class="rhSide muted">${R.end ? "" : `<b>Arrows / WASD</b> or drag to steer · <b>Space</b> nitro · <b>P</b> pause${gfCan() ? " · <b>F</b> full screen" : ""}`}${R.end ? "" : ` · <button class="btn ghost small" data-rh="quit">Give up</button>`}</div></div>`;
+      rhSizeCanvas();
     }
     rhDraw();
     return;
@@ -20295,11 +20385,11 @@ for (let i = 1; i <= 6; i++) rhImg(`rh-car-${i}`).addEventListener("load", () =>
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-rh]"); if (!b || !$("rushView").contains(b) || b.disabled) return;
   const k = b.dataset.rh, id = b.dataset.id;
-  if (k === "start") rhStart();
+  if (k === "start") { if (state.gameFull) gfEnter("rh"); rhStart(); }
   if (k === "pause" && rhR) { rhR.paused = !rhR.paused; }
   if (k === "nitro") rhNitro();
   if (k === "quit" && rhR) rhEnd("quit");
-  if (k === "leave") { rhR = null; state.mgTabs = state.mgTabs || {}; state.mgTabs.rh = "garage"; renderRush(); }
+  if (k === "leave") { gfExit(); rhR = null; state.mgTabs = state.mgTabs || {}; state.mgTabs.rh = "garage"; renderRush(); }
   if (k === "car" && RH.owned.includes(id)) { RH.car = id; save(); renderRush(); }
   if (k === "buy" && !RH.owned.includes(id) && rhCarOpen(id)) {
     const c = rhCarCost(id); if (state.money < c) return;
@@ -20315,7 +20405,7 @@ document.addEventListener("click", (e) => {
 if (state.view === "games" && state.gamePage === "rush") renderRush();
 
 // ===== js/33-pet.js =====
-__eocLoaded = 43;
+__eocLoaded = 44;
 // 🖼️ painted icons for the pets' texts (🐾 Pets page, Pip's and Digy's corners). pi(key, emoji): the painted icon
 // when its file exists (assets/icons/ico-<file>.webp), the emoji until then (PT_NEW lists the new pet set once its art is in).
 var PT_OLD = { money: "money", income: "ui-income", art: "ui-art", pick: "mn-pick", energy: "mn-energy" };
@@ -20538,7 +20628,7 @@ function petSettingsHtml() {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-pet=show]"); if (!b || !petOwned()) return;
   state.pet.hidden = !state.pet.hidden; b.classList.toggle("on", !state.pet.hidden); save(); petSync();   // (🐾 Pets page)
-  if (b.closest("#petPage") && (__eocLoaded >= 44 && typeof renderPetPage === "function")) renderPetPage();
+  if (b.closest("#petPage") && (__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
 });
 document.addEventListener("change", (e) => {
   if (e.target.id !== "petName" || !petOwned()) return;
@@ -20547,7 +20637,7 @@ document.addEventListener("change", (e) => {
 });
 
 // ===== js/35-pets.js =====
-__eocLoaded = 44;
+__eocLoaded = 45;
 /* =====================================================================
    🐾 PETS PAGE (top tab). Room for more pets later.
    - Top: your pet collection (owned pets in colour, unknown ones as "?"), and a reminder that pets stay through prestiges.
@@ -20728,7 +20818,7 @@ $("petPage").addEventListener("focusout", (e) => {
 });
 
 // ===== js/34-space.js =====
-__eocLoaded = 45;
+__eocLoaded = 46;
 /* =====================================================================
    🌌 SPACE LOGISTICS (🚢 Logistics → 🌌 Space). Release 1: the star map, exploring and friendship.
    - Opens with the 🚀 Space Mission Center (1 ship). More ships: 🛸 Orbital Space Station +1, 🌕 Moon Base +2, 🔴 Mars Base +2.
@@ -20990,7 +21080,7 @@ $("modal").addEventListener("click", (e) => {
 function spLaunch(k, kind, cargo) {
   const now = Date.now(), ms = spMs(k) * (1 - spAllyBonus("giftSpeed"));
   const tr = { id: SP.nextId++, k: kind, to: k, t0: now, t1: now + ms, t2: now + 2 * ms, cargo };
-  if ((__eocLoaded >= 48 && typeof spEscortFor === "function")) spEscortFor(tr);   // 🛡️ a free frigate flies along
+  if ((__eocLoaded >= 49 && typeof spEscortFor === "function")) spEscortFor(tr);   // 🛡️ a free frigate flies along
   tr.ev = spRollEvent(tr);
   SP.trips.push(tr);
   save(); renderSpace();
@@ -21005,7 +21095,7 @@ function spRouteStart(k) {
   if (isPaused() || !spFree() || spLevel(k) < SP_ROUTE_LV || spRouteOf(k)) return;
   const now = Date.now(), ms = spRouteMs(k);
   const tr = { id: SP.nextId++, k: "route", to: k, t0: now, t1: now + ms, t2: now + 2 * ms, got: 0, loops: 0 };
-  if ((__eocLoaded >= 48 && typeof spEscortFor === "function")) spEscortFor(tr);
+  if ((__eocLoaded >= 49 && typeof spEscortFor === "function")) spEscortFor(tr);
   tr.ev = spRollEvent(tr); SP.trips.push(tr);
   SP.stats.routes = (SP.stats.routes || 0) + 1;
   showNotice(`🛣️ Trade route to the ${SP_RACES[k].name} is open! One ship now flies there and back for good.`);
@@ -21070,14 +21160,14 @@ function spProcess() {
         r.found = true; r.foundAt = now; r.warmAt = now; SP.stats.explored++;
         tr.goods = 3; spMakeReq(tr.to);
         msgs.push(`👽 First contact! Your ship met the <b>${R.name}</b> (${R.title}). See 🚢 Logistics → 🌌 Space.`);
-      } else if (tr.k === "contract") { if ((__eocLoaded >= 46 && typeof spConArrive === "function")) spConArrive(tr, msgs);
+      } else if (tr.k === "contract") { if ((__eocLoaded >= 47 && typeof spConArrive === "function")) spConArrive(tr, msgs);
       } else if (tr.k === "gift" && tr.lost) {   // 🏴‍☠️ robbed on the way
         spMakeReq(tr.to);
         msgs.push(`🏴‍☠️ Pirates stole your gift for the ${R.name}. They will ask for something new.`);
       } else if (tr.k === "gift") {
         const before = spLevel(tr.to), pts = tr.cargo.pts || (tr.cargo.fav ? SP_FAV_PTS : SP_PTS);
         r.pts += pts; r.gifts = (r.gifts || 0) + 1; SP.stats.gifts++;
-        if ((__eocLoaded >= 46 && typeof spWarm === "function")) { spWarm(tr.to); spRivalHit(tr.to, pts, msgs); }
+        if ((__eocLoaded >= 47 && typeof spWarm === "function")) { spWarm(tr.to); spRivalHit(tr.to, pts, msgs); }
         if (tr.cargo.special) SP.stats.specials = (SP.stats.specials || 0) + 1;
         const after = spLevel(tr.to);
         tr.goods = spReturnGoods(after) + (after > before ? 5 * after : 0) + (tr.cargo.special ? 5 * after : 0);
@@ -21106,9 +21196,9 @@ function spProcess() {
       spMakeReq(k, r.req && r.req.kind); changed = true;
     }
   }
-  if ((__eocLoaded >= 47 && typeof spResTick === "function") && spResTick(now, msgs)) changed = true;
-  if ((__eocLoaded >= 48 && typeof spFleetTick === "function") && spFleetTick(now, msgs)) changed = true;
-  if ((__eocLoaded >= 46 && typeof spConTick === "function")) { const n0 = SP.con.offers.length + SP.con.active.length; spCoolTick(now, msgs); spConTick(now, msgs);
+  if ((__eocLoaded >= 48 && typeof spResTick === "function") && spResTick(now, msgs)) changed = true;
+  if ((__eocLoaded >= 49 && typeof spFleetTick === "function") && spFleetTick(now, msgs)) changed = true;
+  if ((__eocLoaded >= 47 && typeof spConTick === "function")) { const n0 = SP.con.offers.length + SP.con.active.length; spCoolTick(now, msgs); spConTick(now, msgs);
     if (n0 !== SP.con.offers.length + SP.con.active.length) changed = true; }
   if (msgs.length > 3) showNotice(`🌌 Space: ${msgs.length} updates while you were away. See 🚢 Logistics → 🌌 Space.`);
   else msgs.forEach(m => showNotice(m));
@@ -21153,9 +21243,9 @@ function spMapHtml() {
   const ships = SP.trips.map(tr => `<img class="spShip ${tr.k} ${tr.k === "explore" ? "" : "courier"}" data-trip="${tr.id}" src="assets/space/${tr.k === "explore" ? "ship-explorer" : "ship-courier"}.webp" alt="" draggable="false" style="${spShipCss(spShipPos(tr, now))}">`
     + (tr.escort ? `<img class="spShip frigate" data-esc="${tr.id}" src="assets/space/ship-frigate.webp" alt="" draggable="false" style="${spShipCss(spShipPos(tr, now - spEscLag(tr)))}">` : "")).join("")
     + (typeof spHarvShipsHtml === "function" ? spHarvShipsHtml(now) : "");
-  return `<div class="spMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${lines}${(__eocLoaded >= 48 && typeof spDriftLine === "function") ? spDriftLine() : ""}</svg>
+  return `<div class="spMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${lines}${(__eocLoaded >= 49 && typeof spDriftLine === "function") ? spDriftLine() : ""}</svg>
     <button class="spNode sol ${spSel === "sol" ? "sel" : ""}" data-sp="sol" style="left:50%;top:50%"><span class="spHalo"></span><img src="assets/space/sys-sol.webp" alt="" draggable="false"><span class="spLbl">Home<small>🌍 Solar System</small></span></button>
-    ${nodes}${(__eocLoaded >= 48 && typeof spDriftNode === "function") ? spDriftNode() : ""}${ships}</div>
+    ${nodes}${(__eocLoaded >= 49 && typeof spDriftNode === "function") ? spDriftNode() : ""}${ships}</div>
     <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
 }
 /* ----- 🔍 zoom and pan: buttons, mouse wheel, drag, and two-finger pinch on phones ----- */
@@ -21222,7 +21312,7 @@ function spTripLine(tr) {
   return `<div class="spTrip">${lgxI("send")}${what} · ${st}${tr.lost ? ` · ${lgxI("pirates")}cargo stolen` : ""}</div>`;
 }
 function spPanelHtml() {
-  if (spSel === "drift") return (__eocLoaded >= 48 && typeof spDriftPanel === "function") ? spDriftPanel() : "";
+  if (spSel === "drift") return (__eocLoaded >= 49 && typeof spDriftPanel === "function") ? spDriftPanel() : "";
   if (spSel === "sol") {
     const ships = spShips(), slots = SP_SLOTS.map(([k, n, name]) => {
       const has = !!spSci()[k], secret = k !== "space" && !has;
@@ -21233,7 +21323,7 @@ function spPanelHtml() {
       <div class="spStats"><span>${lgxI("send")}Courier ships: <b>${ships - spFree()} / ${ships}</b> busy</span><span>👽 Races met: <b>${Object.values(SP.races).filter(r => r.found).length} / ${Object.keys(SP_RACES).length}</b></span><span>${lgxI("gift")}Gifts delivered: <b>${SP.stats.gifts}</b></span></div>
       ${ships ? "" : `<p class="spWarn">⚠️ You have no ships right now. Build the 🚀 Space Mission Center (💰 Income → 🔬 Science) to get your first one back.</p>`}
       <ul class="spSlots">${slots}</ul>
-      ${(__eocLoaded >= 48 && typeof spFleetHtml === "function") ? spFleetHtml() : ""}
+      ${(__eocLoaded >= 49 && typeof spFleetHtml === "function") ? spFleetHtml() : ""}
       ${spBonusList() ? `<h4>${lgxI("bonus")}Your alliance bonuses</h4><ul class="spSlots">${spBonusList()}</ul>` : ""}
       ${SP.trips.length ? `<h4>Ships in flight</h4>${SP.trips.map(spTripLine).join("")}` : ""}`;
   }
@@ -21264,12 +21354,12 @@ function spPanelHtml() {
       <span class="spChip" title="Also likes: +${SP_PTS} friendship">${spI("likes")}${spKindName(R.wants[1])}</span>`}
       <span class="spChip" title="They send back ${spReturnGoods(L)} per gift (more when you level up)">${spI("sendback")}${spGI(R.good)} ×${spReturnGoods(L)}</span>
       <span class="spChip" title="Distance: one way">${spI("distance")}${spMin(spSel)} min</span>
-      ${(__eocLoaded >= 46 && typeof spPoliticsChips === "function") ? spPoliticsChips(spSel) : ""}</div>
-    ${(__eocLoaded >= 50 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
-    ${(__eocLoaded >= 51 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
+      ${(__eocLoaded >= 47 && typeof spPoliticsChips === "function") ? spPoliticsChips(spSel) : ""}</div>
+    ${(__eocLoaded >= 51 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 52 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
     <div class="spTabs"><button class="spTab ${spPTab === "trade" ? "on" : ""}" data-sptab="trade">${spI("route")}Trade</button><button class="spTab ${spPTab === "bonus" ? "on" : ""}" data-sptab="bonus">${spI("bonus")}Relations & bonuses</button></div>
-    ${spPTab === "trade" ? spRouteHtml(spSel) + ((__eocLoaded >= 47 && typeof spOutpostHtml === "function") ? spOutpostHtml(spSel) : "")
-      : ((__eocLoaded >= 46 && typeof spPoliticsHtml === "function") ? spPoliticsHtml(spSel) : "") + spBonusHtml(spSel)}`;
+    ${spPTab === "trade" ? spRouteHtml(spSel) + ((__eocLoaded >= 48 && typeof spOutpostHtml === "function") ? spOutpostHtml(spSel) : "")
+      : ((__eocLoaded >= 47 && typeof spPoliticsHtml === "function") ? spPoliticsHtml(spSel) : "") + spBonusHtml(spSel)}`;
 }
 var spPTab = "trade";   // race panel tab: 🛣️ trade (route, outpost) or 🏅 relations & bonuses
 function spBonusHtml(k) {
@@ -21322,7 +21412,7 @@ function spSosHelp() {
   if (!e || isPaused() || spSci2() < SP_SOS_SCI) return;
   spendScientists(SP_SOS_SCI);
   const r = SP.races[e.k], before = spLevel(e.k);
-  r.pts += SP_SOS_WIN; if ((__eocLoaded >= 46 && typeof spWarm === "function")) spWarm(e.k); SP.sos = null; SP.stats.sosWon = (SP.stats.sosWon || 0) + 1;
+  r.pts += SP_SOS_WIN; if ((__eocLoaded >= 47 && typeof spWarm === "function")) spWarm(e.k); SP.sos = null; SP.stats.sosWon = (SP.stats.sosWon || 0) + 1;
   SP.nextSos = Date.now() + spSosGap();
   const after = spLevel(e.k);
   showNotice(`🆘 Your scientists saved the day! The ${SP_RACES[e.k].name} are grateful: +${SP_SOS_WIN} friendship.`);
@@ -21360,7 +21450,7 @@ function spSosHtml() {
 // 🔔 "!" on the Space sub-tabs: red for an alien emergency, gold for things worth a look (js/34e-space-fleet.js: spTabAlerts)
 var SP_TAB_LBL = { space: ["ico-lg-space", "Space"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
 function spRefreshWarn() {
-  const al = spOpen() && (__eocLoaded >= 48 && typeof spTabAlerts === "function") ? spTabAlerts() : {};
+  const al = spOpen() && (__eocLoaded >= 49 && typeof spTabAlerts === "function") ? spTabAlerts() : {};
   for (const [k, [ico, name]] of Object.entries(SP_TAB_LBL)) {
     const b = document.querySelector(`[data-logipage="${k}"]`); if (!b) continue;
     const why = al[k] || [];
@@ -21380,7 +21470,7 @@ function spMult(g, slot) {
 var spBase = (g) => mineBase() * 60 * SP_PRICE_MIN * SP_RACES[SP_GOOD_RACE[g]].min;
 // 📉 raw = without the supply & demand drop (js/34c-space-politics.js)
 var spPrice = (g, slot = spSlot(), raw) => Math.max(1, Math.round(spBase(g) * spMult(g, slot) * (1 + spAllyBonus("market")) * (raw || typeof spSatMult !== "function" ? 1 : spSatMult(g))));
-var spSellPay = (g, n) => (__eocLoaded >= 46 && typeof spSellValue === "function") ? Math.max(n, spSellValue(g, n)) : n * spPrice(g);
+var spSellPay = (g, n) => (__eocLoaded >= 47 && typeof spSellValue === "function") ? Math.max(n, spSellValue(g, n)) : n * spPrice(g);
 // 💖 at Allies you can also BUY that race's good. The buy price moves with the market but always stays above the best selling price, so buying to sell back never pays.
 var spBuyPrice = (g, slot = spSlot()) => Math.max(2, Math.round(spBase(g) * (1.75 + 0.5 * spMult(g, slot)) * (1 + spAllyBonus("market"))));
 var spCanBuy = (g) => SP.races[SP_GOOD_RACE[g]].found && spLevel(SP_GOOD_RACE[g]) >= 5;
@@ -21398,7 +21488,7 @@ function spSell(g, all) {
   const have = SP.goods[g] || 0, n = all ? have : Math.min(have, Math.max(1, Math.floor(spQty[g] || 1)));
   if (isPaused() || !n) return;
   const pay = spSellPay(g, n);
-  if ((__eocLoaded >= 46 && typeof spFlood === "function")) spFlood(g, n);
+  if ((__eocLoaded >= 47 && typeof spFlood === "function")) spFlood(g, n);
   SP.goods[g] -= n; state.money += pay; clickedThisSecond += pay;   // counts as income (taxes)
   SP.stats.sold = (SP.stats.sold || 0) + n; SP.stats.soldMoney = (SP.stats.soldMoney || 0) + pay;
   showNotice(`🏪 Sold ${SP_GOODS[g].emoji} ${n} ${SP_GOODS[g].name} for ${fmt(pay)}.`);
@@ -21439,9 +21529,9 @@ function renderSpace() {
   if (!box || !spShown()) return;
   if (!spOpen()) { box.innerHTML = `<div class="card" style="text-align:center"><h2>🔒 🌌 Space</h2><p>Explore the galaxy, meet alien races and trade with them.</p>
     <p><b>Opens when you build the 🚀 Space Mission Center</b> (💰 Income → 🔬 Science).</p></div>`; return; }
-  if (state.logiPage === "market") { box.innerHTML = spSosHtml() + spMarketHtml() + ((__eocLoaded >= 46 && typeof spBarterHtml === "function") ? spBarterHtml() : ""); return; }
-  if (state.logiPage === "research" && (__eocLoaded >= 47 && typeof spResearchHtml === "function")) { box.innerHTML = spSosHtml() + spResearchHtml(); return; }
-  if (state.logiPage === "contracts" && (__eocLoaded >= 46 && typeof spContractsHtml === "function")) { box.innerHTML = spSosHtml() + spContractsHtml(); return; }
+  if (state.logiPage === "market") { box.innerHTML = spSosHtml() + spMarketHtml() + ((__eocLoaded >= 47 && typeof spBarterHtml === "function") ? spBarterHtml() : ""); return; }
+  if (state.logiPage === "research" && (__eocLoaded >= 48 && typeof spResearchHtml === "function")) { box.innerHTML = spSosHtml() + spResearchHtml(); return; }
+  if (state.logiPage === "contracts" && (__eocLoaded >= 47 && typeof spContractsHtml === "function")) { box.innerHTML = spSosHtml() + spContractsHtml(); return; }
   // 🗺️ wide screens: the map on the left, the system panel beside it (sticky). Phones: the panel slides up as a bottom sheet.
   const oldPanel = box.querySelector(".spPanel"), keep = oldPanel && oldPanel.dataset.sel === spSel ? oldPanel.scrollTop : 0;
   box.innerHTML = `${spSosHtml()}<div class="card spResBar" id="spResBar">${spResHtml()}</div><div class="spMapLayout ${spSheet ? "sheetOpen" : ""}"><div class="card spMapCard"><div class="row"><h2 style="margin:0">🌌 Star map</h2><span class="spFreeBadge ${spFree() ? "" : "none"}" title="Free courier ships">🚀 <b>${spFree()}</b><small>/ ${spShips()}</small><span>${spFree() === 1 ? "courier free" : "couriers free"}</span></span></div>${spMapHtml()}</div>
@@ -21462,7 +21552,7 @@ function spAnimate() {
     el.style.cssText = spShipCss(spShipPos(tr, now));
     const es = document.querySelector(`.spShip[data-esc="${tr.id}"]`); if (es) es.style.cssText = spShipCss(spShipPos(tr, now - spEscLag(tr)));
   }
-  if ((__eocLoaded >= 48 && typeof spHarvAnimate === "function")) spHarvAnimate(now);
+  if ((__eocLoaded >= 49 && typeof spHarvAnimate === "function")) spHarvAnimate(now);
   document.querySelectorAll("#spaceView [data-spt]").forEach(el => { el.textContent = spClock(Number(el.dataset.spt) - now); });
 }
 
@@ -21589,7 +21679,7 @@ setInterval(() => {
 // once the contracts and research code is loaded too
 
 // ===== js/34c-space-politics.js =====
-__eocLoaded = 46;
+__eocLoaded = 47;
 /* =====================================================================
    🌌 SPACE POLITICS & ECONOMY (loaded right after js/34-space.js)
    · ⚔️ RIVALRIES: 4 pairs of races dislike each other. Friendship you earn with one costs 30% of it with its rival.
@@ -21837,7 +21927,7 @@ function spPoliticsChips(k) {
 }
 
 // ===== js/34d-space-research.js =====
-__eocLoaded = 47;
+__eocLoaded = 48;
 /* =====================================================================
    🔬 SPACE RESEARCH & CRAFTING (loaded after js/34c-space-politics.js) · 🚢 Logistics → 🌌 Space → 🔬 Research
    · 5 research lines with 3 levels each. A level costs 🔬 scientists, money and space resources
@@ -22009,7 +22099,7 @@ $("modal").addEventListener("click", (e) => { const b = e.target.closest("[data-
 
 
 // ===== js/34e-space-fleet.js =====
-__eocLoaded = 48;
+__eocLoaded = 49;
 /* =====================================================================
    🛸 SPACE FLEET (loaded after js/34d-space-research.js)
    Three kinds of spaceships:
@@ -22253,7 +22343,7 @@ function spHarvAnimate(now) {
 }
 
 // ===== js/34f-earth-ui.js =====
-__eocLoaded = 49;
+__eocLoaded = 50;
 /* =====================================================================
    🌍 EARTH LOGISTICS LAYOUT (loaded after the space files: the left menu is built by then)
    · One slim bar (level, money, vehicles on the road, contracts) instead of the level card and the wallet card.
@@ -22308,7 +22398,7 @@ lgApply(); lgRefresh();
 setInterval(lgRefresh, 1000);
 
 // ===== js/36-pip.js =====
-__eocLoaded = 50;
+__eocLoaded = 51;
 /* =====================================================================
    🐾🎨 PIP, the painter pet (an alien mouse from the Lumerians).
    - Adopt him in 🌌 Space Logistics → Lumerians, once you are 😊 Friendly, for 10 paintings from your collection.
@@ -22416,7 +22506,7 @@ function pipAdopt(ids) {
     <h2>🐾 Pip joined you!</h2>
     <p>He set up his easel at the top of the 🖼️ Art Gallery page. Every 15 minutes he paints a 🟡 Normal painting for your collection (he naps in between).</p>
     <div class="row" style="justify-content:center;gap:10px"><button class="btn big" data-pip="visit">🎮 Go and see him</button><button class="btn ghost" data-modal="close">Later</button></div></div>`);
-  if ((__eocLoaded >= 45 && typeof renderSpace === "function") && state.view === "logistics") renderSpace();
+  if ((__eocLoaded >= 46 && typeof renderSpace === "function") && state.view === "logistics") renderSpace();
   return true;
 }
 
@@ -22515,7 +22605,7 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#pipSprite")) return pipPoke();
   const b = e.target.closest("[data-pip]"); if (!b) return;
   if (b.dataset.pip === "adopt") {
-    if (pipOwned() || spLevel("art") < PIP_LV || state.art.items.length < PIP_COST || (__eocLoaded < 45 || typeof spRenderPick !== "function")) return;
+    if (pipOwned() || spLevel("art") < PIP_LV || state.art.items.length < PIP_COST || (__eocLoaded < 46 || typeof spRenderPick !== "function")) return;
     spPick = { k: "art", kind: "art", need: PIP_COST, sel: [], pip: true }; spRenderPick();
   }
   if (b.dataset.pip === "visit") { hideModal(); openGame("art"); }
@@ -22523,9 +22613,9 @@ document.addEventListener("click", (e) => {
   if (b.dataset.pip === "toggle" && pipOwned()) {
     const p = state.pip;
     if (p.off) { p.start += Math.max(0, Date.now() - p.off); delete p.off; } else p.off = Date.now();
-    pipUI.pos = null; save(); renderPipCorner(); if ((__eocLoaded >= 44 && typeof renderPetPage === "function")) renderPetPage();
+    pipUI.pos = null; save(); renderPipCorner(); if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
   }
-  if (b.dataset.pip === "sell" && pipOwned()) { state.pip.sellAll = !state.pip.sellAll; save(); if ((__eocLoaded >= 44 && typeof renderPetPage === "function")) renderPetPage(); }
+  if (b.dataset.pip === "sell" && pipOwned()) { state.pip.sellAll = !state.pip.sellAll; save(); if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage(); }
 });
 document.addEventListener("change", (e) => {
   if (e.target.id !== "pipName" || !pipOwned()) return;
@@ -22542,7 +22632,7 @@ if (pipOwned()) pipProcess(true);
 if (state.view === "games" && state.gamePage === "art") renderPipCorner();   // the page opened straight on the Art Gallery
 
 // ===== js/36b-digy.js =====
-__eocLoaded = 51;
+__eocLoaded = 52;
 /* =====================================================================
    🤖 DIGY, the mining robot pet (the digging logic is in js/23-minigames.js: digyAdvance).
    · Bought from the 🗿 Kragg (Space Logistics) once they are 😊 Friendly: 💎 50 diamonds + 🔴 10 rubies from your 🏦 vault.
@@ -22594,7 +22684,7 @@ function digyBuy() {
     <div class="digyHaulBox">${digyHaulHtml()}</div>
     <p class="muted">He never digs while you're in a run, and he keeps working while the game is closed (up to 24 hours).</p>
     <div class="row" style="justify-content:center;gap:10px"><button class="btn big" data-digy="visit">⛏️ Go and see him</button><button class="btn ghost" data-modal="close">Later</button></div></div>`);
-  if ((__eocLoaded >= 45 && typeof renderSpace === "function") && state.view === "logistics") renderSpace();
+  if ((__eocLoaded >= 46 && typeof renderSpace === "function") && state.view === "logistics") renderSpace();
 }
 
 /* ----- 🔋 status (his battery is your mine energy) ----- */
@@ -22757,7 +22847,7 @@ document.addEventListener("click", (e) => {
     const D = state.digy; D.off = !D.off; D.seen = Date.now(); D.fullAt = null;
     if (D.off && D.dig) { D.dig = null; digyHaul(Date.now()); }   // switched off mid-dig: he finishes the haul at once (the energy is already spent)
     save(); if (state.view === "games") renderGames();
-    if ((__eocLoaded >= 44 && typeof renderPetPage === "function")) renderPetPage();
+    if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
   }
 });
 document.addEventListener("change", (e) => {
@@ -22771,7 +22861,7 @@ renderMine = function () { digyRenderMineOrig(); renderDigyCorner(); };
 if (digyOwned()) { digyAdvance(Date.now()); setTimeout(digyAwayNotice, 1500); }
 
 // ===== js/37-profile.js =====
-__eocLoaded = 52;
+__eocLoaded = 53;
 /* =====================================================================
    👤 PLAYER PROFILE: nickname, avatar (the emblem of one of your 🎁 reward collections), achievements and prestige count.
    · Opened with the round 👤 button next to ⚙️ Settings.
@@ -22953,7 +23043,7 @@ function renderProfile() {
   // 👈 Profile / Friends on the left, like the other pages (.subLayout)
   const tabs = `<div class="subLayout"><nav class="subNav"><button class="subTab ${prof.tab !== "friends" ? "active" : ""}" data-prof="tab-me">👤 Profile</button>
     <button class="subTab ${prof.tab === "friends" ? "active" : ""}" data-prof="tab-friends">${acI("friends")}Friends${inc ? ` <span class="profBadge">${inc}</span>` : ""}</button></nav><div class="subMain">`;
-  if (prof.tab === "friends" && (__eocLoaded >= 53 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
+  if (prof.tab === "friends" && (__eocLoaded >= 54 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
   const ids = profAvatarIds(), cur = row ? row.avatar : prof.pendingAvatar;
   const shown = prof.showAll ? ids : ids.slice(0, 60);
   const typed = $("profNick") ? $("profNick").value : null;
@@ -23038,7 +23128,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.prof === "settings") showSettings(false);
   if (b.dataset.prof === "hidemoney") { state.profHideMoney = !state.profHideMoney; save(); renderProfile(); profPushStats(); }
   if (b.dataset.prof === "showcase") profShowcasePick();
-  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 53 && typeof frLoad === "function")) frLoad(); }
+  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 54 && typeof frLoad === "function")) frLoad(); }
   if (b.dataset.prof === "copy" && prof.row && prof.row.friend_code) {
     const c = prof.row.friend_code;
     (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => showNotice(`📋 Friend code ${c} copied.`), () => showNotice(`📋 Your friend code: ${c}`));
@@ -23065,7 +23155,7 @@ setInterval(() => { const m = $("profMoney"); if (m) { const t = fmt(state.money
 setInterval(() => { const src = profCoinImg(profCoin()).match(/src="([^"]+)"/)[1]; document.querySelectorAll(".coinSkinImg").forEach(i => { if (i.getAttribute("src") !== src) i.setAttribute("src", src); }); }, 1000);
 
 // ===== js/38-friends.js =====
-__eocLoaded = 53;
+__eocLoaded = 54;
 /* =====================================================================
    👥 FRIENDS (👤 Profile → 👥 Friends). Needs a profile (js/37-profile.js) and the tables from docs/supabase-friends.sql.
    · Find players by nickname (start of the name) or by their 8-letter friend code, and send a request.
@@ -23174,7 +23264,7 @@ function frCodeBox(row, big) {
 }
 // ⚔️ challenge a friend: opens 🎰 Casino → ⚔️ Online casino with this friend picked (choose a game and a bet there)
 function frChallengeBtn(p) {
-  return (__eocLoaded >= 55 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
+  return (__eocLoaded >= 56 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
 }
 function renderFriends(row) {
   const box = $("friendsBox"); if (!box) return;
@@ -23203,7 +23293,7 @@ function renderFriends(row) {
       ${none ? "" : frCodeBox(row, false)}</div>`;
   const sent = outgoing.length ? `<div class="card profWrap"><h3 style="margin-top:0">⏳ Requests you sent</h3><div class="frList">${outgoing.map(r => frPersonRow(P(r),
       `<button class="btn ghost small" data-fr="cancel" data-rid="${r.id}">Cancel</button>`)).join("")}</div></div>` : "";
-  box.innerHTML = reqs + ((__eocLoaded >= 54 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
+  box.innerHTML = reqs + ((__eocLoaded >= 55 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
 }
 
 /* ----- 👤 a friend's profile ----- */
@@ -23238,7 +23328,7 @@ document.addEventListener("click", (e) => {
   if (k === "duel") {   // ⚔️ to the Online casino lobby with this friend picked
     if (inModal) hideModal();
     if (typeof DU === "object") DU.pick = b.dataset.id;
-    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 55 && typeof duApplyPage === "function")) duApplyPage();
+    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 56 && typeof duApplyPage === "function")) duApplyPage();
     setTimeout(() => { const el = document.querySelector(".frRow.pick"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
   }
   if (k === "add") { if (inModal) hideModal(); frAdd(b.dataset.id); }
@@ -23270,7 +23360,7 @@ var frProfLoadOrig = profLoad;
 profLoad = async function () { await frProfLoadOrig(); if (prof.row && prof.friendsOn) frLoad(true); };
 
 // ===== js/38b-gifts.js =====
-__eocLoaded = 54;
+__eocLoaded = 55;
 /* =====================================================================
    🎁 GIFTS (👤 Profile → 👥 Friends → 🎁 Gifts) and 🐼 BAO the panda mail carrier.
    · 🎁 Gift Factory (⭐ special building, 50 scoin, unlocks with your first friend): send each friend 1 gift every 24 hours.
@@ -23330,7 +23420,7 @@ async function giftLoad() {
     }
   } catch (e) { if (/switched on/.test(giftErr(e))) GF.off = true; else console.warn("Gifts load failed:", e); }
   GF.loading = false;
-  if ((__eocLoaded >= 52 && typeof profUi === "function")) profUi();
+  if ((__eocLoaded >= 53 && typeof profUi === "function")) profUi();
 }
 async function giftSend(uid, byBao) {
   const p = (typeof fr === "object" && fr.people[uid]) || {};
@@ -23575,7 +23665,7 @@ setInterval(() => {
 }, 20e3);
 document.addEventListener("click", (e) => {   // 🐾 Pets page: Active / Resting
   const b = e.target.closest('[data-bao="toggle"]'); if (!b || !baoOwned()) return;
-  state.bao.off = !state.bao.off; save(); if ((__eocLoaded >= 44 && typeof renderPetPage === "function")) renderPetPage();
+  state.bao.off = !state.bao.off; save(); if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
 });
 document.addEventListener("change", (e) => {
   if (e.target.id !== "baoName" || !baoOwned()) return;
@@ -23592,7 +23682,7 @@ var giftProfLoadOrig = profLoad;
 profLoad = async function () { await giftProfLoadOrig(); if (prof.row && prof.friendsOn) giftLoad(); };
 
 // ===== js/39-duels.js =====
-__eocLoaded = 55;
+__eocLoaded = 56;
 /* =====================================================================
    ⚔️ ONLINE CASINO: duels against friends (🎰 Casino → ⚔️ Online casino on the left).
    · ✊✋✌️ Rock Paper Scissors (best of 3) and 🎲 Dice Battle (each round both secretly pick 2–5 dice; any 1 scores 0; best of 3 or 5); a tie is played again.
@@ -23730,7 +23820,7 @@ function duChallenge(oppId) {
   const bet = Math.floor(Number(DU.bet));
   if (!(bet >= 1)) { DU.err = "Choose a bet of at least 1."; return renderDuels(); }
   if (bet > state.money) { DU.err = "You don't have enough money for this bet."; return renderDuels(); }
-  if ((__eocLoaded >= 52 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
+  if ((__eocLoaded >= 53 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
   const args = { p_opp: oppId, p_game: DU.game, p_bet: bet };
   if (DU.game === "race") args.p_goal = 42;
   if (DU.game === "dice") args.p_best = DU.best;
@@ -24187,7 +24277,7 @@ function ocApplyTab() {
   $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
   ocNav();
   if (state.casinoPage !== "online") return;
-  if (tog) { if ((__eocLoaded >= 56 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
+  if (tog) { if ((__eocLoaded >= 57 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
   else { renderDuels(); duPending(); }
 }
 (function duSetup() {
@@ -24228,7 +24318,7 @@ function duMoneyTick() { const m = $("duMoney"); if (m) { const t = fmt(state.mo
 setInterval(duMoneyTick, 500);
 
 // ===== js/39b-bj-table.js =====
-__eocLoaded = 56;
+__eocLoaded = 57;
 /* =====================================================================
    🃏 PLAY TOGETHER: a 7-seat blackjack table with your friends (Casino → Online casino → Play together)
    The database is the dealer (docs/supabase-bj.sql): it shuffles, deals, keeps the hole card secret,
@@ -24394,7 +24484,7 @@ function bjtAddChip(seat, amount) {
 async function bjtSendBet(seat) {
   const v = BJT.t; if (!v || !(seat in BJT.pend)) return;
   const amt = BJT.pend[seat];
-  if ((__eocLoaded >= 52 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
+  if ((__eocLoaded >= 53 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
   try { const r = await duRpc("bjt_bet", { p_tid: v.id, p_seat: seat, p_bet: amt }); if (BJT.pend[seat] === amt) delete BJT.pend[seat]; bjtUpdate(r); }
   catch (e) { delete BJT.pend[seat]; BJT.err = bjtErr(e); renderBjt(); }
 }
@@ -24660,7 +24750,7 @@ document.addEventListener("click", (e) => {
   if (k === "tier") { BJT.tier = b.dataset.k; state.bjtTier = BJT.tier; save(); renderBjt(); }
   if (k === "game") { state.ptGame = b.dataset.k; save(); renderBjt(); }
   if (k === "create") {
-    if ((__eocLoaded >= 52 && typeof profPushStats === "function")) profPushStats();
+    if ((__eocLoaded >= 53 && typeof profPushStats === "function")) profPushStats();
     if (state.ptGame === "uth") uthmDo("utht_create", { p_tier: BJT.tier }, (r) => uthmJoined(r));
     else bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
   }
@@ -24677,7 +24767,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") bjtDo("bjt_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}), 50));
   if (k === "uninvite") bjtDo("bjt_uninvite", { p_inv: id }, () => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 52 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 53 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
   if (k === "chip") bjtAddChip(seat, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me && (BJT.pend[s.seat] ?? s.bet) > 0).forEach(s => bjtAddChip(s.seat, 0));
   if (k === "repeat" && state.bjtLast) for (const [st, amt] of Object.entries(state.bjtLast.bets)) {
@@ -24704,7 +24794,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/39c-uth-table.js =====
-__eocLoaded = 57;
+__eocLoaded = 58;
 /* =====================================================================
    🤠 PLAY TOGETHER: Ultimate Texas Hold'em with friends (5 seats, up to 3 players, 1–2 seats each)
    The database is the dealer (docs/supabase-uth.sql); this page shows the table and sends your decisions.
@@ -24855,7 +24945,7 @@ function uthmAddChip(seat, spot, amount) {
 async function uthmSendBet(seat) {
   const v = UTHM.t; if (!v || !UTHM.pend[seat]) return;
   const b = UTHM.pend[seat];
-  if ((__eocLoaded >= 52 && typeof profPushStats === "function")) await profPushStats();
+  if ((__eocLoaded >= 53 && typeof profPushStats === "function")) await profPushStats();
   try { const r = await duRpc("utht_bet", { p_tid: v.id, p_seat: seat, p_ante: b.ante, p_trips: b.trips }); if (UTHM.pend[seat] === b) delete UTHM.pend[seat]; uthmUpdate(r); }
   catch (e) { delete UTHM.pend[seat]; UTHM.err = bjtErr(e); renderBjt(); }
 }
@@ -25023,7 +25113,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") uthmDo("utht_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}), 50));
   if (k === "uninvite") uthmDo("utht_uninvite", { p_inv: id }, () => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 52 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 53 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
   if (k === "chip") uthmAddChip(seat, b.dataset.k, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me).forEach(s => uthmAddChip(s.seat, "ante", 0));
   if (k === "repeat" && state.uthmLast) for (const [st, bb] of Object.entries(state.uthmLast.bets)) {
@@ -25050,7 +25140,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/40-coin-input.js =====
-__eocLoaded = 58;
+__eocLoaded = 59;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount

@@ -67,6 +67,7 @@ function shStats() {
    --------------------------------------------------------------------- */
 function shStart(lv) {
   if (!shUnlocked() || lv < 1 || lv > SH_LEVELS.length || lv > SH.done + 1) return;
+  if (state.gameFull) gfEnter("sh");   // ⛶ "Play in full screen" (Play is a click, so the browser allows it)
   const st = shStats(), L = SH_LEVELS[lv - 1], cfg = SH_CFG[lv - 1];
   shR = { lv, L, cfg, st, t: 0, phase: "intro", bgX: 0,
     p: { x: 150, y: SHH / 2, hearts: st.hearts, inv: 2, cool: 0, shield: 0, shieldCd: 0, special: null, ammo: 0, spCool: 0, tdx: 0, tdy: 0 },
@@ -88,6 +89,7 @@ function shRecordScore(R) {
   if (R.newBest) SH.bestScore[R.lv] = R.score;
 }
 function shQuit() {
+  gfExit();
   shRecordScore(shR);
   shR = null; shStop(); save(); renderShooter();
 }
@@ -1141,7 +1143,7 @@ function shPause(on) {
       <div class="shPauseKeys">${shTouchUI
         ? `<span>👆 Drag anywhere to fly</span><span>🛡️ Shield button</span><span>🚀 Special weapon button</span><span>⏸️ Pause button</span>`
         : `<span><b>⬆️⬇️⬅️➡️ / WASD</b> Move</span><span><b>${shBindLabel("shield")}</b> 🛡️ Shield</span><span><b>${shBindLabel("special")}</b> 🚀 Special weapon</span>
-           <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>`}</div>
+           <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>${gfCan() ? `<span><b>F</b> ${GF_SVG} Full screen</span>` : ""}`}</div>
       <p class="muted">If you quit, you keep the stardust you collected.</p></div>`;
   }
   if (on) { shDraw(); save(); } else shKick();
@@ -1227,7 +1229,7 @@ function shRenderPlay() {
   v.innerHTML = `<div class="shPlay">
       <div class="shStage" id="shStage">
         <canvas id="shCanvas" width="${SHW}" height="${SHH}"></canvas>
-        <button class="shPauseBtn" data-shp="pause" aria-label="Pause">⏸️</button>
+        <button class="shPauseBtn" data-shp="pause" aria-label="Pause">⏸️</button>${gfBtnHtml("sh", "shFsBtn")}
         <div class="shTouch ${shTouchUI ? "" : "off"}">
           <button class="shTBtn sp" data-shp="special" aria-label="Special weapon">${ico("sh-btn-special")}</button>
           <button class="shTBtn sh" data-shp="shield" aria-label="Shield">${ico("sh-btn-shield")}</button>
@@ -1236,14 +1238,21 @@ function shRenderPlay() {
       </div>
       <p class="muted shRotate">📱 Turn your phone sideways for a bigger screen.</p>
     </div>`;
-  shCanvas = $("shCanvas");
-  const k = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
-  shCanvas.width = SHW * k; shCanvas.height = SHH * k;
-  shCtx = shCanvas.getContext("2d"); shCtx.setTransform(k, 0, 0, k, 0, 0);
+  shCanvas = $("shCanvas"); shSizeCanvas(true);
   shBindTouch();
   if (shR.end) { shDraw(); if (shR.end.reel) { shR.end.reel = null; shR.end.opened = true; if (typeof petReveal === "function") petReveal(); } shShowEnd(); }
   else if (shR.paused) { shR.paused = false; shPause(true); }
   else shKick();
+}
+// 🖥️ canvas resolution: the screen's pixel ratio (max 2) in the window; in ⛶ full screen as sharp as the screen, up to 1440p
+function shSizeCanvas(force) {
+  if (!shCanvas || !shCanvas.isConnected) return;
+  const dpr = window.devicePixelRatio || 1;
+  const k = gfOn === "sh" ? Math.min(2560 / SHW, Math.max(1, shCanvas.clientWidth * dpr / SHW)) : Math.min(2, Math.max(1, dpr));
+  if (!force && Math.abs(shCanvas.width - Math.round(SHW * k)) < 2) return;
+  shCanvas.width = Math.round(SHW * k); shCanvas.height = Math.round(SHH * k);
+  shCtx = shCanvas.getContext("2d"); shCtx.setTransform(shCanvas.width / SHW, 0, 0, shCanvas.height / SHH, 0, 0);
+  if (!force && shR && (shR.paused || shR.end)) shDraw();
 }
 function shBindTouch() {
   const c = shCanvas; let last = null;
@@ -1286,7 +1295,7 @@ document.addEventListener("keydown", (e) => {
   const isShield = shBindCodes("shield").includes(e.code), isSpecial = shBindCodes("special").includes(e.code);
   if (!shR || !shVisible() || !(SH_GAME_KEYS.has(e.code) || isShield || isSpecial) || e.target.closest("input, textarea, select")) return;
   e.preventDefault();
-  if (e.code === "KeyP" || e.code === "Escape") { if (!e.repeat && !shR.end) shPause(!shR.paused); return; }
+  if (e.code === "KeyP" || e.code === "Escape") { if (!e.repeat && !shR.end && !gfEscEaten(e)) shPause(!shR.paused); return; }
   if (shR.paused || shR.end) return;
   shKeys[e.code] = true;
   if (e.repeat) return;

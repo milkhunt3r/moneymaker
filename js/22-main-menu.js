@@ -64,6 +64,9 @@ addEventListener("resize", fitBrand); fitBrand();
 
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
+  { date: "2 December 2026", title: "Empire of Coins", items: [
+    "⛶ Full screen for 🚀 Nebula Strike and 🚗 Rush Hour on PC: press the button in the corner of the game or <b>F</b>. Esc leaves it and pauses the run. The picture is drawn sharper in full screen. Tick <b>Play in full screen</b> next to the Start button to go full screen every time you play.",
+  ] },
   { date: "30 November 2026", title: "Empire of Coins", items: [
     "🏅 A Nobel Prize no longer pops up in the middle of a mini-game. If a breakthrough happens during Nebula Strike, Rush Hour, a Gold Mine dig, a duel or a play-together table, it waits and appears once you finish, and the game keeps running until then.",
     "🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 and 50 gifts, open 20, find Bao, pet him 100 times, and let him deliver 10 and 50 gifts. Bao's deliveries count for the sending ones too.",
