@@ -65,6 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "2 December 2026", title: "Empire of Coins", items: [
+    "🃏 Play together tables are bigger: the table uses more of the screen on PC, and the Hold'em cards are larger. Each player's hand name and result now sit under their name tag on the rail, so nothing covers the cards.",
     "⛶ Full screen for 🚀 Nebula Strike and 🚗 Rush Hour on PC: press the button in the corner of the game or <b>F</b>. Esc leaves it and pauses the run. The picture is drawn sharper in full screen. Tick <b>Play in full screen</b> next to the Start button to go full screen every time you play.",
   ] },
   { date: "30 November 2026", title: "Empire of Coins", items: [

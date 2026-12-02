@@ -193,19 +193,19 @@ function uthmSeatHtml(v, s, G) {
   if (mine && bet && !ante) out += `<span class="uthHint" style="left:${uq(g.a[0])}cqw;top:${uq(g.a[1])}cqw">Ante</span><span class="uthHint" style="left:${uq(g.b[0])}cqw;top:${uq(g.b[1])}cqw">Blind</span>`;
   if (mine && bet && !trips) out += `<span class="uthHint sm" style="left:${uq(g.d[0])}cqw;top:${uq(g.d[1])}cqw">Trips</span>`;
   if (mine && bet && !s.play) out += `<span class="uthHint" style="left:${uq(g.p[0])}cqw;top:${uq(g.p[1])}cqw">Play</span>`;
+  const [tx, ty] = uthmRot(0, 66, g.r), wx = uq(g.p[0] + tx), wy = uq(g.p[1] + ty);   // (the name tag on the rail)
   // 🃏 the two cards, on the felt beside the Trips diamond (each seat's left, where there's room)
   if (s.dealt && s.cards.length) {
-    const [ox, oy] = uthmRot(-118, -14, g.r), cx = g.d[0] + ox, cy = g.d[1] + oy;
-    s.cards.forEach((c, i) => { const [dx, dy] = uthmRot((i - 0.5) * 34, 0, g.r); out += uthmCard(uthmKey(v, s.seat, i, c), c, uq(cx + dx), uq(cy + dy), `hole ${s.folded ? "folded" : ""}`, g.r); });
+    const [ox, oy] = uthmRot(-132, 6, g.r), cx = g.d[0] + ox, cy = g.d[1] + oy;
+    s.cards.forEach((c, i) => { const [dx, dy] = uthmRot((i - 0.5) * 44, 0, g.r); out += uthmCard(uthmKey(v, s.seat, i, c), c, uq(cx + dx), uq(cy + dy), `hole ${s.folded ? "folded" : ""}`, g.r); });
     const turn = ["pre", "flop", "river"].includes(v.phase) && v.turn_seat === s.seat;
     const lab = showRes ? `${UTHM_RES[s.res] || ""}${s.cat != null ? ` · ${PK_NAMES[s.cat]}` : ""}${s.net ? ` <b>${s.net > 0 ? "+" : "−"}${fmt(Math.abs(s.net))}</b>` : ""}`
       : s.folded ? "Folded" : s.cards[0] >= 0 ? uthmHandName(s.cards, (v.board || []).filter((c, i) => uthmLanded(uthmKey(v, "b", i, c)))) : "";
-    if (lab) out += `<span class="bjtTot uthLab ${turn ? "turn" : ""} ${showRes ? "r-" + (s.res === "win" ? "win" : s.res === "tie" ? "push" : "lose") : ""}" style="left:${uq(cx)}cqw;top:${uq(cy - 76)}cqw">${lab}</span>`;   // (above the cards: below them are the bets)
-    if (turn) out += `<img class="bjtTurn" src="assets/bjm/bjm-turn.webp" alt="" style="left:${uq(cx)}cqw;top:${uq(cy - (lab ? 78 : 52))}cqw"><span class="bjtClock" style="left:${uq(cx + 50)}cqw;top:${uq(cy - (lab ? 64 : 40))}cqw"><b data-bjt-t="${UTHM.tEnd}"></b></span>`;
-    if (!turn && ["pre", "flop", "river"].includes(v.phase) && (s.play > 0 || s.decided) && !s.folded) out += `<span class="uthDone" style="left:${uq(cx)}cqw;top:${uq(cy + 52)}cqw">${s.play > 0 ? "Bet" : "Check"}</span>`;
+    if (lab) out += `<span class="bjtTot uthLab ${turn ? "turn" : ""} ${showRes ? "r-" + (s.res === "win" ? "win" : s.res === "tie" ? "push" : "lose") : ""}" style="left:${wx}cqw;top:calc(${wy}cqw + 2.4cqw)">${lab}</span>`;   // (under the name tag on the rail: the felt is full of cards and bets)
+    if (turn) out += `<img class="bjtTurn" src="assets/bjm/bjm-turn.webp" alt="" style="left:${uq(cx)}cqw;top:${uq(cy - 72)}cqw"><span class="bjtClock" style="left:${uq(cx + 62)}cqw;top:${uq(cy - 58)}cqw"><b data-bjt-t="${UTHM.tEnd}"></b></span>`;
+    if (!turn && ["pre", "flop", "river"].includes(v.phase) && (s.play > 0 || s.decided) && !s.folded) out += `<span class="uthDone" style="left:${uq(cx)}cqw;top:${uq(cy + 74)}cqw">${s.play > 0 ? "Bet" : "Check"}</span>`;
   }
   // 🙂 who sits here (on the rail below the Play box), or a free seat
-  const [tx, ty] = uthmRot(0, 66, g.r), wx = uq(g.p[0] + tx), wy = uq(g.p[1] + ty);
   if (s.user) {
     const memb = (v.members || []).find(m => m.user === s.user);
     out += `<div class="bjtWho ${mine ? "mine" : ""} ${memb && memb.away ? "away" : ""}" style="left:${wx}cqw;top:${wy}cqw">${profAvatarImg(s.avatar, "bjtAv")}<span data-noi18n>${escapeHtml(s.nick || "?")}</span>

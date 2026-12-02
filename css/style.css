@@ -3000,15 +3000,15 @@ body.phone .bjtTiers { grid-template-columns: 1fr; }
 .bjtSpot .bjtAmt { position: absolute; bottom: -0.6cqw; left: 50%; transform: translateX(-50%); font-size: 1.25cqw; background: rgba(0,0,0,0.75); padding: 0.1cqw 0.6cqw; border-radius: 99px; white-space: nowrap; }
 .bjtSpot .bjtTap { font-size: 3.2cqw; font-weight: 900; color: rgba(255,233,168,0.7); }
 .bjtIns { transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 2; } .bjtIns img { width: 2.6cqw; } .bjtIns i { font-size: 0.9cqw; font-style: normal; font-weight: 800; color: #ffe9a8; background: rgba(0,0,0,0.6); padding: 0 0.4cqw; border-radius: 99px; }
-.bjtTot { transform: translateX(-50%); font-size: calc(1.25cqw * var(--sc, 1)); font-weight: 900; color: #fff; background: rgba(0,0,0,0.72); padding: 0.15cqw 0.8cqw; border-radius: 99px; white-space: nowrap; z-index: 3; border: 0.15cqw solid transparent; }
+.bjtTot { transform: translateX(-50%); font-size: max(11px, calc(1.25cqw * var(--sc, 1))); font-weight: 900; color: #fff; background: rgba(0,0,0,0.72); padding: 0.15cqw 0.8cqw; border-radius: 99px; white-space: nowrap; z-index: 3; border: 0.15cqw solid transparent; }
 .bjtTot.turn { border-color: #ffd34d; box-shadow: 0 0 1cqw rgba(255,211,77,0.7); }
 .bjtTot.r-win, .bjtTot.r-bj { background: #1f8a4c; } .bjtTot.r-bj { background: linear-gradient(#ffd34d, #d99a00); color: #3a2400; }
 .bjtTot.r-lose, .bjtTot.r-bust { background: #a3263a; } .bjtTot.r-push, .bjtTot.r-sur { background: #555a70; }
 .bjtTurn { width: 2.6cqw; transform: translate(-50%, -100%); z-index: 3; animation: bjtBob 0.9s ease-in-out infinite alternate; }
 @keyframes bjtBob { to { margin-top: -0.7cqw; } }
 .bjtClock { transform: translate(-50%, -100%); width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: radial-gradient(#3a2a00, #1a1200); border: 0.2cqw solid #ffd34d; display: flex; align-items: center; justify-content: center; z-index: 3; }
-.bjtClock b { font-size: 1.2cqw; color: #ffe9a8; }
-.bjtWho { transform: translateX(-50%); display: flex; align-items: center; gap: 0.4cqw; font-size: 1.15cqw; font-weight: 800; color: #fff; background: rgba(0,0,0,0.6); padding: 0.2cqw 0.7cqw 0.2cqw 0.2cqw; border-radius: 99px; white-space: nowrap; z-index: 2; max-width: 11cqw; }
+.bjtClock b { font-size: max(11px, 1.2cqw); color: #ffe9a8; }
+.bjtWho { transform: translateX(-50%); display: flex; align-items: center; gap: 0.4cqw; font-size: max(11px, 1.15cqw); font-weight: 800; color: #fff; background: rgba(0,0,0,0.6); padding: 0.2cqw 0.7cqw 0.2cqw 0.2cqw; border-radius: 99px; white-space: nowrap; z-index: 2; max-width: 11cqw; }
 .bjtWho span { overflow: hidden; text-overflow: ellipsis; }
 .bjtWho.mine { box-shadow: 0 0 0 0.18cqw #ffd34d; } .bjtWho.away { opacity: 0.55; }
 .bjtAv { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; object-fit: cover; flex: none; font-size: 1.4cqw; }
@@ -3043,14 +3043,14 @@ body.phone #casTabs:not(.onl) .subSub, body.phone #casTabs.onl [data-caspage=onl
 /* 🤠 Play together: Ultimate Texas Hold'em (js/39c-uth-table.js) */
 .ptGames { grid-template-columns: 1fr 1fr; }
 .frMini .ico { width: 1.2em; height: 1.2em; }
-.uthStage .pcard.uthC { translate: -50% -50%; rotate: var(--r, 0deg); width: 3.7cqw; height: 5.97cqw; border-radius: 0.4cqw; box-shadow: 0 0.3cqw 0.7cqw rgba(0,0,0,0.5); z-index: 2; }
-.uthStage .pcard.uthC.big { width: 4.8cqw; height: 7.74cqw; border-radius: 0.5cqw; }
+.uthStage .pcard.uthC { translate: -50% -50%; rotate: var(--r, 0deg); width: 5cqw; height: 8.06cqw; border-radius: 0.5cqw; box-shadow: 0 0.3cqw 0.7cqw rgba(0,0,0,0.5); z-index: 2; }
+.uthStage .pcard.uthC.big { width: 6.4cqw; height: 10.32cqw; border-radius: 0.6cqw; }
 .uthStage .pcard.uthC.folded { filter: grayscale(0.7) brightness(0.55); }
 .uthC.deal { animation: bjtDeal 0.35s ease-out backwards; animation-delay: var(--d, 0ms); }
 .uthC.flip { animation: bjtFlip 0.35s ease-out backwards; animation-delay: var(--d, 0ms); }
 .uthChip { translate: -50% -50%; display: flex; flex-direction: column; align-items: center; z-index: 2; pointer-events: none; }
 .uthChip img { width: 3.3cqw; height: 3.3cqw; filter: drop-shadow(0 0.25cqw 0.35cqw rgba(0,0,0,0.55)); }
-.uthChip b { font-size: 0.95cqw; color: #fff; background: rgba(0,0,0,0.75); padding: 0 0.45cqw; border-radius: 99px; margin-top: -0.6cqw; white-space: nowrap; }
+.uthChip b { font-size: max(10px, 0.95cqw); color: #fff; background: rgba(0,0,0,0.75); padding: 0 0.45cqw; border-radius: 99px; margin-top: -0.6cqw; white-space: nowrap; }
 .uthChip.r-win img { filter: drop-shadow(0 0 0.7cqw #5ee08a) drop-shadow(0 0 0.3cqw #5ee08a); } .uthChip.r-win b { background: #1f8a4c; }
 .uthChip.r-lose { opacity: 0.4; } .uthChip.r-push b { background: #555a70; }
 .uthSpot { translate: -50% -50%; width: 3.9cqw; height: 3.9cqw; border-radius: 50%; border: none; background: transparent; padding: 0; cursor: pointer; z-index: 3; }
@@ -3058,7 +3058,7 @@ body.phone #casTabs:not(.onl) .subSub, body.phone #casTabs.onl [data-caspage=onl
 .uthSpot:hover { box-shadow: 0 0 0 0.25cqw #ffd34d, 0 0 1.6cqw rgba(255,211,77,0.75); background: rgba(255,211,77,0.12); }
 .uthHint { translate: -50% -50%; font-size: 0.85cqw; font-weight: 900; color: rgba(255,233,168,0.8); text-transform: uppercase; letter-spacing: 0.05em; pointer-events: none; z-index: 1; }
 .uthHint.sm { font-size: 0.7cqw; }
-.uthLab { font-size: 1.05cqw; }
+.uthLab { font-size: max(11px, 1.15cqw); }
 .uthDone { transform: translateX(-50%); font-size: 0.95cqw; font-weight: 900; color: #fff; background: rgba(0,0,0,0.6); padding: 0.1cqw 0.6cqw; border-radius: 99px; z-index: 3; }
 .uthShuf { left: 67cqw; top: 0.8cqw; width: 7.5cqw; filter: drop-shadow(0 0.3cqw 0.5cqw rgba(0,0,0,0.5)); }
 .uthSign { top: 7cqw; width: 11cqw; z-index: 4; outline: none; cursor: help; }
@@ -3187,3 +3187,5 @@ body.gf-sh #shStage { position: fixed; inset: 0; margin: auto; z-index: 95; max-
 body.gf-sh .shPanel { max-width: 640px; font-size: 1.1em; }
 body.gf-rh .rhStage { position: fixed; inset: 0; margin: auto; z-index: 95; border-radius: 0; box-shadow: none;
   width: min(100vw, calc(100vh * 480 / 800)); height: min(100vh, calc(100vw * 800 / 480)); }
+/* 🃏 play-together tables: a wider table (as wide as fits with the buttons below it still on screen) */
+#casinoView:has(.bjtStage) { max-width: max(1100px, min(1500px, calc((100vh - 250px) * 1.777 + 276px))); }
