@@ -46,7 +46,9 @@ function auGift(msgs) {
 }
 
 /* ----- 🏪 auto-sell ----- */
-const auSellOk = (g) => spPrice(g) >= spBase(g) * (1 + spAllyBonus("market")) * AU.sellAt;
+// 🧠 Smart sell (🏅 Sigil Armory): only in the best half-hour of the day for that good
+const auBestSlot = (g) => { const s = spSlot(), d0 = s - (s % 48); let mx = 0; for (let i = d0; i < d0 + 48; i++) mx = Math.max(mx, spMult(g, i)); return spMult(g, s) >= mx * 0.98; };
+const auSellOk = (g) => spPrice(g) >= spBase(g) * (1 + spAllyBonus("market")) * AU.sellAt && (!AU.smart || !(SP.legacy && SP.legacy.arm && SP.legacy.arm.smart) || auBestSlot(g));
 function auSell(now, msgs) {
   if (!AU.sell || auL() < 2 || now - (AU.sellT || 0) < 60e3) return false;
   AU.sellT = now;
@@ -99,7 +101,7 @@ function auCmd(t, msgs) {
   let sent = 0;
   for (let guard = 0; guard < CM_RUN && CM.run.length < CM_RUN; guard++) {
     // only as many ships as it takes to reach 95% (the rest stay free for the other slot); the best reward per hour wins
-    const best = CM.board.filter(o => !CM_TIER[o.tier].story).map(o => { const S = cmEnough(o, 0.95); return S && { o, S, ch: cmChance(cmPower(S, o.foe, o.tier), o.pow) }; })
+    const best = CM.board.filter(o => !CM_TIER[o.tier].story && !CM_TIER[o.tier].surge).map(o => { const S = cmEnough(o, 0.95); return S && { o, S, ch: cmChance(cmPower(S, o.foe, o.tier), o.pow) }; })
       .filter(x => x && cmCount(x.S) && x.ch >= AU.cmdMin).sort((a, b) => CM_TIER[b.o.tier].pts * b.ch / CM_TIER[b.o.tier].min - CM_TIER[a.o.tier].pts * a.ch / CM_TIER[a.o.tier].min)[0];
     if (!best || !cmLaunch(best.o, best.S, t, true)) break;
     sent++; CM.stats.auto = (CM.stats.auto || 0) + 1;
@@ -124,6 +126,7 @@ function auSellHtml() {
   return `<div class="auBox ${AU.sell ? "on" : ""}"><label class="spCheck"><input type="checkbox" data-au="sell" ${AU.sell ? "checked" : ""}> 🤖 <b>Auto-sell</b> extra goods when the price is good</label>
     ${AU.sell ? `<div class="auRow"><label>Sell when the price is at least ${auSel("sellAt", AU_SELL_AT, v => `${Math.round(v * 100)}%`)} of normal</label>
       <label>Keep ${auSel("keep", AU_KEEP, v => v.toLocaleString())} of each good</label></div>
+      ${SP.legacy && SP.legacy.arm && SP.legacy.arm.smart ? `<label class="spCheck"><input type="checkbox" data-au="smart" ${AU.smart ? "checked" : ""}> 🧠 <b>Smart sell:</b> only in the best half-hour of the day for each good</label>` : ""}
       <div class="muted">Checks every minute. Earned so far: 💰 <b>${fmt(SP.stats.autoSold || 0)}</b></div>` : ""}</div>`;
 }
 function auRiftHtml() {

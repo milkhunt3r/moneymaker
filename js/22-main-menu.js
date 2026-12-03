@@ -65,6 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "4 December 2026", title: "Empire of Coins", items: [
+    "🏛️ <b>Warden Legacy</b>, the new Space endgame (🌌 Space → 🏛️ Legacy, after you beat the Rift Titan): endless <b>Warden Ranks</b>, a <b>Rift Surge</b> every Friday to Sunday with double Nest loot and the ever-stronger <b>Surge Titan</b>, and 🏅 Warden Sigils to spend in the <b>Sigil Armory</b> on ship skins, a Titan Trophy profile frame your friends can see, more mission slots, Smart sell and handy tokens.",
     "🤖 <b>Space Automation</b>: a new research line (🌌 Space → Research) with 3 levels: <b>Auto-gifts</b> (requests you can pay go out on their own), <b>Auto-sell</b> at the Market when the price is good, and <b>Auto-explore</b> in the Rift plus <b>Fleet auto-send</b> in Command, which keep going while the game is closed. Every switch starts off.",
     "📋 Rift Command: a new mission arrives every hour and they stack up to 6 (no more replacing the whole board), with new 🌙 <b>Long Patrol</b> (6 h) and <b>Deep Sweep</b> (8 h) missions for the night.",
     "📜 New <b>Space log</b> (the button at the top of every Space page): the last 50 things that happened while you were away. Space research is now sorted into groups you can fold, and on phones the star map and the Rift map get a row of big buttons under the map, plus a compact fleet line at the top of Command.",

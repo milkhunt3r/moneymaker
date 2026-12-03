@@ -203,7 +203,7 @@ document.addEventListener("change", (e) => {
 
 /* ----- 🔔 tab alerts: what is worth a look on each Space page ----- */
 function spTabAlerts() {
-  const A = SP.alert, out = { space: [], rift: [], command: [], contracts: [], research: [] };
+  const A = SP.alert, out = { space: [], rift: [], command: [], legacy: [], contracts: [], research: [] };
   // seen: opening the page (or the Drift) clears the one-time alerts
   if (spShown() && state.logiPage === "research") A.craft = false;
   if (spShown() && state.logiPage === "space" && spSel === "drift") A.harv = false;
@@ -215,6 +215,7 @@ function spTabAlerts() {
   if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
   if (typeof rfTabAlerts === "function") out.rift = rfTabAlerts();
   if (typeof cmTabAlerts === "function") out.command = cmTabAlerts();
+  if (typeof lgTabAlerts === "function") out.legacy = lgTabAlerts();
   return out;
 }
 spProcess();   // catch up on everything that happened while the game was closed (needs all the space files)

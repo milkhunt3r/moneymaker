@@ -68,14 +68,14 @@ let rfSel = "home";
 const rfOpen = () => !!RF.open;
 const rfWarp = () => (RF.warpUntil || 0) > Date.now() ? RF_WARP.mult : 1;
 const rfMax = () => 2 + spRL("scan");
-const rfExoMult = () => (1 + RF_CONTAIN[spRL("contain")]) * (1 + spAllyBonus("exotic"));
+const rfExoMult = () => (1 + RF_CONTAIN[spRL("contain")]) * (1 + spAllyBonus("exotic")) * (1 + (typeof lgRank === "function" ? lgRank("scanner") / 100 : 0));   // (📡 Deep Scanners ranks)
 const rfRingOpen = (n) => spRL("riftnav") >= RF_RINGS[n].nav && spLevel("nyxari") >= RF_RINGS[n].nyx;
 const rfRingSites = (n) => RF.sites.filter(s => s.ring === n);
 const rfSite = (id) => RF.sites.find(s => s.id === id);
 const rfExpTo = (id) => RF.exp.find(x => x.site === id);
 const rfPos = (ring, slot) => { const R = RF_RINGS[ring], a = R.slots[slot] * Math.PI / 180; return [RF_C[0] + R.rx * Math.cos(a), RF_C[1] + R.ry * Math.sin(a)]; };
 const rfImg = (type, cls = "rfSiteImg") => `<img class="${cls}" src="assets/rift/site-${type}.webp" alt="${RF_SITES[type].emoji}" draggable="false" onerror="this.outerHTML='<span class=&quot;${cls} rfEmo&quot;>${RF_SITES[type].emoji}</span>'">`;
-const rfOneWay = (ring, type) => RF_RINGS[ring].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * rfWarp() * (type === "gravity" ? 1.5 : 1);
+const rfOneWay = (ring, type) => RF_RINGS[ring].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * rfWarp() * (type === "gravity" ? 1.5 : 1) * (typeof lgTripMult === "function" ? lgTripMult() : 1);
 const rfAmb = (s) => s.type === "nest" ? RF_EV.nest : RF_RINGS[s.ring].amb;
 const rfNine = () => Object.keys(SP_RACES).filter(k => !SP_RACES[k].rift && SP.races[k].found).length >= 9;
 
@@ -119,8 +119,8 @@ function rfScan(n) {
   showNotice(`📡 Scan done: ${added} new ${added === 1 ? "anomaly" : "anomalies"} in the ${RF_RINGS[n].name}.`);
   updateCounter(); save(); renderSpace();
 }
-function rfScanDo(n) {   // (also used by 🤖 auto-explore)
-  spendScientists(RF_SCAN_SCI); SP.goods.exotic = (SP.goods.exotic || 0) - RF_RINGS[n].scanExo;
+function rfScanDo(n, noCost) {   // (also used by 🤖 auto-explore; noCost: a 🏅 scan token)
+  if (!noCost) { spendScientists(RF_SCAN_SCI); SP.goods.exotic = (SP.goods.exotic || 0) - RF_RINGS[n].scanExo; }
   const used = rfRingSites(n).map(s => s.slot).concat(RF.exp.filter(x => x.ring === n).map(x => x.slot));
   const free = RF_RINGS[n].slots.map((_, i) => i).filter(i => !used.includes(i)).sort(() => Math.random() - 0.5);
   let added = 0;
@@ -150,8 +150,8 @@ const rfRand = (a) => Math.round(a * (0.8 + Math.random() * 0.4));
 function rfLoot(x) {
   const L = {}, n = x.ring, exo = (k) => Math.max(1, Math.round(rfRand(k) * rfExoMult()));
   if (x.type === "bloom") L.exotic = exo(RF_EXO[n]);
-  if (x.type === "nest") L.exotic = exo(RF_EXO[n] * 2);
-  if (x.type === "gravity") { L.shard = rfRand(30 * n); L.exotic = exo(6 * n); }
+  if (x.type === "nest") L.exotic = exo(RF_EXO[n] * 2 * (typeof lgSurgeOn === "function" && lgSurgeOn() ? 2 : 1));   // (🌀 Rift Surge: twice as much)
+  if (x.type === "gravity") { L.shard = Math.round(rfRand(30 * n) * (1 + (typeof lgRank === "function" ? lgRank("scanner") / 100 : 0))); L.exotic = exo(6 * n); }
   if (x.type === "wormhole") { L.exotic = exo(6 * n); L.warp = 1; }
   if (x.type === "wreck") {
     const c = Object.keys(SP_CRAFT).filter(k => !SP_CRAFT[k].need)[Math.floor(Math.random() * 4)];
@@ -305,6 +305,7 @@ function rfRingHtml(n) {
   const can = rfScanCan(n);
   return `<div class="rfRingRow ${on ? "" : "locked"}"><div><b>${on ? "" : "🔒 "}${R.name}</b> <span class="muted">· ${mins} min round trip · 👾 ${Math.round(R.amb * 100)}% ambush</span>
       <div class="muted">${on ? `Anomalies: ${sites} / ${rfMax()}` : why}</div></div>
+    ${on && SP.legacy && SP.legacy.arm && SP.legacy.arm.scan && sites < rfMax() ? `<button class="btn ghost small" data-lgscan="${n}" title="A free scan">🎟️ ${SP.legacy.arm.scan}</button>` : ""}
     ${on ? `<button class="btn small" data-rfscan="${n}" ${can ? "" : "disabled"} title="${sites >= rfMax() ? "This ring is full: explore the anomalies first" : ""}">📡 Scan · 🔬 ${RF_SCAN_SCI}${R.scanExo ? ` + <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${R.scanExo}` : ""}</button>` : ""}</div>`;
 }
 function rfHomePanel() {

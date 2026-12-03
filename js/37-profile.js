@@ -64,7 +64,13 @@ const profColOpen = (col) => COSMETICS.some(c => c.collection === col.id && stat
 const PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-pipmouse": "Painter mouse", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-bunny": "Bunny gambler" };
 const profAvatarIds = () => Object.keys(PROF_STARTERS).concat(COLLECTIONS.filter(c => c.reward && COL_EMBLEMS.has(c.id) && !(c.hidden && c.hidden()) && profColOpen(c)).map(c => c.id));
 const profAvName = (id) => { if (PROF_STARTERS[id]) return PROF_STARTERS[id]; const c = COLLECTIONS.find(x => x.id === id); return c ? c.name.replace(/^\S+\s/, "") : ""; };
-const profAvatarImg = (id, cls = "") => PROF_STARTERS[id] ? `<img class="${cls}" src="assets/avatars/${id.slice(2)}.webp" alt="">` : id && COL_EMBLEMS.has(id) ? `<img class="${cls}" src="assets/col/${id}.webp" alt="">` : `<span class="${cls} profNoAv">👤</span>`;
+// 🖼️ a profile frame rides on the avatar's saved name: "<avatar>--<frame>" (🏅 Sigil Armory, js/34k-space-legacy.js)
+const PROF_FRAMES = { titan: "assets/frames/titan.webp" };
+const avBase = (id) => String(id || "").replace(/--[a-z]+$/, "");
+const avFrame = (id) => { const m = String(id || "").match(/--([a-z]+)$/); return m && PROF_FRAMES[m[1]] ? m[1] : ""; };
+const profAvatarImg = (id, cls = "") => { const f = avFrame(id), inner = profAvatarImg0(avBase(id), f ? "" : cls);
+  return f ? `<span class="avFr ${cls}">${inner}<img class="avFrImg" src="${PROF_FRAMES[f]}" alt=""></span>` : inner; };
+const profAvatarImg0 = (id, cls = "") => PROF_STARTERS[id] ? `<img class="${cls}" src="assets/avatars/${id.slice(2)}.webp" alt="">` : id && COL_EMBLEMS.has(id) ? `<img class="${cls}" src="assets/col/${id}.webp" alt="">` : `<span class="${cls} profNoAv">👤</span>`;
 // 🐾 pets other players see on your profile
 const PROF_PETS = { bao: { pic: "assets/icons/ico-pet-panda.webp", name: "Bao the panda mail carrier" }, mochi: { pic: "assets/pet/pet-portrait.webp", name: "Baby dragon-moth" }, pip: { pic: "assets/pip/pip-portrait.webp", name: "Pip the painter" }, digy: { pic: "assets/digy/digy-portrait.webp", name: "Digy the mining robot" } };
 // "digy" only once the database accepts it (docs/supabase-profiles-extra.sql); an older database refuses the whole update, so it is left out after the first refusal
@@ -121,7 +127,9 @@ async function profSaveNick(raw) {
   prof.busy = false; profUi();
 }
 async function profSetAvatar(id) {
+  id = avBase(id);
   if (!profAvatarIds().includes(id)) return;
+  if (state.space && state.space.legacy && state.space.legacy.frameOn && state.space.legacy.arm && state.space.legacy.arm.frame) id += "--titan";
   if (!prof.row) { prof.pendingAvatar = id; return renderProfile(); }
   const old = prof.row.avatar;
   prof.row.avatar = id; profCache(); profUi();
@@ -181,7 +189,7 @@ function renderProfile() {
   const tabs = `<div class="subLayout"><nav class="subNav"><button class="subTab ${prof.tab !== "friends" ? "active" : ""}" data-prof="tab-me">👤 Profile</button>
     <button class="subTab ${prof.tab === "friends" ? "active" : ""}" data-prof="tab-friends">${acI("friends")}Friends${inc ? ` <span class="profBadge">${inc}</span>` : ""}</button></nav><div class="subMain">`;
   if (prof.tab === "friends" && typeof renderFriends === "function") { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
-  const ids = profAvatarIds(), cur = row ? row.avatar : prof.pendingAvatar;
+  const ids = profAvatarIds(), cur = avBase(row ? row.avatar : prof.pendingAvatar);
   const shown = prof.showAll ? ids : ids.slice(0, 60);
   const typed = $("profNick") ? $("profNick").value : null;
   const showNick = (!row && !prof.loading) || (row && prof.editing), afford = state.money >= PROF_RENAME_COST;

@@ -4113,6 +4113,8 @@ ES["You took every mission. A new one comes every hour."] = "Has aceptado todas 
 rx(String.raw`(\d+) anomalies`, "$1 anomalías");
 rx(String.raw`(${RF_RX_RING}) · 🚀`, (m, r) => `${rfR(r)} · 🚀`);
 rx(String.raw`(\d+) (Long Patrol|Deep Sweep)`, (m, n, t) => `${n} ${cmT(t)}`);
+H("🏛️ <b>Warden Legacy</b>, the new Space endgame (🌌 Space → 🏛️ Legacy, after you beat the Rift Titan): endless <b>Warden Ranks</b>, a <b>Rift Surge</b> every Friday to Sunday with double Nest loot and the ever-stronger <b>Surge Titan</b>, and 🏅 Warden Sigils to spend in the <b>Sigil Armory</b> on ship skins, a Titan Trophy profile frame your friends can see, more mission slots, Smart sell and handy tokens.",
+  "🏛️ <b>Legado de los Guardianes</b>, el nuevo final del Espacio (🌌 Espacio → 🏛️ Legado, tras vencer al Titán de la Grieta): <b>rangos de Guardián</b> sin fin, una <b>Oleada de la Grieta</b> de viernes a domingo con el doble de botín en los nidos y el <b>Titán de la Oleada</b>, cada vez más fuerte, y 🏅 Sellos de Guardián para gastar en la <b>Armería de Sellos</b> en aspectos de naves, un marco de perfil Trofeo del Titán que ven tus amigos, más huecos de misión, venta inteligente y fichas útiles.");
 H("🤖 <b>Space Automation</b>: a new research line (🌌 Space → Research) with 3 levels: <b>Auto-gifts</b> (requests you can pay go out on their own), <b>Auto-sell</b> at the Market when the price is good, and <b>Auto-explore</b> in the Rift plus <b>Fleet auto-send</b> in Command, which keep going while the game is closed. Every switch starts off.",
   "🤖 <b>Automatización espacial</b>: una nueva línea de investigación (🌌 Espacio → Investigación) con 3 niveles: <b>regalos automáticos</b> (las peticiones que puedes pagar salen solas), <b>venta automática</b> en el Mercado cuando el precio es bueno, y <b>exploración automática</b> en la Grieta más <b>envío automático de flotas</b> en el Mando, que siguen funcionando con el juego cerrado. Todo empieza apagado.");
 H("📋 Rift Command: a new mission arrives every hour and they stack up to 6 (no more replacing the whole board), with new 🌙 <b>Long Patrol</b> (6 h) and <b>Deep Sweep</b> (8 h) missions for the night.",
@@ -4124,6 +4126,61 @@ hrx(String.raw`🤖 <b>Automation<\/b> \(research, 3 levels\): 1 · <b>Auto-gift
 hrx(String.raw`📜 <b>Space log:<\/b> the button in the corner of every Space page lists the last (\d+) things that happened on their own \(ships home, battles, automation\), so nothing is lost while you are away\.`,
   "📜 <b>Registro espacial:</b> el botón de la esquina de cada página del Espacio muestra las últimas $1 cosas que han pasado por sí solas (naves que vuelven, batallas, automatización), para que no te pierdas nada mientras no estás.");
 hrx(String.raw`the Nyxari post military missions: a new one every hour, up to (\d+) on the board \(they never expire\), including 🌙 long missions of 6 and 8 hours; (\d+) can run at once\.`, "los Nyxari publican misiones militares: una nueva cada hora, hasta $1 en el tablón (no caducan), incluidas 🌙 misiones largas de 6 y 8 horas; puede haber $2 en marcha a la vez.");
+/* 🏛️ Warden Legacy (js/34k-space-legacy.js) */
+var LG_ES_RANK = { "Fleet Doctrine": "Doctrina de flota", "Hull Plating": "Blindaje de casco", "Trade Charters": "Cartas comerciales", "Deep Scanners": "Escáneres profundos", "Logistics Corps": "Cuerpo logístico" };
+var LG_RX_RANK = Object.keys(LG_ES_RANK).join("|");
+var lgTxtEs = (t) => t.replace(/([+−]\d+)% fleet power/, "$1 % de poder de flota").replace(/([+−]\d+)% chance to lose a ship/, "$1 % de probabilidad de perder una nave")
+  .replace(/([+−]\d+)% Market prices/, "$1 % en los precios del Mercado").replace(/([+−]\d+)% Rift loot/, "$1 % de botín de la Grieta").replace(/([+−]\d+)% space trip time/, "$1 % de tiempo de viaje espacial");
+Object.assign(ES, LG_ES_RANK, { "Legacy": "Legado", "Warden Legacy": "Legado de los Guardianes", "Warden Sigils": "Sellos de Guardián", "Sigils earned": "Sellos ganados", "Rift Surge": "Oleada de la Grieta",
+  "Surge Titan": "Titán de la Oleada", "Best level": "Mejor nivel", "Titans beaten": "Titanes vencidos", "win": "victoria", "Warden Ranks": "Rangos de Guardián", "rank": "rango", "Rank up": "Subir de rango",
+  "Sigil Armory": "Armería de Sellos", "Ship skins": "Aspectos de naves", "Profile": "Perfil", "Upgrades": "Mejoras", "Tokens": "Fichas", "Not started": "Sin empezar", "In use": "En uso", "Take it off": "Quitar", "Use": "Usar", "A free scan": "Un escaneo gratis",
+  "The Surge Titan is waiting": "El Titán de la Oleada te espera", "You can afford a Warden rank": "Puedes pagar un rango de Guardián", "You can buy something in the Sigil Armory": "Puedes comprar algo en la Armería de Sellos",
+  "The Rift is sealed, but the Wardens' work never ends. Grow your ranks, face the Surge Titan every weekend and spend your Sigils in the Armory.": "La Grieta está sellada, pero el trabajo de los Guardianes nunca termina. Sube tus rangos, enfréntate al Titán de la Oleada cada fin de semana y gasta tus Sellos en la Armería.",
+  "Endless upgrades for everything the Rift and your fleet bring home. Each rank costs 18% more than the last. 👽 and 🛠️ costs are taken from your biggest piles.": "Mejoras sin fin para todo lo que traen la Grieta y tu flota. Cada rango cuesta un 18 % más que el anterior. Los costes 👽 y 🛠️ salen de tus montones más grandes.",
+  "Spend 🏅 Warden Sigils from the Rift Surge.": "Gasta los 🏅 Sellos de Guardián de la Oleada de la Grieta.",
+  "Golden Dreadnought": "Acorazado Dorado", "Flame Lancer": "Lancero en Llamas", "Royal Lancer": "Lancero Real", "Void Crystal Frigate": "Fragata de Cristal del Vacío", "Titan Trophy frame": "Marco Trofeo del Titán",
+  "Extra mission slot": "Hueco de misión extra", "Bigger mission board": "Tablón de misiones más grande", "Smart sell": "Venta inteligente", "Repair token": "Ficha de reparación", "Scan token": "Ficha de escaneo",
+  "A Bastion Dreadnought in polished gold.": "Un Acorazado Bastión de oro pulido.", "A black Lancer Cruiser with flames on the nose.": "Un Crucero Lancero negro con llamas en la proa.",
+  "A royal-blue Lancer Cruiser with gold trim.": "Un Crucero Lancero azul real con adornos dorados.", "An Escort Frigate grown with magenta crystals.": "Una fragata de escolta cubierta de cristales magenta.",
+  "A frame for your profile picture. Your friends see it too.": "Un marco para tu foto de perfil. Tus amigos también lo ven.", "One more mission can run at once in Command.": "Una misión más puede estar en marcha a la vez en el Mando.",
+  "The mission board holds 8 missions instead of 6.": "El tablón de misiones guarda 8 misiones en vez de 6.", "An Automation option: Auto-sell only in the best half-hour of the day for each good.": "Una opción de Automatización: la venta automática solo vende en la mejor media hora del día de cada mercancía.",
+  "Repairs every ship in the Repair Dock at once.": "Repara al instante todas las naves del dique de reparación.", "A free Rift scan: no scientists, no Exotic Matter.": "Un escaneo gratis de la Grieta: sin científicos ni materia exótica.",
+  "The Titan's burning twin, back every weekend and stronger every time you beat it. No ship counts double against it.": "El gemelo ardiente del Titán: vuelve cada fin de semana y es más fuerte cada vez que lo vences. Ninguna nave hace doble daño contra él.",
+  "You need more Exotic Matter and Phase Cells to face the Surge Titan.": "Necesitas más materia exótica y células de fase para enfrentarte al Titán de la Oleada.",
+  "alien goods": "mercancías alienígenas", "crafted resources": "recursos fabricados" });
+Object.assign(CM_ES_FOE, { "Surge Titan": "Titán de la Oleada" }); Object.assign(CM_ES_TIER, { "Rift Surge": "Oleada de la Grieta" });
+rx(String.raw`(Not started|Now: [^·]+)( · ⭐ maxed| · next: (.+))?`, (m, a, b, n) => `${a === "Not started" ? "Sin empezar" : `Ahora: ${lgTxtEs(a.slice(5).trim())}`}${b ? (b.includes("maxed") ? " · ⭐ al máximo" : ` · siguiente: ${lgTxtEs(n)}`) : ""}`);
+rx(String.raw`(⭐ )?(${LG_RX_RANK}) rank (\d+): (.+)\.`, (m, e, k, n, t) => `${e || ""}${LG_ES_RANK[k]} rango ${n}: ${lgTxtEs(t)}.`);
+hrx(String.raw`(\{i\}|👽|🛠️) ([\d.,]+) (.+?) <small>\(([\d.,]+)\)<\/small>`, (m, i, n, g, h) => `${i} ${n} ${ES[g] || (typeof SP_ES_GOOD !== "undefined" && SP_ES_GOOD[g]) || (typeof SP_ES_CRAFT !== "undefined" && SP_ES_CRAFT[g]) || g} <small>(${h})</small>`);
+rx(String.raw`([\d.,]+) (alien goods|crafted resources|Exotic Matter|Phase Cells|Aegis Plating|Voidsteel Ingots|Time Shards)`, (m, n, g) => `${n} ${ES[g] || g}`);
+hrx(String.raw`\{i\} <b>([\d.,]+)<\/b> (Warden Sigils|Sigils earned)`, (m, n, w) => `{i} <b>${n}</b> ${ES[w]}`);
+hrx(String.raw`The Rift is surging! Ends in <b>([^<]+)<\/b>\. Voidspawn Nests give twice the Exotic Matter, and every Command win gives 🏅 Sigils\.`, "¡La Grieta está en oleada! Termina en <b>$1</b>. Los nidos de engendros del vacío dan el doble de materia exótica y cada victoria en el Mando da 🏅 Sellos.");
+hrx(String.raw`Every Friday, Saturday and Sunday\. Next Surge in <b>([^<]+)<\/b>\.`, "Cada viernes, sábado y domingo. Próxima oleada en <b>$1</b>.");
+hrx(String.raw`🔒 The Surge Titan only shows up during a Surge\. Level <b>(\d+)<\/b> \(enemy power ~(\d+)\) is waiting\.`, "🔒 El Titán de la Oleada solo aparece durante una oleada. Te espera el nivel <b>$1</b> (poder enemigo ~$2).");
+hrx(String.raw`⚔️ Your fleet is fighting the Surge Titan, level <b>(\d+)<\/b>\. Back in <b>([^<]+)<\/b>\.`, "⚔️ Tu flota está luchando contra el Titán de la Oleada, nivel <b>$1</b>. Vuelve en <b>$2</b>.");
+hrx(String.raw`🌀 <b>Entry:<\/b> (.+) · 🏅 win: <b>(\d+)<\/b> Warden Sigils`, "🌀 <b>Entrada:</b> $1 · 🏅 victoria: <b>$2</b> Sellos de Guardián");
+rx(String.raw`(🌀 )?Surge Titan level (\d+) defeated! \+(\d+) 🏅 Warden Sigils\. Level (\d+) is waiting\.`, "$1¡Titán de la Oleada nivel $2 vencido! +$3 🏅 Sellos de Guardián. Te espera el nivel $4.");
+rx(String.raw`(🏅 )?Rift Surge: \+(\d+) Warden Sigils? for the win\.`, (m, e, n) => `${e || ""}Oleada de la Grieta: +${n} ${n === "1" ? "Sello" : "Sellos"} de Guardián por la victoria.`);
+rx(String.raw`(🏅 )?(.+?)( \(you have (\d+)\))?!$`, (m, e, n, x, c) => ES[n] ? `${e || ""}¡${ES[n]}${x ? ` (tienes ${c})` : ""}!` : m);
+rx(String.raw`you have (\d+)`, "tienes $1"); rx(String.raw`Owned \((\d+) \/ (\d+)\)`, "Comprado ($1 / $2)");
+rx(String.raw`(🔧 )?Repair token: (\d+) (ship is|ships are) repaired and ready\.`, (m, e, n, w) => `${e || ""}Ficha de reparación: ${n} ${w === "ship is" ? "nave reparada y lista" : "naves reparadas y listas"}.`);
+rx(String.raw`(📡 )?Scan token: (\d+) new (?:anomaly|anomalies) in the (${RF_RX_RING})\.`, (m, e, n, r) => `${e || ""}Ficha de escaneo: ${n} ${n === "1" ? "anomalía nueva" : "anomalías nuevas"} en la ${rfR(r)}.`);
+rx(String.raw`(🎟️ )?Repair token \((\d+)\)`, "$1Ficha de reparación ($2)");
+rx(String.raw`(🧠 )?Smart sell: only in the best half-hour of the day for each good`, "$1Venta inteligente: solo en la mejor media hora del día de cada mercancía");
+ES["Smart sell:"] = "Venta inteligente:"; ES["only in the best half-hour of the day for each good"] = "solo en la mejor media hora del día de cada mercancía";
+// 🔔 the "!" on the Space tabs lists one or more reasons joined by " · ": translate each
+var SP_ALERT_RX = ["A battle report is waiting", "A contract is ready to deliver", "A courier is back from the Rift", "A harvester is back from the Stardust Drift", "A ring is empty: scan it for anomalies", "Crafting is done", "The Surge Titan is waiting", "You already have the goods for a contract offer", "You can afford a Warden rank", "You can afford a research level", "You can buy something in the Sigil Armory", "Your fleet is ready for a mission"].map(a => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+rx(`((?:${SP_ALERT_RX})(?: · (?:${SP_ALERT_RX}))+)`, (m) => m.split(" · ").map(x => ES[x] || x).join(" · "));
+// 🌀 Surge Titan battle lines (the Command regexes were built before it existed)
+ES["Rift Surge: Surge Titan"] = "Oleada de la Grieta: Titán de la Oleada";
+rx(String.raw`(⚔️ )?Your fleet is on its way: Rift Surge against the Surge Titan\.`, "$1Tu flota va de camino: Oleada de la Grieta contra el Titán de la Oleada.");
+rx(String.raw`(🏆 )?Victory! Your fleet beat the Surge Titan: 💰 (.+?), ⚛️ (\d+) Exotic Matter, \+(\d+) Nyxari friendship\.(?: 💥 (\d+) (ship was|ships were) lost\.)?`,
+  (m, e, mo, x, p, n) => `${e || ""}¡Victoria! Tu flota ha vencido al Titán de la Oleada: 💰 ${mo}, ⚛️ ${x} de materia exótica, +${p} de amistad con los Nyxari.${n ? ` ${cmLostEs(n, n === "1")}.` : ""}`);
+rx(String.raw`(💔 )?Defeat against the Surge Titan\. (?:💥 (\d+) (?:ship was|ships were) lost; the|The) survivors are in the 🔧 Repair Dock\. The Nyxari respect your courage: \+(\d+) friendship\.`,
+  (m, e, n, p) => `${e || ""}Derrota contra el Titán de la Oleada. ${n ? `${cmLostEs(n, n === "1")}; los` : "Los"} supervivientes están en el 🔧 dique de reparación. Los Nyxari respetan tu valor: +${p} de amistad.`);
+hrx(String.raw`<b>(Victory|Defeat)<\/b> · Rift Surge: Surge Titan( · 💥 (\d+) lost)?`, (m, w, l, n) => `<b>${w === "Victory" ? "Victoria" : "Derrota"}</b> · Oleada de la Grieta: Titán de la Oleada${l ? ` · 💥 ${n} perdidas` : ""}`);
+H("🏛️ <b>Warden Legacy</b> (🌌 Space → 🏛️ Legacy, after the Rift Titan): <b>Warden Ranks</b> are endless upgrades (fleet power, fewer ship losses, Market prices, Rift loot, trip time) paid with ⚛️ Exotic Matter, alien goods and crafted resources, each rank 18% dearer. Every Friday, Saturday and Sunday the Rift <b>surges</b>: Voidspawn Nests give double Exotic Matter, Command wins give 🏅 Warden Sigils and the <b>Surge Titan</b> can be fought, one level stronger each time you win. Spend Sigils in the <b>Sigil Armory</b>: ship skins, a profile frame, an extra mission slot, a bigger mission board, Smart sell and repair or scan tokens.",
+  "🏛️ <b>Legado de los Guardianes</b> (🌌 Espacio → 🏛️ Legado, tras el Titán de la Grieta): los <b>rangos de Guardián</b> son mejoras sin fin (poder de flota, menos naves perdidas, precios del Mercado, botín de la Grieta, tiempo de viaje) que se pagan con ⚛️ materia exótica, mercancías alienígenas y recursos fabricados; cada rango cuesta un 18 % más. Cada viernes, sábado y domingo la Grieta entra en <b>oleada</b>: los nidos de engendros del vacío dan el doble de materia exótica, las victorias del Mando dan 🏅 Sellos de Guardián y puedes luchar contra el <b>Titán de la Oleada</b>, que sube un nivel cada vez que lo vences. Gasta los Sellos en la <b>Armería de Sellos</b>: aspectos de naves, un marco de perfil, un hueco de misión extra, un tablón más grande, la venta inteligente y fichas de reparación o escaneo.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -5371,7 +5428,7 @@ $("shop").addEventListener("click", (event) => {
     state.special.gallery = { bought: true };
     showNotice(`🏛️ Art Gallery opened! +${fmt(GALLERY_PER_PAINTING)} / sec for each painting in your collection.`);
   }
-  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 59 && typeof giftBuy === "function")) giftBuy();
+  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 60 && typeof giftBuy === "function")) giftBuy();
   if (action === "buySpecial" && btn.dataset.special === "port") {
     if (state.special.port || tankersOwned() < 1 || state.money < PORT_PRICE) return;
     state.money -= PORT_PRICE;
@@ -5865,7 +5922,7 @@ function showView(view) {
   $("achievementsView").hidden = view !== "achievements";
   $("wikiView").hidden = view !== "wiki";
   if ($("profileView")) $("profileView").hidden = view !== "profile";
-  if (view === "profile" && (__eocLoaded >= 57 && typeof renderProfile === "function")) renderProfile();
+  if (view === "profile" && (__eocLoaded >= 58 && typeof renderProfile === "function")) renderProfile();
   if ($("profileBtn")) $("profileBtn").classList.toggle("on", view === "profile");
   // 🎮 Mini-games: the hub, or one game page (state.gamePage: null = hub, "art", "mine")
   const gp = view === "games" ? (state.gamePage || null) : undefined;
@@ -9956,7 +10013,7 @@ function renderSpecialBusinesses() {
     [PORT_PRICE, renderPort],              // 25M
     [GALLERY_PRICE, renderGalleryBiz],     // 50M
     [RECRUIT_PRICE, renderRecruit],        // 10 scoin
-    ...((__eocLoaded >= 59 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
+    ...((__eocLoaded >= 60 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
   ].sort((a, b) => a[0] - b[0]);
   return `<h2 class="specialHead">⭐ Special businesses</h2>` + list.map(([, fn]) => fn()).join("");
 }
@@ -12978,6 +13035,7 @@ function wikiLogistics() {
     <p>💥 <b>Losses:</b> after a win each ship has a ${CM_LOSE.win * 100}% chance to be destroyed, after a defeat ${CM_LOSE.lose * 100}%. A 🏰 Dreadnought shields the first ship that would be destroyed. After a defeat the survivors spend 1 / 2 / 4 hours in the 🔧 Repair Dock (shorter with Fleet Command, or pay gcoin to finish at once), and the Nyxari still give a quarter of the friendship. Rebuild lost ships on the ⚔️ Command page.</p>
     <p>❤️‍🔥 <b>Heart of the Rift:</b> once the Rift Core is open, 3 story battles wait on the ⚔️ Command page, one after another: ${[1, 2, 3].map(i => `${CM_TIER["heart" + i].name} (~${CM_TIER["heart" + i].pow})`).join(", ")}. No ship counts double against the Titan. At 💖 Allies the Nyxari fight beside you (+10 power). Beating the Titan seals the Rift: +10% 🏪 Market prices, ⚛️ Exotic Matter and ⚔️ Command money, and the 🛡️ Rift Wardens collection.</p>` : ""}
     <p>🤖 <b>Automation</b> (research, 3 levels): 1 · <b>Auto-gifts</b> (🌍 Home): requests you can pay are sent on their own when a ship is free, special requests and favourites first (never paintings; money only if you allow it). 2 · <b>Auto-sell</b> (🏪 Market): every minute, goods above the amount you keep are sold while the price is at least the level you pick. 3 · <b>Auto-explore</b> (🌀 Rift) and <b>Fleet auto-send</b> (⚔️ Command): they keep going while the game is closed. Every switch starts off.</p>
+    <p>🏛️ <b>Warden Legacy</b> (🌌 Space → 🏛️ Legacy, after the Rift Titan): <b>Warden Ranks</b> are endless upgrades (fleet power, fewer ship losses, Market prices, Rift loot, trip time) paid with ⚛️ Exotic Matter, alien goods and crafted resources, each rank 18% dearer. Every Friday, Saturday and Sunday the Rift <b>surges</b>: Voidspawn Nests give double Exotic Matter, Command wins give 🏅 Warden Sigils and the <b>Surge Titan</b> can be fought, one level stronger each time you win. Spend Sigils in the <b>Sigil Armory</b>: ship skins, a profile frame, an extra mission slot, a bigger mission board, Smart sell and repair or scan tokens.</p>
     <p>📜 <b>Space log:</b> the button in the corner of every Space page lists the last ${SP_LOG_MAX} things that happened on their own (ships home, battles, automation), so nothing is lost while you are away.</p>
     <p>A prestige never resets the races, your friendship or your goods. Ships come from your buildings, so you get them back as you rebuild them (or keep them with Tycoon's Legacy).</p>` : ""}`;
 }
@@ -15271,6 +15329,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "4 December 2026", title: "Empire of Coins", items: [
+    "🏛️ <b>Warden Legacy</b>, the new Space endgame (🌌 Space → 🏛️ Legacy, after you beat the Rift Titan): endless <b>Warden Ranks</b>, a <b>Rift Surge</b> every Friday to Sunday with double Nest loot and the ever-stronger <b>Surge Titan</b>, and 🏅 Warden Sigils to spend in the <b>Sigil Armory</b> on ship skins, a Titan Trophy profile frame your friends can see, more mission slots, Smart sell and handy tokens.",
     "🤖 <b>Space Automation</b>: a new research line (🌌 Space → Research) with 3 levels: <b>Auto-gifts</b> (requests you can pay go out on their own), <b>Auto-sell</b> at the Market when the price is good, and <b>Auto-explore</b> in the Rift plus <b>Fleet auto-send</b> in Command, which keep going while the game is closed. Every switch starts off.",
     "📋 Rift Command: a new mission arrives every hour and they stack up to 6 (no more replacing the whole board), with new 🌙 <b>Long Patrol</b> (6 h) and <b>Deep Sweep</b> (8 h) missions for the night.",
     "📜 New <b>Space log</b> (the button at the top of every Space page): the last 50 things that happened while you were away. Space research is now sorted into groups you can fold, and on phones the star map and the Rift map get a row of big buttons under the map, plus a compact fleet line at the top of Command.",
@@ -16639,7 +16698,7 @@ function renderGames() {
         <p class="muted">Dig 250 m deep for coal, copper, silver, gold, diamonds, rubies and treasure chests before your lamp runs out.</p>
         ${mgWhy(rd.mine)}
         <div class="gameStatus">${mine ? `${energyIcons(e)}${M.run ? " · ⛏️ run in progress" : ""}` : "🔒 Buy your first ⛏️ gold mine (💰 Income → ⭐ Special)"}</div>
-        ${mine && (__eocLoaded >= 56 && typeof digyHubLine === "function") ? digyHubLine() : ""}
+        ${mine && (__eocLoaded >= 57 && typeof digyHubLine === "function") ? digyHubLine() : ""}
         ${mine ? vaultLine("small") : ""}
         <button class="btn" data-game="mine" ${mine ? "" : "disabled"}>${M.run ? "▶ Continue" : "▶ Play"}</button>
       </div>
@@ -21280,6 +21339,7 @@ function spAllyBonus(key) {
     const L = spLevel(k);
     if (key === "giftSpeed" && k === "machine" && L >= 4) b += 0.15;
     if (k === "nyxari" && (key === "market" || key === "exotic") && SP.cmd && SP.cmd.heart && SP.cmd.heart.sealed) b += 0.1;   // 🔒 the Rift sealed: +10%
+    if (k === "nyxari" && key === "market" && typeof lgRank === "function") b += lgRank("charter") / 100;   // 🏪 Trade Charters ranks
     if (B.key !== key || L < 4) continue;
     b += B.val[L >= 5 ? 1 : 0];
   }
@@ -21344,7 +21404,7 @@ var spVisible = (k) => { const R = SP_RACES[k];
   if (R.viaTrusted) return spTrustedCount() >= R.viaTrusted;
   return !R.via || spLevel(R.via) >= (R.viaLv || 2); };
 var spTripTo = (k, kind) => SP.trips.find(tr => tr.to === k && (!kind || tr.k === kind));
-var spMs = (k) => SP_RACES[k].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * (typeof rfWarp === "function" ? rfWarp() : 1);   // one way (🔧 engine research makes it shorter, a 🕳️ wormhole too)
+var spMs = (k) => SP_RACES[k].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * (typeof rfWarp === "function" ? rfWarp() : 1) * (typeof lgTripMult === "function" ? lgTripMult() : 1);   // one way (🔧 engine research makes it shorter, a 🕳️ wormhole too)
 var spMin = (k) => Math.max(1, Math.round(spMs(k) / 60e3));   // one way, in minutes, for the texts
 var spRouteGoods = (L) => SP_ROUTE_GOODS[Math.max(SP_ROUTE_LV, L)] + SP_R_CARGO[spRL("cargo")];   // 📦 cargo research adds to every trip
 var spClock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
@@ -21636,7 +21696,7 @@ function spProcess() {
 }
 
 /* ----- 🖼️ page ----- */
-var spPageOn = () => ["space", "rift", "command", "market", "contracts", "research"].includes(state.logiPage);
+var spPageOn = () => ["space", "rift", "command", "legacy", "market", "contracts", "research"].includes(state.logiPage);
 var spShown = () => state.view === "logistics" && spPageOn() && !$("logisticsView").hidden;
 // 🛰️ flight paths are gentle curves bending away from the middle; a ship flies from the edge of Home to the edge of the system
 var spAsp = () => { const m = document.querySelector(".spMap"); return m && m.clientHeight ? m.clientWidth / m.clientHeight : 16 / 9; };
@@ -21801,8 +21861,8 @@ function spPanelHtml() {
       <span class="spChip" title="They send back ${spReturnGoods(L)} per gift (more when you level up)">${spI("sendback")}${spGI(R.good)} ×${spReturnGoods(L)}</span>
       <span class="spChip" title="Distance: one way">${spI("distance")}${spMin(spSel)} min</span>
       ${(__eocLoaded >= 47 && typeof spPoliticsChips === "function") ? spPoliticsChips(spSel) : ""}</div>
-    ${(__eocLoaded >= 55 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
-    ${(__eocLoaded >= 56 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 56 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 57 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
     <div class="spTabs"><button class="spTab ${spPTab === "trade" ? "on" : ""}" data-sptab="trade">${spI("route")}Trade</button><button class="spTab ${spPTab === "bonus" ? "on" : ""}" data-sptab="bonus">${spI("bonus")}Relations & bonuses</button></div>
     ${spPTab === "trade" ? spRouteHtml(spSel) + ((__eocLoaded >= 48 && typeof spOutpostHtml === "function") ? spOutpostHtml(spSel) : "")
       : ((__eocLoaded >= 47 && typeof spPoliticsHtml === "function") ? spPoliticsHtml(spSel) : "") + spBonusHtml(spSel)}`;
@@ -21895,13 +21955,14 @@ function spSosHtml() {
 }
 // ❗ red warnings: on the 🚢 Logistics tab (see refreshUnlocks) and on the 🌌 Space page button
 // 🔔 "!" on the Space sub-tabs: red for an alien emergency, gold for things worth a look (js/34e-space-fleet.js: spTabAlerts)
-var SP_TAB_LBL = { space: ["ico-lg-space", "Space"], rift: ["../space/sys-rift", "Rift"], command: ["../rift/ms-power", "Command"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
+var SP_TAB_LBL = { space: ["ico-lg-space", "Space"], rift: ["../space/sys-rift", "Rift"], command: ["../rift/ms-power", "Command"], legacy: ["../col/rift", "Legacy"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
 function spRefreshWarn() {
   const al = spOpen() && (__eocLoaded >= 49 && typeof spTabAlerts === "function") ? spTabAlerts() : {};
   for (const [k, [ico, name]] of Object.entries(SP_TAB_LBL)) {
     const b = document.querySelector(`[data-logipage="${k}"]`); if (!b) continue;
     if (k === "rift") { const on = !!(SP.rift && SP.rift.open); if (b.hidden === on) b.hidden = !on; }
-    if (k === "command") { const on = typeof cmOpen === "function" && cmOpen(); if (b.hidden === on) b.hidden = !on; }   // ⚔️ once you met the Nyxari   // 🌀 the Rift tab shows once it's open
+    if (k === "command") { const on = typeof cmOpen === "function" && cmOpen(); if (b.hidden === on) b.hidden = !on; }   // ⚔️ once you met the Nyxari
+    if (k === "legacy") { const on = typeof lgOpen === "function" && lgOpen(); if (b.hidden === on) b.hidden = !on; }   // 🏛️ once the Rift is sealed   // 🌀 the Rift tab shows once it's open
     const why = al[k] || [];
     const html = (k === "space" && !spOpen() ? '<img class="ico lockS" src="assets/icons/ico-lock.webp" alt="">' : "") + `<img class="ico" src="assets/icons/${ico}.webp" alt="">${name}`
       + (k === "space" && SP.sos ? ' <span class="tabWarn" title="Alien emergency">!</span>' : why.length ? ` <span class="tabWarn gold" title="${why.join(" · ")}">!</span>` : "");
@@ -21983,6 +22044,7 @@ function renderSpace() {
   if (state.logiPage === "research" && (__eocLoaded >= 48 && typeof spResearchHtml === "function")) { box.innerHTML = spSosHtml() + spResearchHtml(); return; }
   if (state.logiPage === "contracts" && (__eocLoaded >= 47 && typeof spContractsHtml === "function")) { box.innerHTML = spSosHtml() + spContractsHtml(); return; }
   if (state.logiPage === "command" && (__eocLoaded >= 51 && typeof cmPageHtml === "function")) { box.innerHTML = spSosHtml() + cmPageHtml(); return; }   // ⚔️ Rift Command
+  if (state.logiPage === "legacy" && (__eocLoaded >= 54 && typeof lgPageHtml === "function")) { box.innerHTML = spSosHtml() + lgPageHtml(); return; }   // 🏛️ Warden Legacy
   if (state.logiPage === "rift" && (__eocLoaded >= 50 && typeof rfPageHtml === "function")) {   // 🌀 the Rift: its own map, the same layout as the star map
     const oldP = box.querySelector(".spPanel"), keepR = oldP && oldP.dataset.sel === rfSel ? oldP.scrollTop : 0;
     box.innerHTML = spSosHtml() + rfPageHtml();
@@ -22117,10 +22179,11 @@ function spApplyPage() {
 (function spSetup() {
   const view = $("logisticsView");
   if ($("logiTabs") && !document.querySelector('[data-logipage="rift"]')) document.querySelector('[data-logipage="space"]').insertAdjacentHTML("afterend", `<button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button>`);
+  if ($("logiTabs") && document.querySelector('[data-logipage="command"]') && !document.querySelector('[data-logipage="legacy"]')) document.querySelector('[data-logipage="command"]').insertAdjacentHTML("afterend", `<button class="subTab subSub" data-logipage="legacy" hidden><img class="ico" src="assets/col/rift.webp" alt="">Legacy</button>`);
   if ($("logiTabs") && !document.querySelector('[data-logipage="command"]')) document.querySelector('[data-logipage="rift"]').insertAdjacentHTML("afterend", `<button class="subTab subSub" data-logipage="command" hidden><img class="ico" src="assets/rift/ms-power.webp" alt="">Command</button>`);
   if (!$("logiTabs")) {   // left-side page menu (like Investing): everything after the lock card moves into the main column
     const layout = document.createElement("div"); layout.className = "subLayout"; layout.id = "logiLayout";
-    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button><button class="subTab subSub" data-logipage="command" hidden><img class="ico" src="assets/rift/ms-power.webp" alt="">Command</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
+    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button><button class="subTab subSub" data-logipage="command" hidden><img class="ico" src="assets/rift/ms-power.webp" alt="">Command</button><button class="subTab subSub" data-logipage="legacy" hidden><img class="ico" src="assets/col/rift.webp" alt="">Legacy</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
     const main = layout.querySelector("#logiMain");
     [...view.children].filter(el => !el.classList.contains("debtBanner") && el.id !== "logiLocked").forEach(el => main.appendChild(el));
     const sv = document.createElement("div"); sv.id = "spaceView"; sv.hidden = true; main.appendChild(sv);
@@ -22792,7 +22855,7 @@ document.addEventListener("change", (e) => {
 
 /* ----- 🔔 tab alerts: what is worth a look on each Space page ----- */
 function spTabAlerts() {
-  const A = SP.alert, out = { space: [], rift: [], command: [], contracts: [], research: [] };
+  const A = SP.alert, out = { space: [], rift: [], command: [], legacy: [], contracts: [], research: [] };
   // seen: opening the page (or the Drift) clears the one-time alerts
   if (spShown() && state.logiPage === "research") A.craft = false;
   if (spShown() && state.logiPage === "space" && spSel === "drift") A.harv = false;
@@ -22804,6 +22867,7 @@ function spTabAlerts() {
   if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
   if ((__eocLoaded >= 50 && typeof rfTabAlerts === "function")) out.rift = rfTabAlerts();
   if ((__eocLoaded >= 51 && typeof cmTabAlerts === "function")) out.command = cmTabAlerts();
+  if ((__eocLoaded >= 54 && typeof lgTabAlerts === "function")) out.legacy = lgTabAlerts();
   return out;
 }
 spProcess();   // catch up on everything that happened while the game was closed (needs all the space files)
@@ -22904,14 +22968,14 @@ var rfSel = "home";
 var rfOpen = () => !!RF.open;
 var rfWarp = () => (RF.warpUntil || 0) > Date.now() ? RF_WARP.mult : 1;
 var rfMax = () => 2 + spRL("scan");
-var rfExoMult = () => (1 + RF_CONTAIN[spRL("contain")]) * (1 + spAllyBonus("exotic"));
+var rfExoMult = () => (1 + RF_CONTAIN[spRL("contain")]) * (1 + spAllyBonus("exotic")) * (1 + (typeof lgRank === "function" ? lgRank("scanner") / 100 : 0));   // (📡 Deep Scanners ranks)
 var rfRingOpen = (n) => spRL("riftnav") >= RF_RINGS[n].nav && spLevel("nyxari") >= RF_RINGS[n].nyx;
 var rfRingSites = (n) => RF.sites.filter(s => s.ring === n);
 var rfSite = (id) => RF.sites.find(s => s.id === id);
 var rfExpTo = (id) => RF.exp.find(x => x.site === id);
 var rfPos = (ring, slot) => { const R = RF_RINGS[ring], a = R.slots[slot] * Math.PI / 180; return [RF_C[0] + R.rx * Math.cos(a), RF_C[1] + R.ry * Math.sin(a)]; };
 var rfImg = (type, cls = "rfSiteImg") => `<img class="${cls}" src="assets/rift/site-${type}.webp" alt="${RF_SITES[type].emoji}" draggable="false" onerror="this.outerHTML='<span class=&quot;${cls} rfEmo&quot;>${RF_SITES[type].emoji}</span>'">`;
-var rfOneWay = (ring, type) => RF_RINGS[ring].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * rfWarp() * (type === "gravity" ? 1.5 : 1);
+var rfOneWay = (ring, type) => RF_RINGS[ring].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * rfWarp() * (type === "gravity" ? 1.5 : 1) * (typeof lgTripMult === "function" ? lgTripMult() : 1);
 var rfAmb = (s) => s.type === "nest" ? RF_EV.nest : RF_RINGS[s.ring].amb;
 var rfNine = () => Object.keys(SP_RACES).filter(k => !SP_RACES[k].rift && SP.races[k].found).length >= 9;
 
@@ -22955,8 +23019,8 @@ function rfScan(n) {
   showNotice(`📡 Scan done: ${added} new ${added === 1 ? "anomaly" : "anomalies"} in the ${RF_RINGS[n].name}.`);
   updateCounter(); save(); renderSpace();
 }
-function rfScanDo(n) {   // (also used by 🤖 auto-explore)
-  spendScientists(RF_SCAN_SCI); SP.goods.exotic = (SP.goods.exotic || 0) - RF_RINGS[n].scanExo;
+function rfScanDo(n, noCost) {   // (also used by 🤖 auto-explore; noCost: a 🏅 scan token)
+  if (!noCost) { spendScientists(RF_SCAN_SCI); SP.goods.exotic = (SP.goods.exotic || 0) - RF_RINGS[n].scanExo; }
   const used = rfRingSites(n).map(s => s.slot).concat(RF.exp.filter(x => x.ring === n).map(x => x.slot));
   const free = RF_RINGS[n].slots.map((_, i) => i).filter(i => !used.includes(i)).sort(() => Math.random() - 0.5);
   let added = 0;
@@ -22986,8 +23050,8 @@ var rfRand = (a) => Math.round(a * (0.8 + Math.random() * 0.4));
 function rfLoot(x) {
   const L = {}, n = x.ring, exo = (k) => Math.max(1, Math.round(rfRand(k) * rfExoMult()));
   if (x.type === "bloom") L.exotic = exo(RF_EXO[n]);
-  if (x.type === "nest") L.exotic = exo(RF_EXO[n] * 2);
-  if (x.type === "gravity") { L.shard = rfRand(30 * n); L.exotic = exo(6 * n); }
+  if (x.type === "nest") L.exotic = exo(RF_EXO[n] * 2 * (typeof lgSurgeOn === "function" && lgSurgeOn() ? 2 : 1));   // (🌀 Rift Surge: twice as much)
+  if (x.type === "gravity") { L.shard = Math.round(rfRand(30 * n) * (1 + (typeof lgRank === "function" ? lgRank("scanner") / 100 : 0))); L.exotic = exo(6 * n); }
   if (x.type === "wormhole") { L.exotic = exo(6 * n); L.warp = 1; }
   if (x.type === "wreck") {
     const c = Object.keys(SP_CRAFT).filter(k => !SP_CRAFT[k].need)[Math.floor(Math.random() * 4)];
@@ -23141,6 +23205,7 @@ function rfRingHtml(n) {
   const can = rfScanCan(n);
   return `<div class="rfRingRow ${on ? "" : "locked"}"><div><b>${on ? "" : "🔒 "}${R.name}</b> <span class="muted">· ${mins} min round trip · 👾 ${Math.round(R.amb * 100)}% ambush</span>
       <div class="muted">${on ? `Anomalies: ${sites} / ${rfMax()}` : why}</div></div>
+    ${on && SP.legacy && SP.legacy.arm && SP.legacy.arm.scan && sites < rfMax() ? `<button class="btn ghost small" data-lgscan="${n}" title="A free scan">🎟️ ${SP.legacy.arm.scan}</button>` : ""}
     ${on ? `<button class="btn small" data-rfscan="${n}" ${can ? "" : "disabled"} title="${sites >= rfMax() ? "This ring is full: explore the anomalies first" : ""}">📡 Scan · 🔬 ${RF_SCAN_SCI}${R.scanExo ? ` + <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${R.scanExo}` : ""}</button>` : ""}</div>`;
 }
 function rfHomePanel() {
@@ -23268,7 +23333,9 @@ var CM_TIER = {
 var CM_N = { lancer: [0, 1, 2, 3], dread: [0, 1, 2, 2] };
 var CM_PRICE = { lancer: { money: 15 * GCOIN, c_phase: 20, aegis: 20 }, dread: { money: 30 * GCOIN, c_phase: 40, aegis: 60 } };
 var CM_FLEET = [2, 3, 5, 7], CM_POW = [0, 0.05, 0.1, 0.15], CM_REPAIR = [0, 0.25, 0.5, 0.75];
-var CM_LOSE = { win: 0.03, lose: 0.2 }, CM_BOARD = 3, CM_BOARD_MAX = 6, CM_RUN = 2, CM_REFRESH = 3600e3, CM_FIX_GCOIN_MIN = 15;   // 1 gcoin per 15 min of repairs left
+var CM_LOSE = { win: 0.03, lose: 0.2 }, CM_BOARD = 3, CM_REFRESH = 3600e3, CM_FIX_GCOIN_MIN = 15;
+var CM_BOARD_MAX = 6, CM_RUN = 2;   // (🏅 the Sigil Armory adds mission slots and board places: js/34k-space-legacy.js)
+var cmLoseP = (win) => (win ? CM_LOSE.win : CM_LOSE.lose) * (typeof lgLoseMult === "function" ? lgLoseMult() : 1);   // (🛡️ Hull Plating ranks)   // 1 gcoin per 15 min of repairs left
 // 📋 the board starts with 3 missions and gets a new one every hour (also while the game is closed), up to 6. Missions don't expire.
 Object.assign(SP_RESEARCH, {
   lancer:  { name: "Lancer Cruisers", icon: "⚔️", rift: true, money: [5, 10, 20].map(n => n * GCOIN),
@@ -23297,7 +23364,7 @@ var cmCap = (t) => t === "frigate" ? spFrigCap() : CM_N[t][spRL(t)];
 var cmBusy = (t) => CM.run.reduce((a, r) => a + (r.ships[t] || 0), 0) + CM.fix.filter(f => f.t === t).length;
 var cmFree = (t) => t === "frigate" ? spFrigFree() : Math.max(0, cmOwned(t) - cmBusy(t));
 var cmMax = () => CM_FLEET[spRL("command")];
-var cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-${CM_SHIP[t].img}.webp" alt="${CM_SHIP[t].emoji}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
+var cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-${(typeof lgSkinImg === "function" && lgSkinImg(t)) || CM_SHIP[t].img}.webp" alt="${CM_SHIP[t].emoji}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
 var cmFI = (f, cls = "cmFoeI") => `<img class="${cls}" src="assets/rift/foe-${f}.webp" alt="">`;
 var cmMI = (k, cls = "cmMI") => `<img class="${cls}" src="assets/rift/ms-${k}.webp" alt="">`;
 var cmHull = (t) => CM_SHIP[t].hull * (t === "dread" && spRL("dread") >= 3 ? 1.2 : 1);
@@ -23305,7 +23372,7 @@ function cmPower(ships, foe, tier) {
   let p = 0;
   for (const t of Object.keys(CM_SHIP)) p += (ships[t] || 0) * (CM_SHIP[t].atk + cmHull(t)) * (CM_SHIP[t].vs === foe ? 2 : 1);
   if (!p) return 0;
-  p *= 1 + CM_POW[spRL("command")] + (spLevel("nyxari") >= 4 ? 0.1 : 0);
+  p *= 1 + CM_POW[spRL("command")] + (spLevel("nyxari") >= 4 ? 0.1 : 0) + (typeof lgPowBonus === "function" ? lgPowBonus() : 0);   // (⚔️ Fleet Doctrine ranks)
   if (spLevel("nyxari") >= 5) p += 3 + (tier && CM_TIER[tier] && CM_TIER[tier].story ? 10 : 0);
   return Math.round(p * 10) / 10;
 }
@@ -23315,7 +23382,7 @@ var cmTierOpen = (k) => typeof rfRingOpen === "function" && rfRingOpen(CM_TIER[k
 
 /* ----- 📋 the mission board ----- */
 function cmMake() {
-  const tiers = Object.keys(CM_TIER).filter(k => !CM_TIER[k].story && cmTierOpen(k)), w = { patrol: 5, strike: 3, siege: 2, longpatrol: 2, deepsweep: 2 };
+  const tiers = Object.keys(CM_TIER).filter(k => !CM_TIER[k].story && !CM_TIER[k].surge && cmTierOpen(k)), w = { patrol: 5, strike: 3, siege: 2, longpatrol: 2, deepsweep: 2 };
   const sum = tiers.reduce((a, k) => a + w[k], 0); let r = Math.random() * sum, tier = tiers[0];
   for (const k of tiers) if ((r -= w[k]) < 0) { tier = k; break; }
   const foes = Object.keys(CM_FOE).filter(f => f !== "titan"), foe = foes[Math.floor(Math.random() * foes.length)];   // (the Titan only lives in the Heart)
@@ -23353,11 +23420,11 @@ function cmEnough(o, target) {
   return S;
 }
 function cmRisk(ships, ch) {
-  const n = cmCount(ships); let lost = n * (ch * CM_LOSE.win + (1 - ch) * CM_LOSE.lose);
-  if (ships.dread) lost = Math.max(0, lost - (ch * (1 - (1 - CM_LOSE.win) ** n) + (1 - ch) * (1 - (1 - CM_LOSE.lose) ** n)));   // (the shield saves one ship when any would be lost)
+  const n = cmCount(ships), pw = cmLoseP(true), pl = cmLoseP(false); let lost = n * (ch * pw + (1 - ch) * pl);
+  if (ships.dread) lost = Math.max(0, lost - (ch * (1 - (1 - pw) ** n) + (1 - ch) * (1 - (1 - pl) ** n)));   // (the shield saves one ship when any would be lost)
   return lost;
 }
-var cmFind = (id) => id === -1 ? ((__eocLoaded >= 52 && typeof htOffer === "function") ? htOffer() : null) : CM.board.find(b => b.id === id);   // (−1: the Heart of the Rift)
+var cmFind = (id) => id === -1 ? ((__eocLoaded >= 52 && typeof htOffer === "function") ? htOffer() : null) : id === -2 ? ((__eocLoaded >= 54 && typeof lgSurgeOffer === "function") ? lgSurgeOffer() : null) : CM.board.find(b => b.id === id);   // (−2: the 🌀 Rift Surge)   // (−1: the Heart of the Rift)
 function cmSendModal(id) {
   const o = cmFind(id); if (!o) return;
   if (CM.run.length >= CM_RUN) return showNotice(`⚔️ ${CM_RUN} missions are already running. Wait for one to come back.`);
@@ -23379,6 +23446,7 @@ function cmSendHtml() {
     <div class="cmChance ${col}">${cmMI("chance", "cmMI")}<div class="cmBarWrap"><div class="cmBarTxt"><span>Your power: <b>${P}</b> · Fleet: <b>${n} / ${cmMax()}</b></span><span>Victory chance: <b>${Math.round(ch * 100)}%</b></span></div>
       <div class="cmBar"><div style="width:${ch * 100}%"></div></div>
       <div class="muted">${n ? `💥 Risk: about <b>${risk.toFixed(1)}</b> ${risk >= 0.95 && risk < 1.05 ? "ship" : "ships"} may be lost${S.dread ? " (🏰 the Dreadnought shields one)" : ""}. Defeated ships that survive go to the 🔧 Repair Dock for ${cmFixH(o.tier)}.` : "Pick at least one ship."}</div></div></div>
+    ${T.surge && typeof lgSurgeCostHtml === "function" ? lgSurgeCostHtml() : ""}
     <div class="cmReward">🏆 <b>If you win:</b> 💰 ${fmt(cmMoney(o.tier))} · <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${T.exo} Exotic Matter · 🛡️ +${T.pts} Nyxari friendship</div>
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-cmbest="1">⚡ Best fleet</button><button class="btn big" data-cmgo="1" ${n ? "" : "disabled"}>${cmMI("power", "cmMI btnI")}Send the fleet</button><button class="btn ghost" data-modal="close">Cancel</button></div>`;
 }
@@ -23388,6 +23456,7 @@ var cmFixH = (tier) => { const m = Math.round(cmFixMs(tier) / 60e3); return m >=
 // send a fleet (the send window, or 🤖 automation; t0 is earlier when it catches up on time the game was closed)
 function cmLaunch(o, S, t0 = Date.now(), auto = false) {
   if (!o || CM.run.length >= CM_RUN || !cmCount(S) || cmCount(S) > cmMax() || Object.keys(S).some(t => S[t] > cmFree(t))) return false;
+  if (CM_TIER[o.tier].surge && ((__eocLoaded < 54 || typeof lgSurgePay !== "function") || !lgSurgePay())) return false;   // (🌀 a Surge battle costs its entry)
   const P = cmPower(S, o.foe, o.tier);
   CM.run.push({ ...o, ships: { ...S }, power: P, chance: cmChance(P, o.pow), t0, t1: t0 + CM_TIER[o.tier].min * 60e3, auto });
   CM.board = CM.board.filter(b => b.id !== o.id);
@@ -23403,7 +23472,7 @@ function cmGo() {
 
 /* ----- 💥 the battle ----- */
 function cmResolve(r, now, msgs) {
-  const win = Math.random() < r.chance, p = win ? CM_LOSE.win : CM_LOSE.lose, T = CM_TIER[r.tier];
+  const win = Math.random() < r.chance, p = cmLoseP(win), T = CM_TIER[r.tier];
   const lost = { frigate: 0, lancer: 0, dread: 0 }; let shield = !!r.ships.dread, saved = false;
   for (const t of Object.keys(CM_SHIP)) for (let i = 0; i < (r.ships[t] || 0); i++) if (Math.random() < p) { if (shield) { shield = false; saved = true; } else lost[t]++; }
   for (const t of Object.keys(lost)) if (lost[t]) {
@@ -23418,6 +23487,7 @@ function cmResolve(r, now, msgs) {
     state.money += rep.money; clickedThisSecond += rep.money; SP.goods.exotic = (SP.goods.exotic || 0) + rep.exo;
     CM.stats.won = (CM.stats.won || 0) + 1; if (r.tier === "siege") CM.stats.siege = (CM.stats.siege || 0) + 1;
     if (T.story && (__eocLoaded >= 52 && typeof htWin === "function")) htWin(T.story, now, msgs);
+    if ((__eocLoaded >= 54 && typeof lgOnWin === "function")) lgOnWin(r, msgs);   // (🏅 Sigils: Surge battles, and every win during a Surge)
   } else { rep.pts = Math.round(T.pts / 4); CM.stats.lostBattles = (CM.stats.lostBattles || 0) + 1; }
   const before = spLevel("nyxari"); SP.races.nyxari.pts += rep.pts; if ((__eocLoaded >= 47 && typeof spWarm === "function")) spWarm("nyxari");
   CM.log.unshift(rep); CM.log = CM.log.slice(0, 8);
@@ -23499,7 +23569,8 @@ function cmFleetHtml() {
       ${cap ? `<div>Owned <b>${own} / ${cap}</b> · Free <b>${cmFree(t)}</b>${run ? ` · ⚔️ ${run} on a mission` : ""}${fix ? ` · 🔧 ${fix} in repair` : ""}${t === "frigate" && spFrigBusy() - (cmBusy("frigate")) > 0 ? ` · 🛡️ ${spFrigBusy() - cmBusy("frigate")} escorting` : ""}</div>` : lock}</div>${build}</div>`; }).join("");
   const fx = CM.fix.length ? (() => { const end = Math.max(...CM.fix.map(f => f.until));
     return `<div class="cmFix">${cmMI("repair", "cmMI")}<span><b>Repair Dock:</b> ${CM.fix.length} ${CM.fix.length === 1 ? "ship" : "ships"}, all ready in <b data-spt="${end}">${cmClock(end - Date.now())}</b></span>
-      <button class="btn small" data-cmfix="1" ${state.money >= cmFixCost() ? "" : "disabled"}>⚡ Repair now · 💰 ${fmt(cmFixCost())}</button></div>`; })() : "";
+      <button class="btn small" data-cmfix="1" ${state.money >= cmFixCost() ? "" : "disabled"}>⚡ Repair now · 💰 ${fmt(cmFixCost())}</button>
+      ${SP.legacy && SP.legacy.arm && SP.legacy.arm.repair ? `<button class="btn ghost small" data-lgrepair="1">🎟️ Repair token (${SP.legacy.arm.repair})</button>` : ""}</div>`; })() : "";
   const bonus = [spRL("command") ? `🎖️ Fleet Command ${spRL("command")}: +${CM_POW[spRL("command")] * 100}% power` : "", spLevel("nyxari") >= 4 ? "💛 Nyxari: +10% power" : "", spLevel("nyxari") >= 5 ? "💖 A Nyxari wing joins you: +3 power" : ""].filter(Boolean);
   return `<div class="card" id="cmFleet"><h2 style="margin-top:0">${cmMI("power", "ico h")}Your fleet <span class="muted cmMax">· up to ${cmMax()} ships per mission</span></h2>
     ${rows}${fx}${bonus.length ? `<div class="cmBonus">${bonus.map(b => `<span>${b}</span>`).join("")}</div>` : ""}</div>`;
@@ -23701,7 +23772,9 @@ function auGift(msgs) {
 }
 
 /* ----- 🏪 auto-sell ----- */
-var auSellOk = (g) => spPrice(g) >= spBase(g) * (1 + spAllyBonus("market")) * AU.sellAt;
+// 🧠 Smart sell (🏅 Sigil Armory): only in the best half-hour of the day for that good
+var auBestSlot = (g) => { const s = spSlot(), d0 = s - (s % 48); let mx = 0; for (let i = d0; i < d0 + 48; i++) mx = Math.max(mx, spMult(g, i)); return spMult(g, s) >= mx * 0.98; };
+var auSellOk = (g) => spPrice(g) >= spBase(g) * (1 + spAllyBonus("market")) * AU.sellAt && (!AU.smart || !(SP.legacy && SP.legacy.arm && SP.legacy.arm.smart) || auBestSlot(g));
 function auSell(now, msgs) {
   if (!AU.sell || auL() < 2 || now - (AU.sellT || 0) < 60e3) return false;
   AU.sellT = now;
@@ -23754,7 +23827,7 @@ function auCmd(t, msgs) {
   let sent = 0;
   for (let guard = 0; guard < CM_RUN && CM.run.length < CM_RUN; guard++) {
     // only as many ships as it takes to reach 95% (the rest stay free for the other slot); the best reward per hour wins
-    const best = CM.board.filter(o => !CM_TIER[o.tier].story).map(o => { const S = cmEnough(o, 0.95); return S && { o, S, ch: cmChance(cmPower(S, o.foe, o.tier), o.pow) }; })
+    const best = CM.board.filter(o => !CM_TIER[o.tier].story && !CM_TIER[o.tier].surge).map(o => { const S = cmEnough(o, 0.95); return S && { o, S, ch: cmChance(cmPower(S, o.foe, o.tier), o.pow) }; })
       .filter(x => x && cmCount(x.S) && x.ch >= AU.cmdMin).sort((a, b) => CM_TIER[b.o.tier].pts * b.ch / CM_TIER[b.o.tier].min - CM_TIER[a.o.tier].pts * a.ch / CM_TIER[a.o.tier].min)[0];
     if (!best || !cmLaunch(best.o, best.S, t, true)) break;
     sent++; CM.stats.auto = (CM.stats.auto || 0) + 1;
@@ -23779,6 +23852,7 @@ function auSellHtml() {
   return `<div class="auBox ${AU.sell ? "on" : ""}"><label class="spCheck"><input type="checkbox" data-au="sell" ${AU.sell ? "checked" : ""}> 🤖 <b>Auto-sell</b> extra goods when the price is good</label>
     ${AU.sell ? `<div class="auRow"><label>Sell when the price is at least ${auSel("sellAt", AU_SELL_AT, v => `${Math.round(v * 100)}%`)} of normal</label>
       <label>Keep ${auSel("keep", AU_KEEP, v => v.toLocaleString())} of each good</label></div>
+      ${SP.legacy && SP.legacy.arm && SP.legacy.arm.smart ? `<label class="spCheck"><input type="checkbox" data-au="smart" ${AU.smart ? "checked" : ""}> 🧠 <b>Smart sell:</b> only in the best half-hour of the day for each good</label>` : ""}
       <div class="muted">Checks every minute. Earned so far: 💰 <b>${fmt(SP.stats.autoSold || 0)}</b></div>` : ""}</div>`;
 }
 function auRiftHtml() {
@@ -23801,8 +23875,208 @@ document.addEventListener("change", (e) => {
   save(); spProcess(); renderSpace();
 });
 
-// ===== js/34f-earth-ui.js =====
+// ===== js/34k-space-legacy.js =====
 __eocLoaded = 54;
+/* =====================================================================
+   🏛️ WARDEN LEGACY (loaded after js/34j-space-auto.js) · 🚢 Logistics → 🌌 Space → 🏛️ Legacy
+   The endgame of Space, open once the Rift is sealed. It keeps every space resource useful forever.
+   · ⭐ Warden Ranks: 5 tracks, each rank costs 18% more than the last:
+       ⚔️ Fleet Doctrine (Exotic Matter + Phase Cells): +1% fleet power, no cap
+       🛡️ Hull Plating (Aegis Plating + Voidsteel Ingots): −2% chance to lose a ship, up to −50%
+       🏪 Trade Charters (alien goods, taken from your biggest piles): +1% Market prices, up to +50%
+       📡 Deep Scanners (Exotic Matter + Time Shards): +1% Rift loot, no cap
+       🚀 Logistics Corps (crafted resources from your biggest piles, never Phase Cells): −1% space trip time, up to −30%
+   · 🌀 Rift Surge: every Friday, Saturday and Sunday (your clock). Voidspawn Nests give twice the Exotic Matter, and the
+     Surge Titan can be fought on this page: enemy power 55 + 5 per level, it costs Exotic Matter and Phase Cells
+     (+10% per level), one battle at a time, the usual fleet rules. A win: the next level and 5 + 2 × level 🏅 Warden Sigils.
+     Every other win in Command during a Surge: +1 Sigil (+2 for a Siege or a long mission).
+   · 🏅 Sigil Armory: ship skins, the Titan Trophy profile frame (friends see it), +1 / +1 mission slot, +2 board places,
+     🧠 Smart sell for Automation, and tokens: 🔧 repair everything now, 📡 a free scan.
+   ===================================================================== */
+SP.legacy = SP.legacy || {};
+var LG = SP.legacy;
+LG.ranks = LG.ranks || {}; LG.surge = LG.surge || { level: 1, best: 0, wins: 0 }; LG.sigils = LG.sigils || 0; LG.sigilsAll = LG.sigilsAll || 0;
+LG.arm = LG.arm || {}; LG.skin = LG.skin || {};
+var LG_GROW = 1.18;
+Object.assign(CM_FOE, { surgetitan: { name: "Surge Titan", desc: "The Titan's burning twin, back every weekend and stronger every time you beat it. No ship counts double against it." } });
+Object.assign(CM_TIER, { surge: { name: "Rift Surge", surge: true, ico: "siege", min: 180, pow: 55, money: 300, exo: 600, pts: 500, repairH: 6, ring: 3 } });
+var LG_RANKS = {
+  doctrine: { name: "Fleet Doctrine",  ico: "doctrine", cost: { exotic: 150, c_phase: 40 },  per: 1, cap: 0,  txt: (n) => `+${n}% fleet power` },
+  hull:     { name: "Hull Plating",    ico: "hull",     cost: { aegis: 60, c_alloy: 60 },    per: 2, cap: 25, txt: (n) => `−${n}% chance to lose a ship` },
+  charter:  { name: "Trade Charters",  ico: "charter",  cost: { _goods: 300 },               per: 1, cap: 50, txt: (n) => `+${n}% Market prices` },
+  scanner:  { name: "Deep Scanners",   ico: "scanner",  cost: { exotic: 120, shard: 120 },   per: 1, cap: 0,  txt: (n) => `+${n}% Rift loot` },
+  corps:    { name: "Logistics Corps", ico: "corps",    cost: { _crafted: 150 },             per: 1, cap: 30, txt: (n) => `−${n}% space trip time` },
+};
+var lgOpen = () => !!(SP.cmd && SP.cmd.heart && SP.cmd.heart.sealed);
+var lgRank = (k) => LG.ranks[k] || 0;
+var lgPowBonus = () => lgRank("doctrine") / 100;
+var lgLoseMult = () => 1 - lgRank("hull") * 0.02;
+var lgTripMult = () => 1 - lgRank("corps") / 100;
+var lgMaxed = (k) => LG_RANKS[k].cap && lgRank(k) >= LG_RANKS[k].cap;
+function lgCost(k) { const n = lgRank(k), out = {}; for (const [g, v] of Object.entries(LG_RANKS[k].cost)) out[g] = Math.round(v * LG_GROW ** n); return out; }
+// "_goods" / "_crafted": any of them, taken from your biggest piles first
+var lgPool = (key) => key === "_goods" ? Object.keys(SP_GOODS).filter(g => !SP_GOODS[g].noMarket).map(g => ["g", g, SP.goods[g] || 0])
+  : Object.keys(SP_CRAFT).filter(c => c !== "phase").map(c => ["c", c, SP.crafted[c] || 0]);
+var lgHave = (key) => key.startsWith("_") ? lgPool(key).reduce((a, x) => a + x[2], 0) : spHave(key);
+var lgCan = (c) => Object.entries(c).every(([g, n]) => lgHave(g) >= n);
+function lgTake(key, n) {
+  if (!key.startsWith("_")) { if (key.startsWith("c_")) SP.crafted[key.slice(2)] -= n; else SP.goods[key] -= n; return; }
+  let left = n;
+  for (let guard = 0; left > 0 && guard < 1000; guard++) {   // a small bite at a time from whatever pile is biggest, so the piles even out
+    const top = lgPool(key).sort((a, b) => b[2] - a[2])[0]; if (!top || top[2] <= 0) break;
+    const take = Math.min(left, top[2], Math.max(1, Math.ceil(n / 20)));
+    if (top[0] === "g") SP.goods[top[1]] -= take; else SP.crafted[top[1]] -= take;
+    left -= take;
+  }
+}
+function lgRankUp(k) {
+  if (isPaused() || !lgOpen() || lgMaxed(k)) return;
+  const c = lgCost(k); if (!lgCan(c)) return;
+  for (const [g, n] of Object.entries(c)) lgTake(g, n);
+  LG.ranks[k] = lgRank(k) + 1;
+  showNotice(`⭐ ${LG_RANKS[k].name} rank ${LG.ranks[k]}: ${LG_RANKS[k].txt(LG.ranks[k] * LG_RANKS[k].per)}.`);
+  save(); renderSpace();
+}
+var lgCostIco = (g) => g === "_goods" ? "👽" : g === "_crafted" ? "🛠️" : spCostIco(g);
+var lgCostName = (g) => g === "_goods" ? "alien goods" : g === "_crafted" ? "crafted resources" : g.startsWith("c_") ? SP_CRAFT[g.slice(2)].name : SP_GOODS[g].name;
+
+/* ----- 🌀 Rift Surge ----- */
+var lgSurgeOn = (t = Date.now()) => { if (!lgOpen()) return false; const d = new Date(t).getDay(); return d === 5 || d === 6 || d === 0; };
+function lgSurgeNext() {   // when the next Surge starts (Friday 00:00, your clock)
+  const d = new Date(); d.setHours(0, 0, 0, 0); let add = (5 - d.getDay() + 7) % 7; if (add === 0) add = 7; d.setDate(d.getDate() + add); return d.getTime();
+}
+function lgSurgeEnd() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + ((1 - d.getDay() + 7) % 7 || 7)); return d.getTime(); }
+var lgSurgePow = (L = LG.surge.level) => 55 + 5 * (L - 1);
+var lgSurgeCost = (L = LG.surge.level) => ({ exotic: Math.round(200 * 1.1 ** (L - 1)), c_phase: Math.round(30 * 1.1 ** (L - 1)) });
+var lgSurgeRunning = () => CM.run.some(r => CM_TIER[r.tier].surge);
+function lgSurgeOffer() {
+  if (!lgSurgeOn() || lgSurgeRunning()) return null;
+  return { id: -2, tier: "surge", foe: "surgetitan", pow: lgSurgePow(), level: LG.surge.level };
+}
+function lgSurgePay() {
+  const c = lgSurgeCost(); if (!lgCan(c)) { showNotice(`🌀 You need more Exotic Matter and Phase Cells to face the Surge Titan.`); return false; }
+  for (const [g, n] of Object.entries(c)) lgTake(g, n); return true;
+}
+var lgSurgeCostHtml = () => { const c = lgSurgeCost();
+  return `<div class="cmReward lgEntry">🌀 <b>Entry:</b> ${Object.entries(c).map(([g, n]) => `<span class="${lgHave(g) >= n ? "" : "bad"}">${spCostIco(g)} ${n}</span>`).join(" + ")} · 🏅 win: <b>${5 + 2 * LG.surge.level}</b> Warden Sigils</div>`; };
+function lgGive(n) { LG.sigils += n; LG.sigilsAll += n; }
+// every Command win: Sigils for a Surge battle, and a few for any win during a Surge
+function lgOnWin(r, msgs) {
+  if (!lgOpen()) return;
+  const T = CM_TIER[r.tier];
+  if (T.surge) {
+    const L = r.level || LG.surge.level, n = 5 + 2 * L;
+    lgGive(n); LG.surge.wins++; LG.surge.best = Math.max(LG.surge.best, L); LG.surge.level = Math.max(LG.surge.level, L + 1);
+    msgs.push(`🌀 Surge Titan level ${L} defeated! +${n} 🏅 Warden Sigils. Level ${L + 1} is waiting.`);
+  } else if (lgSurgeOn(r.t1)) { const n = r.tier === "siege" || T.long ? 2 : 1; lgGive(n); msgs.push(`🏅 Rift Surge: +${n} Warden ${n === 1 ? "Sigil" : "Sigils"} for the win.`); }
+}
+
+/* ----- 🏅 Sigil Armory ----- */
+var LG_ARM = {
+  golddread:   { kind: "skin", ship: "dread",   name: "Golden Dreadnought", cost: 40, img: "assets/space/ship-skin-golddread.webp", desc: "A Bastion Dreadnought in polished gold." },
+  flamelancer: { kind: "skin", ship: "lancer",  name: "Flame Lancer",       cost: 30, img: "assets/space/ship-skin-flamelancer.webp", desc: "A black Lancer Cruiser with flames on the nose." },
+  royallancer: { kind: "skin", ship: "lancer",  name: "Royal Lancer",       cost: 35, img: "assets/space/ship-skin-royallancer.webp", desc: "A royal-blue Lancer Cruiser with gold trim." },
+  crystalfrig: { kind: "skin", ship: "frigate", name: "Void Crystal Frigate", cost: 25, img: "assets/space/ship-skin-crystalfrig.webp", desc: "An Escort Frigate grown with magenta crystals." },
+  frame:  { kind: "frame", name: "Titan Trophy frame", cost: 60, img: "assets/frames/titan.webp", desc: "A frame for your profile picture. Your friends see it too." },
+  slot:   { kind: "up", name: "Extra mission slot", cost: [50, 100], max: 2, img: "assets/rift/arm-slot.webp", desc: "One more mission can run at once in Command." },
+  board:  { kind: "up", name: "Bigger mission board", cost: [30], max: 1, img: "assets/rift/arm-board.webp", desc: "The mission board holds 8 missions instead of 6." },
+  smart:  { kind: "up", name: "Smart sell", cost: [60], max: 1, img: "assets/rift/arm-smart.webp", desc: "An Automation option: Auto-sell only in the best half-hour of the day for each good." },
+  repair: { kind: "token", name: "Repair token", cost: 3, img: "assets/rift/arm-repair.webp", desc: "Repairs every ship in the Repair Dock at once." },
+  scan:   { kind: "token", name: "Scan token", cost: 2, img: "assets/rift/arm-scan.webp", desc: "A free Rift scan: no scientists, no Exotic Matter." },
+};
+var lgArmN = (k) => LG.arm[k] || 0;
+var lgArmCost = (k) => { const A = LG_ARM[k]; return Array.isArray(A.cost) ? A.cost[lgArmN(k)] : A.cost; };
+var lgArmOwned = (k) => { const A = LG_ARM[k]; return A.kind === "up" ? lgArmN(k) >= A.max : A.kind === "token" ? false : !!LG.arm[k]; };
+function lgApplyArm() { CM_RUN = 2 + lgArmN("slot"); CM_BOARD_MAX = 6 + 2 * lgArmN("board"); }
+lgApplyArm();
+var lgSkinImg = (t) => { const k = LG.skin[t]; return k && LG.arm[k] ? `skin-${k}` : ""; };
+function lgBuy(k) {
+  const A = LG_ARM[k], c = lgArmCost(k);
+  if (isPaused() || !lgOpen() || lgArmOwned(k) || c == null || LG.sigils < c) return;
+  LG.sigils -= c;
+  if (A.kind === "skin") { LG.arm[k] = 1; LG.skin[A.ship] = k; }
+  else if (A.kind === "frame") { LG.arm.frame = 1; LG.frameOn = true; lgFrameSave(); }
+  else LG.arm[k] = lgArmN(k) + 1;
+  lgApplyArm();
+  showNotice(`🏅 ${A.name}${A.kind === "token" ? ` (you have ${lgArmN(k)})` : ""}!`);
+  save(); renderSpace();
+}
+// 🖼️ the frame travels with your profile picture's name (friends' games draw it around your picture)
+function lgFrameSave() { if ((__eocLoaded >= 58 && typeof profSetAvatar === "function") && typeof prof !== "undefined" && prof.row && prof.row.avatar) profSetAvatar(avBase(prof.row.avatar)); }
+function lgUseRepair() {
+  if (isPaused() || !lgArmN("repair") || !CM.fix.length) return;
+  LG.arm.repair--; const n = CM.fix.length; CM.fix = [];
+  showNotice(`🔧 Repair token: ${n} ${n === 1 ? "ship is" : "ships are"} repaired and ready.`); save(); renderSpace();
+}
+function lgUseScan(n) {
+  if (isPaused() || !lgArmN("scan") || !rfRingOpen(n) || rfRingSites(n).length >= rfMax()) return;
+  LG.arm.scan--;
+  const added = rfScanDo(n, true);
+  showNotice(`📡 Scan token: ${added} new ${added === 1 ? "anomaly" : "anomalies"} in the ${RF_RINGS[n].name}.`); save(); renderSpace();
+}
+
+/* ----- 🖥️ the Legacy page ----- */
+var lgSig = (n, cls = "lgSigI") => `<img class="${cls}" src="assets/rift/sigil.webp" alt="🏅">${n != null ? ` <b>${n}</b>` : ""}`;
+function lgRanksHtml() {
+  const rows = Object.entries(LG_RANKS).map(([k, D]) => { const n = lgRank(k), c = lgCost(k), max = lgMaxed(k);
+    return `<div class="lgRank"><img class="lgRankI" src="assets/rift/wr-${D.ico}.webp" alt=""><div class="lgRankTxt"><b>${D.name}</b> · rank <b>${n}</b>${D.cap ? ` / ${D.cap}` : ""}
+      <div class="lgNow">${n ? `Now: ${D.txt(n * D.per)}` : "Not started"}${max ? " · ⭐ maxed" : ` · next: ${D.txt((n + 1) * D.per)}`}</div>
+      ${max ? "" : `<div class="spCosts">${Object.entries(c).map(([g, v]) => `<span class="spCost ${lgHave(g) >= v ? "" : "no"}">${lgCostIco(g)} ${v.toLocaleString()} ${lgCostName(g)} <small>(${lgHave(g).toLocaleString()})</small></span>`).join("")}</div>`}</div>
+      ${max ? "" : `<button class="btn" data-lgr="${k}" ${lgCan(c) ? "" : "disabled"}>⭐ Rank up</button>`}</div>`; }).join("");
+  return `<div class="card"><h2 style="margin-top:0">⭐ Warden Ranks</h2><p class="muted">Endless upgrades for everything the Rift and your fleet bring home. Each rank costs ${Math.round((LG_GROW - 1) * 100)}% more than the last. 👽 and 🛠️ costs are taken from your biggest piles.</p>${rows}</div>`;
+}
+function lgSurgeHtml() {
+  const on = lgSurgeOn(), run = CM.run.find(r => CM_TIER[r.tier].surge), L = LG.surge.level;
+  const head = `<div class="lgSurgeHead ${on ? "on" : ""}"><img class="lgSurgeI" src="assets/rift/surge.webp" alt=""><div><h2 style="margin:0">🌀 Rift Surge</h2>
+    <div class="muted">${on ? `The Rift is surging! Ends in <b data-spt="${lgSurgeEnd()}">${spClock(lgSurgeEnd() - Date.now())}</b>. Voidspawn Nests give twice the Exotic Matter, and every Command win gives 🏅 Sigils.` : `Every Friday, Saturday and Sunday. Next Surge in <b data-spt="${lgSurgeNext()}">${spClock(lgSurgeNext() - Date.now())}</b>.`}</div>
+    <div class="spStats"><span>🏆 Best level: <b>${LG.surge.best}</b></span><span>⚔️ Titans beaten: <b>${LG.surge.wins}</b></span><span>${lgSig(LG.sigilsAll)} Sigils earned</span></div></div></div>`;
+  let body = "";
+  if (!on) body = `<p class="muted">🔒 The Surge Titan only shows up during a Surge. Level <b>${L}</b> (enemy power ~${lgSurgePow(L)}) is waiting.</p>`;
+  else if (run) body = `<p>⚔️ Your fleet is fighting the Surge Titan, level <b>${run.level}</b>. Back in <b data-spt="${run.t1}">${spClock(run.t1 - Date.now())}</b>.</p>`;
+  else body = cmOfferHtml(lgSurgeOffer()) + lgSurgeCostHtml();
+  return `<div class="card lgSurge ${on ? "on" : ""}">${head}${body}</div>`;
+}
+function lgArmHtml() {
+  const card = (k) => { const A = LG_ARM[k], c = lgArmCost(k), own = lgArmOwned(k);
+    let act = "";
+    if (A.kind === "skin" && LG.arm[k]) act = LG.skin[A.ship] === k ? `<button class="btn ghost small" data-lgskin="${A.ship}" data-k="" title="Take it off">✅ In use</button>` : `<button class="btn small" data-lgskin="${A.ship}" data-k="${k}">Use</button>`;
+    else if (A.kind === "frame" && LG.arm.frame) act = `<button class="btn ${LG.frameOn ? "ghost " : ""}small" data-lgframe="1">${LG.frameOn ? "✅ In use" : "Use"}</button>`;
+    else if (own) act = `<span class="muted">✅ Owned${A.max > 1 ? ` (${lgArmN(k)} / ${A.max})` : ""}</span>`;
+    else act = `<button class="btn small" data-lgbuy="${k}" ${LG.sigils >= c ? "" : "disabled"}>${lgSig(c)}</button>`;
+    return `<div class="lgItem ${A.kind}"><img class="lgItemI" src="${A.img}" alt=""><div class="lgItemTxt"><b>${A.name}</b>${A.kind === "token" ? ` <span class="muted">· you have ${lgArmN(k)}</span>` : A.kind === "up" && A.max > 1 ? ` <span class="muted">· ${lgArmN(k)} / ${A.max}</span>` : ""}<div class="muted">${A.desc}</div></div><div class="lgItemAct">${act}</div></div>`; };
+  const sec = (t, kinds) => `<h4>${t}</h4><div class="lgItems">${Object.keys(LG_ARM).filter(k => kinds.includes(LG_ARM[k].kind)).map(card).join("")}</div>`;
+  return `<div class="card"><div class="row"><h2 style="margin:0">🏅 Sigil Armory</h2><span class="lgPurse">${lgSig(LG.sigils)}</span></div>
+    <p class="muted">Spend 🏅 Warden Sigils from the Rift Surge.</p>
+    ${sec("🚀 Ship skins", ["skin"])}${sec("🖼️ Profile", ["frame"])}${sec("⚙️ Upgrades", ["up"])}${sec("🎟️ Tokens", ["token"])}</div>`;
+}
+function lgPageHtml() {
+  if (!lgOpen()) { state.logiPage = "space"; return ""; }
+  return `<div class="card spResBar" id="spResBar">${spResHtml()}</div>
+    <div class="card lgHero"><img class="lgHeroI" src="assets/col/rift.webp" alt=""><div><h2 style="margin:0">🏛️ Warden Legacy</h2>
+      <p class="muted">The Rift is sealed, but the Wardens' work never ends. Grow your ranks, face the Surge Titan every weekend and spend your Sigils in the Armory.</p>
+      <div class="lgPurse">${lgSig(LG.sigils)} Warden Sigils</div></div></div>
+    <div class="lgLayout"><div>${lgSurgeHtml()}${lgRanksHtml()}</div><div>${lgArmHtml()}</div></div>`;
+}
+function lgTabAlerts() {
+  const out = [];
+  if (!lgOpen()) return out;
+  if (lgSurgeOn() && !lgSurgeRunning() && CM.run.length < CM_RUN && lgCan(lgSurgeCost())) out.push("The Surge Titan is waiting");
+  if (Object.keys(LG_RANKS).some(k => !lgMaxed(k) && lgCan(lgCost(k)))) out.push("You can afford a Warden rank");
+  if (Object.keys(LG_ARM).some(k => !lgArmOwned(k) && LG_ARM[k].kind !== "token" && LG.sigils >= lgArmCost(k))) out.push("You can buy something in the Sigil Armory");
+  return out;
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("#spaceView") || isPaused()) return;
+  const r = e.target.closest("[data-lgr]"); if (r) return lgRankUp(r.dataset.lgr);
+  const b = e.target.closest("[data-lgbuy]"); if (b) return lgBuy(b.dataset.lgbuy);
+  const s = e.target.closest("[data-lgskin]"); if (s) { LG.skin[s.dataset.lgskin] = s.dataset.k; save(); renderSpace(); return; }
+  if (e.target.closest("[data-lgframe]")) { LG.frameOn = !LG.frameOn; lgFrameSave(); save(); renderSpace(); return; }
+  if (e.target.closest("[data-lgrepair]")) return lgUseRepair();
+  const sc = e.target.closest("[data-lgscan]"); if (sc) return lgUseScan(Number(sc.dataset.lgscan));
+});
+
+// ===== js/34f-earth-ui.js =====
+__eocLoaded = 55;
 /* =====================================================================
    🌍 EARTH LOGISTICS LAYOUT (loaded after the space files: the left menu is built by then)
    · One slim bar (level, money, vehicles on the road, contracts) instead of the level card and the wallet card.
@@ -23857,7 +24131,7 @@ lgApply(); lgRefresh();
 setInterval(lgRefresh, 1000);
 
 // ===== js/36-pip.js =====
-__eocLoaded = 55;
+__eocLoaded = 56;
 /* =====================================================================
    🐾🎨 PIP, the painter pet (an alien mouse from the Lumerians).
    - Adopt him in 🌌 Space Logistics → Lumerians, once you are 😊 Friendly, for 10 paintings from your collection.
@@ -24091,7 +24365,7 @@ if (pipOwned()) pipProcess(true);
 if (state.view === "games" && state.gamePage === "art") renderPipCorner();   // the page opened straight on the Art Gallery
 
 // ===== js/36b-digy.js =====
-__eocLoaded = 56;
+__eocLoaded = 57;
 /* =====================================================================
    🤖 DIGY, the mining robot pet (the digging logic is in js/23-minigames.js: digyAdvance).
    · Bought from the 🗿 Kragg (Space Logistics) once they are 😊 Friendly: 💎 50 diamonds + 🔴 10 rubies from your 🏦 vault.
@@ -24320,7 +24594,7 @@ renderMine = function () { digyRenderMineOrig(); renderDigyCorner(); };
 if (digyOwned()) { digyAdvance(Date.now()); setTimeout(digyAwayNotice, 1500); }
 
 // ===== js/37-profile.js =====
-__eocLoaded = 57;
+__eocLoaded = 58;
 /* =====================================================================
    👤 PLAYER PROFILE: nickname, avatar (the emblem of one of your 🎁 reward collections), achievements and prestige count.
    · Opened with the round 👤 button next to ⚙️ Settings.
@@ -24386,7 +24660,13 @@ var profColOpen = (col) => COSMETICS.some(c => c.collection === col.id && state.
 var PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-pipmouse": "Painter mouse", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-bunny": "Bunny gambler" };
 var profAvatarIds = () => Object.keys(PROF_STARTERS).concat(COLLECTIONS.filter(c => c.reward && COL_EMBLEMS.has(c.id) && !(c.hidden && c.hidden()) && profColOpen(c)).map(c => c.id));
 var profAvName = (id) => { if (PROF_STARTERS[id]) return PROF_STARTERS[id]; const c = COLLECTIONS.find(x => x.id === id); return c ? c.name.replace(/^\S+\s/, "") : ""; };
-var profAvatarImg = (id, cls = "") => PROF_STARTERS[id] ? `<img class="${cls}" src="assets/avatars/${id.slice(2)}.webp" alt="">` : id && COL_EMBLEMS.has(id) ? `<img class="${cls}" src="assets/col/${id}.webp" alt="">` : `<span class="${cls} profNoAv">👤</span>`;
+// 🖼️ a profile frame rides on the avatar's saved name: "<avatar>--<frame>" (🏅 Sigil Armory, js/34k-space-legacy.js)
+var PROF_FRAMES = { titan: "assets/frames/titan.webp" };
+var avBase = (id) => String(id || "").replace(/--[a-z]+$/, "");
+var avFrame = (id) => { const m = String(id || "").match(/--([a-z]+)$/); return m && PROF_FRAMES[m[1]] ? m[1] : ""; };
+var profAvatarImg = (id, cls = "") => { const f = avFrame(id), inner = profAvatarImg0(avBase(id), f ? "" : cls);
+  return f ? `<span class="avFr ${cls}">${inner}<img class="avFrImg" src="${PROF_FRAMES[f]}" alt=""></span>` : inner; };
+var profAvatarImg0 = (id, cls = "") => PROF_STARTERS[id] ? `<img class="${cls}" src="assets/avatars/${id.slice(2)}.webp" alt="">` : id && COL_EMBLEMS.has(id) ? `<img class="${cls}" src="assets/col/${id}.webp" alt="">` : `<span class="${cls} profNoAv">👤</span>`;
 // 🐾 pets other players see on your profile
 var PROF_PETS = { bao: { pic: "assets/icons/ico-pet-panda.webp", name: "Bao the panda mail carrier" }, mochi: { pic: "assets/pet/pet-portrait.webp", name: "Baby dragon-moth" }, pip: { pic: "assets/pip/pip-portrait.webp", name: "Pip the painter" }, digy: { pic: "assets/digy/digy-portrait.webp", name: "Digy the mining robot" } };
 // "digy" only once the database accepts it (docs/supabase-profiles-extra.sql); an older database refuses the whole update, so it is left out after the first refusal
@@ -24443,7 +24723,9 @@ async function profSaveNick(raw) {
   prof.busy = false; profUi();
 }
 async function profSetAvatar(id) {
+  id = avBase(id);
   if (!profAvatarIds().includes(id)) return;
+  if (state.space && state.space.legacy && state.space.legacy.frameOn && state.space.legacy.arm && state.space.legacy.arm.frame) id += "--titan";
   if (!prof.row) { prof.pendingAvatar = id; return renderProfile(); }
   const old = prof.row.avatar;
   prof.row.avatar = id; profCache(); profUi();
@@ -24502,8 +24784,8 @@ function renderProfile() {
   // 👈 Profile / Friends on the left, like the other pages (.subLayout)
   const tabs = `<div class="subLayout"><nav class="subNav"><button class="subTab ${prof.tab !== "friends" ? "active" : ""}" data-prof="tab-me">👤 Profile</button>
     <button class="subTab ${prof.tab === "friends" ? "active" : ""}" data-prof="tab-friends">${acI("friends")}Friends${inc ? ` <span class="profBadge">${inc}</span>` : ""}</button></nav><div class="subMain">`;
-  if (prof.tab === "friends" && (__eocLoaded >= 58 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
-  const ids = profAvatarIds(), cur = row ? row.avatar : prof.pendingAvatar;
+  if (prof.tab === "friends" && (__eocLoaded >= 59 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
+  const ids = profAvatarIds(), cur = avBase(row ? row.avatar : prof.pendingAvatar);
   const shown = prof.showAll ? ids : ids.slice(0, 60);
   const typed = $("profNick") ? $("profNick").value : null;
   const showNick = (!row && !prof.loading) || (row && prof.editing), afford = state.money >= PROF_RENAME_COST;
@@ -24587,7 +24869,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.prof === "settings") showSettings(false);
   if (b.dataset.prof === "hidemoney") { state.profHideMoney = !state.profHideMoney; save(); renderProfile(); profPushStats(); }
   if (b.dataset.prof === "showcase") profShowcasePick();
-  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 58 && typeof frLoad === "function")) frLoad(); }
+  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 59 && typeof frLoad === "function")) frLoad(); }
   if (b.dataset.prof === "copy" && prof.row && prof.row.friend_code) {
     const c = prof.row.friend_code;
     (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => showNotice(`📋 Friend code ${c} copied.`), () => showNotice(`📋 Your friend code: ${c}`));
@@ -24614,7 +24896,7 @@ setInterval(() => { const m = $("profMoney"); if (m) { const t = fmt(state.money
 setInterval(() => { const src = profCoinImg(profCoin()).match(/src="([^"]+)"/)[1]; document.querySelectorAll(".coinSkinImg").forEach(i => { if (i.getAttribute("src") !== src) i.setAttribute("src", src); }); }, 1000);
 
 // ===== js/38-friends.js =====
-__eocLoaded = 58;
+__eocLoaded = 59;
 /* =====================================================================
    👥 FRIENDS (👤 Profile → 👥 Friends). Needs a profile (js/37-profile.js) and the tables from docs/supabase-friends.sql.
    · Find players by nickname (start of the name) or by their 8-letter friend code, and send a request.
@@ -24723,7 +25005,7 @@ function frCodeBox(row, big) {
 }
 // ⚔️ challenge a friend: opens 🎰 Casino → ⚔️ Online casino with this friend picked (choose a game and a bet there)
 function frChallengeBtn(p) {
-  return (__eocLoaded >= 60 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
+  return (__eocLoaded >= 61 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
 }
 function renderFriends(row) {
   const box = $("friendsBox"); if (!box) return;
@@ -24752,7 +25034,7 @@ function renderFriends(row) {
       ${none ? "" : frCodeBox(row, false)}</div>`;
   const sent = outgoing.length ? `<div class="card profWrap"><h3 style="margin-top:0">⏳ Requests you sent</h3><div class="frList">${outgoing.map(r => frPersonRow(P(r),
       `<button class="btn ghost small" data-fr="cancel" data-rid="${r.id}">Cancel</button>`)).join("")}</div></div>` : "";
-  box.innerHTML = reqs + ((__eocLoaded >= 59 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
+  box.innerHTML = reqs + ((__eocLoaded >= 60 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
 }
 
 /* ----- 👤 a friend's profile ----- */
@@ -24787,7 +25069,7 @@ document.addEventListener("click", (e) => {
   if (k === "duel") {   // ⚔️ to the Online casino lobby with this friend picked
     if (inModal) hideModal();
     if (typeof DU === "object") DU.pick = b.dataset.id;
-    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 60 && typeof duApplyPage === "function")) duApplyPage();
+    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 61 && typeof duApplyPage === "function")) duApplyPage();
     setTimeout(() => { const el = document.querySelector(".frRow.pick"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
   }
   if (k === "add") { if (inModal) hideModal(); frAdd(b.dataset.id); }
@@ -24819,7 +25101,7 @@ var frProfLoadOrig = profLoad;
 profLoad = async function () { await frProfLoadOrig(); if (prof.row && prof.friendsOn) frLoad(true); };
 
 // ===== js/38b-gifts.js =====
-__eocLoaded = 59;
+__eocLoaded = 60;
 /* =====================================================================
    🎁 GIFTS (👤 Profile → 👥 Friends → 🎁 Gifts) and 🐼 BAO the panda mail carrier.
    · 🎁 Gift Factory (⭐ special building, 50 scoin, unlocks with your first friend): send each friend 1 gift every 24 hours.
@@ -24879,7 +25161,7 @@ async function giftLoad() {
     }
   } catch (e) { if (/switched on/.test(giftErr(e))) GF.off = true; else console.warn("Gifts load failed:", e); }
   GF.loading = false;
-  if ((__eocLoaded >= 57 && typeof profUi === "function")) profUi();
+  if ((__eocLoaded >= 58 && typeof profUi === "function")) profUi();
 }
 async function giftSend(uid, byBao) {
   const p = (typeof fr === "object" && fr.people[uid]) || {};
@@ -25141,7 +25423,7 @@ var giftProfLoadOrig = profLoad;
 profLoad = async function () { await giftProfLoadOrig(); if (prof.row && prof.friendsOn) giftLoad(); };
 
 // ===== js/39-duels.js =====
-__eocLoaded = 60;
+__eocLoaded = 61;
 /* =====================================================================
    ⚔️ ONLINE CASINO: duels against friends (🎰 Casino → ⚔️ Online casino on the left).
    · ✊✋✌️ Rock Paper Scissors (best of 3) and 🎲 Dice Battle (each round both secretly pick 2–5 dice; any 1 scores 0; best of 3 or 5); a tie is played again.
@@ -25279,7 +25561,7 @@ function duChallenge(oppId) {
   const bet = Math.floor(Number(DU.bet));
   if (!(bet >= 1)) { DU.err = "Choose a bet of at least 1."; return renderDuels(); }
   if (bet > state.money) { DU.err = "You don't have enough money for this bet."; return renderDuels(); }
-  if ((__eocLoaded >= 57 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
+  if ((__eocLoaded >= 58 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
   const args = { p_opp: oppId, p_game: DU.game, p_bet: bet };
   if (DU.game === "race") args.p_goal = 42;
   if (DU.game === "dice") args.p_best = DU.best;
@@ -25736,7 +26018,7 @@ function ocApplyTab() {
   $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
   ocNav();
   if (state.casinoPage !== "online") return;
-  if (tog) { if ((__eocLoaded >= 61 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
+  if (tog) { if ((__eocLoaded >= 62 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
   else { renderDuels(); duPending(); }
 }
 (function duSetup() {
@@ -25777,7 +26059,7 @@ function duMoneyTick() { const m = $("duMoney"); if (m) { const t = fmt(state.mo
 setInterval(duMoneyTick, 500);
 
 // ===== js/39b-bj-table.js =====
-__eocLoaded = 61;
+__eocLoaded = 62;
 /* =====================================================================
    🃏 PLAY TOGETHER: a 7-seat blackjack table with your friends (Casino → Online casino → Play together)
    The database is the dealer (docs/supabase-bj.sql): it shuffles, deals, keeps the hole card secret,
@@ -25943,7 +26225,7 @@ function bjtAddChip(seat, amount) {
 async function bjtSendBet(seat) {
   const v = BJT.t; if (!v || !(seat in BJT.pend)) return;
   const amt = BJT.pend[seat];
-  if ((__eocLoaded >= 57 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
+  if ((__eocLoaded >= 58 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
   try { const r = await duRpc("bjt_bet", { p_tid: v.id, p_seat: seat, p_bet: amt }); if (BJT.pend[seat] === amt) delete BJT.pend[seat]; bjtUpdate(r); }
   catch (e) { delete BJT.pend[seat]; BJT.err = bjtErr(e); renderBjt(); }
 }
@@ -26209,7 +26491,7 @@ document.addEventListener("click", (e) => {
   if (k === "tier") { BJT.tier = b.dataset.k; state.bjtTier = BJT.tier; save(); renderBjt(); }
   if (k === "game") { state.ptGame = b.dataset.k; save(); renderBjt(); }
   if (k === "create") {
-    if ((__eocLoaded >= 57 && typeof profPushStats === "function")) profPushStats();
+    if ((__eocLoaded >= 58 && typeof profPushStats === "function")) profPushStats();
     if (state.ptGame === "uth") uthmDo("utht_create", { p_tier: BJT.tier }, (r) => uthmJoined(r));
     else bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
   }
@@ -26226,7 +26508,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") bjtDo("bjt_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}), 50));
   if (k === "uninvite") bjtDo("bjt_uninvite", { p_inv: id }, () => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 57 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 58 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
   if (k === "chip") bjtAddChip(seat, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me && (BJT.pend[s.seat] ?? s.bet) > 0).forEach(s => bjtAddChip(s.seat, 0));
   if (k === "repeat" && state.bjtLast) for (const [st, amt] of Object.entries(state.bjtLast.bets)) {
@@ -26253,7 +26535,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/39c-uth-table.js =====
-__eocLoaded = 62;
+__eocLoaded = 63;
 /* =====================================================================
    🤠 PLAY TOGETHER: Ultimate Texas Hold'em with friends (5 seats, up to 3 players, 1–2 seats each)
    The database is the dealer (docs/supabase-uth.sql); this page shows the table and sends your decisions.
@@ -26404,7 +26686,7 @@ function uthmAddChip(seat, spot, amount) {
 async function uthmSendBet(seat) {
   const v = UTHM.t; if (!v || !UTHM.pend[seat]) return;
   const b = UTHM.pend[seat];
-  if ((__eocLoaded >= 57 && typeof profPushStats === "function")) await profPushStats();
+  if ((__eocLoaded >= 58 && typeof profPushStats === "function")) await profPushStats();
   try { const r = await duRpc("utht_bet", { p_tid: v.id, p_seat: seat, p_ante: b.ante, p_trips: b.trips }); if (UTHM.pend[seat] === b) delete UTHM.pend[seat]; uthmUpdate(r); }
   catch (e) { delete UTHM.pend[seat]; UTHM.err = bjtErr(e); renderBjt(); }
 }
@@ -26572,7 +26854,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") uthmDo("utht_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}), 50));
   if (k === "uninvite") uthmDo("utht_uninvite", { p_inv: id }, () => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 57 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 58 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
   if (k === "chip") uthmAddChip(seat, b.dataset.k, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me).forEach(s => uthmAddChip(s.seat, "ante", 0));
   if (k === "repeat" && state.uthmLast) for (const [st, bb] of Object.entries(state.uthmLast.bets)) {
@@ -26599,7 +26881,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/40-coin-input.js =====
-__eocLoaded = 63;
+__eocLoaded = 64;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount

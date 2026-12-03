@@ -39,7 +39,9 @@ const CM_TIER = {
 const CM_N = { lancer: [0, 1, 2, 3], dread: [0, 1, 2, 2] };
 const CM_PRICE = { lancer: { money: 15 * GCOIN, c_phase: 20, aegis: 20 }, dread: { money: 30 * GCOIN, c_phase: 40, aegis: 60 } };
 const CM_FLEET = [2, 3, 5, 7], CM_POW = [0, 0.05, 0.1, 0.15], CM_REPAIR = [0, 0.25, 0.5, 0.75];
-const CM_LOSE = { win: 0.03, lose: 0.2 }, CM_BOARD = 3, CM_BOARD_MAX = 6, CM_RUN = 2, CM_REFRESH = 3600e3, CM_FIX_GCOIN_MIN = 15;   // 1 gcoin per 15 min of repairs left
+const CM_LOSE = { win: 0.03, lose: 0.2 }, CM_BOARD = 3, CM_REFRESH = 3600e3, CM_FIX_GCOIN_MIN = 15;
+let CM_BOARD_MAX = 6, CM_RUN = 2;   // (🏅 the Sigil Armory adds mission slots and board places: js/34k-space-legacy.js)
+const cmLoseP = (win) => (win ? CM_LOSE.win : CM_LOSE.lose) * (typeof lgLoseMult === "function" ? lgLoseMult() : 1);   // (🛡️ Hull Plating ranks)   // 1 gcoin per 15 min of repairs left
 // 📋 the board starts with 3 missions and gets a new one every hour (also while the game is closed), up to 6. Missions don't expire.
 Object.assign(SP_RESEARCH, {
   lancer:  { name: "Lancer Cruisers", icon: "⚔️", rift: true, money: [5, 10, 20].map(n => n * GCOIN),
@@ -68,7 +70,7 @@ const cmCap = (t) => t === "frigate" ? spFrigCap() : CM_N[t][spRL(t)];
 const cmBusy = (t) => CM.run.reduce((a, r) => a + (r.ships[t] || 0), 0) + CM.fix.filter(f => f.t === t).length;
 const cmFree = (t) => t === "frigate" ? spFrigFree() : Math.max(0, cmOwned(t) - cmBusy(t));
 const cmMax = () => CM_FLEET[spRL("command")];
-const cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-${CM_SHIP[t].img}.webp" alt="${CM_SHIP[t].emoji}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
+const cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-${(typeof lgSkinImg === "function" && lgSkinImg(t)) || CM_SHIP[t].img}.webp" alt="${CM_SHIP[t].emoji}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
 const cmFI = (f, cls = "cmFoeI") => `<img class="${cls}" src="assets/rift/foe-${f}.webp" alt="">`;
 const cmMI = (k, cls = "cmMI") => `<img class="${cls}" src="assets/rift/ms-${k}.webp" alt="">`;
 const cmHull = (t) => CM_SHIP[t].hull * (t === "dread" && spRL("dread") >= 3 ? 1.2 : 1);
@@ -76,7 +78,7 @@ function cmPower(ships, foe, tier) {
   let p = 0;
   for (const t of Object.keys(CM_SHIP)) p += (ships[t] || 0) * (CM_SHIP[t].atk + cmHull(t)) * (CM_SHIP[t].vs === foe ? 2 : 1);
   if (!p) return 0;
-  p *= 1 + CM_POW[spRL("command")] + (spLevel("nyxari") >= 4 ? 0.1 : 0);
+  p *= 1 + CM_POW[spRL("command")] + (spLevel("nyxari") >= 4 ? 0.1 : 0) + (typeof lgPowBonus === "function" ? lgPowBonus() : 0);   // (⚔️ Fleet Doctrine ranks)
   if (spLevel("nyxari") >= 5) p += 3 + (tier && CM_TIER[tier] && CM_TIER[tier].story ? 10 : 0);
   return Math.round(p * 10) / 10;
 }
@@ -86,7 +88,7 @@ const cmTierOpen = (k) => typeof rfRingOpen === "function" && rfRingOpen(CM_TIER
 
 /* ----- 📋 the mission board ----- */
 function cmMake() {
-  const tiers = Object.keys(CM_TIER).filter(k => !CM_TIER[k].story && cmTierOpen(k)), w = { patrol: 5, strike: 3, siege: 2, longpatrol: 2, deepsweep: 2 };
+  const tiers = Object.keys(CM_TIER).filter(k => !CM_TIER[k].story && !CM_TIER[k].surge && cmTierOpen(k)), w = { patrol: 5, strike: 3, siege: 2, longpatrol: 2, deepsweep: 2 };
   const sum = tiers.reduce((a, k) => a + w[k], 0); let r = Math.random() * sum, tier = tiers[0];
   for (const k of tiers) if ((r -= w[k]) < 0) { tier = k; break; }
   const foes = Object.keys(CM_FOE).filter(f => f !== "titan"), foe = foes[Math.floor(Math.random() * foes.length)];   // (the Titan only lives in the Heart)
@@ -124,11 +126,11 @@ function cmEnough(o, target) {
   return S;
 }
 function cmRisk(ships, ch) {
-  const n = cmCount(ships); let lost = n * (ch * CM_LOSE.win + (1 - ch) * CM_LOSE.lose);
-  if (ships.dread) lost = Math.max(0, lost - (ch * (1 - (1 - CM_LOSE.win) ** n) + (1 - ch) * (1 - (1 - CM_LOSE.lose) ** n)));   // (the shield saves one ship when any would be lost)
+  const n = cmCount(ships), pw = cmLoseP(true), pl = cmLoseP(false); let lost = n * (ch * pw + (1 - ch) * pl);
+  if (ships.dread) lost = Math.max(0, lost - (ch * (1 - (1 - pw) ** n) + (1 - ch) * (1 - (1 - pl) ** n)));   // (the shield saves one ship when any would be lost)
   return lost;
 }
-const cmFind = (id) => id === -1 ? (typeof htOffer === "function" ? htOffer() : null) : CM.board.find(b => b.id === id);   // (−1: the Heart of the Rift)
+const cmFind = (id) => id === -1 ? (typeof htOffer === "function" ? htOffer() : null) : id === -2 ? (typeof lgSurgeOffer === "function" ? lgSurgeOffer() : null) : CM.board.find(b => b.id === id);   // (−2: the 🌀 Rift Surge)   // (−1: the Heart of the Rift)
 function cmSendModal(id) {
   const o = cmFind(id); if (!o) return;
   if (CM.run.length >= CM_RUN) return showNotice(`⚔️ ${CM_RUN} missions are already running. Wait for one to come back.`);
@@ -150,6 +152,7 @@ function cmSendHtml() {
     <div class="cmChance ${col}">${cmMI("chance", "cmMI")}<div class="cmBarWrap"><div class="cmBarTxt"><span>Your power: <b>${P}</b> · Fleet: <b>${n} / ${cmMax()}</b></span><span>Victory chance: <b>${Math.round(ch * 100)}%</b></span></div>
       <div class="cmBar"><div style="width:${ch * 100}%"></div></div>
       <div class="muted">${n ? `💥 Risk: about <b>${risk.toFixed(1)}</b> ${risk >= 0.95 && risk < 1.05 ? "ship" : "ships"} may be lost${S.dread ? " (🏰 the Dreadnought shields one)" : ""}. Defeated ships that survive go to the 🔧 Repair Dock for ${cmFixH(o.tier)}.` : "Pick at least one ship."}</div></div></div>
+    ${T.surge && typeof lgSurgeCostHtml === "function" ? lgSurgeCostHtml() : ""}
     <div class="cmReward">🏆 <b>If you win:</b> 💰 ${fmt(cmMoney(o.tier))} · <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${T.exo} Exotic Matter · 🛡️ +${T.pts} Nyxari friendship</div>
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-cmbest="1">⚡ Best fleet</button><button class="btn big" data-cmgo="1" ${n ? "" : "disabled"}>${cmMI("power", "cmMI btnI")}Send the fleet</button><button class="btn ghost" data-modal="close">Cancel</button></div>`;
 }
@@ -159,6 +162,7 @@ const cmFixH = (tier) => { const m = Math.round(cmFixMs(tier) / 60e3); return m 
 // send a fleet (the send window, or 🤖 automation; t0 is earlier when it catches up on time the game was closed)
 function cmLaunch(o, S, t0 = Date.now(), auto = false) {
   if (!o || CM.run.length >= CM_RUN || !cmCount(S) || cmCount(S) > cmMax() || Object.keys(S).some(t => S[t] > cmFree(t))) return false;
+  if (CM_TIER[o.tier].surge && (typeof lgSurgePay !== "function" || !lgSurgePay())) return false;   // (🌀 a Surge battle costs its entry)
   const P = cmPower(S, o.foe, o.tier);
   CM.run.push({ ...o, ships: { ...S }, power: P, chance: cmChance(P, o.pow), t0, t1: t0 + CM_TIER[o.tier].min * 60e3, auto });
   CM.board = CM.board.filter(b => b.id !== o.id);
@@ -174,7 +178,7 @@ function cmGo() {
 
 /* ----- 💥 the battle ----- */
 function cmResolve(r, now, msgs) {
-  const win = Math.random() < r.chance, p = win ? CM_LOSE.win : CM_LOSE.lose, T = CM_TIER[r.tier];
+  const win = Math.random() < r.chance, p = cmLoseP(win), T = CM_TIER[r.tier];
   const lost = { frigate: 0, lancer: 0, dread: 0 }; let shield = !!r.ships.dread, saved = false;
   for (const t of Object.keys(CM_SHIP)) for (let i = 0; i < (r.ships[t] || 0); i++) if (Math.random() < p) { if (shield) { shield = false; saved = true; } else lost[t]++; }
   for (const t of Object.keys(lost)) if (lost[t]) {
@@ -189,6 +193,7 @@ function cmResolve(r, now, msgs) {
     state.money += rep.money; clickedThisSecond += rep.money; SP.goods.exotic = (SP.goods.exotic || 0) + rep.exo;
     CM.stats.won = (CM.stats.won || 0) + 1; if (r.tier === "siege") CM.stats.siege = (CM.stats.siege || 0) + 1;
     if (T.story && typeof htWin === "function") htWin(T.story, now, msgs);
+    if (typeof lgOnWin === "function") lgOnWin(r, msgs);   // (🏅 Sigils: Surge battles, and every win during a Surge)
   } else { rep.pts = Math.round(T.pts / 4); CM.stats.lostBattles = (CM.stats.lostBattles || 0) + 1; }
   const before = spLevel("nyxari"); SP.races.nyxari.pts += rep.pts; if (typeof spWarm === "function") spWarm("nyxari");
   CM.log.unshift(rep); CM.log = CM.log.slice(0, 8);
@@ -270,7 +275,8 @@ function cmFleetHtml() {
       ${cap ? `<div>Owned <b>${own} / ${cap}</b> · Free <b>${cmFree(t)}</b>${run ? ` · ⚔️ ${run} on a mission` : ""}${fix ? ` · 🔧 ${fix} in repair` : ""}${t === "frigate" && spFrigBusy() - (cmBusy("frigate")) > 0 ? ` · 🛡️ ${spFrigBusy() - cmBusy("frigate")} escorting` : ""}</div>` : lock}</div>${build}</div>`; }).join("");
   const fx = CM.fix.length ? (() => { const end = Math.max(...CM.fix.map(f => f.until));
     return `<div class="cmFix">${cmMI("repair", "cmMI")}<span><b>Repair Dock:</b> ${CM.fix.length} ${CM.fix.length === 1 ? "ship" : "ships"}, all ready in <b data-spt="${end}">${cmClock(end - Date.now())}</b></span>
-      <button class="btn small" data-cmfix="1" ${state.money >= cmFixCost() ? "" : "disabled"}>⚡ Repair now · 💰 ${fmt(cmFixCost())}</button></div>`; })() : "";
+      <button class="btn small" data-cmfix="1" ${state.money >= cmFixCost() ? "" : "disabled"}>⚡ Repair now · 💰 ${fmt(cmFixCost())}</button>
+      ${SP.legacy && SP.legacy.arm && SP.legacy.arm.repair ? `<button class="btn ghost small" data-lgrepair="1">🎟️ Repair token (${SP.legacy.arm.repair})</button>` : ""}</div>`; })() : "";
   const bonus = [spRL("command") ? `🎖️ Fleet Command ${spRL("command")}: +${CM_POW[spRL("command")] * 100}% power` : "", spLevel("nyxari") >= 4 ? "💛 Nyxari: +10% power" : "", spLevel("nyxari") >= 5 ? "💖 A Nyxari wing joins you: +3 power" : ""].filter(Boolean);
   return `<div class="card" id="cmFleet"><h2 style="margin-top:0">${cmMI("power", "ico h")}Your fleet <span class="muted cmMax">· up to ${cmMax()} ships per mission</span></h2>
     ${rows}${fx}${bonus.length ? `<div class="cmBonus">${bonus.map(b => `<span>${b}</span>`).join("")}</div>` : ""}</div>`;
