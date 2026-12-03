@@ -2662,7 +2662,7 @@ Object.assign(ES, HT_ES_T, { "Rift Titan": "Titán de la Grieta",
   "Sealed!": "¡Sellada!", "To Command": "Al Mando", "The Rift Wardens Collection": "Colección de los Guardianes de la Grieta",
   "Win the 3 battles on the ⚔️ Command page to seal the Rift.": "Gana las 3 batallas de la página ⚔️ Mando para sellar la Grieta.",
   "The sealed Rift glows calmly behind the Nyxari terraces, guarded by Lancers and a Bastion Dreadnought, behind the whole game.": "La Grieta sellada brilla tranquila tras las terrazas Nyxari, custodiada por Lanceros y un Acorazado Bastión, detrás de todo el juego.",
-  "Replaces the coin you click with the golden shield crest of the Nyxari, the Wardens of the Rift.": "Cambia la moneda que pulsas por el escudo dorado de los Nyxari, los Guardianes de la Grieta.",
+  "Replaces the coin you click with the Wardens' seal: the sealed Rift on a gold-trimmed shield, guarded by a ring of starships and glowing runes.": "Cambia la moneda que pulsas por el sello de los Guardianes: la Grieta sellada sobre un escudo con bordes dorados, custodiada por un anillo de naves y runas brillantes.",
   "Unlock 🔒 Rift sealed": "Desbloquea 🔒 Grieta sellada",
 });
 rx(String.raw`(?:The )?Rift Wardens (Collection|Background|Coin)`, (m, k) => `${{ Collection: "Colección", Background: "Fondo", Coin: "Moneda" }[k]} de los Guardianes de la Grieta`);

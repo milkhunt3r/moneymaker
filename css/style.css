@@ -3312,7 +3312,7 @@ body.phone .cmSendHead { flex-direction: column; text-align: center; }
 #modalBox:has(.cmRep.lose) { border-color: #ff7a6b; box-shadow: 0 0 40px rgba(255, 122, 107, 0.3); }
 #modalBox:has(.cmSend) { border-color: #b78cff; box-shadow: 0 0 40px rgba(183, 140, 255, 0.35); }
 body.riftBg { background: linear-gradient(rgba(12, 12, 22, 0.66), rgba(12, 12, 22, 0.82)), url("../assets/rift-background.jpg") center / cover fixed; }
-#coin.riftCoin { background: url("../assets/rift-coin.webp") center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); }
+#coin.riftCoin { background: url("../assets/rift-coin.webp?v=2") center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); }
 #coin.riftCoin::after { content: none; }
 /* ❤️‍🔥 the Heart of the Rift (js/34i-space-heart.js) */
 .cmCard.t-heart { border: 2px solid rgba(255, 60, 140, 0.7); background: linear-gradient(90deg, rgba(220, 30, 120, 0.3), rgba(60, 10, 60, 0.35)); box-shadow: 0 0 18px rgba(255, 60, 140, 0.25); }
