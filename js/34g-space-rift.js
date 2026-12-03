@@ -115,6 +115,11 @@ function rfPickType(n, have) {
 }
 function rfScan(n) {
   if (isPaused() || !rfScanCan(n)) return;
+  const added = rfScanDo(n);
+  showNotice(`📡 Scan done: ${added} new ${added === 1 ? "anomaly" : "anomalies"} in the ${RF_RINGS[n].name}.`);
+  updateCounter(); save(); renderSpace();
+}
+function rfScanDo(n) {   // (also used by 🤖 auto-explore)
   spendScientists(RF_SCAN_SCI); SP.goods.exotic = (SP.goods.exotic || 0) - RF_RINGS[n].scanExo;
   const used = rfRingSites(n).map(s => s.slot).concat(RF.exp.filter(x => x.ring === n).map(x => x.slot));
   const free = RF_RINGS[n].slots.map((_, i) => i).filter(i => !used.includes(i)).sort(() => Math.random() - 0.5);
@@ -125,18 +130,18 @@ function rfScan(n) {
     added++;
   }
   RF.stats.scans = (RF.stats.scans || 0) + 1;
-  showNotice(`📡 Scan done: ${added} new ${added === 1 ? "anomaly" : "anomalies"} in the ${RF_RINGS[n].name}.`);
-  updateCounter(); save(); renderSpace();
+  return added;
 }
 
 /* ----- 🚀 expeditions ----- */
-function rfSend(id, escort) {
+function rfSend(id, escort, t0, auto) {   // (t0, auto: 🤖 auto-explore, also catching up on time the game was closed)
   const s = rfSite(id);
-  if (isPaused() || !s || rfExpTo(id) || !spFree() || !rfRingOpen(s.ring)) return;
+  if ((!auto && isPaused()) || !s || rfExpTo(id) || !spFree() || !rfRingOpen(s.ring)) return false;
   if (escort && !(typeof spFrigFree === "function" && spFrigFree() > 0)) escort = false;
-  const now = Date.now(), ms = rfOneWay(s.ring, s.type), x = Math.random();
+  const now = t0 || Date.now(), ms = rfOneWay(s.ring, s.type), x = Math.random();
   const ev = { amb: Math.random() < rfAmb(s), surge: Math.random() < RF_EV.surge, slip: x < RF_EV.slip };
-  RF.exp.push({ id: SP.nextId++, site: s.id, type: s.type, ring: s.ring, slot: s.slot, t0: now, t1: now + ms, t2: now + 2 * ms, escort: !!escort, ev });
+  RF.exp.push({ id: SP.nextId++, site: s.id, type: s.type, ring: s.ring, slot: s.slot, t0: now, t1: now + ms, t2: now + 2 * ms, escort: !!escort, ev, auto: !!auto });
+  if (auto) return true;
   showNotice(`🚀 A courier ship is on its way to the ${RF_SITES[s.type].name}${escort ? " with a 🛡️ frigate escort" : ""} (${Math.max(1, Math.round(ms / 60e3))} min there).`);
   save(); renderSpace();
 }
@@ -216,12 +221,16 @@ function rfHome(x, now, msgs) {
 // every second (from spProcess). Returns true when the page should redraw.
 function rfTick(now, msgs) {
   let changed = rfCheckOpen(msgs);
-  if (!RF.exp.length) return changed;
-  for (const x of RF.exp) {
-    if (!x.arrived && now >= x.t1) { rfArrive(x, now, msgs); changed = true; }
-    if (x.arrived && now >= x.t2) { x.done = true; rfHome(x, now, msgs); changed = true; }
+  // trips end in time order; 🤖 auto-explore sends the courier out again the moment it is home (also while the game was closed)
+  for (let guard = 0; guard < 500; guard++) {
+    const due = RF.exp.filter(x => (!x.arrived && now >= x.t1) || (x.arrived && now >= x.t2)).sort((a, b) => (a.arrived ? a.t2 : a.t1) - (b.arrived ? b.t2 : b.t1))[0];
+    if (!due) break;
+    changed = true;
+    if (!due.arrived) { rfArrive(due, now, msgs); continue; }
+    RF.exp = RF.exp.filter(x => x !== due); rfHome(due, now, msgs);
+    if (typeof auRift === "function") auRift(due.t2, msgs);
   }
-  if (changed) RF.exp = RF.exp.filter(x => !x.done);
+  if (typeof auRift === "function" && auRift(now, msgs)) changed = true;
   return changed;
 }
 function rfTabAlerts() {
@@ -274,6 +283,15 @@ function rfMapHtml() {
     ${sites}${ships}</div>
     <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
 }
+// 📱 phones: big buttons under the Rift map for every place on it
+function rfChipsHtml() {
+  const chip = (key, img, name, sub) => `<button class="spChip2 ${rfSel === key ? "sel" : ""}" data-rf="${key}"><img src="${img}" alt=""><span><b>${name}</b><small>${sub}</small></span></button>`;
+  const out = [chip("home", "assets/space/sys-rift.webp", "The Rift", `📡 ${RF.sites.length} anomalies`),
+    chip("nyxari", "assets/space/sys-nyxari.webp", SP.races.nyxari.found ? "Nyxari" : "Unknown station", SP.races.nyxari.found ? `${SP_LEVELS[spLevel("nyxari")].icon} ${SP_LEVELS[spLevel("nyxari")].name}` : "❓")];
+  for (const s of RF.sites.slice().sort((a, b) => a.ring - b.ring)) out.push(chip("site:" + s.id, `assets/rift/site-${s.type}.webp`, RF_SITES[s.type].name, `${RF_RINGS[s.ring].name}${rfExpTo(s.id) ? " · 🚀" : ""}`));
+  out.push(chip("heart", "assets/space/sys-heart.webp", "Heart of the Rift", typeof htMapLbl === "function" ? htMapLbl().replace(/^.*<small>|<\/small>$/g, "") : "🔒"));
+  return `<div class="spChips2">${out.join("")}</div>`;
+}
 function rfExpLine(x) {
   const now = Date.now(), name = RF_SITES[x.type].name;
   const st = now < x.t1 ? `arrives in <b data-spt="${x.t1}">${spClock(x.t1 - now)}</b>` : `coming home, back in <b data-spt="${x.t2}">${spClock(x.t2 - now)}</b>`;
@@ -296,6 +314,7 @@ function rfHomePanel() {
     <div class="spStats"><span><img class="spGi" src="assets/space/good-exotic.webp" alt=""> Exotic Matter: <b>${(SP.goods.exotic || 0).toLocaleString()}</b></span><span>${lgxI("send")}Couriers free: <b>${spFree()} / ${spShips()}</b></span>${spRL("frigate") ? `<span>${spSI("frigate")} Frigates free: <b>${spFrigFree()} / ${SP.fleet.frigates}</b></span>` : ""}</div>
     ${warp > 0 ? `<div class="spRow rfWarp">🕳️ <span><b>Wormhole shortcut:</b> every space trip is 30% faster for <b data-spt="${RF.warpUntil}">${spClock(warp)}</b>.</span></div>` : ""}
     ${!spRL("riftnav") ? `<p class="spWarn">🔬 Research <b>🌀 Rift Navigation</b> (🌌 Space → Research) to fly into the Rift.</p>` : ""}
+    ${typeof auRiftHtml === "function" ? auRiftHtml() : ""}
     <h4>📡 Rings</h4>${[1, 2, 3].map(rfRingHtml).join("")}
     ${RF.exp.length ? `<h4>Expeditions</h4>${RF.exp.map(rfExpLine).join("")}` : ""}
     <div class="spBtns"><button class="btn ghost" data-rflogs="1">📜 Log pages (${RF.logs.length} / ${RF_LOGS.length})</button></div>
@@ -335,7 +354,7 @@ function rfPanelHtml() {
 }
 function rfPageHtml() {
   if (!rfOpen()) { state.logiPage = "space"; return ""; }
-  return `<div class="card spResBar" id="spResBar">${spResHtml()}</div><div class="spMapLayout ${spSheet ? "sheetOpen" : ""}"><div class="card spMapCard"><div class="row"><h2 style="margin:0">🌀 The Rift</h2><span class="spFreeBadge ${spFree() ? "" : "none"}" title="Free courier ships">🚀 <b>${spFree()}</b><small>/ ${spShips()}</small><span>${spFree() === 1 ? "courier free" : "couriers free"}</span></span></div>${rfMapHtml()}</div>
+  return `<div class="card spResBar" id="spResBar">${spResHtml()}</div><div class="spMapLayout ${spSheet ? "sheetOpen" : ""}"><div class="card spMapCard"><div class="row"><h2 style="margin:0">🌀 The Rift</h2><span class="spFreeBadge ${spFree() ? "" : "none"}" title="Free courier ships">🚀 <b>${spFree()}</b><small>/ ${spShips()}</small><span>${spFree() === 1 ? "courier free" : "couriers free"}</span></span></div>${rfMapHtml()}${rfChipsHtml()}</div>
     <div class="card spPanel ${spSheet ? `sheet${spSheetNew ? " anim" : ""}` : ""}" data-sel="${rfSel}"><button class="spSheetX" data-spsheet="close" title="Close">✕</button>${rfPanelHtml()}</div></div>`;
 }
 function rfLogsModal() {
@@ -369,4 +388,4 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("[data-rflogs]")) rfLogsModal();
 });
 // catch up on what happened in the Rift while the game was closed
-(() => { const msgs = []; if (rfTick(Date.now(), msgs)) save(); msgs.slice(0, 3).forEach(m => showNotice(m)); spRefreshWarn(); })();
+(() => { const msgs = []; if (rfTick(Date.now(), msgs)) save(); spLogAdd(msgs); msgs.slice(0, 3).forEach(m => showNotice(m)); spRefreshWarn(); })();

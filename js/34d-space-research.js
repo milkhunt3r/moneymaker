@@ -115,9 +115,19 @@ function spResTick(now, msgs) {
 }
 
 /* ----- 🖼️ the Research page ----- */
+// 🗂️ research groups (the list got long): each group folds; a finished group starts folded
+const SP_RGROUPS = [
+  { id: "trade", name: "🏪 Trade and ships", keys: ["craft", "ships", "cargo", "engine", "outpost"] },
+  { id: "fleet", name: "🛸 Fleet", keys: ["harvest", "frigate"] },
+  { id: "auto",  name: "🤖 Automation", keys: ["auto"] },
+  { id: "rift",  name: "🌀 The Rift", keys: ["riftnav", "scan", "contain"] },
+  { id: "war",   name: "⚔️ Military", keys: ["lancer", "dread", "command"] },
+];
+const spRGOpen = {};   // what the player folded / unfolded this session
 function spResearchHtml() {
   const now = Date.now();
-  const rows = Object.entries(SP_RESEARCH).filter(([k, D]) => !D.rift || (SP.rift && SP.rift.open)).map(([k, D]) => {
+  const rowOf = {}, shown = Object.entries(SP_RESEARCH).filter(([k, D]) => !D.rift || (SP.rift && SP.rift.open));
+  shown.forEach(([k, D]) => { rowOf[k] = (() => {
     const L = spRL(k), c = spResCost(k);
     const pips = [0, 1, 2].map(i => `<span class="spPip ${i < L ? "on" : ""}" title="${D.lv[i]}">${i + 1}</span>`).join("");
     const costHtml = c ? `<div class="spResCost">
@@ -128,6 +138,17 @@ function spResearchHtml() {
       <div class="spResBody">${L ? `<div class="muted">✅ Now: ${D.lv[L - 1]}</div>` : ""}
         ${c ? `<div><b>Level ${L + 1}:</b> ${D.lv[L]}</div>${costHtml}` : `<div><b>⭐ Fully researched</b></div>`}</div>
       ${c && D.need && !D.need() ? `<span class="muted spResNeed">🔒 ${D.needTxt}</span>` : c ? `<button class="btn" data-spr="${k}" ${spResCan(c) ? "" : "disabled"}>🔬 Research level ${L + 1}</button>` : ""}</div>`;
+  })(); });
+  const grouped = new Set(SP_RGROUPS.flatMap(g => g.keys));
+  const groups = SP_RGROUPS.map(g => ({ ...g, keys: g.keys.filter(k => rowOf[k]) })).filter(g => g.keys.length);
+  const extra = Object.keys(rowOf).filter(k => !grouped.has(k));
+  if (extra.length) groups.push({ id: "other", name: "🔬 Other", keys: extra });
+  const rows = groups.map(g => {
+    const done = g.keys.filter(k => spRL(k) >= 3).length, all = done === g.keys.length, ready = g.keys.some(k => { const c = spResCost(k); return c && spResCan(c) && !(SP_RESEARCH[k].need && !SP_RESEARCH[k].need()); });
+    const open = spRGOpen[g.id] != null ? spRGOpen[g.id] : !all;
+    return `<div class="spRGroup ${open ? "open" : ""}"><button class="spRGHead" data-sprg="${g.id}"><span class="spRGName">${g.name}</span>
+      <span class="spRGInfo">${ready ? `<span class="tabWarn gold" title="You can afford a research level">!</span>` : ""}${all ? "⭐ " : ""}${done} / ${g.keys.length} done</span><span class="spRGArrow">${open ? "▾" : "▸"}</span></button>
+      ${open ? `<div class="spResList">${g.keys.map(k => rowOf[k]).join("")}</div>` : ""}</div>`;
   }).join("");
   let craft;
   if (!spRL("craft")) craft = `<p class="muted">🔒 Research <b>${lgxI("crafting")}Space crafting</b> to unlock crafting.</p>`;
@@ -144,7 +165,7 @@ function spResearchHtml() {
   return `<div class="card spResBar" id="spResBar">${spResHtml()}</div>
     <div class="card"><h2 style="margin-top:0"><img class="ico h" src="assets/icons/ico-lg-research.webp" alt="">Space research</h2>
       <p class="muted">Each level costs 🔬 scientists, money and space resources. The last levels need resources you craft yourself.</p>
-      <div class="spResList">${rows}</div></div>
+      ${rows}</div>
     <div class="card"><h2 style="margin-top:0">${spRI("craft", "ico h")}Crafting</h2>
       ${spRL("craft") ? `<p class="muted">Mix ${SP_CRAFT_EACH} + ${SP_CRAFT_EACH} alien goods into 1 crafted resource, in batches of 25, 50, 75 or 100. One batch at a time: ${spCraftSec()} seconds a unit. It keeps going while the game is closed.</p>` : ""}
       ${craft}${recipes}</div>
@@ -170,3 +191,8 @@ document.addEventListener("click", (e) => {
 });
 $("modal").addEventListener("click", (e) => { const b = e.target.closest("[data-spo2]"); if (b) spOutpostClose(b.dataset.spo2); });
 
+
+document.addEventListener("click", (e) => {
+  const g = e.target.closest("[data-sprg]"); if (!g) return;
+  const el = g.closest(".spRGroup"); spRGOpen[g.dataset.sprg] = !el.classList.contains("open"); renderSpace();
+});

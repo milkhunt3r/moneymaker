@@ -3332,3 +3332,54 @@ body.riftBg { background: linear-gradient(rgba(12, 12, 22, 0.66), rgba(12, 12, 2
 @keyframes htGlow { 50% { filter: drop-shadow(0 0 40px rgba(255, 211, 77, 0.9)); transform: scale(1.04); } }
 .htStory.final h2 { color: #ffd34d; }
 #modalBox:has(.htStory) { border-color: #ffd34d; box-shadow: 0 0 46px rgba(255, 211, 77, 0.4); }
+/* 📜 Space log (js/34-space.js) */
+.spResBar { position: relative; }
+.spLogBtn { position: absolute; top: 10px; right: 10px; display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 99px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); color: inherit; font: inherit; font-weight: 700; }
+.spLogBtn:hover { background: rgba(255, 255, 255, 0.16); }
+.spLogBtn b { background: #ffd34d; color: #2b1a00; border-radius: 99px; padding: 0 6px; font-size: 12px; }
+body.phone .spLogBtn span { display: none; }
+.spLog { display: grid; gap: 4px; max-height: 62vh; overflow: auto; text-align: left; }
+.spLogRow { display: flex; gap: 10px; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
+.spLogRow.new { background: rgba(255, 211, 77, 0.12); border-left: 3px solid #ffd34d; }
+.spLogT { flex: none; width: 82px; color: var(--muted, #9aa0c8); font-size: 0.85em; padding-top: 2px; }
+/* 🗂️ research groups */
+.spRGroup { margin: 8px 0; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03); }
+.spRGHead { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.spRGName { flex: 1; font-weight: 800; font-size: 1.08em; }
+.spRGInfo { color: var(--muted, #9aa0c8); display: flex; align-items: center; gap: 6px; }
+.spRGArrow { width: 16px; }
+.spRGroup .spResList { padding: 0 10px 10px; }
+/* 🤖 automation */
+.auBox { margin: 10px 0; padding: 8px 10px; border-radius: 12px; background: rgba(127, 246, 255, 0.06); border: 1px dashed rgba(127, 246, 255, 0.35); display: grid; gap: 6px; }
+.auBox.on { border-style: solid; background: rgba(127, 246, 255, 0.1); }
+.auBox.locked { display: flex; gap: 6px; opacity: 0.7; border-color: rgba(255, 255, 255, 0.2); background: none; }
+.auRow { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.auRow select, .auBox select { margin-left: 4px; }
+/* 📱 phones: tap-list under the maps, compact Command */
+.spChips2 { display: none; }
+body.phone .spChips2 { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 4px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.spChip2 { flex: none; position: relative; display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border-radius: 12px; cursor: pointer; scroll-snap-align: start;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); color: inherit; font: inherit; text-align: left; }
+.spChip2.sel { border-color: #ffd34d; background: rgba(255, 211, 77, 0.15); }
+.spChip2 img { width: 34px; height: 34px; object-fit: contain; }
+.spChip2 span { display: flex; flex-direction: column; line-height: 1.15; }
+.spChip2 b { font-size: 13px; white-space: nowrap; }
+.spChip2 small { font-size: 11px; color: var(--muted, #b9bde0); white-space: nowrap; }
+.spChipPin { position: absolute; top: -6px; left: 28px; font-style: normal; font-size: 14px; }
+body.phone .spLbl { font-size: 11px; }
+body.phone .spNode:not(.sel) .spLbl small, body.phone .rfSpot:not(.sel) .spLbl small { display: none; }
+.cmStrip { display: none; }
+body.phone .cmStrip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0; }
+.cmStripI { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); font-size: 13px; }
+.cmStripI .cmShipI { height: 18px; }
+body.phone .cmIntro { display: none; }
+body.phone .cmHero { align-items: flex-start; }
+body.phone .cmHero .spStats { font-size: 13px; }
+body.phone .cmCard { padding: 8px; gap: 8px; }
+body.phone .cmCard .cmFoeI { width: 64px; height: 64px; }
+.cmCard.t-longpatrol, .cmCard.t-deepsweep { border-color: rgba(120, 160, 255, 0.5); background: linear-gradient(90deg, rgba(40, 70, 170, 0.25), rgba(20, 16, 40, 0.3)); }
+.auBox .spCheck { display: block; line-height: 1.4; }
+.auBox .spCheck input { vertical-align: -2px; margin-right: 4px; }
+.cmTier { display: block !important; }
+.cmTier .cmMI { vertical-align: -7px; }

@@ -28,6 +28,9 @@ const CM_TIER = {
   patrol: { name: "Patrol", min: 15,  pow: 6,  money: 20,  exo: 30,  pts: 100, repairH: 1, ring: 1 },
   strike: { name: "Strike", min: 45,  pow: 22, money: 60,  exo: 90,  pts: 300, repairH: 2, ring: 2 },
   siege:  { name: "Siege",  min: 120, pow: 60, money: 180, exo: 250, pts: 800, repairH: 4, ring: 3 },
+  // 🌙 long missions: for overnight and long breaks
+  longpatrol: { name: "Long Patrol", ico: "patrol", long: true, min: 360, pow: 9,  money: 150, exo: 180, pts: 450,  repairH: 2, ring: 1 },
+  deepsweep:  { name: "Deep Sweep",  ico: "strike", long: true, min: 480, pow: 28, money: 420, exo: 500, pts: 1200, repairH: 4, ring: 2 },
   // ❤️‍🔥 the Heart of the Rift: 3 story battles, one after another (js/34i-space-heart.js). The Nyxari fight beside you (+10 power at 💖 Allies).
   heart1: { name: "Breach the Lock",    story: 1, ico: "siege", foe: "swarm",    min: 180, pow: 55, money: 240, exo: 400,  pts: 1000, repairH: 6, ring: 3 },
   heart2: { name: "The Behemoth Guard", story: 2, ico: "siege", foe: "behemoth", min: 180, pow: 65, money: 240, exo: 400,  pts: 1000, repairH: 6, ring: 3 },
@@ -36,7 +39,8 @@ const CM_TIER = {
 const CM_N = { lancer: [0, 1, 2, 3], dread: [0, 1, 2, 2] };
 const CM_PRICE = { lancer: { money: 15 * GCOIN, c_phase: 20, aegis: 20 }, dread: { money: 30 * GCOIN, c_phase: 40, aegis: 60 } };
 const CM_FLEET = [2, 3, 5, 7], CM_POW = [0, 0.05, 0.1, 0.15], CM_REPAIR = [0, 0.25, 0.5, 0.75];
-const CM_LOSE = { win: 0.03, lose: 0.2 }, CM_BOARD = 3, CM_RUN = 2, CM_REFRESH = 2 * 3600e3, CM_FIX_GCOIN_MIN = 15;   // 1 gcoin per 15 min of repairs left
+const CM_LOSE = { win: 0.03, lose: 0.2 }, CM_BOARD = 3, CM_BOARD_MAX = 6, CM_RUN = 2, CM_REFRESH = 3600e3, CM_FIX_GCOIN_MIN = 15;   // 1 gcoin per 15 min of repairs left
+// 📋 the board starts with 3 missions and gets a new one every hour (also while the game is closed), up to 6. Missions don't expire.
 Object.assign(SP_RESEARCH, {
   lancer:  { name: "Lancer Cruisers", icon: "⚔️", rift: true, money: [5, 10, 20].map(n => n * GCOIN),
              lv: ["+1 Lancer Cruiser", "+1 Lancer Cruiser (2 in total)", "+1 Lancer Cruiser (3 in total)"],
@@ -82,13 +86,24 @@ const cmTierOpen = (k) => typeof rfRingOpen === "function" && rfRingOpen(CM_TIER
 
 /* ----- 📋 the mission board ----- */
 function cmMake() {
-  const tiers = Object.keys(CM_TIER).filter(k => !CM_TIER[k].story && cmTierOpen(k)), w = { patrol: 5, strike: 3, siege: 2 };
+  const tiers = Object.keys(CM_TIER).filter(k => !CM_TIER[k].story && cmTierOpen(k)), w = { patrol: 5, strike: 3, siege: 2, longpatrol: 2, deepsweep: 2 };
   const sum = tiers.reduce((a, k) => a + w[k], 0); let r = Math.random() * sum, tier = tiers[0];
   for (const k of tiers) if ((r -= w[k]) < 0) { tier = k; break; }
   const foes = Object.keys(CM_FOE).filter(f => f !== "titan"), foe = foes[Math.floor(Math.random() * foes.length)];   // (the Titan only lives in the Heart)
   return { id: SP.nextId++, tier, foe, pow: Math.round(CM_TIER[tier].pow * (0.85 + Math.random() * 0.3) * 10) / 10 };
 }
-function cmRefresh(now) { CM.board = Array.from({ length: CM_BOARD }, cmMake); CM.next = now + CM_REFRESH; }
+// add the missions that came in since the last check (one an hour, up to 6)
+function cmFill(now) {
+  if (!CM.board.length && !CM.next) { CM.board = Array.from({ length: CM_BOARD }, cmMake); CM.next = now + CM_REFRESH; return true; }
+  if (!CM.next) CM.next = now + CM_REFRESH;
+  let added = false;
+  while (now >= CM.next) {
+    if (CM.board.length < CM_BOARD_MAX) { CM.board.push(cmMake()); added = true; }
+    CM.next += CM_REFRESH;
+    if (CM.board.length >= CM_BOARD_MAX && now >= CM.next) CM.next = now + CM_REFRESH;   // (full: no point counting further)
+  }
+  return added;
+}
 
 /* ----- 🚀 sending a fleet ----- */
 // the strongest fleet you can send right now (greedy: the ships worth most against this enemy first)
@@ -98,6 +113,15 @@ function cmBest(foe) {
   let left = cmMax();
   for (const t of order) { const n = Math.min(cmFree(t), left); out[t] = n; left -= n; }
   return out;
+}
+// the smallest fleet that reaches the target chance (strongest ships against this enemy first); null if even the best can't
+function cmEnough(o, target) {
+  const best = cmBest(o.foe); if (!cmCount(best)) return null;
+  const top = cmChance(cmPower(best, o.foe, o.tier), o.pow), want = Math.min(target, top);
+  const val = (t) => (CM_SHIP[t].atk + cmHull(t)) * (CM_SHIP[t].vs === o.foe ? 2 : 1), order = Object.keys(CM_SHIP).sort((a, b) => val(b) - val(a));
+  const S = { frigate: 0, lancer: 0, dread: 0 };
+  for (const t of order) for (let i = 0; i < best[t]; i++) { if (cmChance(cmPower(S, o.foe, o.tier), o.pow) >= want) return S; S[t]++; }
+  return S;
 }
 function cmRisk(ships, ch) {
   const n = cmCount(ships); let lost = n * (ch * CM_LOSE.win + (1 - ch) * CM_LOSE.lose);
@@ -120,7 +144,7 @@ function cmSendHtml() {
       <div class="cmStep"><button class="btn small" data-cmp="${t}" data-d="-1" ${S[t] ? "" : "disabled"}>−</button><b>${S[t]}</b><button class="btn small" data-cmp="${t}" data-d="1" ${S[t] < cmFree(t) && n < cmMax() ? "" : "disabled"}>+</button></div></div>`; }).join("")
     || `<p class="spWarn">You have no warships yet. Research 🛡️ Escort Frigates or ⚔️ Lancer Cruisers (🌌 Space → Research).</p>`;
   const col = ch >= 0.7 ? "good" : ch >= 0.4 ? "mid" : "bad";
-  return `<div class="cmSendHead">${cmFI(o.foe, "cmFoeBig")}<div><h2>${T.story ? `❤️‍🔥 ${T.name}` : `${cmMI(o.tier, "cmMI h")}${T.name}: ${CM_FOE[o.foe].name}`}</h2><div class="muted">${CM_FOE[o.foe].desc}</div>
+  return `<div class="cmSendHead">${cmFI(o.foe, "cmFoeBig")}<div><h2>${T.story ? `❤️‍🔥 ${T.name}` : `${cmMI(T.ico || o.tier, "cmMI h")}${T.name}: ${CM_FOE[o.foe].name}`}</h2><div class="muted">${CM_FOE[o.foe].desc}</div>
       <div class="muted">⏱️ ${T.min} min · Enemy power: <b>${o.pow}</b></div></div></div>
     <div class="cmPick">${rows}</div>
     <div class="cmChance ${col}">${cmMI("chance", "cmMI")}<div class="cmBarWrap"><div class="cmBarTxt"><span>Your power: <b>${P}</b> · Fleet: <b>${n} / ${cmMax()}</b></span><span>Victory chance: <b>${Math.round(ch * 100)}%</b></span></div>
@@ -132,12 +156,17 @@ function cmSendHtml() {
 const cmMoney = (tier) => Math.max(1e6, spRound(mineBase() * 60 * CM_TIER[tier].money * (CM.heart && CM.heart.sealed ? 1.1 : 1)));   // (🔒 Rift sealed: +10%)
 const cmFixMs = (tier) => CM_TIER[tier].repairH * 3600e3 * (1 - CM_REPAIR[spRL("command")]);
 const cmFixH = (tier) => { const m = Math.round(cmFixMs(tier) / 60e3); return m >= 60 && m % 60 === 0 ? `${m / 60} h` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
+// send a fleet (the send window, or 🤖 automation; t0 is earlier when it catches up on time the game was closed)
+function cmLaunch(o, S, t0 = Date.now(), auto = false) {
+  if (!o || CM.run.length >= CM_RUN || !cmCount(S) || cmCount(S) > cmMax() || Object.keys(S).some(t => S[t] > cmFree(t))) return false;
+  const P = cmPower(S, o.foe, o.tier);
+  CM.run.push({ ...o, ships: { ...S }, power: P, chance: cmChance(P, o.pow), t0, t1: t0 + CM_TIER[o.tier].min * 60e3, auto });
+  CM.board = CM.board.filter(b => b.id !== o.id);
+  return true;
+}
 function cmGo() {
   const o = cmFind(cmPick.id), S = cmPick.ships;
-  if (isPaused() || !o || CM.run.length >= CM_RUN || !cmCount(S) || cmCount(S) > cmMax() || Object.keys(S).some(t => S[t] > cmFree(t))) return;
-  const now = Date.now(), P = cmPower(S, o.foe, o.tier);
-  CM.run.push({ ...o, ships: { ...S }, power: P, chance: cmChance(P, o.pow), t0: now, t1: now + CM_TIER[o.tier].min * 60e3 });
-  CM.board = CM.board.filter(b => b !== o);
+  if (isPaused() || !cmLaunch(o, S)) return;
   hideModal(); cmPick = null;
   showNotice(CM_TIER[o.tier].story ? `❤️‍🔥 Your fleet flies into the Heart of the Rift: ${CM_TIER[o.tier].name}.` : `⚔️ Your fleet is on its way: ${CM_TIER[o.tier].name} against the ${CM_FOE[o.foe].name}.`);
   save(); renderSpace();
@@ -188,11 +217,19 @@ function cmTick(now, msgs) {
   let changed = false;
   if (CM.board.some(b => b.foe === "titan" && !CM_TIER[b.tier].story)) CM.board = CM.board.filter(b => b.foe !== "titan" || CM_TIER[b.tier].story);
   cmSync();
-  if (!CM.next || now >= CM.next) { cmRefresh(now); changed = true; }
-  for (const r of CM.run) if (now >= r.t1) { r.done = true; cmResolve(r, now, msgs); changed = true; }
-  if (changed) CM.run = CM.run.filter(r => !r.done);
+  if (cmFill(now)) changed = true;
+  // battles end in time order; 🤖 Fleet auto-send sends the next fleet the moment one comes home (also while the game was closed)
+  for (let guard = 0; guard < 200; guard++) {
+    const r = CM.run.filter(x => now >= x.t1).sort((a, b) => a.t1 - b.t1)[0];
+    if (!r) break;
+    CM.run = CM.run.filter(x => x !== r); cmResolve(r, now, msgs); changed = true;
+    const fixed = CM.fix.filter(f => r.t1 >= f.until).length;
+    if (fixed) CM.fix = CM.fix.filter(f => r.t1 < f.until);
+    if (typeof auCmd === "function") auCmd(r.t1, msgs);
+  }
   const fixed = CM.fix.filter(f => now >= f.until).length;
   if (fixed) { CM.fix = CM.fix.filter(f => now < f.until); msgs.push(`🔧 ${fixed} ${fixed === 1 ? "ship is" : "ships are"} repaired and ready.`); changed = true; }
+  if (typeof auCmd === "function" && auCmd(now, msgs)) changed = true;
   return changed;
 }
 function cmTabAlerts() {
@@ -235,13 +272,13 @@ function cmFleetHtml() {
     return `<div class="cmFix">${cmMI("repair", "cmMI")}<span><b>Repair Dock:</b> ${CM.fix.length} ${CM.fix.length === 1 ? "ship" : "ships"}, all ready in <b data-spt="${end}">${cmClock(end - Date.now())}</b></span>
       <button class="btn small" data-cmfix="1" ${state.money >= cmFixCost() ? "" : "disabled"}>⚡ Repair now · 💰 ${fmt(cmFixCost())}</button></div>`; })() : "";
   const bonus = [spRL("command") ? `🎖️ Fleet Command ${spRL("command")}: +${CM_POW[spRL("command")] * 100}% power` : "", spLevel("nyxari") >= 4 ? "💛 Nyxari: +10% power" : "", spLevel("nyxari") >= 5 ? "💖 A Nyxari wing joins you: +3 power" : ""].filter(Boolean);
-  return `<div class="card"><h2 style="margin-top:0">${cmMI("power", "ico h")}Your fleet <span class="muted cmMax">· up to ${cmMax()} ships per mission</span></h2>
+  return `<div class="card" id="cmFleet"><h2 style="margin-top:0">${cmMI("power", "ico h")}Your fleet <span class="muted cmMax">· up to ${cmMax()} ships per mission</span></h2>
     ${rows}${fx}${bonus.length ? `<div class="cmBonus">${bonus.map(b => `<span>${b}</span>`).join("")}</div>` : ""}</div>`;
 }
 function cmOfferHtml(o) {
   const T = CM_TIER[o.tier], best = cmBest(o.foe), P = cmPower(best, o.foe, o.tier), ch = cmChance(P, o.pow);
   const can = CM.run.length < CM_RUN && cmCount(best) > 0;
-  return `<div class="cmCard t-${T.story ? "heart" : o.tier}">${cmFI(o.foe)}<div class="cmCardTxt"><div class="cmTier">${T.story ? `❤️‍🔥 <b>Battle ${T.story} / 3</b>` : `${cmMI(o.tier)}<b>${T.name}</b>`}<span>&nbsp;· ⏱️ ${T.min} min</span></div>
+  return `<div class="cmCard t-${T.story ? "heart" : o.tier}">${cmFI(o.foe)}<div class="cmCardTxt"><div class="cmTier">${T.story ? `❤️‍🔥 <b>Battle ${T.story} / 3</b>` : `${cmMI(T.ico || o.tier)}<b>${T.name}</b>${T.long ? " 🌙" : ""}`}<span>&nbsp;· ⏱️ ${T.min} min</span></div>
       <div class="cmFoeName">${T.story ? T.name : CM_FOE[o.foe].name}</div><div class="muted">Enemy power <b>${o.pow}</b> · best fleet: <b>${Math.round(ch * 100)}%</b></div>
       <div class="cmCardRew">💰 ${fmt(cmMoney(o.tier))} · <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${T.exo} · 🛡️ +${T.pts}</div></div>
     <button class="btn ${T.story ? "big" : ""}" data-cmsend="${o.id}" ${can ? "" : "disabled"}>⚔️ Choose a fleet</button></div>`;
@@ -252,6 +289,13 @@ function cmRunHtml(r) {
   return `<div class="cmRun">${cmFI(r.foe, "cmFoeI sm")}<div class="cmRunTxt"><div><b>${T.story ? `❤️‍🔥 ${T.name}` : `${T.name}: ${CM_FOE[r.foe].name}`}</b> · ${Math.round(r.chance * 100)}% · back in <b data-spt="${r.t1}">${cmClock(r.t1 - now)}</b></div>
     <div class="cmRunShips">${ships}</div><div class="xpBar"><div class="xpFill" data-cmbar="${r.id}" style="width:${pct}%"></div></div></div></div>`;
 }
+// 📱 phones: the fleet card sits below the long mission board, so a compact fleet line goes on top
+function cmStripHtml() {
+  const ships = Object.keys(CM_SHIP).filter(t => cmCap(t) > 0).map(t => `<span class="cmStripI">${cmSI(t)}<b>${cmFree(t)}</b>/${cmOwned(t)}</span>`).join("");
+  return `<div class="cmStrip">${ships}<span class="cmStripI">⚔️ <b>${CM.run.length}</b>/${CM_RUN}</span>${CM.fix.length ? `<span class="cmStripI">🔧 <b>${CM.fix.length}</b></span>` : ""}
+    <button class="btn ghost small" data-cmfleet="1">Fleet ↓</button></div>`;
+}
+document.addEventListener("click", (e) => { if (e.target.closest("[data-cmfleet]")) { const f = $("cmFleet"); if (f) f.scrollIntoView({ behavior: "smooth", block: "start" }); } });
 function cmPageHtml() {
   if (!cmOpen()) { state.logiPage = "space"; return ""; }
   const now = Date.now(), tiersLocked = Object.keys(CM_TIER).filter(k => !CM_TIER[k].story && !cmTierOpen(k)).map(k => `${CM_TIER[k].name} (${RF_RINGS[CM_TIER[k].ring].name})`);
@@ -259,11 +303,12 @@ function cmPageHtml() {
   return `<div class="card spResBar" id="spResBar">${spResHtml()}</div>
     <div class="cmLayout"><div class="cmMain">
       <div class="card cmHero"><img class="cmHeroImg" src="assets/space/aliens/alien-nyxari${spLevel("nyxari") >= 4 ? "-happy" : ""}.webp" alt=""><div>
-        <h2 style="margin:0">⚔️ Rift Command</h2><p class="muted">The Nyxari need warships against what crawls out of the Rift. Pick a mission, choose your fleet and check the victory chance before you send it. Battles can cost ships!</p>
+        <h2 style="margin:0">⚔️ Rift Command</h2>${cmStripHtml()}<p class="muted cmIntro">The Nyxari need warships against what crawls out of the Rift. Pick a mission, choose your fleet and check the victory chance before you send it. Battles can cost ships!</p>
         <div class="spStats"><span>🏆 Won: <b>${CM.stats.won || 0}</b></span><span>💔 Lost: <b>${CM.stats.lostBattles || 0}</b></span><span>💥 Ships destroyed: <b>${CM.stats.lost || 0}</b></span><span>🛡️ Nyxari: <b>${SP_LEVELS[spLevel("nyxari")].icon} ${SP_LEVELS[spLevel("nyxari")].name}</b></span></div></div></div>
-      <div class="card"><div class="row"><h2 style="margin:0">📋 Mission board</h2><span class="muted">New missions in <b data-spt="${CM.next}">${cmClock((CM.next || now) - now)}</b></span></div>
+      <div class="card"><div class="row"><h2 style="margin:0">📋 Mission board</h2><span class="muted">${CM.board.length >= CM_BOARD_MAX ? `Board full (${CM_BOARD_MAX} / ${CM_BOARD_MAX})` : `${CM.board.length} / ${CM_BOARD_MAX} · next mission in <b data-spt="${CM.next}">${cmClock((CM.next || now) - now)}</b>`}</span></div>
+        ${typeof auCmdHtml === "function" ? auCmdHtml() : ""}
         ${CM.run.length ? `<h4>⚔️ Running (${CM.run.length} / ${CM_RUN})</h4>${CM.run.map(cmRunHtml).join("")}` : ""}
-        ${typeof htCardHtml === "function" ? htCardHtml() : ""}<h4>Missions</h4>${CM.board.length ? CM.board.map(cmOfferHtml).join("") : `<p class="muted">You took every mission. New ones come with the next board.</p>`}
+        ${typeof htCardHtml === "function" ? htCardHtml() : ""}<h4>Missions</h4>${CM.board.length ? CM.board.map(cmOfferHtml).join("") : `<p class="muted">You took every mission. A new one comes every hour.</p>`}
         ${tiersLocked.length ? `<p class="muted">🔒 Harder missions open with the deeper rings of the Rift: ${tiersLocked.join(", ")}.</p>` : ""}</div>
     </div><div class="cmSide">${cmFleetHtml()}
       ${log ? `<div class="card"><h2 style="margin-top:0">📜 Battle reports</h2>${log}</div>` : ""}</div></div>`;
@@ -293,4 +338,4 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("[data-cmfix]")) cmFixNow();
 });
 // catch up on battles that ended while the game was closed
-(() => { const msgs = []; if (cmTick(Date.now(), msgs)) save(); msgs.slice(0, 3).forEach(m => showNotice(m)); })();
+(() => { const msgs = []; if (cmTick(Date.now(), msgs)) save(); spLogAdd(msgs); msgs.slice(0, 3).forEach(m => showNotice(m)); })();

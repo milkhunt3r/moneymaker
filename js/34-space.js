@@ -330,6 +330,24 @@ function spSendGift(k, pick) {
   showNotice(`🎁 Gift on its way to the ${SP_RACES[k].name} (${spMin(k)} min).`);
   return true;
 }
+// 📜 the Space log: everything that happened in space on its own (arrivals, battles, automation...), newest first
+SP.log = SP.log || []; SP.logNew = SP.logNew || 0;
+const SP_LOG_MAX = 50;
+function spLogAdd(msgs, t = Date.now()) {
+  if (!msgs || !msgs.length) return;
+  for (const m of msgs) SP.log.unshift({ t, m });
+  SP.log = SP.log.slice(0, SP_LOG_MAX); SP.logNew = Math.min(SP_LOG_MAX, (SP.logNew || 0) + msgs.length);
+}
+const spAgo = (t) => { const m = Math.floor((Date.now() - t) / 60e3); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} d ago`; };
+function spLogModal() {
+  const fresh = SP.logNew || 0; SP.logNew = 0; save();
+  showModal(`<h2>📜 Space log</h2><p class="muted">What happened in space on its own: ships coming home, battles, the Rift and your automation. The last ${SP_LOG_MAX} events.</p>
+    <div class="spLog">${SP.log.length ? SP.log.map((e, i) => `<div class="spLogRow ${i < fresh ? "new" : ""}"><span class="spLogT">${spAgo(e.t)}</span><span>${e.m}</span></div>`).join("") : `<p class="muted">Nothing yet.</p>`}</div>
+    <div class="row" style="justify-content:center"><button class="btn" data-modal="close">Close</button></div>`);
+  $("modalBox").classList.add("wide");
+  spRefreshWarn(); const bar = $("spResBar"); if (bar) { bar.innerHTML = spResHtml(); bar.dataset.h = bar.innerHTML; }
+}
+document.addEventListener("click", (e) => { if (e.target.closest("[data-splog]")) spLogModal(); });
 // ⏱️ arrivals and returns (also catches up on everything that happened while the game was closed)
 function spProcess() {
   const now = Date.now(), msgs = [];
@@ -400,7 +418,9 @@ function spProcess() {
   if (typeof cmTick === "function" && cmTick(now, msgs)) changed = true;
   if (typeof spConTick === "function") { const n0 = SP.con.offers.length + SP.con.active.length; spCoolTick(now, msgs); spConTick(now, msgs);
     if (n0 !== SP.con.offers.length + SP.con.active.length) changed = true; }
-  if (msgs.length > 3) showNotice(`🌌 Space: ${msgs.length} updates while you were away. See 🚢 Logistics → 🌌 Space.`);
+  if (typeof auTick === "function" && auTick(now, msgs)) changed = true;   // 🤖 automation (js/34j-space-auto.js)
+  spLogAdd(msgs);
+  if (msgs.length > 3) showNotice(`🌌 Space: ${msgs.length} updates while you were away. Read them in the 📜 Space log.`);
   else msgs.forEach(m => showNotice(m));
   if (changed) { save(); if (spShown()) renderSpace(); }
 }
@@ -447,6 +467,20 @@ function spMapHtml() {
     <button class="spNode sol ${spSel === "sol" ? "sel" : ""}" data-sp="sol" style="left:50%;top:50%"><span class="spHalo"></span><img src="assets/space/sys-sol.webp" alt="" draggable="false"><span class="spLbl">Home<small>🌍 Solar System</small></span></button>
     ${nodes}${typeof spDriftNode === "function" ? spDriftNode() : ""}${typeof rfStarNode === "function" ? rfStarNode() : ""}${ships}</div>
     <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
+}
+// 📱 phones: the map labels are tiny, so a row of big buttons under the map lists every place (tap = the same as on the map)
+function spChipsHtml() {
+  const chip = (key, img, name, sub, extra = "") => `<button class="spChip2 ${spSel === key ? "sel" : ""}" data-sp="${key}"><img src="${img}" alt="">${extra}<span><b>${name}</b><small>${sub}</small></span></button>`;
+  const out = [chip("sol", "assets/space/sys-sol.webp", "Home", "🌍 Solar System")];
+  for (const [k, R] of Object.entries(SP_RACES)) {
+    if (R.rift || !spVisible(k)) continue;
+    const r = SP.races[k], rt = r.found && spRouteOf(k) && !spRouteOf(k).stop, ready = r.found && r.req && spFree() && !spTripTo(k, "gift") && spCanPay(r.req);
+    out.push(chip(k, `assets/space/${r.found ? `sys-${k}` : "sys-unknown"}.webp`, r.found ? R.name : "Unknown signal", r.found ? `${SP_LEVELS[spLevel(k)].icon} ${SP_LEVELS[spLevel(k)].name}${rt ? " · 🛣️" : ""}` : "❓ Explore",
+      SP.sos && SP.sos.k === k ? `<i class="spChipPin sos">🆘</i>` : ready ? `<i class="spChipPin">🎁</i>` : ""));
+  }
+  if (typeof spDriftNode === "function" && spDriftNode()) out.push(chip("drift", "assets/space/sys-drift.webp", SP.drift.found ? "Stardust Drift" : "Unknown signal", SP.drift.found ? "✨ Harvesting" : "❓ Explore"));
+  if (typeof rfNine === "function" && rfNine()) out.push(chip("rift", "assets/space/sys-rift.webp", "The Rift", rfOpen() ? "🌀 Anomalies" : "🔒 Sealed"));
+  return `<div class="spChips2">${out.join("")}</div>`;
 }
 /* ----- 🔍 zoom and pan: buttons, mouse wheel, drag, and two-finger pinch on phones ----- */
 const spZ = { z: 1, x: 0, y: 0 }, SP_ZMAX = 3;
@@ -525,6 +559,7 @@ function spPanelHtml() {
       ${ships ? "" : `<p class="spWarn">⚠️ You have no ships right now. Build the 🚀 Space Mission Center (💰 Income → 🔬 Science) to get your first one back.</p>`}
       <ul class="spSlots">${slots}</ul>
       ${typeof spFleetHtml === "function" ? spFleetHtml() : ""}
+      ${typeof auGiftHtml === "function" ? auGiftHtml() : ""}
       ${spBonusList() ? `<h4>${lgxI("bonus")}Your alliance bonuses</h4><ul class="spSlots">${spBonusList()}</ul>` : ""}
       ${SP.trips.length ? `<h4>Ships in flight</h4>${SP.trips.map(spTripLine).join("")}` : ""}`;
   }
@@ -593,7 +628,8 @@ function spResHtml() {
   if (spKindOpen.art()) earth.push(it("🖼️", (state.art.items || []).length, "Paintings"));
   if (spKindOpen.dust()) earth.push(it(shDustIco, (state.shooter.dust || 0).toLocaleString(), "Stardust"));
   const goods = Object.keys(SP_GOODS).filter(g => SP.goods[g]);
-  return `<div class="spResRow"><span class="spResLbl">Money:</span>${it("💰", fmt(state.money), "Money")}</div>
+  return `<button class="spLogBtn" data-splog="1" title="Space log">📜<span>Log</span>${SP.logNew ? `<b>${SP.logNew}</b>` : ""}</button>
+    <div class="spResRow"><span class="spResLbl">Money:</span>${it("💰", fmt(state.money), "Money")}</div>
     <div class="spResRow"><span class="spResLbl">Earth resources:</span>${earth.join("")}</div>
     <div class="spResRow"><span class="spResLbl">Space resources:</span>${goods.length ? goods.map(g => it(spGI(g), SP.goods[g].toLocaleString(), SP_GOODS[g].name)).join("") : `<span class="muted">none yet</span>`}</div>
     ${typeof SP_CRAFT !== "undefined" && Object.keys(SP_CRAFT).some(c => SP.crafted[c]) ? `<div class="spResRow"><span class="spResLbl">Crafted:</span>${Object.keys(SP_CRAFT).filter(c => SP.crafted[c]).map(c => it(spCI(c), SP.crafted[c].toLocaleString(), SP_CRAFT[c].name)).join("")}</div>` : ""}`;
@@ -722,6 +758,7 @@ function spMarketHtml() {
   return `<div class="card spResBar" id="spResBar">${spResHtml()}</div>
     <div class="card"><div class="row"><h2 style="margin:0"><img class="ico h" src="assets/icons/ico-lg-market.webp" alt="">Alien market</h2><span class="muted">⏱️ Prices change in <b data-spt="${next}">${spClock(next - Date.now())}</b></span></div>
     <p class="muted">Sell the goods your ships bring home. Prices move every 30 minutes: sell when they are high. Selling a lot at once floods the market: every unit pays a little less, and the price recovers over a few hours. The further away a race lives, the more its goods are worth. Once you are 💖 Allies with a race, you can buy its goods here too.</p>
+    ${typeof auSellHtml === "function" ? auSellHtml() : ""}
     <div class="spMkWrap"><table class="spMarket"><thead><tr><th>Good</th><th>You have</th><th>Price each</th><th>Last 6 hours</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="spStats"><span>📦 Sold: <b>${(SP.stats.sold || 0).toLocaleString()}</b></span><span>💰 Earned: <b>${fmt(SP.stats.soldMoney || 0)}</b></span>${SP.stats.bought ? `<span>🛒 Bought: <b>${SP.stats.bought.toLocaleString()}</b></span><span>💸 Spent: <b>${fmt(SP.stats.boughtMoney || 0)}</b></span>` : ""}</div></div>`;
 }
@@ -745,7 +782,7 @@ function renderSpace() {
   }
   // 🗺️ wide screens: the map on the left, the system panel beside it (sticky). Phones: the panel slides up as a bottom sheet.
   const oldPanel = box.querySelector(".spPanel"), keep = oldPanel && oldPanel.dataset.sel === spSel ? oldPanel.scrollTop : 0;
-  box.innerHTML = `${spSosHtml()}<div class="card spResBar" id="spResBar">${spResHtml()}</div><div class="spMapLayout ${spSheet ? "sheetOpen" : ""}"><div class="card spMapCard"><div class="row"><h2 style="margin:0">🌌 Star map</h2><span class="spFreeBadge ${spFree() ? "" : "none"}" title="Free courier ships">🚀 <b>${spFree()}</b><small>/ ${spShips()}</small><span>${spFree() === 1 ? "courier free" : "couriers free"}</span></span></div>${spMapHtml()}</div>
+  box.innerHTML = `${spSosHtml()}<div class="card spResBar" id="spResBar">${spResHtml()}</div><div class="spMapLayout ${spSheet ? "sheetOpen" : ""}"><div class="card spMapCard"><div class="row"><h2 style="margin:0">🌌 Star map</h2><span class="spFreeBadge ${spFree() ? "" : "none"}" title="Free courier ships">🚀 <b>${spFree()}</b><small>/ ${spShips()}</small><span>${spFree() === 1 ? "courier free" : "couriers free"}</span></span></div>${spMapHtml()}${spChipsHtml()}</div>
     <div class="card spPanel ${spSheet ? `sheet${spSheetNew ? " anim" : ""}` : ""}" data-sel="${spSel}"><button class="spSheetX" data-spsheet="close" title="Close">✕</button>${spPanelHtml()}</div></div>`;
   const np = box.querySelector(".spPanel"); if (np && keep) np.scrollTop = keep;
   if (spSheetNew) { spSheetNew = false; const mc = box.querySelector(".spMapCard"); if (mc && (mc.getBoundingClientRect().top < 0 || mc.getBoundingClientRect().top > 120)) mc.scrollIntoView({ block: "start", behavior: "smooth" }); }
