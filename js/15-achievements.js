@@ -295,6 +295,7 @@ const ACHIEVEMENTS = [
       { id: "rfWin1",    icon: "⚔️", name: "First blood",            desc: "Win a military mission",                        goal: 1,  get: () => ((S().cmd || {}).stats || {}).won || 0 },
       { id: "rfWin50",   icon: "🎖️", name: "Veteran",                desc: "Win 50 military missions",                      goal: 50, get: () => ((S().cmd || {}).stats || {}).won || 0 },
       { id: "rfSiege",   icon: "🏰", name: "Siege breaker",          desc: "Win a Siege mission",                           goal: 1,  get: () => ((S().cmd || {}).stats || {}).siege || 0 },
+      { id: "rfSealed",  icon: "🔒", name: "Rift sealed",            desc: "Defeat the Rift Titan and seal the Rift",       goal: 1,  get: () => (((S().cmd || {}).heart) || {}).sealed ? 1 : 0 },
       { id: "rfArmada",  icon: "🚀", name: "Armada",                 desc: "Own 5 Escort Frigates, 3 Lancer Cruisers and 2 Bastion Dreadnoughts at once", goal: 10,
         get: () => Math.min(5, ((S().fleet || {}).frigates || 0)) + Math.min(3, (((S().cmd || {}).ships || {}).lancer || 0)) + Math.min(2, (((S().cmd || {}).ships || {}).dread || 0)) },
     ].map(a => ({ ...a, cat: "space" }));
@@ -357,7 +358,7 @@ if (state.achievements.bigWin) { if (!state.achievements.royal) state.achievemen
 
 // 🏅 painted achievement badges (assets/ach/<id>.webp); achievements without one keep their emoji
 const petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned].filter(Boolean).length;
-const ACH_PICS = new Set(["rfWin1", "rfWin50", "rfSiege", "rfArmada", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
+const ACH_PICS = new Set(["rfSealed", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "rfSealed", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
   "tax10", "tax100", "tax1000", "cosmetic1", "emperor", "fullSet",
   "click100", "click1k", "click10k", "click100k", "inc5k", "inc10k", "nobel1", "nobel5", "nobel10", "sciSpace", "spaceOk", "spaceFail",
   "glevel5", "bet1s", "glevel25", "bet100s", "glevel50", "glevel99", "bj500", "casinoUp", "vp500", "uth500", "plinko250", "rouNumber",

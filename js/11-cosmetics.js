@@ -35,10 +35,11 @@ const COLLECTIONS = [
   { id: "strongman", name: "🦛 The Strongman Collection", reward: { ids: ["boost-energy-100", "click100k"], text: "Unlock ⚡ Wired for life and 🦾 Iron finger" } },
   { id: "spacebattle", name: "🏴‍☠️ The Space Battle Collection", reward: { ids: ["shLv4", "shFleet"], text: "Unlock 🏴‍☠️ Pirate's bane and 🛸 Full hangar" } },
   { id: "council", name: "👽 The Space Council Collection", reward: { ids: ["spAllies3"], text: "Unlock 👑 Friends forever" } },
+  { id: "rift", name: "🛡️ The Rift Wardens Collection", reward: { ids: ["rfSealed"], text: "Unlock 🔒 Rift sealed" }, hidden: () => !(state.space && state.space.rift && state.space.rift.open) },
 ];
 // 🛡️ painted collection emblems (assets/col/<id>.webp): the title shows the emblem instead of the leading emoji
 const COL_EMBLEMS = new Set(["wow", "ahead", "royal", "rain", "emperor", "artist", "bull", "shark",
-  "space", "global", "jackpot", "goldrush", "gambler99", "investor99", "logistics99", "strongman", "mutant", "snake", "dragon", "rat", "cowboy", "spacebattle", "council"]);
+  "space", "global", "jackpot", "goldrush", "gambler99", "investor99", "logistics99", "strongman", "mutant", "snake", "dragon", "rat", "cowboy", "spacebattle", "council", "rift"]);
 const colTitle = (col) => COL_EMBLEMS.has(col.id)
   ? `<img class="colEmblem" src="assets/col/${col.id}.webp" alt="">${col.name.replace(/^\S+\s/, "")}` : col.name;
 const COSMETICS = [
@@ -124,6 +125,10 @@ const COSMETICS = [
     preview: `<div class="preview"><img src="assets/spacebattle-coin.webp" alt="Space Battle coin"></div>` },
   { id: "councilBg", collection: "council", slot: "background", name: "Space Council Background", price: 0, desc: "The alien races of Space Logistics meet around the galaxy table of the Big Space Council, behind the whole game.",
     preview: `<div class="preview" style="background-image:url('assets/council-background-thumb.jpg')"></div>` },
+  { id: "riftBg", collection: "rift", slot: "background", name: "Rift Wardens Background", price: 0, desc: "The sealed Rift glows calmly behind the Nyxari terraces, guarded by Lancers and a Bastion Dreadnought, behind the whole game.",
+    preview: `<div class="preview" style="background-image:url('assets/rift-background-thumb.jpg')"></div>` },
+  { id: "riftCoin", collection: "rift", slot: "coin", name: "Rift Wardens Coin", price: 0, desc: "Replaces the coin you click with the golden shield crest of the Nyxari, the Wardens of the Rift.",
+    preview: `<div class="preview"><img src="assets/rift-coin.webp" alt="Rift Wardens coin"></div>` },
   { id: "councilCoin", collection: "council", slot: "coin", name: "Space Council Coin", price: 0, desc: "Replaces the coin you click with the council's golden galaxy-table medallion.",
     preview: `<div class="preview"><img src="assets/council-coin.webp" alt="Space Council coin"></div>` },
   { id: "strongmanBg", collection: "strongman", slot: "background", name: "Strongman Background", price: 0, desc: "A hippo strongman loads the last Atlas stone onto its pillar while the crowd roars, behind the whole game.",
@@ -163,7 +168,7 @@ function applyCosmetics() {
   document.body.classList.toggle("mutantBg", !!state.cosmetics.on.mutantBg);
   $("coin").classList.toggle("mutantCoin", !!state.cosmetics.on.mutantCoin);
   document.body.classList.toggle("strongmanBg", !!state.cosmetics.on.strongmanBg);
-  for (const n of ["spacebattle", "council"]) { document.body.classList.toggle(n + "Bg", !!state.cosmetics.on[n + "Bg"]); $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]); }
+  for (const n of ["spacebattle", "council", "rift"]) { document.body.classList.toggle(n + "Bg", !!state.cosmetics.on[n + "Bg"]); $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]); }
   ["gambler99", "investor99", "logistics99"].forEach(n => $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]));
   $("coin").classList.toggle("strongmanCoin", !!state.cosmetics.on.strongmanCoin);
   $("coin").classList.toggle("jackpotCoin", !!state.cosmetics.on.jackpotCoin);

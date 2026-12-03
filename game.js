@@ -3993,7 +3993,7 @@ rx(String.raw`Running \((\d+) \/ (\d+)\)`, "En marcha ($1 / $2)");
 hrx(String.raw`<b>(${CM_RX_TIER}): (${CM_RX_FOE})<\/b> · (\d+)% · back in <b>([^<]+)<\/b>`, (m, t, f, c, w) => `<b>${cmT(t)}: ${cmF(f)}</b> · ${c} % · vuelve en <b>${w}</b>`);
 rx(String.raw`(\d+)% · back in`, "$1 % · vuelve en");
 var cmLostEs = (n, one) => `💥 ${n} ${one ? "nave perdida" : "naves perdidas"}`;
-rx(String.raw`(🏆 )?Victory! Your fleet beat the (${CM_RX_FOE}): 💰 ([^,]+), ⚛️ (\d+) Exotic Matter, \+(\d+) Nyxari friendship\.(?: 💥 (\d+) (ship was|ships were) lost\.)?`,
+rx(String.raw`(🏆 )?Victory! Your fleet beat the (${CM_RX_FOE}): 💰 (.+?), ⚛️ (\d+) Exotic Matter, \+(\d+) Nyxari friendship\.(?: 💥 (\d+) (ship was|ships were) lost\.)?`,
   (m, e, f, mo, x, p, n, w) => `${e || ""}¡Victoria! Tu flota ha vencido ${cmFl(f)}: 💰 ${mo}, ⚛️ ${x} de materia exótica, +${p} de amistad con los Nyxari.${n ? ` ${cmLostEs(n, n === "1")}.` : ""}`);
 rx(String.raw`(💔 )?Defeat against the (${CM_RX_FOE})\. (?:💥 (\d+) (?:ship was|ships were) lost; the|The) survivors are in the 🔧 Repair Dock\. The Nyxari respect your courage: \+(\d+) friendship\.`,
   (m, e, f, n, p) => `${e || ""}Derrota contra ${cmFl(f).replace(/^al /, "el ").replace(/^a los /, "los ")}. ${n ? `${cmLostEs(n, n === "1")}; los` : "Los"} supervivientes están en el 🔧 dique de reparación. Los Nyxari respetan tu valor: +${p} de amistad.`);
@@ -4022,6 +4022,56 @@ hrx(String.raw`🎯 <b>Victory chance<\/b> = 50% \+ \(your power ÷ enemy power 
   "🎯 <b>Probabilidad de victoria</b> = 50 % + (tu poder ÷ poder enemigo − 1) × 80 %, entre el 5 % y el 95 %. Poder = ataque + casco de cada nave, el doble contra su enemigo favorito. La investigación 🎖️ Mando de flota permite flotas de 3, 5 y 7 naves (2 sin ella) y añade un 5 / 10 / 15 % de poder; los Nyxari añaden un 10 % cuando son 💛 De confianza y un escuadrón de +3 cuando son 💖 Aliados.");
 hrx(String.raw`💥 <b>Losses:<\/b> after a win each ship has a (\d+)% chance to be destroyed, after a defeat (\d+)%\. A 🏰 Dreadnought shields the first ship that would be destroyed\. After a defeat the survivors spend 1 \/ 2 \/ 4 hours in the 🔧 Repair Dock \(shorter with Fleet Command, or pay gcoin to finish at once\), and the Nyxari still give a quarter of the friendship\. Rebuild lost ships on the ⚔️ Command page\.`,
   "💥 <b>Pérdidas:</b> tras una victoria cada nave tiene un $1 % de probabilidad de ser destruida, tras una derrota un $2 %. Un 🏰 acorazado protege a la primera nave que iba a ser destruida. Tras una derrota, los supervivientes pasan 1 / 2 / 4 horas en el 🔧 dique de reparación (menos con Mando de flota, o paga gcoin para terminar al instante), y los Nyxari dan igualmente una cuarta parte de la amistad. Reconstruye las naves perdidas en la página ⚔️ Mando.");
+/* ❤️‍🔥 The Heart of the Rift (js/34i-space-heart.js) */
+var HT_ES_T = { "Breach the Lock": "Romper el cerrojo", "The Behemoth Guard": "El Behemot guardián", "The Rift Titan": "El Titán de la Grieta" };
+var HT_RX_T = Object.keys(HT_ES_T).join("|"), htT = (x) => HT_ES_T[x] || x;
+Object.assign(CM_ES_FOE, { "Rift Titan": "Titán de la Grieta" });
+Object.assign(ES, HT_ES_T, { "Rift Titan": "Titán de la Grieta",
+  "Open the Rift Core (🌀 Rift Navigation 3 and the Nyxari 💛 Trusted) to fly into the Heart.": "Abre el Núcleo de la Grieta (🌀 Navegación de la Grieta 3 y los Nyxari 💛 De confianza) para volar al Corazón.",
+  "The many-eyed giant waking in the Heart. No ship is made for it: only a full fleet stands a chance.": "El gigante de muchos ojos que despierta en el Corazón. Ninguna nave está hecha para él: solo una flota completa tiene alguna posibilidad.",
+  "The lock is breached": "El cerrojo ha caído", "The guard has fallen": "El guardián ha caído", "The Rift is sealed": "La Grieta está sellada", "Rift sealed": "Grieta sellada",
+  "\"The swarm is broken! Beyond it the First Ones' lock lies open. Something enormous guards the way to the Heart. Rest your crews, Warden-friend. We go again.\"": "«¡El enjambre está deshecho! Tras él, el cerrojo de los Primeros está abierto. Algo enorme guarda el camino al Corazón. Que descansen tus tripulaciones, amigo de los Guardianes. Volveremos a ir».",
+  "\"The Behemoth is dead. The Heart beats faster now... it knows we are coming. Its master is waking. Bring every ship you have.\"": "«El Behemot ha muerto. El Corazón late más rápido... sabe que vamos. Su amo está despertando. Trae todas las naves que tengas».",
+  "\"The Titan sleeps again, and the seal holds, stronger than we ever made it. You did what we could not, trader. The galaxy owes you its peace.\"": "«El Titán vuelve a dormir y el sello aguanta, más fuerte de lo que nunca lo hicimos. Has hecho lo que nosotros no pudimos, comerciante. La galaxia te debe su paz».",
+  "+10% Market prices, Exotic Matter and Command money.": "+10 % en los precios del Mercado, la materia exótica y el dinero del Mando.",
+  "The Rift stays open: its anomalies and the Nyxari's missions keep going.": "La Grieta sigue abierta: sus anomalías y las misiones de los Nyxari continúan.",
+  "Glory to the Wardens!": "¡Gloria a los Guardianes!", "Defeat the Rift Titan and seal the Rift": "Derrota al Titán de la Grieta y sella la Grieta",
+  "The great crystal beats slowly and calmly now, locked behind a seal stronger than the First Ones ever made. The Titan sleeps.": "El gran cristal late ahora lento y tranquilo, encerrado tras un sello más fuerte que el que hicieron los Primeros. El Titán duerme.",
+  "Sealed!": "¡Sellada!", "To Command": "Al Mando", "The Rift Wardens Collection": "Colección de los Guardianes de la Grieta",
+  "Win the 3 battles on the ⚔️ Command page to seal the Rift.": "Gana las 3 batallas de la página ⚔️ Mando para sellar la Grieta.",
+  "The sealed Rift glows calmly behind the Nyxari terraces, guarded by Lancers and a Bastion Dreadnought, behind the whole game.": "La Grieta sellada brilla tranquila tras las terrazas Nyxari, custodiada por Lanceros y un Acorazado Bastión, detrás de todo el juego.",
+  "Replaces the coin you click with the golden shield crest of the Nyxari, the Wardens of the Rift.": "Cambia la moneda que pulsas por el escudo dorado de los Nyxari, los Guardianes de la Grieta.",
+  "Unlock 🔒 Rift sealed": "Desbloquea 🔒 Grieta sellada",
+});
+rx(String.raw`(?:The )?Rift Wardens (Collection|Background|Coin)`, (m, k) => `${{ Collection: "Colección", Background: "Fondo", Coin: "Moneda" }[k]} de los Guardianes de la Grieta`);
+rx(String.raw`Battle (\d) \/ 3`, "Batalla $1 / 3"); rx(String.raw`Battle (\d) of 3 is waiting on the ⚔️ Command page\.`, "La batalla $1 de 3 te espera en la página ⚔️ Mando.");
+rx(String.raw`(❤️‍🔥 )?Your fleet flies into the Heart of the Rift: (${HT_RX_T})\.`, (m, e, t) => `${e || ""}Tu flota vuela al Corazón de la Grieta: ${htT(t)}.`);
+rx(String.raw`(⚔️ )?Your fleet is fighting: (${HT_RX_T})\.`, (m, e, t) => `${e || ""}Tu flota está luchando: ${htT(t)}.`);
+hrx(String.raw`<b>❤️‍🔥 (${HT_RX_T})<\/b> · (\d+)% · back in <b>([^<]+)<\/b>`, (m, t, c, w) => `<b>❤️‍🔥 ${htT(t)}</b> · ${c} % · vuelve en <b>${w}</b>`);
+hrx(String.raw`<b>(Victory|Defeat)<\/b> · ❤️‍🔥 (${HT_RX_T})( · 💥 (\d+) lost)?`, (m, w, t, l, n) => `<b>${w === "Victory" ? "Victoria" : "Derrota"}</b> · ❤️‍🔥 ${htT(t)}${l ? ` · 💥 ${n} perdidas` : ""}`);
+rx(String.raw`❤️‍🔥 (${HT_RX_T})( \((\d+)% chance\))?`, (m, t, x, c) => `❤️‍🔥 ${htT(t)}${x ? ` (${c} % de probabilidad)` : ""}`);
+rx(String.raw`(🏆 )?Victory! Your fleet beat the Rift Titan: 💰 (.+?), ⚛️ (\d+) Exotic Matter, \+(\d+) Nyxari friendship\.(?: 💥 (\d+) (ship was|ships were) lost\.)?`,
+  (m, e, mo, x, p, n) => `${e || ""}¡Victoria! Tu flota ha vencido al Titán de la Grieta: 💰 ${mo}, ⚛️ ${x} de materia exótica, +${p} de amistad con los Nyxari.${n ? ` ${cmLostEs(n, n === "1")}.` : ""}`);
+rx(String.raw`(💔 )?Defeat against the Rift Titan\. (?:💥 (\d+) (?:ship was|ships were) lost; the|The) survivors are in the 🔧 Repair Dock\. The Nyxari respect your courage: \+(\d+) friendship\.`,
+  (m, e, n, p) => `${e || ""}Derrota contra el Titán de la Grieta. ${n ? `${cmLostEs(n, n === "1")}; los` : "Los"} supervivientes están en el 🔧 dique de reparación. Los Nyxari respetan tu valor: +${p} de amistad.`);
+hrx(String.raw`<b>(${HT_RX_T})<\/b> · (${CM_RX_FOE}|Rift Titan) · enemy power ~(\d+)`, (m, t, f, n) => `<b>${htT(t)}</b> · ${cmF(f)} · poder enemigo ~${n}`);
+rx(String.raw`(${CM_RX_FOE}|Rift Titan) · enemy power ~(\d+)`, (m, f, n) => `${cmF(f)} · poder enemigo ~${n}`);
+H("🔒 <b>Sealed!</b> +10% Market prices, Exotic Matter and Command money.", "🔒 <b>¡Sellada!</b> +10 % en los precios del Mercado, la materia exótica y el dinero del Mando.");
+H("🔒 <b>The Rift is sealed!</b> The Titan sleeps again. Bonus: +10% Market prices, Exotic Matter and Command money.", "🔒 <b>¡La Grieta está sellada!</b> El Titán vuelve a dormir. Bonificación: +10 % en los precios del Mercado, la materia exótica y el dinero del Mando.");
+ES["<b>The Rift is sealed!</b> The Titan sleeps again. Bonus: +10% Market prices, Exotic Matter and Command money."] = "<b>¡La Grieta está sellada!</b> El Titán vuelve a dormir. Bonificación: +10 % en los precios del Mercado, la materia exótica y el dinero del Mando.";
+rx(String.raw`(❤️‍🔥 )?Heart of the Rift: battle (\d) of 3 won! The next one is waiting on the ⚔️ Command page\.`, "$1¡Corazón de la Grieta: batalla $2 de 3 ganada! La siguiente te espera en la página ⚔️ Mando.");
+H("<b>Rewards:</b> +10% 🏪 Market prices, ⚛️ Exotic Matter and ⚔️ Command money, forever, and the 🛡️ <b>Rift Wardens collection</b> (🏆 Achievements → 🎁 Rewards).",
+  "<b>Recompensas:</b> +10 % en los precios del 🏪 Mercado, la ⚛️ materia exótica y el dinero del ⚔️ Mando, para siempre, y la 🛡️ <b>colección de los Guardianes de la Grieta</b> (🏆 Logros → 🎁 Recompensas).");
+H("Heart of the Rift<small>✨ Sealed</small>", "Corazón de la Grieta<small>✨ Sellado</small>");
+H("Heart of the Rift<small>🔒 Rift Core</small>", "Corazón de la Grieta<small>🔒 Núcleo de la Grieta</small>");
+hrx(String.raw`Heart of the Rift<small>⚔️ Battle (\d) \/ 3<\/small>`, "Corazón de la Grieta<small>⚔️ Batalla $1 / 3</small>");
+H("🔒 Open the Rift Core (🌀 Rift Navigation 3 and the Nyxari 💛 Trusted) to fly into the Heart.", "🔒 Abre el Núcleo de la Grieta (🌀 Navegación de la Grieta 3 y los Nyxari 💛 De confianza) para volar al Corazón.");
+H("Win the 3 battles on the ⚔️ Command page to seal the Rift. The Nyxari fight beside you: +10 power.", "Gana las 3 batallas de la página ⚔️ Mando para sellar la Grieta. Los Nyxari luchan a tu lado: +10 de poder.");
+H("Win the 3 battles on the ⚔️ Command page to seal the Rift. At 💖 Allies the Nyxari fight beside you (+10 power).", "Gana las 3 batallas de la página ⚔️ Mando para sellar la Grieta. Como 💖 Aliados, los Nyxari luchan a tu lado (+10 de poder).");
+hrx(String.raw`❤️‍🔥 <b>Heart of the Rift:<\/b> once the Rift Core is open, 3 story battles wait on the ⚔️ Command page, one after another: (.+)\. No ship counts double against the Titan\. At 💖 Allies the Nyxari fight beside you \(\+10 power\)\. Beating the Titan seals the Rift: \+10% 🏪 Market prices, ⚛️ Exotic Matter and ⚔️ Command money, and the 🛡️ Rift Wardens collection\.`,
+  (m, l) => `❤️‍🔥 <b>Corazón de la Grieta:</b> cuando el Núcleo de la Grieta esté abierto, te esperan 3 batallas de historia en la página ⚔️ Mando, una tras otra: ${l.replace(new RegExp(HT_RX_T, "g"), htT)}. Ninguna nave hace doble daño al Titán. Como 💖 Aliados, los Nyxari luchan a tu lado (+10 de poder). Vencer al Titán sella la Grieta: +10 % en los precios del 🏪 Mercado, la ⚛️ materia exótica y el dinero del ⚔️ Mando, y la 🛡️ colección de los Guardianes de la Grieta.`);
+H("🔒 <b>The Heart of the Rift</b>, the finale of Space Logistics! Once the Rift Core is open, 3 story battles wait on the ⚔️ Command page: break the First Ones' lock, defeat the Behemoth guard and face the many-eyed <b>Rift Titan</b>. At 💖 Allies the Nyxari fight beside you. Seal the Rift for +10% Market prices, Exotic Matter and Command money forever, the 🔒 Rift sealed achievement and the new 🛡️ <b>Rift Wardens collection</b> (background, coin and profile picture).",
+  "🔒 <b>¡El Corazón de la Grieta</b>, el final de Logística espacial! Cuando el Núcleo de la Grieta esté abierto, te esperan 3 batallas de historia en la página ⚔️ Mando: rompe el cerrojo de los Primeros, derrota al Behemot guardián y enfréntate al <b>Titán de la Grieta</b> de muchos ojos. Como 💖 Aliados, los Nyxari luchan a tu lado. Sella la Grieta y gana para siempre un +10 % en los precios del Mercado, la materia exótica y el dinero del Mando, el logro 🔒 Grieta sellada y la nueva 🛡️ <b>colección de los Guardianes de la Grieta</b> (fondo, moneda y foto de perfil).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -5269,7 +5319,7 @@ $("shop").addEventListener("click", (event) => {
     state.special.gallery = { bought: true };
     showNotice(`🏛️ Art Gallery opened! +${fmt(GALLERY_PER_PAINTING)} / sec for each painting in your collection.`);
   }
-  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 57 && typeof giftBuy === "function")) giftBuy();
+  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 58 && typeof giftBuy === "function")) giftBuy();
   if (action === "buySpecial" && btn.dataset.special === "port") {
     if (state.special.port || tankersOwned() < 1 || state.money < PORT_PRICE) return;
     state.money -= PORT_PRICE;
@@ -5763,7 +5813,7 @@ function showView(view) {
   $("achievementsView").hidden = view !== "achievements";
   $("wikiView").hidden = view !== "wiki";
   if ($("profileView")) $("profileView").hidden = view !== "profile";
-  if (view === "profile" && (__eocLoaded >= 55 && typeof renderProfile === "function")) renderProfile();
+  if (view === "profile" && (__eocLoaded >= 56 && typeof renderProfile === "function")) renderProfile();
   if ($("profileBtn")) $("profileBtn").classList.toggle("on", view === "profile");
   // 🎮 Mini-games: the hub, or one game page (state.gamePage: null = hub, "art", "mine")
   const gp = view === "games" ? (state.gamePage || null) : undefined;
@@ -9854,7 +9904,7 @@ function renderSpecialBusinesses() {
     [PORT_PRICE, renderPort],              // 25M
     [GALLERY_PRICE, renderGalleryBiz],     // 50M
     [RECRUIT_PRICE, renderRecruit],        // 10 scoin
-    ...((__eocLoaded >= 57 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
+    ...((__eocLoaded >= 58 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
   ].sort((a, b) => a[0] - b[0]);
   return `<h2 class="specialHead">⭐ Special businesses</h2>` + list.map(([, fn]) => fn()).join("");
 }
@@ -10197,10 +10247,11 @@ var COLLECTIONS = [
   { id: "strongman", name: "🦛 The Strongman Collection", reward: { ids: ["boost-energy-100", "click100k"], text: "Unlock ⚡ Wired for life and 🦾 Iron finger" } },
   { id: "spacebattle", name: "🏴‍☠️ The Space Battle Collection", reward: { ids: ["shLv4", "shFleet"], text: "Unlock 🏴‍☠️ Pirate's bane and 🛸 Full hangar" } },
   { id: "council", name: "👽 The Space Council Collection", reward: { ids: ["spAllies3"], text: "Unlock 👑 Friends forever" } },
+  { id: "rift", name: "🛡️ The Rift Wardens Collection", reward: { ids: ["rfSealed"], text: "Unlock 🔒 Rift sealed" }, hidden: () => !(state.space && state.space.rift && state.space.rift.open) },
 ];
 // 🛡️ painted collection emblems (assets/col/<id>.webp): the title shows the emblem instead of the leading emoji
 var COL_EMBLEMS = new Set(["wow", "ahead", "royal", "rain", "emperor", "artist", "bull", "shark",
-  "space", "global", "jackpot", "goldrush", "gambler99", "investor99", "logistics99", "strongman", "mutant", "snake", "dragon", "rat", "cowboy", "spacebattle", "council"]);
+  "space", "global", "jackpot", "goldrush", "gambler99", "investor99", "logistics99", "strongman", "mutant", "snake", "dragon", "rat", "cowboy", "spacebattle", "council", "rift"]);
 var colTitle = (col) => COL_EMBLEMS.has(col.id)
   ? `<img class="colEmblem" src="assets/col/${col.id}.webp" alt="">${col.name.replace(/^\S+\s/, "")}` : col.name;
 var COSMETICS = [
@@ -10286,6 +10337,10 @@ var COSMETICS = [
     preview: `<div class="preview"><img src="assets/spacebattle-coin.webp" alt="Space Battle coin"></div>` },
   { id: "councilBg", collection: "council", slot: "background", name: "Space Council Background", price: 0, desc: "The alien races of Space Logistics meet around the galaxy table of the Big Space Council, behind the whole game.",
     preview: `<div class="preview" style="background-image:url('assets/council-background-thumb.jpg')"></div>` },
+  { id: "riftBg", collection: "rift", slot: "background", name: "Rift Wardens Background", price: 0, desc: "The sealed Rift glows calmly behind the Nyxari terraces, guarded by Lancers and a Bastion Dreadnought, behind the whole game.",
+    preview: `<div class="preview" style="background-image:url('assets/rift-background-thumb.jpg')"></div>` },
+  { id: "riftCoin", collection: "rift", slot: "coin", name: "Rift Wardens Coin", price: 0, desc: "Replaces the coin you click with the golden shield crest of the Nyxari, the Wardens of the Rift.",
+    preview: `<div class="preview"><img src="assets/rift-coin.webp" alt="Rift Wardens coin"></div>` },
   { id: "councilCoin", collection: "council", slot: "coin", name: "Space Council Coin", price: 0, desc: "Replaces the coin you click with the council's golden galaxy-table medallion.",
     preview: `<div class="preview"><img src="assets/council-coin.webp" alt="Space Council coin"></div>` },
   { id: "strongmanBg", collection: "strongman", slot: "background", name: "Strongman Background", price: 0, desc: "A hippo strongman loads the last Atlas stone onto its pillar while the crowd roars, behind the whole game.",
@@ -10325,7 +10380,7 @@ function applyCosmetics() {
   document.body.classList.toggle("mutantBg", !!state.cosmetics.on.mutantBg);
   $("coin").classList.toggle("mutantCoin", !!state.cosmetics.on.mutantCoin);
   document.body.classList.toggle("strongmanBg", !!state.cosmetics.on.strongmanBg);
-  for (const n of ["spacebattle", "council"]) { document.body.classList.toggle(n + "Bg", !!state.cosmetics.on[n + "Bg"]); $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]); }
+  for (const n of ["spacebattle", "council", "rift"]) { document.body.classList.toggle(n + "Bg", !!state.cosmetics.on[n + "Bg"]); $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]); }
   ["gambler99", "investor99", "logistics99"].forEach(n => $("coin").classList.toggle(n + "Coin", !!state.cosmetics.on[n + "Coin"]));
   $("coin").classList.toggle("strongmanCoin", !!state.cosmetics.on.strongmanCoin);
   $("coin").classList.toggle("jackpotCoin", !!state.cosmetics.on.jackpotCoin);
@@ -11973,6 +12028,7 @@ var ACHIEVEMENTS = [
       { id: "rfWin1",    icon: "⚔️", name: "First blood",            desc: "Win a military mission",                        goal: 1,  get: () => ((S().cmd || {}).stats || {}).won || 0 },
       { id: "rfWin50",   icon: "🎖️", name: "Veteran",                desc: "Win 50 military missions",                      goal: 50, get: () => ((S().cmd || {}).stats || {}).won || 0 },
       { id: "rfSiege",   icon: "🏰", name: "Siege breaker",          desc: "Win a Siege mission",                           goal: 1,  get: () => ((S().cmd || {}).stats || {}).siege || 0 },
+      { id: "rfSealed",  icon: "🔒", name: "Rift sealed",            desc: "Defeat the Rift Titan and seal the Rift",       goal: 1,  get: () => (((S().cmd || {}).heart) || {}).sealed ? 1 : 0 },
       { id: "rfArmada",  icon: "🚀", name: "Armada",                 desc: "Own 5 Escort Frigates, 3 Lancer Cruisers and 2 Bastion Dreadnoughts at once", goal: 10,
         get: () => Math.min(5, ((S().fleet || {}).frigates || 0)) + Math.min(3, (((S().cmd || {}).ships || {}).lancer || 0)) + Math.min(2, (((S().cmd || {}).ships || {}).dread || 0)) },
     ].map(a => ({ ...a, cat: "space" }));
@@ -12035,7 +12091,7 @@ if (state.achievements.bigWin) { if (!state.achievements.royal) state.achievemen
 
 // 🏅 painted achievement badges (assets/ach/<id>.webp); achievements without one keep their emoji
 var petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned].filter(Boolean).length;
-var ACH_PICS = new Set(["rfWin1", "rfWin50", "rfSiege", "rfArmada", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
+var ACH_PICS = new Set(["rfSealed", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "rfSealed", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
   "tax10", "tax100", "tax1000", "cosmetic1", "emperor", "fullSet",
   "click100", "click1k", "click10k", "click100k", "inc5k", "inc10k", "nobel1", "nobel5", "nobel10", "sciSpace", "spaceOk", "spaceFail",
   "glevel5", "bet1s", "glevel25", "bet100s", "glevel50", "glevel99", "bj500", "casinoUp", "vp500", "uth500", "plinko250", "rouNumber",
@@ -12867,7 +12923,8 @@ function wikiLogistics() {
     ${wt(["Ship", "⚔️ Attack", "🛡️ Hull", "Double power against", "How to get it"], Object.entries(CM_SHIP).map(([t, D]) => [`${D.emoji} ${D.name}`, D.atk, D.hull, CM_FOE[D.vs].name, t === "frigate" ? "🛡️ Escort Frigates research (up to 5)" : t === "lancer" ? "⚔️ Lancer Cruisers research (up to 3)" : "🏰 Bastion Dreadnoughts research, after the Nyxari 😊 Friendly (up to 2)"]))}
     ${wt(["Mission", "Time", "Enemy power", "If you win"], Object.entries(CM_TIER).map(([k, T]) => [T.name, `${T.min} min`, `~${T.pow}`, `${T.money} min of income, ⚛️ ${T.exo}, 🛡️ +${T.pts}`]))}
     <p>🎯 <b>Victory chance</b> = 50% + (your power ÷ enemy power − 1) × 80%, between 5% and 95%. Power = attack + hull of every ship, doubled against its favourite enemy. 🎖️ Fleet Command research allows fleets of 3, 5 and 7 ships (2 without it) and adds 5 / 10 / 15% power; the Nyxari add 10% when 💛 Trusted and a +3 wing when 💖 Allies.</p>
-    <p>💥 <b>Losses:</b> after a win each ship has a ${CM_LOSE.win * 100}% chance to be destroyed, after a defeat ${CM_LOSE.lose * 100}%. A 🏰 Dreadnought shields the first ship that would be destroyed. After a defeat the survivors spend 1 / 2 / 4 hours in the 🔧 Repair Dock (shorter with Fleet Command, or pay gcoin to finish at once), and the Nyxari still give a quarter of the friendship. Rebuild lost ships on the ⚔️ Command page.</p>` : ""}
+    <p>💥 <b>Losses:</b> after a win each ship has a ${CM_LOSE.win * 100}% chance to be destroyed, after a defeat ${CM_LOSE.lose * 100}%. A 🏰 Dreadnought shields the first ship that would be destroyed. After a defeat the survivors spend 1 / 2 / 4 hours in the 🔧 Repair Dock (shorter with Fleet Command, or pay gcoin to finish at once), and the Nyxari still give a quarter of the friendship. Rebuild lost ships on the ⚔️ Command page.</p>
+    <p>❤️‍🔥 <b>Heart of the Rift:</b> once the Rift Core is open, 3 story battles wait on the ⚔️ Command page, one after another: ${[1, 2, 3].map(i => `${CM_TIER["heart" + i].name} (~${CM_TIER["heart" + i].pow})`).join(", ")}. No ship counts double against the Titan. At 💖 Allies the Nyxari fight beside you (+10 power). Beating the Titan seals the Rift: +10% 🏪 Market prices, ⚛️ Exotic Matter and ⚔️ Command money, and the 🛡️ Rift Wardens collection.</p>` : ""}
     <p>A prestige never resets the races, your friendship or your goods. Ships come from your buildings, so you get them back as you rebuild them (or keep them with Tycoon's Legacy).</p>` : ""}`;
 }
 
@@ -15160,6 +15217,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "3 December 2026", title: "Empire of Coins", items: [
+    "🔒 <b>The Heart of the Rift</b>, the finale of Space Logistics! Once the Rift Core is open, 3 story battles wait on the ⚔️ Command page: break the First Ones' lock, defeat the Behemoth guard and face the many-eyed <b>Rift Titan</b>. At 💖 Allies the Nyxari fight beside you. Seal the Rift for +10% Market prices, Exotic Matter and Command money forever, the 🔒 Rift sealed achievement and the new 🛡️ <b>Rift Wardens collection</b> (background, coin and profile picture).",
     "⚔️ <b>Rift Command</b>, part 2 of the Space Logistics finale (🌌 Space → ⚔️ Command, after you meet the Nyxari). Take Patrol, Strike and Siege missions against Voidspawn Swarms, Behemoths and Rogue Warlords, pick your fleet and see the victory chance before you send it. Two new warships: the ⚔️ <b>Lancer Cruiser</b> and the 🏰 <b>Bastion Dreadnought</b>, each strong against one enemy. Battles can destroy ships, defeats send the survivors to the 🔧 Repair Dock, and wins bring money, Exotic Matter and lots of Nyxari friendship. 3 new research lines and 4 new achievements.",
     "🌀 <b>The Rift</b>, the first part of the Space Logistics finale. Once you have met all 9 races and the First Ones trust you, they reveal a glowing tear in space (🌌 Space → 🌀 Rift). Scan its rings for anomalies (wrecks, Exotic Blooms, Gravity Wells, Wormholes, Voidspawn Nests and beacons), send courier ships to explore them, and watch out for Voidspawn ambushes. Bring home ⚛️ Exotic Matter, find 12 log pages, meet the <b>Nyxari</b>, the Wardens of the Rift, and unlock 3 new research lines and 🔋 Phase Cell crafting.",
     "🏆 5 new 🪐 Space achievements for the Rift: open it, explore 25 anomalies, find all 12 log pages, meet the Nyxari and become their Allies.",
@@ -16522,7 +16580,7 @@ function renderGames() {
         <p class="muted">Dig 250 m deep for coal, copper, silver, gold, diamonds, rubies and treasure chests before your lamp runs out.</p>
         ${mgWhy(rd.mine)}
         <div class="gameStatus">${mine ? `${energyIcons(e)}${M.run ? " · ⛏️ run in progress" : ""}` : "🔒 Buy your first ⛏️ gold mine (💰 Income → ⭐ Special)"}</div>
-        ${mine && (__eocLoaded >= 54 && typeof digyHubLine === "function") ? digyHubLine() : ""}
+        ${mine && (__eocLoaded >= 55 && typeof digyHubLine === "function") ? digyHubLine() : ""}
         ${mine ? vaultLine("small") : ""}
         <button class="btn" data-game="mine" ${mine ? "" : "disabled"}>${M.run ? "▶ Continue" : "▶ Play"}</button>
       </div>
@@ -21117,7 +21175,7 @@ var SP_RACES = {
               bio: "One giant jungle mind that wants to collect every form of life in the galaxy." },
   art:      { name: "Lumerians", title: "Art lovers", emoji: "🧞", pos: [28, 84], min: 16, via: "stardust", wants: ["art", "dust"], good: "pearl",
               bio: "Dreamy artists who see colours we can't imagine. They would trade a moon for a good painting." },
-  pirate:   { name: "Void Corsairs", title: "Space pirates", emoji: "🦹", pos: [88, 56], min: 18, via: "bank", wants: ["money", "dust"], good: "chart",
+  pirate:   { name: "Void Corsairs", title: "Space pirates", emoji: "🦹", pos: [88, 49], min: 18, via: "bank", wants: ["money", "dust"], good: "chart",
               bio: "A rowdy pirate clan from a cursed red star. Pay them well and they might even call you friend." },
 };
 // 🔮 the 3 network races only want other races' goods (wants: "g:<good>"). Mystics and Machines are revealed by a Friendly neighbour;
@@ -21131,7 +21189,7 @@ Object.assign(SP_RACES, {
              bio: "The oldest beings in the galaxy, sleeping in their golden ruins. Only the most trusted traders may visit them." },
 });
 // 🌀 the Nyxari live in the Rift (js/34g-space-rift.js). They have no node of their own on the star map: ships to them fly to the Rift.
-var RF_POS = [85, 79];
+var RF_POS = [86, 81];
 Object.assign(SP_RACES, {
   nyxari: { name: "Nyxari", title: "Rift Wardens", emoji: "🛡️", pos: RF_POS, min: 45, rift: true, wants: ["exotic", "g:relic"], good: "aegis",
             bio: "A stern order of armoured, star-freckled warriors who have guarded the Rift for ages. They respect strength and courage more than gold." },
@@ -21162,6 +21220,7 @@ function spAllyBonus(key) {
   for (const [k, B] of Object.entries(SP_BONUS)) {
     const L = spLevel(k);
     if (key === "giftSpeed" && k === "machine" && L >= 4) b += 0.15;
+    if (k === "nyxari" && (key === "market" || key === "exotic") && SP.cmd && SP.cmd.heart && SP.cmd.heart.sealed) b += 0.1;   // 🔒 the Rift sealed: +10%
     if (B.key !== key || L < 4) continue;
     b += B.val[L >= 5 ? 1 : 0];
   }
@@ -21648,8 +21707,8 @@ function spPanelHtml() {
       <span class="spChip" title="They send back ${spReturnGoods(L)} per gift (more when you level up)">${spI("sendback")}${spGI(R.good)} ×${spReturnGoods(L)}</span>
       <span class="spChip" title="Distance: one way">${spI("distance")}${spMin(spSel)} min</span>
       ${(__eocLoaded >= 47 && typeof spPoliticsChips === "function") ? spPoliticsChips(spSel) : ""}</div>
-    ${(__eocLoaded >= 53 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
-    ${(__eocLoaded >= 54 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 54 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 55 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
     <div class="spTabs"><button class="spTab ${spPTab === "trade" ? "on" : ""}" data-sptab="trade">${spI("route")}Trade</button><button class="spTab ${spPTab === "bonus" ? "on" : ""}" data-sptab="bonus">${spI("bonus")}Relations & bonuses</button></div>
     ${spPTab === "trade" ? spRouteHtml(spSel) + ((__eocLoaded >= 48 && typeof spOutpostHtml === "function") ? spOutpostHtml(spSel) : "")
       : ((__eocLoaded >= 47 && typeof spPoliticsHtml === "function") ? spPoliticsHtml(spSel) : "") + spBonusHtml(spSel)}`;
@@ -22925,7 +22984,7 @@ function rfMapHtml() {
     + (x.escort ? `<img class="spShip frigate rfShip" data-rfe="${x.id}" src="assets/space/ship-frigate.webp" alt="" draggable="false" style="${spShipCss(rfShipPos(x, now - 12e3))}">` : "")).join("");
   return `<div class="spMap rfMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${rings}</svg>${ringLbl}
     <button class="rfSpot rfNyx ${rfSel === "nyxari" ? "sel" : ""}" data-rf="nyxari" style="left:${RF_NYX[0]}%;top:${RF_NYX[1]}%"><span class="spLbl">${nyx ? `Nyxari<small>${SP_LEVELS[spLevel("nyxari")].name}</small>` : `Unknown station<small>❓</small>`}</span></button>
-    <button class="rfSpot rfHeart ${rfSel === "heart" ? "sel" : ""}" data-rf="heart" style="left:${RF_C[0]}%;top:${RF_C[1]}%"><span class="spLbl">Heart of the Rift<small>🔒 Sealed</small></span></button>
+    <button class="rfSpot rfHeart ${rfSel === "heart" ? "sel" : ""}" data-rf="heart" style="left:${RF_C[0]}%;top:${RF_C[1]}%"><span class="spLbl">${(__eocLoaded >= 52 && typeof htMapLbl === "function") ? htMapLbl() : "Heart of the Rift"}</span></button>
     ${sites}${ships}</div>
     <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
 }
@@ -22981,6 +23040,7 @@ function rfPanelHtml() {
     if (!SP.races.nyxari.found) return `<h3 class="spH"><img class="spI big" src="assets/space/sys-nyxari.webp" alt="">Unknown station</h3><p>A dark fortress at the edge of the Rift, ringed by turrets. It doesn't answer your hails. Maybe a beacon in the Shallow Rift will tell you more.</p><div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
     spSel = "nyxari"; return spPanelHtml() + `<div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
   }
+  if (rfSel === "heart" && (__eocLoaded >= 52 && typeof htPanel === "function")) return htPanel();
   if (rfSel === "heart") return `<h3 class="spH"><img class="spI big" src="assets/space/sys-heart.webp" alt="">Heart of the Rift</h3>
     <p class="spBio">A crystal as big as a moon, beating like a living thing inside the First Ones' cracked lock. Something with many eyes is waking up in there.</p>
     <p>🔒 Only a war fleet could reach the Heart. The Nyxari are building one: <b>coming in a future update</b>.</p><div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
@@ -23050,11 +23110,16 @@ var CM_FOE = {
   swarm:    { name: "Voidspawn Swarm",    desc: "Hundreds of small winged Voidspawn. Dreadnought drones shred them." },
   behemoth: { name: "Voidspawn Behemoth", desc: "One huge armoured beast. Only a Lancer's spear cannon cracks its shell." },
   warlord:  { name: "Rogue Warlords",     desc: "Raiders even the Void Corsairs threw out. Fast Escort Frigates catch them." },
+  titan:    { name: "Rift Titan",         desc: "The many-eyed giant waking in the Heart. No ship is made for it: only a full fleet stands a chance." },
 };
 var CM_TIER = {
   patrol: { name: "Patrol", min: 15,  pow: 6,  money: 20,  exo: 30,  pts: 100, repairH: 1, ring: 1 },
   strike: { name: "Strike", min: 45,  pow: 22, money: 60,  exo: 90,  pts: 300, repairH: 2, ring: 2 },
   siege:  { name: "Siege",  min: 120, pow: 60, money: 180, exo: 250, pts: 800, repairH: 4, ring: 3 },
+  // ❤️‍🔥 the Heart of the Rift: 3 story battles, one after another (js/34i-space-heart.js). The Nyxari fight beside you (+10 power at 💖 Allies).
+  heart1: { name: "Breach the Lock",    story: 1, ico: "siege", foe: "swarm",    min: 180, pow: 55, money: 240, exo: 400,  pts: 1000, repairH: 6, ring: 3 },
+  heart2: { name: "The Behemoth Guard", story: 2, ico: "siege", foe: "behemoth", min: 180, pow: 65, money: 240, exo: 400,  pts: 1000, repairH: 6, ring: 3 },
+  heart3: { name: "The Rift Titan",     story: 3, ico: "siege", foe: "titan",    min: 240, pow: 70, money: 600, exo: 1000, pts: 2000, repairH: 6, ring: 3 },
 };
 var CM_N = { lancer: [0, 1, 2, 3], dread: [0, 1, 2, 2] };
 var CM_PRICE = { lancer: { money: 15 * GCOIN, c_phase: 20, aegis: 20 }, dread: { money: 30 * GCOIN, c_phase: 40, aegis: 60 } };
@@ -23091,12 +23156,12 @@ var cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-$
 var cmFI = (f, cls = "cmFoeI") => `<img class="${cls}" src="assets/rift/foe-${f}.webp" alt="">`;
 var cmMI = (k, cls = "cmMI") => `<img class="${cls}" src="assets/rift/ms-${k}.webp" alt="">`;
 var cmHull = (t) => CM_SHIP[t].hull * (t === "dread" && spRL("dread") >= 3 ? 1.2 : 1);
-function cmPower(ships, foe) {
+function cmPower(ships, foe, tier) {
   let p = 0;
   for (const t of Object.keys(CM_SHIP)) p += (ships[t] || 0) * (CM_SHIP[t].atk + cmHull(t)) * (CM_SHIP[t].vs === foe ? 2 : 1);
   if (!p) return 0;
   p *= 1 + CM_POW[spRL("command")] + (spLevel("nyxari") >= 4 ? 0.1 : 0);
-  if (spLevel("nyxari") >= 5) p += 3;
+  if (spLevel("nyxari") >= 5) p += 3 + (tier && CM_TIER[tier] && CM_TIER[tier].story ? 10 : 0);
   return Math.round(p * 10) / 10;
 }
 var cmChance = (P, E) => P <= 0 ? 0 : Math.max(0.05, Math.min(0.95, 0.5 + (P / E - 1) * 0.8));
@@ -23105,10 +23170,10 @@ var cmTierOpen = (k) => typeof rfRingOpen === "function" && rfRingOpen(CM_TIER[k
 
 /* ----- 📋 the mission board ----- */
 function cmMake() {
-  const tiers = Object.keys(CM_TIER).filter(cmTierOpen), w = { patrol: 5, strike: 3, siege: 2 };
+  const tiers = Object.keys(CM_TIER).filter(k => !CM_TIER[k].story && cmTierOpen(k)), w = { patrol: 5, strike: 3, siege: 2 };
   const sum = tiers.reduce((a, k) => a + w[k], 0); let r = Math.random() * sum, tier = tiers[0];
   for (const k of tiers) if ((r -= w[k]) < 0) { tier = k; break; }
-  const foes = Object.keys(CM_FOE), foe = foes[Math.floor(Math.random() * foes.length)];
+  const foes = Object.keys(CM_FOE).filter(f => f !== "titan"), foe = foes[Math.floor(Math.random() * foes.length)];   // (the Titan only lives in the Heart)
   return { id: SP.nextId++, tier, foe, pow: Math.round(CM_TIER[tier].pow * (0.85 + Math.random() * 0.3) * 10) / 10 };
 }
 function cmRefresh(now) { CM.board = Array.from({ length: CM_BOARD }, cmMake); CM.next = now + CM_REFRESH; }
@@ -23124,25 +23189,26 @@ function cmBest(foe) {
 }
 function cmRisk(ships, ch) {
   const n = cmCount(ships); let lost = n * (ch * CM_LOSE.win + (1 - ch) * CM_LOSE.lose);
-  if (ships.dread) lost = Math.max(0, lost - (ch * Math.min(1, n * CM_LOSE.win) + (1 - ch) * Math.min(1, n * CM_LOSE.lose)));
+  if (ships.dread) lost = Math.max(0, lost - (ch * (1 - (1 - CM_LOSE.win) ** n) + (1 - ch) * (1 - (1 - CM_LOSE.lose) ** n)));   // (the shield saves one ship when any would be lost)
   return lost;
 }
+var cmFind = (id) => id === -1 ? ((__eocLoaded >= 52 && typeof htOffer === "function") ? htOffer() : null) : CM.board.find(b => b.id === id);   // (−1: the Heart of the Rift)
 function cmSendModal(id) {
-  const o = CM.board.find(b => b.id === id); if (!o) return;
+  const o = cmFind(id); if (!o) return;
   if (CM.run.length >= CM_RUN) return showNotice(`⚔️ ${CM_RUN} missions are already running. Wait for one to come back.`);
   cmPick = { id, ships: cmBest(o.foe) };
   showModal(`<div class="cmSend" id="cmSend">${cmSendHtml()}</div>`);
   $("modalBox").classList.add("wide");
 }
 function cmSendHtml() {
-  const o = CM.board.find(b => b.id === cmPick.id); if (!o) return "";
-  const T = CM_TIER[o.tier], S = cmPick.ships, n = cmCount(S), P = cmPower(S, o.foe), ch = cmChance(P, o.pow), risk = cmRisk(S, ch);
+  const o = cmFind(cmPick.id); if (!o) return "";
+  const T = CM_TIER[o.tier], S = cmPick.ships, n = cmCount(S), P = cmPower(S, o.foe, o.tier), ch = cmChance(P, o.pow), risk = cmRisk(S, ch);
   const rows = Object.keys(CM_SHIP).filter(t => cmCap(t) > 0 || cmOwned(t) > 0).map(t => { const D = CM_SHIP[t];
     return `<div class="cmPickRow">${cmSI(t, "cmShipBig")}<div class="cmPickTxt"><b>${D.name}</b><div class="muted">⚔️ ${D.atk} · 🛡️ ${Math.round(cmHull(t) * 10) / 10} · ×2 vs ${CM_FOE[D.vs].name}${D.vs === o.foe ? " ✅" : ""}</div><div class="muted">Free: ${cmFree(t)} / ${cmOwned(t)}</div></div>
       <div class="cmStep"><button class="btn small" data-cmp="${t}" data-d="-1" ${S[t] ? "" : "disabled"}>−</button><b>${S[t]}</b><button class="btn small" data-cmp="${t}" data-d="1" ${S[t] < cmFree(t) && n < cmMax() ? "" : "disabled"}>+</button></div></div>`; }).join("")
     || `<p class="spWarn">You have no warships yet. Research 🛡️ Escort Frigates or ⚔️ Lancer Cruisers (🌌 Space → Research).</p>`;
   const col = ch >= 0.7 ? "good" : ch >= 0.4 ? "mid" : "bad";
-  return `<div class="cmSendHead">${cmFI(o.foe, "cmFoeBig")}<div><h2>${cmMI(o.tier, "cmMI h")}${T.name}: ${CM_FOE[o.foe].name}</h2><div class="muted">${CM_FOE[o.foe].desc}</div>
+  return `<div class="cmSendHead">${cmFI(o.foe, "cmFoeBig")}<div><h2>${T.story ? `❤️‍🔥 ${T.name}` : `${cmMI(o.tier, "cmMI h")}${T.name}: ${CM_FOE[o.foe].name}`}</h2><div class="muted">${CM_FOE[o.foe].desc}</div>
       <div class="muted">⏱️ ${T.min} min · Enemy power: <b>${o.pow}</b></div></div></div>
     <div class="cmPick">${rows}</div>
     <div class="cmChance ${col}">${cmMI("chance", "cmMI")}<div class="cmBarWrap"><div class="cmBarTxt"><span>Your power: <b>${P}</b> · Fleet: <b>${n} / ${cmMax()}</b></span><span>Victory chance: <b>${Math.round(ch * 100)}%</b></span></div>
@@ -23151,17 +23217,17 @@ function cmSendHtml() {
     <div class="cmReward">🏆 <b>If you win:</b> 💰 ${fmt(cmMoney(o.tier))} · <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${T.exo} Exotic Matter · 🛡️ +${T.pts} Nyxari friendship</div>
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-cmbest="1">⚡ Best fleet</button><button class="btn big" data-cmgo="1" ${n ? "" : "disabled"}>${cmMI("power", "cmMI btnI")}Send the fleet</button><button class="btn ghost" data-modal="close">Cancel</button></div>`;
 }
-var cmMoney = (tier) => Math.max(1e6, spRound(mineBase() * 60 * CM_TIER[tier].money));
+var cmMoney = (tier) => Math.max(1e6, spRound(mineBase() * 60 * CM_TIER[tier].money * (CM.heart && CM.heart.sealed ? 1.1 : 1)));   // (🔒 Rift sealed: +10%)
 var cmFixMs = (tier) => CM_TIER[tier].repairH * 3600e3 * (1 - CM_REPAIR[spRL("command")]);
 var cmFixH = (tier) => { const m = Math.round(cmFixMs(tier) / 60e3); return m >= 60 && m % 60 === 0 ? `${m / 60} h` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
 function cmGo() {
-  const o = CM.board.find(b => b.id === cmPick.id), S = cmPick.ships;
+  const o = cmFind(cmPick.id), S = cmPick.ships;
   if (isPaused() || !o || CM.run.length >= CM_RUN || !cmCount(S) || cmCount(S) > cmMax() || Object.keys(S).some(t => S[t] > cmFree(t))) return;
-  const now = Date.now(), P = cmPower(S, o.foe);
+  const now = Date.now(), P = cmPower(S, o.foe, o.tier);
   CM.run.push({ ...o, ships: { ...S }, power: P, chance: cmChance(P, o.pow), t0: now, t1: now + CM_TIER[o.tier].min * 60e3 });
   CM.board = CM.board.filter(b => b !== o);
   hideModal(); cmPick = null;
-  showNotice(`⚔️ Your fleet is on its way: ${CM_TIER[o.tier].name} against the ${CM_FOE[o.foe].name}.`);
+  showNotice(CM_TIER[o.tier].story ? `❤️‍🔥 Your fleet flies into the Heart of the Rift: ${CM_TIER[o.tier].name}.` : `⚔️ Your fleet is on its way: ${CM_TIER[o.tier].name} against the ${CM_FOE[o.foe].name}.`);
   save(); renderSpace();
 }
 
@@ -23181,6 +23247,7 @@ function cmResolve(r, now, msgs) {
     rep.money = cmMoney(r.tier); rep.exo = T.exo; rep.pts = T.pts;
     state.money += rep.money; clickedThisSecond += rep.money; SP.goods.exotic = (SP.goods.exotic || 0) + rep.exo;
     CM.stats.won = (CM.stats.won || 0) + 1; if (r.tier === "siege") CM.stats.siege = (CM.stats.siege || 0) + 1;
+    if (T.story && (__eocLoaded >= 52 && typeof htWin === "function")) htWin(T.story, now, msgs);
   } else { rep.pts = Math.round(T.pts / 4); CM.stats.lostBattles = (CM.stats.lostBattles || 0) + 1; }
   const before = spLevel("nyxari"); SP.races.nyxari.pts += rep.pts; if ((__eocLoaded >= 47 && typeof spWarm === "function")) spWarm("nyxari");
   CM.log.unshift(rep); CM.log = CM.log.slice(0, 8);
@@ -23189,13 +23256,13 @@ function cmResolve(r, now, msgs) {
     : `💔 Defeat against the ${CM_FOE[r.foe].name}. ${nLost ? `💥 ${nLost} ${nLost === 1 ? "ship was" : "ships were"} lost; the` : "The"} survivors are in the 🔧 Repair Dock. The Nyxari respect your courage: +${rep.pts} friendship.`);
   if (spLevel("nyxari") > before) msgs.push(`${SP_LEVELS[spLevel("nyxari")].icon} The Nyxari are now ${SP_LEVELS[spLevel("nyxari")].name}!`);
   SP.alert.command = true;
-  if (!document.hidden && spShown() && state.logiPage === "command") setTimeout(() => cmReport(rep), 300);
+  if (!document.hidden && spShown() && state.logiPage === "command" && !(win && T.story)) setTimeout(() => cmReport(rep), 300);
 }
 function cmReport(rep) {
   if (!$("modal").hidden) return;
   const T = CM_TIER[rep.tier], nLost = cmCount(rep.lost);
   showModal(`<div class="cmRep ${rep.win ? "win" : "lose"}">${cmMI(rep.win ? "win" : "lose", "cmRepI")}<h2>${rep.win ? "Victory!" : "Defeat"}</h2>
-    <div class="muted">${T.name} against the ${CM_FOE[rep.foe].name} (${Math.round(rep.chance * 100)}% chance)</div>
+    <div class="muted">${T.story ? `❤️‍🔥 ${T.name}` : `${T.name} against the ${CM_FOE[rep.foe].name}`} (${Math.round(rep.chance * 100)}% chance)</div>
     <div class="cmRepList">${rep.win ? `<div>💰 <b>${fmt(rep.money)}</b></div><div><img class="spGi" src="assets/space/good-exotic.webp" alt=""> <b>${rep.exo}</b> Exotic Matter</div>` : ""}
       <div>🛡️ <b>+${rep.pts}</b> Nyxari friendship</div>
       ${nLost ? `<div class="bad">💥 Lost: ${Object.keys(rep.lost).filter(t => rep.lost[t]).map(t => `${rep.lost[t]} ${CM_SHIP[t].name}`).join(", ")}</div>` : `<div>✅ No ships lost</div>`}
@@ -23207,6 +23274,7 @@ function cmReport(rep) {
 function cmTick(now, msgs) {
   if (!cmOpen()) return false;
   let changed = false;
+  if (CM.board.some(b => b.foe === "titan" && !CM_TIER[b.tier].story)) CM.board = CM.board.filter(b => b.foe !== "titan" || CM_TIER[b.tier].story);
   cmSync();
   if (!CM.next || now >= CM.next) { cmRefresh(now); changed = true; }
   for (const r of CM.run) if (now >= r.t1) { r.done = true; cmResolve(r, now, msgs); changed = true; }
@@ -23259,23 +23327,23 @@ function cmFleetHtml() {
     ${rows}${fx}${bonus.length ? `<div class="cmBonus">${bonus.map(b => `<span>${b}</span>`).join("")}</div>` : ""}</div>`;
 }
 function cmOfferHtml(o) {
-  const T = CM_TIER[o.tier], best = cmBest(o.foe), P = cmPower(best, o.foe), ch = cmChance(P, o.pow);
+  const T = CM_TIER[o.tier], best = cmBest(o.foe), P = cmPower(best, o.foe, o.tier), ch = cmChance(P, o.pow);
   const can = CM.run.length < CM_RUN && cmCount(best) > 0;
-  return `<div class="cmCard t-${o.tier}">${cmFI(o.foe)}<div class="cmCardTxt"><div class="cmTier">${cmMI(o.tier)}<b>${T.name}</b> · ⏱️ ${T.min} min</div>
-      <div class="cmFoeName">${CM_FOE[o.foe].name}</div><div class="muted">Enemy power <b>${o.pow}</b> · best fleet: <b>${Math.round(ch * 100)}%</b></div>
+  return `<div class="cmCard t-${T.story ? "heart" : o.tier}">${cmFI(o.foe)}<div class="cmCardTxt"><div class="cmTier">${T.story ? `❤️‍🔥 <b>Battle ${T.story} / 3</b>` : `${cmMI(o.tier)}<b>${T.name}</b>`}<span>&nbsp;· ⏱️ ${T.min} min</span></div>
+      <div class="cmFoeName">${T.story ? T.name : CM_FOE[o.foe].name}</div><div class="muted">Enemy power <b>${o.pow}</b> · best fleet: <b>${Math.round(ch * 100)}%</b></div>
       <div class="cmCardRew">💰 ${fmt(cmMoney(o.tier))} · <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${T.exo} · 🛡️ +${T.pts}</div></div>
-    <button class="btn" data-cmsend="${o.id}" ${can ? "" : "disabled"}>⚔️ Choose a fleet</button></div>`;
+    <button class="btn ${T.story ? "big" : ""}" data-cmsend="${o.id}" ${can ? "" : "disabled"}>⚔️ Choose a fleet</button></div>`;
 }
 function cmRunHtml(r) {
   const now = Date.now(), T = CM_TIER[r.tier], pct = Math.min(100, (now - r.t0) / (r.t1 - r.t0) * 100);
   const ships = Object.keys(CM_SHIP).filter(t => r.ships[t]).map(t => `${cmSI(t)}×${r.ships[t]}`).join(" ");
-  return `<div class="cmRun">${cmFI(r.foe, "cmFoeI sm")}<div class="cmRunTxt"><div><b>${T.name}: ${CM_FOE[r.foe].name}</b> · ${Math.round(r.chance * 100)}% · back in <b data-spt="${r.t1}">${cmClock(r.t1 - now)}</b></div>
+  return `<div class="cmRun">${cmFI(r.foe, "cmFoeI sm")}<div class="cmRunTxt"><div><b>${T.story ? `❤️‍🔥 ${T.name}` : `${T.name}: ${CM_FOE[r.foe].name}`}</b> · ${Math.round(r.chance * 100)}% · back in <b data-spt="${r.t1}">${cmClock(r.t1 - now)}</b></div>
     <div class="cmRunShips">${ships}</div><div class="xpBar"><div class="xpFill" data-cmbar="${r.id}" style="width:${pct}%"></div></div></div></div>`;
 }
 function cmPageHtml() {
   if (!cmOpen()) { state.logiPage = "space"; return ""; }
-  const now = Date.now(), tiersLocked = Object.keys(CM_TIER).filter(k => !cmTierOpen(k)).map(k => `${CM_TIER[k].name} (${RF_RINGS[CM_TIER[k].ring].name})`);
-  const log = CM.log.map(l => `<div class="cmLog ${l.win ? "win" : "lose"}">${cmMI(l.win ? "win" : "lose", "cmMI")}<span><b>${l.win ? "Victory" : "Defeat"}</b> · ${CM_TIER[l.tier].name}: ${CM_FOE[l.foe].name}${cmCount(l.lost) ? ` · 💥 ${cmCount(l.lost)} lost` : ""}</span></div>`).join("");
+  const now = Date.now(), tiersLocked = Object.keys(CM_TIER).filter(k => !CM_TIER[k].story && !cmTierOpen(k)).map(k => `${CM_TIER[k].name} (${RF_RINGS[CM_TIER[k].ring].name})`);
+  const log = CM.log.map(l => `<div class="cmLog ${l.win ? "win" : "lose"}">${cmMI(l.win ? "win" : "lose", "cmMI")}<span><b>${l.win ? "Victory" : "Defeat"}</b> · ${CM_TIER[l.tier].story ? `❤️‍🔥 ${CM_TIER[l.tier].name}` : `${CM_TIER[l.tier].name}: ${CM_FOE[l.foe].name}`}${cmCount(l.lost) ? ` · 💥 ${cmCount(l.lost)} lost` : ""}</span></div>`).join("");
   return `<div class="card spResBar" id="spResBar">${spResHtml()}</div>
     <div class="cmLayout"><div class="cmMain">
       <div class="card cmHero"><img class="cmHeroImg" src="assets/space/aliens/alien-nyxari${spLevel("nyxari") >= 4 ? "-happy" : ""}.webp" alt=""><div>
@@ -23283,7 +23351,7 @@ function cmPageHtml() {
         <div class="spStats"><span>🏆 Won: <b>${CM.stats.won || 0}</b></span><span>💔 Lost: <b>${CM.stats.lostBattles || 0}</b></span><span>💥 Ships destroyed: <b>${CM.stats.lost || 0}</b></span><span>🛡️ Nyxari: <b>${SP_LEVELS[spLevel("nyxari")].icon} ${SP_LEVELS[spLevel("nyxari")].name}</b></span></div></div></div>
       <div class="card"><div class="row"><h2 style="margin:0">📋 Mission board</h2><span class="muted">New missions in <b data-spt="${CM.next}">${cmClock((CM.next || now) - now)}</b></span></div>
         ${CM.run.length ? `<h4>⚔️ Running (${CM.run.length} / ${CM_RUN})</h4>${CM.run.map(cmRunHtml).join("")}` : ""}
-        <h4>Missions</h4>${CM.board.length ? CM.board.map(cmOfferHtml).join("") : `<p class="muted">You took every mission. New ones come with the next board.</p>`}
+        ${(__eocLoaded >= 52 && typeof htCardHtml === "function") ? htCardHtml() : ""}<h4>Missions</h4>${CM.board.length ? CM.board.map(cmOfferHtml).join("") : `<p class="muted">You took every mission. New ones come with the next board.</p>`}
         ${tiersLocked.length ? `<p class="muted">🔒 Harder missions open with the deeper rings of the Rift: ${tiersLocked.join(", ")}.</p>` : ""}</div>
     </div><div class="cmSide">${cmFleetHtml()}
       ${log ? `<div class="card"><h2 style="margin-top:0">📜 Battle reports</h2>${log}</div>` : ""}</div></div>`;
@@ -23315,8 +23383,91 @@ document.addEventListener("click", (e) => {
 // catch up on battles that ended while the game was closed
 (() => { const msgs = []; if (cmTick(Date.now(), msgs)) save(); msgs.slice(0, 3).forEach(m => showNotice(m)); })();
 
-// ===== js/34f-earth-ui.js =====
+// ===== js/34i-space-heart.js =====
 __eocLoaded = 52;
+/* =====================================================================
+   ❤️‍🔥 THE HEART OF THE RIFT (loaded after js/34h-space-command.js): the finale of Space Logistics.
+   · Opens with the Rift Core (🌀 Rift Navigation 3 and the Nyxari 💛 Trusted). On the ⚔️ Command page a story card shows
+     the next of 3 battles, one at a time: 1 Breach the Lock (Voidspawn Swarm), 2 The Behemoth Guard (Voidspawn Behemoth),
+     3 The Rift Titan (no ship counts double against it). They use the normal fleet rules (chance, losses, Repair Dock).
+     At 💖 Allies the Nyxari fight beside you in these battles: +10 more power.
+   · Beating the Titan seals the Rift: +10% 🏪 Market prices, Exotic Matter and Command money, the 🔒 Rift sealed achievement
+     (it unlocks the 🛡️ Rift Wardens collection). The Rift, its anomalies and the mission board stay open afterwards.
+   ===================================================================== */
+CM.heart = CM.heart || { stage: 0, sealed: false };
+var HT = CM.heart;
+var HT_STORY = [
+  { who: "nyxari", title: "The lock is breached", text: "\"The swarm is broken! Beyond it the First Ones' lock lies open. Something enormous guards the way to the Heart. Rest your crews, Warden-friend. We go again.\"" },
+  { who: "nyxari", title: "The guard has fallen", text: "\"The Behemoth is dead. The Heart beats faster now... it knows we are coming. Its master is waking. Bring every ship you have.\"" },
+  { who: "ancient", title: "The Rift is sealed", text: "\"The Titan sleeps again, and the seal holds, stronger than we ever made it. You did what we could not, trader. The galaxy owes you its peace.\"" },
+];
+var htTier = () => HT.sealed ? null : `heart${HT.stage + 1}`;
+var htOpen = () => cmOpen() && typeof rfRingOpen === "function" && rfRingOpen(3);
+var htRunning = () => CM.run.some(r => CM_TIER[r.tier].story);
+// the story battle you can start now (−1: it has no place on the board)
+function htOffer() {
+  if (!htOpen() || HT.sealed || htRunning()) return null;
+  const k = htTier(), T = CM_TIER[k];
+  return { id: -1, tier: k, foe: T.foe, pow: T.pow };
+}
+function htWin(stage, now, msgs) {
+  if (stage !== HT.stage + 1) return;
+  HT.stage = stage;
+  if (stage >= 3) { HT.sealed = true; HT.sealedAt = now; msgs.push(`🔒 <b>The Rift is sealed!</b> The Titan sleeps again. Bonus: +10% Market prices, Exotic Matter and Command money.`); }
+  else msgs.push(`❤️‍🔥 Heart of the Rift: battle ${stage} of 3 won! The next one is waiting on the ⚔️ Command page.`);
+  if (!document.hidden) setTimeout(() => htStory(stage), 400);
+}
+function htStory(stage) {
+  if (!$("modal").hidden) hideModal();
+  const S = HT_STORY[stage - 1], img = S.who === "ancient" ? "assets/space/aliens/alien-ancient-happy.webp" : "assets/space/aliens/alien-nyxari-happy.webp";
+  showModal(`<div class="htStory ${stage >= 3 ? "final" : ""}">${stage >= 3 ? `<img class="htSeal" src="assets/space/sys-heart.webp" alt="">` : cmMI("win", "cmRepI")}
+    <h2>${stage >= 3 ? "🔒 " : "❤️‍🔥 "}${S.title}</h2>
+    <div class="rfStory"><img src="${img}" alt=""><div><p>${S.text}</p>
+      ${stage >= 3 ? `<p><b>Rewards:</b> +10% 🏪 Market prices, ⚛️ Exotic Matter and ⚔️ Command money, forever, and the 🛡️ <b>Rift Wardens collection</b> (🏆 Achievements → 🎁 Rewards).</p>
+        <p class="muted">The Rift stays open: its anomalies and the Nyxari's missions keep going.</p>` : `<p class="muted">Battle ${stage + 1} of 3 is waiting on the ⚔️ Command page.</p>`}</div></div></div>
+    <div class="row" style="justify-content:center"><button class="btn big" data-modal="close">${stage >= 3 ? "Glory to the Wardens!" : "Onward"}</button></div>`);
+  $("modalBox").classList.add("wide");
+}
+// the story card at the top of the mission board
+function htCardHtml() {
+  if (!cmOpen()) return "";
+  const pips = [1, 2, 3].map(i => `<span class="htPip ${i <= HT.stage ? "on" : ""}">${i}</span>`).join("");
+  if (HT.sealed) return `<div class="htCard sealed"><img class="htImg" src="assets/space/sys-heart.webp" alt=""><div><b>🔒 The Rift is sealed</b><div class="htPips">${pips}</div>
+    <div class="muted">+10% Market prices, Exotic Matter and Command money.</div></div></div>`;
+  if (!htOpen()) return `<div class="htCard locked"><img class="htImg" src="assets/space/sys-heart.webp" alt=""><div><b>❤️‍🔥 Heart of the Rift</b><div class="htPips">${pips}</div>
+    <div class="muted">🔒 Open the Rift Core (🌀 Rift Navigation 3 and the Nyxari 💛 Trusted) to fly into the Heart.</div></div></div>`;
+  const run = CM.run.find(r => CM_TIER[r.tier].story);
+  if (run) return `<div class="htCard"><img class="htImg" src="assets/space/sys-heart.webp" alt=""><div><b>❤️‍🔥 Heart of the Rift</b><div class="htPips">${pips}</div>
+    <div class="muted">⚔️ Your fleet is fighting: ${CM_TIER[run.tier].name}.</div></div></div>`;
+  return `<h4>❤️‍🔥 Heart of the Rift</h4><div class="htPips big">${pips}</div>${cmOfferHtml(htOffer())}`;
+}
+
+/* ----- 🗺️ the Heart on the Rift map ----- */
+function htMapLbl() {
+  if (HT.sealed) return `Heart of the Rift<small>✨ Sealed</small>`;
+  if (!htOpen()) return `Heart of the Rift<small>🔒 Rift Core</small>`;
+  return `Heart of the Rift<small>⚔️ Battle ${HT.stage + 1} / 3</small>`;
+}
+function htPanel() {
+  const pips = [1, 2, 3].map(i => `<span class="htPip ${i <= HT.stage ? "on" : ""}">${i}</span>`).join("");
+  const steps = [1, 2, 3].map(i => { const T = CM_TIER[`heart${i}`];
+    return `<div class="spRow">${i <= HT.stage ? "✅" : i === HT.stage + 1 && !HT.sealed ? "⚔️" : "🔒"}<span><b>${T.name}</b> · ${CM_FOE[T.foe].name} · enemy power ~${T.pow}</span></div>`; }).join("");
+  return `<h3 class="spH"><img class="spI big" src="assets/space/sys-heart.webp" alt="">Heart of the Rift</h3>
+    <p class="spBio">${HT.sealed ? "The great crystal beats slowly and calmly now, locked behind a seal stronger than the First Ones ever made. The Titan sleeps." :
+      "A crystal as big as a moon, beating like a living thing inside the First Ones' cracked lock. Something with many eyes is waking up in there."}</p>
+    <div class="htPips big">${pips}</div><div class="spInfo">${steps}</div>
+    ${HT.sealed ? `<p>🔒 <b>Sealed!</b> +10% Market prices, Exotic Matter and Command money.</p>` : !htOpen() ? `<p>🔒 Open the Rift Core (🌀 Rift Navigation 3 and the Nyxari 💛 Trusted) to fly into the Heart.</p>` :
+      `<p>Win the 3 battles on the ⚔️ Command page to seal the Rift. ${spLevel("nyxari") >= 5 ? "The Nyxari fight beside you: +10 power." : "At 💖 Allies the Nyxari fight beside you (+10 power)."}</p>
+       <div class="spBtns"><button class="btn big" data-htgo="1">⚔️ To Command</button></div>`}
+    <div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-htgo]")) return;
+  state.logiPage = "command"; spApplyPage(); save();
+});
+
+// ===== js/34f-earth-ui.js =====
+__eocLoaded = 53;
 /* =====================================================================
    🌍 EARTH LOGISTICS LAYOUT (loaded after the space files: the left menu is built by then)
    · One slim bar (level, money, vehicles on the road, contracts) instead of the level card and the wallet card.
@@ -23371,7 +23522,7 @@ lgApply(); lgRefresh();
 setInterval(lgRefresh, 1000);
 
 // ===== js/36-pip.js =====
-__eocLoaded = 53;
+__eocLoaded = 54;
 /* =====================================================================
    🐾🎨 PIP, the painter pet (an alien mouse from the Lumerians).
    - Adopt him in 🌌 Space Logistics → Lumerians, once you are 😊 Friendly, for 10 paintings from your collection.
@@ -23605,7 +23756,7 @@ if (pipOwned()) pipProcess(true);
 if (state.view === "games" && state.gamePage === "art") renderPipCorner();   // the page opened straight on the Art Gallery
 
 // ===== js/36b-digy.js =====
-__eocLoaded = 54;
+__eocLoaded = 55;
 /* =====================================================================
    🤖 DIGY, the mining robot pet (the digging logic is in js/23-minigames.js: digyAdvance).
    · Bought from the 🗿 Kragg (Space Logistics) once they are 😊 Friendly: 💎 50 diamonds + 🔴 10 rubies from your 🏦 vault.
@@ -23834,7 +23985,7 @@ renderMine = function () { digyRenderMineOrig(); renderDigyCorner(); };
 if (digyOwned()) { digyAdvance(Date.now()); setTimeout(digyAwayNotice, 1500); }
 
 // ===== js/37-profile.js =====
-__eocLoaded = 55;
+__eocLoaded = 56;
 /* =====================================================================
    👤 PLAYER PROFILE: nickname, avatar (the emblem of one of your 🎁 reward collections), achievements and prestige count.
    · Opened with the round 👤 button next to ⚙️ Settings.
@@ -24016,7 +24167,7 @@ function renderProfile() {
   // 👈 Profile / Friends on the left, like the other pages (.subLayout)
   const tabs = `<div class="subLayout"><nav class="subNav"><button class="subTab ${prof.tab !== "friends" ? "active" : ""}" data-prof="tab-me">👤 Profile</button>
     <button class="subTab ${prof.tab === "friends" ? "active" : ""}" data-prof="tab-friends">${acI("friends")}Friends${inc ? ` <span class="profBadge">${inc}</span>` : ""}</button></nav><div class="subMain">`;
-  if (prof.tab === "friends" && (__eocLoaded >= 56 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
+  if (prof.tab === "friends" && (__eocLoaded >= 57 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
   const ids = profAvatarIds(), cur = row ? row.avatar : prof.pendingAvatar;
   const shown = prof.showAll ? ids : ids.slice(0, 60);
   const typed = $("profNick") ? $("profNick").value : null;
@@ -24101,7 +24252,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.prof === "settings") showSettings(false);
   if (b.dataset.prof === "hidemoney") { state.profHideMoney = !state.profHideMoney; save(); renderProfile(); profPushStats(); }
   if (b.dataset.prof === "showcase") profShowcasePick();
-  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 56 && typeof frLoad === "function")) frLoad(); }
+  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 57 && typeof frLoad === "function")) frLoad(); }
   if (b.dataset.prof === "copy" && prof.row && prof.row.friend_code) {
     const c = prof.row.friend_code;
     (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => showNotice(`📋 Friend code ${c} copied.`), () => showNotice(`📋 Your friend code: ${c}`));
@@ -24128,7 +24279,7 @@ setInterval(() => { const m = $("profMoney"); if (m) { const t = fmt(state.money
 setInterval(() => { const src = profCoinImg(profCoin()).match(/src="([^"]+)"/)[1]; document.querySelectorAll(".coinSkinImg").forEach(i => { if (i.getAttribute("src") !== src) i.setAttribute("src", src); }); }, 1000);
 
 // ===== js/38-friends.js =====
-__eocLoaded = 56;
+__eocLoaded = 57;
 /* =====================================================================
    👥 FRIENDS (👤 Profile → 👥 Friends). Needs a profile (js/37-profile.js) and the tables from docs/supabase-friends.sql.
    · Find players by nickname (start of the name) or by their 8-letter friend code, and send a request.
@@ -24237,7 +24388,7 @@ function frCodeBox(row, big) {
 }
 // ⚔️ challenge a friend: opens 🎰 Casino → ⚔️ Online casino with this friend picked (choose a game and a bet there)
 function frChallengeBtn(p) {
-  return (__eocLoaded >= 58 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
+  return (__eocLoaded >= 59 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
 }
 function renderFriends(row) {
   const box = $("friendsBox"); if (!box) return;
@@ -24266,7 +24417,7 @@ function renderFriends(row) {
       ${none ? "" : frCodeBox(row, false)}</div>`;
   const sent = outgoing.length ? `<div class="card profWrap"><h3 style="margin-top:0">⏳ Requests you sent</h3><div class="frList">${outgoing.map(r => frPersonRow(P(r),
       `<button class="btn ghost small" data-fr="cancel" data-rid="${r.id}">Cancel</button>`)).join("")}</div></div>` : "";
-  box.innerHTML = reqs + ((__eocLoaded >= 57 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
+  box.innerHTML = reqs + ((__eocLoaded >= 58 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
 }
 
 /* ----- 👤 a friend's profile ----- */
@@ -24301,7 +24452,7 @@ document.addEventListener("click", (e) => {
   if (k === "duel") {   // ⚔️ to the Online casino lobby with this friend picked
     if (inModal) hideModal();
     if (typeof DU === "object") DU.pick = b.dataset.id;
-    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 58 && typeof duApplyPage === "function")) duApplyPage();
+    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 59 && typeof duApplyPage === "function")) duApplyPage();
     setTimeout(() => { const el = document.querySelector(".frRow.pick"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
   }
   if (k === "add") { if (inModal) hideModal(); frAdd(b.dataset.id); }
@@ -24333,7 +24484,7 @@ var frProfLoadOrig = profLoad;
 profLoad = async function () { await frProfLoadOrig(); if (prof.row && prof.friendsOn) frLoad(true); };
 
 // ===== js/38b-gifts.js =====
-__eocLoaded = 57;
+__eocLoaded = 58;
 /* =====================================================================
    🎁 GIFTS (👤 Profile → 👥 Friends → 🎁 Gifts) and 🐼 BAO the panda mail carrier.
    · 🎁 Gift Factory (⭐ special building, 50 scoin, unlocks with your first friend): send each friend 1 gift every 24 hours.
@@ -24393,7 +24544,7 @@ async function giftLoad() {
     }
   } catch (e) { if (/switched on/.test(giftErr(e))) GF.off = true; else console.warn("Gifts load failed:", e); }
   GF.loading = false;
-  if ((__eocLoaded >= 55 && typeof profUi === "function")) profUi();
+  if ((__eocLoaded >= 56 && typeof profUi === "function")) profUi();
 }
 async function giftSend(uid, byBao) {
   const p = (typeof fr === "object" && fr.people[uid]) || {};
@@ -24655,7 +24806,7 @@ var giftProfLoadOrig = profLoad;
 profLoad = async function () { await giftProfLoadOrig(); if (prof.row && prof.friendsOn) giftLoad(); };
 
 // ===== js/39-duels.js =====
-__eocLoaded = 58;
+__eocLoaded = 59;
 /* =====================================================================
    ⚔️ ONLINE CASINO: duels against friends (🎰 Casino → ⚔️ Online casino on the left).
    · ✊✋✌️ Rock Paper Scissors (best of 3) and 🎲 Dice Battle (each round both secretly pick 2–5 dice; any 1 scores 0; best of 3 or 5); a tie is played again.
@@ -24793,7 +24944,7 @@ function duChallenge(oppId) {
   const bet = Math.floor(Number(DU.bet));
   if (!(bet >= 1)) { DU.err = "Choose a bet of at least 1."; return renderDuels(); }
   if (bet > state.money) { DU.err = "You don't have enough money for this bet."; return renderDuels(); }
-  if ((__eocLoaded >= 55 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
+  if ((__eocLoaded >= 56 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
   const args = { p_opp: oppId, p_game: DU.game, p_bet: bet };
   if (DU.game === "race") args.p_goal = 42;
   if (DU.game === "dice") args.p_best = DU.best;
@@ -25250,7 +25401,7 @@ function ocApplyTab() {
   $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
   ocNav();
   if (state.casinoPage !== "online") return;
-  if (tog) { if ((__eocLoaded >= 59 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
+  if (tog) { if ((__eocLoaded >= 60 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
   else { renderDuels(); duPending(); }
 }
 (function duSetup() {
@@ -25291,7 +25442,7 @@ function duMoneyTick() { const m = $("duMoney"); if (m) { const t = fmt(state.mo
 setInterval(duMoneyTick, 500);
 
 // ===== js/39b-bj-table.js =====
-__eocLoaded = 59;
+__eocLoaded = 60;
 /* =====================================================================
    🃏 PLAY TOGETHER: a 7-seat blackjack table with your friends (Casino → Online casino → Play together)
    The database is the dealer (docs/supabase-bj.sql): it shuffles, deals, keeps the hole card secret,
@@ -25457,7 +25608,7 @@ function bjtAddChip(seat, amount) {
 async function bjtSendBet(seat) {
   const v = BJT.t; if (!v || !(seat in BJT.pend)) return;
   const amt = BJT.pend[seat];
-  if ((__eocLoaded >= 55 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
+  if ((__eocLoaded >= 56 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
   try { const r = await duRpc("bjt_bet", { p_tid: v.id, p_seat: seat, p_bet: amt }); if (BJT.pend[seat] === amt) delete BJT.pend[seat]; bjtUpdate(r); }
   catch (e) { delete BJT.pend[seat]; BJT.err = bjtErr(e); renderBjt(); }
 }
@@ -25723,7 +25874,7 @@ document.addEventListener("click", (e) => {
   if (k === "tier") { BJT.tier = b.dataset.k; state.bjtTier = BJT.tier; save(); renderBjt(); }
   if (k === "game") { state.ptGame = b.dataset.k; save(); renderBjt(); }
   if (k === "create") {
-    if ((__eocLoaded >= 55 && typeof profPushStats === "function")) profPushStats();
+    if ((__eocLoaded >= 56 && typeof profPushStats === "function")) profPushStats();
     if (state.ptGame === "uth") uthmDo("utht_create", { p_tier: BJT.tier }, (r) => uthmJoined(r));
     else bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
   }
@@ -25740,7 +25891,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") bjtDo("bjt_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}), 50));
   if (k === "uninvite") bjtDo("bjt_uninvite", { p_inv: id }, () => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 55 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 56 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
   if (k === "chip") bjtAddChip(seat, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me && (BJT.pend[s.seat] ?? s.bet) > 0).forEach(s => bjtAddChip(s.seat, 0));
   if (k === "repeat" && state.bjtLast) for (const [st, amt] of Object.entries(state.bjtLast.bets)) {
@@ -25767,7 +25918,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/39c-uth-table.js =====
-__eocLoaded = 60;
+__eocLoaded = 61;
 /* =====================================================================
    🤠 PLAY TOGETHER: Ultimate Texas Hold'em with friends (5 seats, up to 3 players, 1–2 seats each)
    The database is the dealer (docs/supabase-uth.sql); this page shows the table and sends your decisions.
@@ -25918,7 +26069,7 @@ function uthmAddChip(seat, spot, amount) {
 async function uthmSendBet(seat) {
   const v = UTHM.t; if (!v || !UTHM.pend[seat]) return;
   const b = UTHM.pend[seat];
-  if ((__eocLoaded >= 55 && typeof profPushStats === "function")) await profPushStats();
+  if ((__eocLoaded >= 56 && typeof profPushStats === "function")) await profPushStats();
   try { const r = await duRpc("utht_bet", { p_tid: v.id, p_seat: seat, p_ante: b.ante, p_trips: b.trips }); if (UTHM.pend[seat] === b) delete UTHM.pend[seat]; uthmUpdate(r); }
   catch (e) { delete UTHM.pend[seat]; UTHM.err = bjtErr(e); renderBjt(); }
 }
@@ -26086,7 +26237,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") uthmDo("utht_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}), 50));
   if (k === "uninvite") uthmDo("utht_uninvite", { p_inv: id }, () => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 55 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 56 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
   if (k === "chip") uthmAddChip(seat, b.dataset.k, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me).forEach(s => uthmAddChip(s.seat, "ante", 0));
   if (k === "repeat" && state.uthmLast) for (const [st, bb] of Object.entries(state.uthmLast.bets)) {
@@ -26113,7 +26264,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/40-coin-input.js =====
-__eocLoaded = 61;
+__eocLoaded = 62;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount

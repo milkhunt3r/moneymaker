@@ -2615,7 +2615,7 @@ rx(String.raw`Running \((\d+) \/ (\d+)\)`, "En marcha ($1 / $2)");
 hrx(String.raw`<b>(${CM_RX_TIER}): (${CM_RX_FOE})<\/b> · (\d+)% · back in <b>([^<]+)<\/b>`, (m, t, f, c, w) => `<b>${cmT(t)}: ${cmF(f)}</b> · ${c} % · vuelve en <b>${w}</b>`);
 rx(String.raw`(\d+)% · back in`, "$1 % · vuelve en");
 const cmLostEs = (n, one) => `💥 ${n} ${one ? "nave perdida" : "naves perdidas"}`;
-rx(String.raw`(🏆 )?Victory! Your fleet beat the (${CM_RX_FOE}): 💰 ([^,]+), ⚛️ (\d+) Exotic Matter, \+(\d+) Nyxari friendship\.(?: 💥 (\d+) (ship was|ships were) lost\.)?`,
+rx(String.raw`(🏆 )?Victory! Your fleet beat the (${CM_RX_FOE}): 💰 (.+?), ⚛️ (\d+) Exotic Matter, \+(\d+) Nyxari friendship\.(?: 💥 (\d+) (ship was|ships were) lost\.)?`,
   (m, e, f, mo, x, p, n, w) => `${e || ""}¡Victoria! Tu flota ha vencido ${cmFl(f)}: 💰 ${mo}, ⚛️ ${x} de materia exótica, +${p} de amistad con los Nyxari.${n ? ` ${cmLostEs(n, n === "1")}.` : ""}`);
 rx(String.raw`(💔 )?Defeat against the (${CM_RX_FOE})\. (?:💥 (\d+) (?:ship was|ships were) lost; the|The) survivors are in the 🔧 Repair Dock\. The Nyxari respect your courage: \+(\d+) friendship\.`,
   (m, e, f, n, p) => `${e || ""}Derrota contra ${cmFl(f).replace(/^al /, "el ").replace(/^a los /, "los ")}. ${n ? `${cmLostEs(n, n === "1")}; los` : "Los"} supervivientes están en el 🔧 dique de reparación. Los Nyxari respetan tu valor: +${p} de amistad.`);
@@ -2644,6 +2644,56 @@ hrx(String.raw`🎯 <b>Victory chance<\/b> = 50% \+ \(your power ÷ enemy power 
   "🎯 <b>Probabilidad de victoria</b> = 50 % + (tu poder ÷ poder enemigo − 1) × 80 %, entre el 5 % y el 95 %. Poder = ataque + casco de cada nave, el doble contra su enemigo favorito. La investigación 🎖️ Mando de flota permite flotas de 3, 5 y 7 naves (2 sin ella) y añade un 5 / 10 / 15 % de poder; los Nyxari añaden un 10 % cuando son 💛 De confianza y un escuadrón de +3 cuando son 💖 Aliados.");
 hrx(String.raw`💥 <b>Losses:<\/b> after a win each ship has a (\d+)% chance to be destroyed, after a defeat (\d+)%\. A 🏰 Dreadnought shields the first ship that would be destroyed\. After a defeat the survivors spend 1 \/ 2 \/ 4 hours in the 🔧 Repair Dock \(shorter with Fleet Command, or pay gcoin to finish at once\), and the Nyxari still give a quarter of the friendship\. Rebuild lost ships on the ⚔️ Command page\.`,
   "💥 <b>Pérdidas:</b> tras una victoria cada nave tiene un $1 % de probabilidad de ser destruida, tras una derrota un $2 %. Un 🏰 acorazado protege a la primera nave que iba a ser destruida. Tras una derrota, los supervivientes pasan 1 / 2 / 4 horas en el 🔧 dique de reparación (menos con Mando de flota, o paga gcoin para terminar al instante), y los Nyxari dan igualmente una cuarta parte de la amistad. Reconstruye las naves perdidas en la página ⚔️ Mando.");
+/* ❤️‍🔥 The Heart of the Rift (js/34i-space-heart.js) */
+const HT_ES_T = { "Breach the Lock": "Romper el cerrojo", "The Behemoth Guard": "El Behemot guardián", "The Rift Titan": "El Titán de la Grieta" };
+const HT_RX_T = Object.keys(HT_ES_T).join("|"), htT = (x) => HT_ES_T[x] || x;
+Object.assign(CM_ES_FOE, { "Rift Titan": "Titán de la Grieta" });
+Object.assign(ES, HT_ES_T, { "Rift Titan": "Titán de la Grieta",
+  "Open the Rift Core (🌀 Rift Navigation 3 and the Nyxari 💛 Trusted) to fly into the Heart.": "Abre el Núcleo de la Grieta (🌀 Navegación de la Grieta 3 y los Nyxari 💛 De confianza) para volar al Corazón.",
+  "The many-eyed giant waking in the Heart. No ship is made for it: only a full fleet stands a chance.": "El gigante de muchos ojos que despierta en el Corazón. Ninguna nave está hecha para él: solo una flota completa tiene alguna posibilidad.",
+  "The lock is breached": "El cerrojo ha caído", "The guard has fallen": "El guardián ha caído", "The Rift is sealed": "La Grieta está sellada", "Rift sealed": "Grieta sellada",
+  "\"The swarm is broken! Beyond it the First Ones' lock lies open. Something enormous guards the way to the Heart. Rest your crews, Warden-friend. We go again.\"": "«¡El enjambre está deshecho! Tras él, el cerrojo de los Primeros está abierto. Algo enorme guarda el camino al Corazón. Que descansen tus tripulaciones, amigo de los Guardianes. Volveremos a ir».",
+  "\"The Behemoth is dead. The Heart beats faster now... it knows we are coming. Its master is waking. Bring every ship you have.\"": "«El Behemot ha muerto. El Corazón late más rápido... sabe que vamos. Su amo está despertando. Trae todas las naves que tengas».",
+  "\"The Titan sleeps again, and the seal holds, stronger than we ever made it. You did what we could not, trader. The galaxy owes you its peace.\"": "«El Titán vuelve a dormir y el sello aguanta, más fuerte de lo que nunca lo hicimos. Has hecho lo que nosotros no pudimos, comerciante. La galaxia te debe su paz».",
+  "+10% Market prices, Exotic Matter and Command money.": "+10 % en los precios del Mercado, la materia exótica y el dinero del Mando.",
+  "The Rift stays open: its anomalies and the Nyxari's missions keep going.": "La Grieta sigue abierta: sus anomalías y las misiones de los Nyxari continúan.",
+  "Glory to the Wardens!": "¡Gloria a los Guardianes!", "Defeat the Rift Titan and seal the Rift": "Derrota al Titán de la Grieta y sella la Grieta",
+  "The great crystal beats slowly and calmly now, locked behind a seal stronger than the First Ones ever made. The Titan sleeps.": "El gran cristal late ahora lento y tranquilo, encerrado tras un sello más fuerte que el que hicieron los Primeros. El Titán duerme.",
+  "Sealed!": "¡Sellada!", "To Command": "Al Mando", "The Rift Wardens Collection": "Colección de los Guardianes de la Grieta",
+  "Win the 3 battles on the ⚔️ Command page to seal the Rift.": "Gana las 3 batallas de la página ⚔️ Mando para sellar la Grieta.",
+  "The sealed Rift glows calmly behind the Nyxari terraces, guarded by Lancers and a Bastion Dreadnought, behind the whole game.": "La Grieta sellada brilla tranquila tras las terrazas Nyxari, custodiada por Lanceros y un Acorazado Bastión, detrás de todo el juego.",
+  "Replaces the coin you click with the golden shield crest of the Nyxari, the Wardens of the Rift.": "Cambia la moneda que pulsas por el escudo dorado de los Nyxari, los Guardianes de la Grieta.",
+  "Unlock 🔒 Rift sealed": "Desbloquea 🔒 Grieta sellada",
+});
+rx(String.raw`(?:The )?Rift Wardens (Collection|Background|Coin)`, (m, k) => `${{ Collection: "Colección", Background: "Fondo", Coin: "Moneda" }[k]} de los Guardianes de la Grieta`);
+rx(String.raw`Battle (\d) \/ 3`, "Batalla $1 / 3"); rx(String.raw`Battle (\d) of 3 is waiting on the ⚔️ Command page\.`, "La batalla $1 de 3 te espera en la página ⚔️ Mando.");
+rx(String.raw`(❤️‍🔥 )?Your fleet flies into the Heart of the Rift: (${HT_RX_T})\.`, (m, e, t) => `${e || ""}Tu flota vuela al Corazón de la Grieta: ${htT(t)}.`);
+rx(String.raw`(⚔️ )?Your fleet is fighting: (${HT_RX_T})\.`, (m, e, t) => `${e || ""}Tu flota está luchando: ${htT(t)}.`);
+hrx(String.raw`<b>❤️‍🔥 (${HT_RX_T})<\/b> · (\d+)% · back in <b>([^<]+)<\/b>`, (m, t, c, w) => `<b>❤️‍🔥 ${htT(t)}</b> · ${c} % · vuelve en <b>${w}</b>`);
+hrx(String.raw`<b>(Victory|Defeat)<\/b> · ❤️‍🔥 (${HT_RX_T})( · 💥 (\d+) lost)?`, (m, w, t, l, n) => `<b>${w === "Victory" ? "Victoria" : "Derrota"}</b> · ❤️‍🔥 ${htT(t)}${l ? ` · 💥 ${n} perdidas` : ""}`);
+rx(String.raw`❤️‍🔥 (${HT_RX_T})( \((\d+)% chance\))?`, (m, t, x, c) => `❤️‍🔥 ${htT(t)}${x ? ` (${c} % de probabilidad)` : ""}`);
+rx(String.raw`(🏆 )?Victory! Your fleet beat the Rift Titan: 💰 (.+?), ⚛️ (\d+) Exotic Matter, \+(\d+) Nyxari friendship\.(?: 💥 (\d+) (ship was|ships were) lost\.)?`,
+  (m, e, mo, x, p, n) => `${e || ""}¡Victoria! Tu flota ha vencido al Titán de la Grieta: 💰 ${mo}, ⚛️ ${x} de materia exótica, +${p} de amistad con los Nyxari.${n ? ` ${cmLostEs(n, n === "1")}.` : ""}`);
+rx(String.raw`(💔 )?Defeat against the Rift Titan\. (?:💥 (\d+) (?:ship was|ships were) lost; the|The) survivors are in the 🔧 Repair Dock\. The Nyxari respect your courage: \+(\d+) friendship\.`,
+  (m, e, n, p) => `${e || ""}Derrota contra el Titán de la Grieta. ${n ? `${cmLostEs(n, n === "1")}; los` : "Los"} supervivientes están en el 🔧 dique de reparación. Los Nyxari respetan tu valor: +${p} de amistad.`);
+hrx(String.raw`<b>(${HT_RX_T})<\/b> · (${CM_RX_FOE}|Rift Titan) · enemy power ~(\d+)`, (m, t, f, n) => `<b>${htT(t)}</b> · ${cmF(f)} · poder enemigo ~${n}`);
+rx(String.raw`(${CM_RX_FOE}|Rift Titan) · enemy power ~(\d+)`, (m, f, n) => `${cmF(f)} · poder enemigo ~${n}`);
+H("🔒 <b>Sealed!</b> +10% Market prices, Exotic Matter and Command money.", "🔒 <b>¡Sellada!</b> +10 % en los precios del Mercado, la materia exótica y el dinero del Mando.");
+H("🔒 <b>The Rift is sealed!</b> The Titan sleeps again. Bonus: +10% Market prices, Exotic Matter and Command money.", "🔒 <b>¡La Grieta está sellada!</b> El Titán vuelve a dormir. Bonificación: +10 % en los precios del Mercado, la materia exótica y el dinero del Mando.");
+ES["<b>The Rift is sealed!</b> The Titan sleeps again. Bonus: +10% Market prices, Exotic Matter and Command money."] = "<b>¡La Grieta está sellada!</b> El Titán vuelve a dormir. Bonificación: +10 % en los precios del Mercado, la materia exótica y el dinero del Mando.";
+rx(String.raw`(❤️‍🔥 )?Heart of the Rift: battle (\d) of 3 won! The next one is waiting on the ⚔️ Command page\.`, "$1¡Corazón de la Grieta: batalla $2 de 3 ganada! La siguiente te espera en la página ⚔️ Mando.");
+H("<b>Rewards:</b> +10% 🏪 Market prices, ⚛️ Exotic Matter and ⚔️ Command money, forever, and the 🛡️ <b>Rift Wardens collection</b> (🏆 Achievements → 🎁 Rewards).",
+  "<b>Recompensas:</b> +10 % en los precios del 🏪 Mercado, la ⚛️ materia exótica y el dinero del ⚔️ Mando, para siempre, y la 🛡️ <b>colección de los Guardianes de la Grieta</b> (🏆 Logros → 🎁 Recompensas).");
+H("Heart of the Rift<small>✨ Sealed</small>", "Corazón de la Grieta<small>✨ Sellado</small>");
+H("Heart of the Rift<small>🔒 Rift Core</small>", "Corazón de la Grieta<small>🔒 Núcleo de la Grieta</small>");
+hrx(String.raw`Heart of the Rift<small>⚔️ Battle (\d) \/ 3<\/small>`, "Corazón de la Grieta<small>⚔️ Batalla $1 / 3</small>");
+H("🔒 Open the Rift Core (🌀 Rift Navigation 3 and the Nyxari 💛 Trusted) to fly into the Heart.", "🔒 Abre el Núcleo de la Grieta (🌀 Navegación de la Grieta 3 y los Nyxari 💛 De confianza) para volar al Corazón.");
+H("Win the 3 battles on the ⚔️ Command page to seal the Rift. The Nyxari fight beside you: +10 power.", "Gana las 3 batallas de la página ⚔️ Mando para sellar la Grieta. Los Nyxari luchan a tu lado: +10 de poder.");
+H("Win the 3 battles on the ⚔️ Command page to seal the Rift. At 💖 Allies the Nyxari fight beside you (+10 power).", "Gana las 3 batallas de la página ⚔️ Mando para sellar la Grieta. Como 💖 Aliados, los Nyxari luchan a tu lado (+10 de poder).");
+hrx(String.raw`❤️‍🔥 <b>Heart of the Rift:<\/b> once the Rift Core is open, 3 story battles wait on the ⚔️ Command page, one after another: (.+)\. No ship counts double against the Titan\. At 💖 Allies the Nyxari fight beside you \(\+10 power\)\. Beating the Titan seals the Rift: \+10% 🏪 Market prices, ⚛️ Exotic Matter and ⚔️ Command money, and the 🛡️ Rift Wardens collection\.`,
+  (m, l) => `❤️‍🔥 <b>Corazón de la Grieta:</b> cuando el Núcleo de la Grieta esté abierto, te esperan 3 batallas de historia en la página ⚔️ Mando, una tras otra: ${l.replace(new RegExp(HT_RX_T, "g"), htT)}. Ninguna nave hace doble daño al Titán. Como 💖 Aliados, los Nyxari luchan a tu lado (+10 de poder). Vencer al Titán sella la Grieta: +10 % en los precios del 🏪 Mercado, la ⚛️ materia exótica y el dinero del ⚔️ Mando, y la 🛡️ colección de los Guardianes de la Grieta.`);
+H("🔒 <b>The Heart of the Rift</b>, the finale of Space Logistics! Once the Rift Core is open, 3 story battles wait on the ⚔️ Command page: break the First Ones' lock, defeat the Behemoth guard and face the many-eyed <b>Rift Titan</b>. At 💖 Allies the Nyxari fight beside you. Seal the Rift for +10% Market prices, Exotic Matter and Command money forever, the 🔒 Rift sealed achievement and the new 🛡️ <b>Rift Wardens collection</b> (background, coin and profile picture).",
+  "🔒 <b>¡El Corazón de la Grieta</b>, el final de Logística espacial! Cuando el Núcleo de la Grieta esté abierto, te esperan 3 batallas de historia en la página ⚔️ Mando: rompe el cerrojo de los Primeros, derrota al Behemot guardián y enfréntate al <b>Titán de la Grieta</b> de muchos ojos. Como 💖 Aliados, los Nyxari luchan a tu lado. Sella la Grieta y gana para siempre un +10 % en los precios del Mercado, la materia exótica y el dinero del Mando, el logro 🔒 Grieta sellada y la nueva 🛡️ <b>colección de los Guardianes de la Grieta</b> (fondo, moneda y foto de perfil).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

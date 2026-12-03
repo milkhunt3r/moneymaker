@@ -3264,7 +3264,7 @@ body.phone .cmHeroImg { width: 80px; }
 .cmCard.t-strike { border-color: rgba(255, 120, 80, 0.45); background: linear-gradient(90deg, rgba(200, 70, 40, 0.18), rgba(20, 16, 40, 0.3)); }
 .cmCard.t-siege { border-color: rgba(255, 60, 140, 0.55); background: linear-gradient(90deg, rgba(200, 30, 110, 0.22), rgba(20, 16, 40, 0.3)); }
 .cmCardTxt { flex: 1; min-width: 0; }
-.cmTier { display: flex; align-items: center; gap: 2px; }
+.cmTier { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
 .cmFoeName { font-size: 1.1em; font-weight: 800; }
 .cmCardRew { margin-top: 3px; font-size: 0.92em; }
 body.phone .cmCard { flex-wrap: wrap; }
@@ -3311,3 +3311,24 @@ body.phone .cmSendHead { flex-direction: column; text-align: center; }
 #modalBox:has(.cmRep.win) { border-color: #ffd34d; box-shadow: 0 0 40px rgba(255, 211, 77, 0.35); }
 #modalBox:has(.cmRep.lose) { border-color: #ff7a6b; box-shadow: 0 0 40px rgba(255, 122, 107, 0.3); }
 #modalBox:has(.cmSend) { border-color: #b78cff; box-shadow: 0 0 40px rgba(183, 140, 255, 0.35); }
+body.riftBg { background: linear-gradient(rgba(12, 12, 22, 0.66), rgba(12, 12, 22, 0.82)), url("../assets/rift-background.jpg") center / cover fixed; }
+#coin.riftCoin { background: url("../assets/rift-coin.webp") center / contain no-repeat; box-shadow: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)); }
+#coin.riftCoin::after { content: none; }
+/* ❤️‍🔥 the Heart of the Rift (js/34i-space-heart.js) */
+.cmCard.t-heart { border: 2px solid rgba(255, 60, 140, 0.7); background: linear-gradient(90deg, rgba(220, 30, 120, 0.3), rgba(60, 10, 60, 0.35)); box-shadow: 0 0 18px rgba(255, 60, 140, 0.25); }
+.htCard { display: flex; gap: 12px; align-items: center; padding: 10px 12px; margin: 8px 0 12px; border-radius: 14px; border: 1px solid rgba(255, 60, 140, 0.45);
+  background: linear-gradient(90deg, rgba(200, 30, 110, 0.2), rgba(20, 16, 40, 0.3)); }
+.htCard.locked { opacity: 0.7; }
+.htCard.sealed { border-color: rgba(255, 211, 77, 0.6); background: linear-gradient(90deg, rgba(255, 211, 77, 0.18), rgba(20, 16, 40, 0.3)); }
+.htImg { width: 70px; height: 70px; object-fit: contain; flex: none; }
+.htPips { display: flex; gap: 6px; margin: 4px 0; }
+.htPip { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.25); }
+.htPip.on { background: linear-gradient(#ffd34d, #e0a020); color: #2b1a00; border-color: #ffd34d; }
+.htPips.big .htPip { width: 30px; height: 30px; font-size: 15px; }
+.htStory { text-align: center; }
+.htStory .rfStory { text-align: left; margin-top: 8px; }
+.htSeal { width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 0 24px rgba(255, 211, 77, 0.6)); animation: htGlow 2.4s ease-in-out infinite; }
+@keyframes htGlow { 50% { filter: drop-shadow(0 0 40px rgba(255, 211, 77, 0.9)); transform: scale(1.04); } }
+.htStory.final h2 { color: #ffd34d; }
+#modalBox:has(.htStory) { border-color: #ffd34d; box-shadow: 0 0 46px rgba(255, 211, 77, 0.4); }

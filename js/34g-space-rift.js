@@ -270,7 +270,7 @@ function rfMapHtml() {
     + (x.escort ? `<img class="spShip frigate rfShip" data-rfe="${x.id}" src="assets/space/ship-frigate.webp" alt="" draggable="false" style="${spShipCss(rfShipPos(x, now - 12e3))}">` : "")).join("");
   return `<div class="spMap rfMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${rings}</svg>${ringLbl}
     <button class="rfSpot rfNyx ${rfSel === "nyxari" ? "sel" : ""}" data-rf="nyxari" style="left:${RF_NYX[0]}%;top:${RF_NYX[1]}%"><span class="spLbl">${nyx ? `Nyxari<small>${SP_LEVELS[spLevel("nyxari")].name}</small>` : `Unknown station<small>❓</small>`}</span></button>
-    <button class="rfSpot rfHeart ${rfSel === "heart" ? "sel" : ""}" data-rf="heart" style="left:${RF_C[0]}%;top:${RF_C[1]}%"><span class="spLbl">Heart of the Rift<small>🔒 Sealed</small></span></button>
+    <button class="rfSpot rfHeart ${rfSel === "heart" ? "sel" : ""}" data-rf="heart" style="left:${RF_C[0]}%;top:${RF_C[1]}%"><span class="spLbl">${typeof htMapLbl === "function" ? htMapLbl() : "Heart of the Rift"}</span></button>
     ${sites}${ships}</div>
     <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
 }
@@ -326,6 +326,7 @@ function rfPanelHtml() {
     if (!SP.races.nyxari.found) return `<h3 class="spH"><img class="spI big" src="assets/space/sys-nyxari.webp" alt="">Unknown station</h3><p>A dark fortress at the edge of the Rift, ringed by turrets. It doesn't answer your hails. Maybe a beacon in the Shallow Rift will tell you more.</p><div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
     spSel = "nyxari"; return spPanelHtml() + `<div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
   }
+  if (rfSel === "heart" && typeof htPanel === "function") return htPanel();
   if (rfSel === "heart") return `<h3 class="spH"><img class="spI big" src="assets/space/sys-heart.webp" alt="">Heart of the Rift</h3>
     <p class="spBio">A crystal as big as a moon, beating like a living thing inside the First Ones' cracked lock. Something with many eyes is waking up in there.</p>
     <p>🔒 Only a war fleet could reach the Heart. The Nyxari are building one: <b>coming in a future update</b>.</p><div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;

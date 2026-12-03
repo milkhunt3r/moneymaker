@@ -24,7 +24,7 @@ const SP_RACES = {
               bio: "One giant jungle mind that wants to collect every form of life in the galaxy." },
   art:      { name: "Lumerians", title: "Art lovers", emoji: "🧞", pos: [28, 84], min: 16, via: "stardust", wants: ["art", "dust"], good: "pearl",
               bio: "Dreamy artists who see colours we can't imagine. They would trade a moon for a good painting." },
-  pirate:   { name: "Void Corsairs", title: "Space pirates", emoji: "🦹", pos: [88, 56], min: 18, via: "bank", wants: ["money", "dust"], good: "chart",
+  pirate:   { name: "Void Corsairs", title: "Space pirates", emoji: "🦹", pos: [88, 49], min: 18, via: "bank", wants: ["money", "dust"], good: "chart",
               bio: "A rowdy pirate clan from a cursed red star. Pay them well and they might even call you friend." },
 };
 // 🔮 the 3 network races only want other races' goods (wants: "g:<good>"). Mystics and Machines are revealed by a Friendly neighbour;
@@ -38,7 +38,7 @@ Object.assign(SP_RACES, {
              bio: "The oldest beings in the galaxy, sleeping in their golden ruins. Only the most trusted traders may visit them." },
 });
 // 🌀 the Nyxari live in the Rift (js/34g-space-rift.js). They have no node of their own on the star map: ships to them fly to the Rift.
-const RF_POS = [85, 79];
+const RF_POS = [86, 81];
 Object.assign(SP_RACES, {
   nyxari: { name: "Nyxari", title: "Rift Wardens", emoji: "🛡️", pos: RF_POS, min: 45, rift: true, wants: ["exotic", "g:relic"], good: "aegis",
             bio: "A stern order of armoured, star-freckled warriors who have guarded the Rift for ages. They respect strength and courage more than gold." },
@@ -69,6 +69,7 @@ function spAllyBonus(key) {
   for (const [k, B] of Object.entries(SP_BONUS)) {
     const L = spLevel(k);
     if (key === "giftSpeed" && k === "machine" && L >= 4) b += 0.15;
+    if (k === "nyxari" && (key === "market" || key === "exotic") && SP.cmd && SP.cmd.heart && SP.cmd.heart.sealed) b += 0.1;   // 🔒 the Rift sealed: +10%
     if (B.key !== key || L < 4) continue;
     b += B.val[L >= 5 ? 1 : 0];
   }
