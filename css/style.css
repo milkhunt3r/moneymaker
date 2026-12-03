@@ -3412,3 +3412,16 @@ body.phone .lgLayout { grid-template-columns: 1fr; }
 .lgItemTxt { flex: 1; min-width: 0; }
 .lgItemAct { flex: none; }
 .lgItemAct .btn { display: inline-flex; align-items: center; gap: 4px; }
+/* 📋 crafting queue */
+.spCQ { padding: 8px 12px; border-radius: 12px; border: 1px dashed rgba(245,197,66,0.5); background: rgba(245,197,66,0.04); margin-bottom: 10px; }
+.spCQHead { display: flex; align-items: center; gap: 6px; }
+.spCQHead .spI { width: 26px; height: 26px; }
+.spCQList { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 5px; }
+.spCQItem { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 9px; background: rgba(255,255,255,0.04); }
+.spCQItem > span:nth-of-type(2) { flex: 1; min-width: 0; line-height: 1.2; }
+.spCQItem .spGi { flex: none; }
+.spCQNum { width: 20px; height: 20px; border-radius: 50%; background: rgba(245,197,66,0.2); color: #f5c542; font-size: 12px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.spCQAt { margin-left: auto; font-size: 12px; white-space: nowrap; }
+@media (max-width: 600px) { .spCQItem { gap: 6px; font-size: 14px; } .spCQAt { font-size: 11px; } }
+.spCQItem .btn { padding: 2px 8px; }
+.spCQTip { margin: 6px 0 0; font-size: 12px; }

@@ -4181,6 +4181,19 @@ rx(String.raw`(💔 )?Defeat against the Surge Titan\. (?:💥 (\d+) (?:ship was
 hrx(String.raw`<b>(Victory|Defeat)<\/b> · Rift Surge: Surge Titan( · 💥 (\d+) lost)?`, (m, w, l, n) => `<b>${w === "Victory" ? "Victoria" : "Derrota"}</b> · Oleada de la Grieta: Titán de la Oleada${l ? ` · 💥 ${n} perdidas` : ""}`);
 H("🏛️ <b>Warden Legacy</b> (🌌 Space → 🏛️ Legacy, after the Rift Titan): <b>Warden Ranks</b> are endless upgrades (fleet power, fewer ship losses, Market prices, Rift loot, trip time) paid with ⚛️ Exotic Matter, alien goods and crafted resources, each rank 18% dearer. Every Friday, Saturday and Sunday the Rift <b>surges</b>: Voidspawn Nests give double Exotic Matter, Command wins give 🏅 Warden Sigils and the <b>Surge Titan</b> can be fought, one level stronger each time you win. Spend Sigils in the <b>Sigil Armory</b>: ship skins, a profile frame, an extra mission slot, a bigger mission board, Smart sell and repair or scan tokens.",
   "🏛️ <b>Legado de los Guardianes</b> (🌌 Espacio → 🏛️ Legado, tras el Titán de la Grieta): los <b>rangos de Guardián</b> son mejoras sin fin (poder de flota, menos naves perdidas, precios del Mercado, botín de la Grieta, tiempo de viaje) que se pagan con ⚛️ materia exótica, mercancías alienígenas y recursos fabricados; cada rango cuesta un 18 % más. Cada viernes, sábado y domingo la Grieta entra en <b>oleada</b>: los nidos de engendros del vacío dan el doble de materia exótica, las victorias del Mando dan 🏅 Sellos de Guardián y puedes luchar contra el <b>Titán de la Oleada</b>, que sube un nivel cada vez que lo vences. Gasta los Sellos en la <b>Armería de Sellos</b>: aspectos de naves, un marco de perfil, un hueco de misión extra, un tablón más grande, la venta inteligente y fichas de reparación o escaneo.");
+/* 📋 Crafting automation (crafting queue) */
+Object.assign(ES, { "Crafting automation": "Automatización de la artesanía", "Queue": "Cola", "Research 🛠️ Space crafting first": "Primero investiga 🛠️ Artesanía espacial",
+  "Queue 1 more crafting batch": "Pon 1 lote más en la cola de artesanía", "Queue 2 more crafting batches": "Pon 2 lotes más en la cola de artesanía", "Queue 3 more crafting batches": "Pon 3 lotes más en la cola de artesanía",
+  "Take it out (get your goods back)": "Quitarlo (recuperas tus bienes)", "The queue is full.": "La cola está llena.",
+  "Start a batch, then pick more: they wait here and start one after another, even while the game is closed.": "Empieza un lote y elige más: esperan aquí y empiezan uno tras otro, incluso con el juego cerrado.",
+  "Pick another batch below to add it to the queue. Goods are paid when you queue it.": "Elige otro lote abajo para añadirlo a la cola. Los bienes se pagan al ponerlo en la cola.",
+  "Batch taken out of the queue. Your goods are back.": "Lote quitado de la cola. Has recuperado tus bienes." });
+hrx(String.raw`ready in <b>([\d:]+)<\/b>`, "listo en <b>$1</b>");
+rx(String.raw`(🔬 )?Research done: (\S+) Crafting automation (\d) · (.+)\.`, (m, e, i, n, x) => `${e || ""}Investigación terminada: ${i} Automatización de la artesanía ${n} · ${ES[x] || x}.`);
+H("📋 <b>Crafting automation</b> (research, 3 levels, after 🛠️ Space crafting): each level lets you queue 1 more crafting batch (up to 3). The goods are paid when you queue a batch, and ✖ gives them back. When a batch ends, the next one starts straight away, even while the game is closed.",
+  "📋 <b>Automatización de la artesanía</b> (investigación, 3 niveles, tras 🛠️ Artesanía espacial): cada nivel te deja poner 1 lote más en la cola de artesanía (hasta 3). Los bienes se pagan al poner el lote en la cola y ✖ te los devuelve. Cuando termina un lote, el siguiente empieza al momento, incluso con el juego cerrado.");
+H("📋 New research in 🤖 Automation: <b>Crafting automation</b> (3 levels). Queue up to 3 more crafting batches, and each one starts the moment the last one ends, even while the game is closed. The first two levels cost alien goods, the last one crafted resources.",
+  "📋 Nueva investigación en 🤖 Automatización: <b>Automatización de la artesanía</b> (3 niveles). Pon hasta 3 lotes más en la cola de artesanía y cada uno empieza en cuanto acaba el anterior, incluso con el juego cerrado. Los dos primeros niveles cuestan mercancías alienígenas y el último, recursos fabricados.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -13036,6 +13049,7 @@ function wikiLogistics() {
     <p>❤️‍🔥 <b>Heart of the Rift:</b> once the Rift Core is open, 3 story battles wait on the ⚔️ Command page, one after another: ${[1, 2, 3].map(i => `${CM_TIER["heart" + i].name} (~${CM_TIER["heart" + i].pow})`).join(", ")}. No ship counts double against the Titan. At 💖 Allies the Nyxari fight beside you (+10 power). Beating the Titan seals the Rift: +10% 🏪 Market prices, ⚛️ Exotic Matter and ⚔️ Command money, and the 🛡️ Rift Wardens collection.</p>` : ""}
     <p>🤖 <b>Automation</b> (research, 3 levels): 1 · <b>Auto-gifts</b> (🌍 Home): requests you can pay are sent on their own when a ship is free, special requests and favourites first (never paintings; money only if you allow it). 2 · <b>Auto-sell</b> (🏪 Market): every minute, goods above the amount you keep are sold while the price is at least the level you pick. 3 · <b>Auto-explore</b> (🌀 Rift) and <b>Fleet auto-send</b> (⚔️ Command): they keep going while the game is closed. Every switch starts off.</p>
     <p>🏛️ <b>Warden Legacy</b> (🌌 Space → 🏛️ Legacy, after the Rift Titan): <b>Warden Ranks</b> are endless upgrades (fleet power, fewer ship losses, Market prices, Rift loot, trip time) paid with ⚛️ Exotic Matter, alien goods and crafted resources, each rank 18% dearer. Every Friday, Saturday and Sunday the Rift <b>surges</b>: Voidspawn Nests give double Exotic Matter, Command wins give 🏅 Warden Sigils and the <b>Surge Titan</b> can be fought, one level stronger each time you win. Spend Sigils in the <b>Sigil Armory</b>: ship skins, a profile frame, an extra mission slot, a bigger mission board, Smart sell and repair or scan tokens.</p>
+    <p>📋 <b>Crafting automation</b> (research, 3 levels, after 🛠️ Space crafting): each level lets you queue 1 more crafting batch (up to 3). The goods are paid when you queue a batch, and ✖ gives them back. When a batch ends, the next one starts straight away, even while the game is closed.</p>
     <p>📜 <b>Space log:</b> the button in the corner of every Space page lists the last ${SP_LOG_MAX} things that happened on their own (ships home, battles, automation), so nothing is lost while you are away.</p>
     <p>A prestige never resets the races, your friendship or your goods. Ships come from your buildings, so you get them back as you rebuild them (or keep them with Tycoon's Legacy).</p>` : ""}`;
 }
@@ -15329,6 +15343,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "4 December 2026", title: "Empire of Coins", items: [
+    "📋 New research in 🤖 Automation: <b>Crafting automation</b> (3 levels). Queue up to 3 more crafting batches, and each one starts the moment the last one ends, even while the game is closed. The first two levels cost alien goods, the last one crafted resources.",
     "🏛️ <b>Warden Legacy</b>, the new Space endgame (🌌 Space → 🏛️ Legacy, after you beat the Rift Titan): endless <b>Warden Ranks</b>, a <b>Rift Surge</b> every Friday to Sunday with double Nest loot and the ever-stronger <b>Surge Titan</b>, and 🏅 Warden Sigils to spend in the <b>Sigil Armory</b> on ship skins, a Titan Trophy profile frame your friends can see, more mission slots, Smart sell and handy tokens.",
     "🤖 <b>Space Automation</b>: a new research line (🌌 Space → Research) with 3 levels: <b>Auto-gifts</b> (requests you can pay go out on their own), <b>Auto-sell</b> at the Market when the price is good, and <b>Auto-explore</b> in the Rift plus <b>Fleet auto-send</b> in Command, which keep going while the game is closed. Every switch starts off.",
     "📋 Rift Command: a new mission arrives every hour and they stack up to 6 (no more replacing the whole board), with new 🌙 <b>Long Patrol</b> (6 h) and <b>Deep Sweep</b> (8 h) missions for the night.",
@@ -22469,6 +22484,8 @@ __eocLoaded = 48;
      (10/20/30 scientists, 250k/500k/750k scoin, ~100/200/300 goods). Later levels need crafted resources.
    · 🛠️ Crafting (after the first Space crafting level): 2 + 2 alien goods → 1 crafted resource,
      in batches of 25/50/75/100 (and 150 from Space crafting level 3). One batch at a time, 60/45/30 seconds a unit. Keeps going while the game is closed.
+   · 📋 Crafting automation (research, 3 levels, in the 🤖 Automation group): +1 batch in the crafting queue per level.
+     Goods are paid when a batch is queued; when one batch ends the next starts at that moment (offline too). ✖ gives a batch's goods back.
    · 🏗️ Outposts: a base in a system you are 😊 Friendly with. It makes that race's goods on its own (no ship).
    ===================================================================== */
 var SP_CRAFT = {
@@ -22490,12 +22507,17 @@ var SP_RESEARCH = {
              cost: [{ silk: 50, pearl: 50 }, { core: 100, chart: 100 }, { c_sail: 150, c_prism: 150 }] },
   engine:  { name: "Ship engines", icon: "🔥", lv: ["−5% trip time", "−5% trip time (−10% in total)", "−10% trip time (−20% in total)"],
              cost: [{ crystal: 50, chart: 50 }, { c_chip: 100, c_alloy: 100 }, { c_chip: 150, c_prism: 150 }] },
+  craftq:  { name: "Crafting automation", icon: "📋", need: () => spRL("craft") >= 1, needTxt: "Research 🛠️ Space crafting first",
+             money: [2, 4, 8].map(n => n * GCOIN),
+             lv: ["Queue 1 more crafting batch", "Queue 2 more crafting batches", "Queue 3 more crafting batches"],
+             cost: [{ crystal: 300, silk: 300, shard: 300 }, { pearl: 500, core: 500, nano: 500 }, { c_prism: 250, c_alloy: 250, c_chip: 250 }] },
   outpost: { name: "Outposts", icon: "🏗️", lv: ["+1 outpost", "+1 outpost (2 in total)", "+1 outpost (3 in total)"],
              cost: [{ c_prism: 50, c_alloy: 50 }, { c_sail: 100, c_chip: 100 }, { c_alloy: 150, c_sail: 150 }] },
 };
 SP.crafted = SP.crafted || {};
 SP.outposts = SP.outposts || {};
 if (SP.craft === undefined) SP.craft = null;
+if (!Array.isArray(SP.craftQ)) SP.craftQ = [];   // 📋 queued batches { c, n } (already paid)
 
 // a cost key is an alien good ("crystal") or a crafted resource ("c_prism")
 var spHave = (key) => key.startsWith("c_") ? SP.crafted[key.slice(2)] || 0 : SP.goods[key] || 0;
@@ -22520,18 +22542,29 @@ function spResearch(k) {
 /* ----- 🛠️ crafting ----- */
 var spCraftSec = () => SP_CRAFT_SEC[spRL("craft")];
 var spCraftOpen = (c) => !SP_CRAFT[c].need || SP_CRAFT[c].need();   // 🌀 the Rift recipe needs its research
-var spCraftCan = (c, n) => spRL("craft") > 0 && !SP.craft && spCraftOpen(c) && SP_CRAFT[c].from.every(g => (SP.goods[g] || 0) >= n * SP_CRAFT_EACH);
+var spCraftQMax = () => spRL("craftq");
+var spCraftRoom = () => !SP.craft || SP.craftQ.length < spCraftQMax();
+var spCraftCan = (c, n) => spRL("craft") > 0 && spCraftRoom() && spCraftOpen(c) && SP_CRAFT[c].from.every(g => (SP.goods[g] || 0) >= n * SP_CRAFT_EACH);
 function spCraftStart(c, n) {
   if (isPaused() || !spCraftSizes().includes(n) || !spCraftCan(c, n)) return;
   SP_CRAFT[c].from.forEach(g => { SP.goods[g] -= n * SP_CRAFT_EACH; });
-  const now = Date.now();
-  SP.craft = { c, n, t0: now, t1: now + n * spCraftSec() * 1000 };
+  if (SP.craft) SP.craftQ.push({ c, n });   // 📋 busy: goes to the queue
+  else spCraftBegin(c, n, Date.now());
+  save(); renderSpace();
+}
+function spCraftBegin(c, n, t0) { SP.craft = { c, n, t0, t1: t0 + n * spCraftSec() * 1000 }; }
+var spCraftRefund = (J) => SP_CRAFT[J.c].from.forEach(g => { SP.goods[g] = (SP.goods[g] || 0) + J.n * SP_CRAFT_EACH; });
+function spCraftUnqueue(i) {
+  const J = SP.craftQ[i]; if (!J) return;
+  spCraftRefund(J); SP.craftQ.splice(i, 1);
+  showNotice("🛠️ Batch taken out of the queue. Your goods are back.");
   save(); renderSpace();
 }
 function spCraftCancel() {
   const J = SP.craft; if (!J) return;
-  SP_CRAFT[J.c].from.forEach(g => { SP.goods[g] = (SP.goods[g] || 0) + J.n * SP_CRAFT_EACH; });
+  spCraftRefund(J);
   SP.craft = null;
+  const nx = SP.craftQ.shift(); if (nx) spCraftBegin(nx.c, nx.n, Date.now());
   showNotice("🛠️ Crafting cancelled. Your goods are back.");
   save(); renderSpace();
 }
@@ -22563,11 +22596,14 @@ function spOutpostHtml(k) {
 // every second (from spProcess): finish crafting and let the outposts work. Returns true when the page should redraw.
 function spResTick(now, msgs) {
   let changed = false;
-  const J = SP.craft;
-  if (J && now >= J.t1) {
-    SP.crafted[J.c] = (SP.crafted[J.c] || 0) + J.n; SP.craft = null; changed = true; SP.alert = SP.alert || {}; SP.alert.craft = true;
+  let J = SP.craft;
+  while (J && now >= J.t1) {   // 📋 the next queued batch starts the moment this one ends (offline too)
+    SP.crafted[J.c] = (SP.crafted[J.c] || 0) + J.n; SP.craft = null; changed = true;
     SP.stats.crafted = (SP.stats.crafted || 0) + J.n;
     msgs.push(`🛠️ Crafting done: ${SP_CRAFT[J.c].emoji} ${J.n} ${SP_CRAFT[J.c].name}.`);
+    const nx = SP.craftQ.shift();
+    if (nx) spCraftBegin(nx.c, nx.n, J.t1); else { SP.alert = SP.alert || {}; SP.alert.craft = true; }
+    J = SP.craft;
   }
   for (const [k, o] of Object.entries(SP.outposts)) {
     const n = Math.floor((now - o.t) / 3600e3 * SP_OUTPOST_RATE);
@@ -22583,7 +22619,7 @@ function spResTick(now, msgs) {
 var SP_RGROUPS = [
   { id: "trade", name: "🏪 Trade and ships", keys: ["craft", "ships", "cargo", "engine", "outpost"] },
   { id: "fleet", name: "🛸 Fleet", keys: ["harvest", "frigate"] },
-  { id: "auto",  name: "🤖 Automation", keys: ["auto"] },
+  { id: "auto",  name: "🤖 Automation", keys: ["auto", "craftq"] },
   { id: "rift",  name: "🌀 The Rift", keys: ["riftnav", "scan", "contain"] },
   { id: "war",   name: "⚔️ Military", keys: ["lancer", "dread", "command"] },
 ];
@@ -22622,6 +22658,15 @@ function spResearchHtml() {
       <div class="xpBar"><div class="xpFill" id="spCraftFill" style="width:${pct}%"></div></div>
       <div class="spBtns"><button class="btn ghost small" data-spk="cancel">✖ Cancel (get your goods back)</button></div></div>`;
   } else craft = "";
+  if (spRL("craft") && spCraftQMax()) {   // 📋 the queue
+    let at = SP.craft ? SP.craft.t1 : now;
+    const items = SP.craftQ.map((J, i) => { at += J.n * spCraftSec() * 1000;
+      return `<li class="spCQItem"><span class="spCQNum">${i + 1}</span>${spCI(J.c)}<span><b>${J.n}</b> ${SP_CRAFT[J.c].name}</span><span class="muted spCQAt">ready in <b data-spt="${at}">${spClock(at - now)}</b></span><button class="btn ghost small" data-spcq="${i}" title="Take it out (get your goods back)">✖</button></li>`; }).join("");
+    const free = spCraftQMax() - SP.craftQ.length;
+    craft += `<div class="spCQ"><div class="spCQHead">${spRI("craftq", "spI")}<b>Queue</b> <span class="muted">${SP.craftQ.length} / ${spCraftQMax()}</span></div>
+      ${items ? `<ol class="spCQList">${items}</ol>` : ""}
+      <p class="muted spCQTip">${!SP.craft ? "Start a batch, then pick more: they wait here and start one after another, even while the game is closed." : free > 0 ? "Pick another batch below to add it to the queue. Goods are paid when you queue it." : "The queue is full."}</p></div>`;
+  }
   const recipes = spRL("craft") ? Object.entries(SP_CRAFT).filter(([c, C]) => !C.need || (SP.rift && SP.rift.open)).map(([c, C]) => !spCraftOpen(c) ? `<div class="spRecipe locked"><div class="spRecipeMix">${spCI(c)} <b>${C.name}</b> <span class="muted">· ${C.needTxt}</span></div></div>` : `<div class="spRecipe">
       <div class="spRecipeMix">${C.from.map(g => `<span class="spNeed ${(SP.goods[g] || 0) >= SP_CRAFT_SIZES[0] * SP_CRAFT_EACH ? "ok" : ""}">${spGI(g)} <b>${SP_CRAFT_EACH}</b> ${SP_GOODS[g].name} <small>(${(SP.goods[g] || 0).toLocaleString()})</small></span>`).join(" + ")}
         <span class="spArrow">→</span><span class="spCraftOut">${spCI(c)} <b>1</b> ${C.name} <small>(${(SP.crafted[c] || 0).toLocaleString()})</small></span></div>
@@ -22648,6 +22693,7 @@ document.addEventListener("click", (e) => {
   const r = e.target.closest("[data-spr]"); if (r) return spResearch(r.dataset.spr);
   const k = e.target.closest("[data-spk]");
   if (k) return k.dataset.spk === "cancel" ? spCraftCancel() : spCraftStart(k.dataset.spk, Number(k.dataset.n));
+  const q = e.target.closest("[data-spcq]"); if (q) return spCraftUnqueue(Number(q.dataset.spcq));
   const o = e.target.closest("[data-spo]");
   if (o && o.dataset.spo === "build") spOutpostBuild(spSel);
   if (o && o.dataset.spo === "close") showModal(`<h2>Close this outpost?</h2><p>It stops making goods. You can build a new one in another system (that costs ${fmt(SP_OUTPOST_MONEY)} and ${SP_OUTPOST_SCI} 🔬 scientists again).</p>
@@ -22876,7 +22922,7 @@ function spTabAlerts() {
   if (C.active.some(c => !c.sent && spConHave(c)) && spFree()) out.contracts.push("A contract is ready to deliver");
   else if (C.active.length < SP_CON.maxActive && C.offers.some(spConHave)) out.contracts.push("You already have the goods for a contract offer");
   if (A.craft) out.research.push("Crafting is done");
-  if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
+  if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && !(SP_RESEARCH[k].need && !SP_RESEARCH[k].need()) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
   if ((__eocLoaded >= 50 && typeof rfTabAlerts === "function")) out.rift = rfTabAlerts();
   if ((__eocLoaded >= 51 && typeof cmTabAlerts === "function")) out.command = cmTabAlerts();
   if ((__eocLoaded >= 54 && typeof lgTabAlerts === "function")) out.legacy = lgTabAlerts();

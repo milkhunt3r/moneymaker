@@ -212,7 +212,7 @@ function spTabAlerts() {
   if (C.active.some(c => !c.sent && spConHave(c)) && spFree()) out.contracts.push("A contract is ready to deliver");
   else if (C.active.length < SP_CON.maxActive && C.offers.some(spConHave)) out.contracts.push("You already have the goods for a contract offer");
   if (A.craft) out.research.push("Crafting is done");
-  if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
+  if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && !(SP_RESEARCH[k].need && !SP_RESEARCH[k].need()) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
   if (typeof rfTabAlerts === "function") out.rift = rfTabAlerts();
   if (typeof cmTabAlerts === "function") out.command = cmTabAlerts();
   if (typeof lgTabAlerts === "function") out.legacy = lgTabAlerts();

@@ -5,6 +5,8 @@
      (10/20/30 scientists, 250k/500k/750k scoin, ~100/200/300 goods). Later levels need crafted resources.
    · 🛠️ Crafting (after the first Space crafting level): 2 + 2 alien goods → 1 crafted resource,
      in batches of 25/50/75/100 (and 150 from Space crafting level 3). One batch at a time, 60/45/30 seconds a unit. Keeps going while the game is closed.
+   · 📋 Crafting automation (research, 3 levels, in the 🤖 Automation group): +1 batch in the crafting queue per level.
+     Goods are paid when a batch is queued; when one batch ends the next starts at that moment (offline too). ✖ gives a batch's goods back.
    · 🏗️ Outposts: a base in a system you are 😊 Friendly with. It makes that race's goods on its own (no ship).
    ===================================================================== */
 const SP_CRAFT = {
@@ -26,12 +28,17 @@ const SP_RESEARCH = {
              cost: [{ silk: 50, pearl: 50 }, { core: 100, chart: 100 }, { c_sail: 150, c_prism: 150 }] },
   engine:  { name: "Ship engines", icon: "🔥", lv: ["−5% trip time", "−5% trip time (−10% in total)", "−10% trip time (−20% in total)"],
              cost: [{ crystal: 50, chart: 50 }, { c_chip: 100, c_alloy: 100 }, { c_chip: 150, c_prism: 150 }] },
+  craftq:  { name: "Crafting automation", icon: "📋", need: () => spRL("craft") >= 1, needTxt: "Research 🛠️ Space crafting first",
+             money: [2, 4, 8].map(n => n * GCOIN),
+             lv: ["Queue 1 more crafting batch", "Queue 2 more crafting batches", "Queue 3 more crafting batches"],
+             cost: [{ crystal: 300, silk: 300, shard: 300 }, { pearl: 500, core: 500, nano: 500 }, { c_prism: 250, c_alloy: 250, c_chip: 250 }] },
   outpost: { name: "Outposts", icon: "🏗️", lv: ["+1 outpost", "+1 outpost (2 in total)", "+1 outpost (3 in total)"],
              cost: [{ c_prism: 50, c_alloy: 50 }, { c_sail: 100, c_chip: 100 }, { c_alloy: 150, c_sail: 150 }] },
 };
 SP.crafted = SP.crafted || {};
 SP.outposts = SP.outposts || {};
 if (SP.craft === undefined) SP.craft = null;
+if (!Array.isArray(SP.craftQ)) SP.craftQ = [];   // 📋 queued batches { c, n } (already paid)
 
 // a cost key is an alien good ("crystal") or a crafted resource ("c_prism")
 const spHave = (key) => key.startsWith("c_") ? SP.crafted[key.slice(2)] || 0 : SP.goods[key] || 0;
@@ -56,18 +63,29 @@ function spResearch(k) {
 /* ----- 🛠️ crafting ----- */
 const spCraftSec = () => SP_CRAFT_SEC[spRL("craft")];
 const spCraftOpen = (c) => !SP_CRAFT[c].need || SP_CRAFT[c].need();   // 🌀 the Rift recipe needs its research
-const spCraftCan = (c, n) => spRL("craft") > 0 && !SP.craft && spCraftOpen(c) && SP_CRAFT[c].from.every(g => (SP.goods[g] || 0) >= n * SP_CRAFT_EACH);
+const spCraftQMax = () => spRL("craftq");
+const spCraftRoom = () => !SP.craft || SP.craftQ.length < spCraftQMax();
+const spCraftCan = (c, n) => spRL("craft") > 0 && spCraftRoom() && spCraftOpen(c) && SP_CRAFT[c].from.every(g => (SP.goods[g] || 0) >= n * SP_CRAFT_EACH);
 function spCraftStart(c, n) {
   if (isPaused() || !spCraftSizes().includes(n) || !spCraftCan(c, n)) return;
   SP_CRAFT[c].from.forEach(g => { SP.goods[g] -= n * SP_CRAFT_EACH; });
-  const now = Date.now();
-  SP.craft = { c, n, t0: now, t1: now + n * spCraftSec() * 1000 };
+  if (SP.craft) SP.craftQ.push({ c, n });   // 📋 busy: goes to the queue
+  else spCraftBegin(c, n, Date.now());
+  save(); renderSpace();
+}
+function spCraftBegin(c, n, t0) { SP.craft = { c, n, t0, t1: t0 + n * spCraftSec() * 1000 }; }
+const spCraftRefund = (J) => SP_CRAFT[J.c].from.forEach(g => { SP.goods[g] = (SP.goods[g] || 0) + J.n * SP_CRAFT_EACH; });
+function spCraftUnqueue(i) {
+  const J = SP.craftQ[i]; if (!J) return;
+  spCraftRefund(J); SP.craftQ.splice(i, 1);
+  showNotice("🛠️ Batch taken out of the queue. Your goods are back.");
   save(); renderSpace();
 }
 function spCraftCancel() {
   const J = SP.craft; if (!J) return;
-  SP_CRAFT[J.c].from.forEach(g => { SP.goods[g] = (SP.goods[g] || 0) + J.n * SP_CRAFT_EACH; });
+  spCraftRefund(J);
   SP.craft = null;
+  const nx = SP.craftQ.shift(); if (nx) spCraftBegin(nx.c, nx.n, Date.now());
   showNotice("🛠️ Crafting cancelled. Your goods are back.");
   save(); renderSpace();
 }
@@ -99,11 +117,14 @@ function spOutpostHtml(k) {
 // every second (from spProcess): finish crafting and let the outposts work. Returns true when the page should redraw.
 function spResTick(now, msgs) {
   let changed = false;
-  const J = SP.craft;
-  if (J && now >= J.t1) {
-    SP.crafted[J.c] = (SP.crafted[J.c] || 0) + J.n; SP.craft = null; changed = true; SP.alert = SP.alert || {}; SP.alert.craft = true;
+  let J = SP.craft;
+  while (J && now >= J.t1) {   // 📋 the next queued batch starts the moment this one ends (offline too)
+    SP.crafted[J.c] = (SP.crafted[J.c] || 0) + J.n; SP.craft = null; changed = true;
     SP.stats.crafted = (SP.stats.crafted || 0) + J.n;
     msgs.push(`🛠️ Crafting done: ${SP_CRAFT[J.c].emoji} ${J.n} ${SP_CRAFT[J.c].name}.`);
+    const nx = SP.craftQ.shift();
+    if (nx) spCraftBegin(nx.c, nx.n, J.t1); else { SP.alert = SP.alert || {}; SP.alert.craft = true; }
+    J = SP.craft;
   }
   for (const [k, o] of Object.entries(SP.outposts)) {
     const n = Math.floor((now - o.t) / 3600e3 * SP_OUTPOST_RATE);
@@ -119,7 +140,7 @@ function spResTick(now, msgs) {
 const SP_RGROUPS = [
   { id: "trade", name: "🏪 Trade and ships", keys: ["craft", "ships", "cargo", "engine", "outpost"] },
   { id: "fleet", name: "🛸 Fleet", keys: ["harvest", "frigate"] },
-  { id: "auto",  name: "🤖 Automation", keys: ["auto"] },
+  { id: "auto",  name: "🤖 Automation", keys: ["auto", "craftq"] },
   { id: "rift",  name: "🌀 The Rift", keys: ["riftnav", "scan", "contain"] },
   { id: "war",   name: "⚔️ Military", keys: ["lancer", "dread", "command"] },
 ];
@@ -158,6 +179,15 @@ function spResearchHtml() {
       <div class="xpBar"><div class="xpFill" id="spCraftFill" style="width:${pct}%"></div></div>
       <div class="spBtns"><button class="btn ghost small" data-spk="cancel">✖ Cancel (get your goods back)</button></div></div>`;
   } else craft = "";
+  if (spRL("craft") && spCraftQMax()) {   // 📋 the queue
+    let at = SP.craft ? SP.craft.t1 : now;
+    const items = SP.craftQ.map((J, i) => { at += J.n * spCraftSec() * 1000;
+      return `<li class="spCQItem"><span class="spCQNum">${i + 1}</span>${spCI(J.c)}<span><b>${J.n}</b> ${SP_CRAFT[J.c].name}</span><span class="muted spCQAt">ready in <b data-spt="${at}">${spClock(at - now)}</b></span><button class="btn ghost small" data-spcq="${i}" title="Take it out (get your goods back)">✖</button></li>`; }).join("");
+    const free = spCraftQMax() - SP.craftQ.length;
+    craft += `<div class="spCQ"><div class="spCQHead">${spRI("craftq", "spI")}<b>Queue</b> <span class="muted">${SP.craftQ.length} / ${spCraftQMax()}</span></div>
+      ${items ? `<ol class="spCQList">${items}</ol>` : ""}
+      <p class="muted spCQTip">${!SP.craft ? "Start a batch, then pick more: they wait here and start one after another, even while the game is closed." : free > 0 ? "Pick another batch below to add it to the queue. Goods are paid when you queue it." : "The queue is full."}</p></div>`;
+  }
   const recipes = spRL("craft") ? Object.entries(SP_CRAFT).filter(([c, C]) => !C.need || (SP.rift && SP.rift.open)).map(([c, C]) => !spCraftOpen(c) ? `<div class="spRecipe locked"><div class="spRecipeMix">${spCI(c)} <b>${C.name}</b> <span class="muted">· ${C.needTxt}</span></div></div>` : `<div class="spRecipe">
       <div class="spRecipeMix">${C.from.map(g => `<span class="spNeed ${(SP.goods[g] || 0) >= SP_CRAFT_SIZES[0] * SP_CRAFT_EACH ? "ok" : ""}">${spGI(g)} <b>${SP_CRAFT_EACH}</b> ${SP_GOODS[g].name} <small>(${(SP.goods[g] || 0).toLocaleString()})</small></span>`).join(" + ")}
         <span class="spArrow">→</span><span class="spCraftOut">${spCI(c)} <b>1</b> ${C.name} <small>(${(SP.crafted[c] || 0).toLocaleString()})</small></span></div>
@@ -184,6 +214,7 @@ document.addEventListener("click", (e) => {
   const r = e.target.closest("[data-spr]"); if (r) return spResearch(r.dataset.spr);
   const k = e.target.closest("[data-spk]");
   if (k) return k.dataset.spk === "cancel" ? spCraftCancel() : spCraftStart(k.dataset.spk, Number(k.dataset.n));
+  const q = e.target.closest("[data-spcq]"); if (q) return spCraftUnqueue(Number(q.dataset.spcq));
   const o = e.target.closest("[data-spo]");
   if (o && o.dataset.spo === "build") spOutpostBuild(spSel);
   if (o && o.dataset.spo === "close") showModal(`<h2>Close this outpost?</h2><p>It stops making goods. You can build a new one in another system (that costs ${fmt(SP_OUTPOST_MONEY)} and ${SP_OUTPOST_SCI} 🔬 scientists again).</p>
