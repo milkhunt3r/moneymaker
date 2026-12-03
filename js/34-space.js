@@ -1,3 +1,14 @@
+// 🖼️ Missing-picture fallbacks. The live site's security policy blocks inline onerror="…", so one listener does it:
+//   data-fbsrc = try this picture instead (data-fbcls is added to the <img>);
+//   data-fb = show this emoji instead (in a <span> with data-fbcls as its class, or as plain text).
+document.addEventListener("error", (e) => {
+  const im = e.target;
+  if (!(im instanceof HTMLImageElement)) return;
+  if (im.dataset.fbsrc) { const s = im.dataset.fbsrc; delete im.dataset.fbsrc; if (im.dataset.fbcls) im.classList.add(...im.dataset.fbcls.split(" ")); im.src = s; return; }
+  if (im.dataset.fb == null) return;
+  if (im.dataset.fbcls) { const sp = document.createElement("span"); sp.className = im.dataset.fbcls; sp.textContent = im.dataset.fb; im.replaceWith(sp); }
+  else im.replaceWith(document.createTextNode(im.dataset.fb));
+}, true);
 /* Empire of Coins © 2026 milkhunt3r. All rights reserved. */
 /* =====================================================================
    🌌 SPACE LOGISTICS (🚢 Logistics → 🌌 Space). Release 1: the star map, exploring and friendship.

@@ -38,7 +38,7 @@ const spFrigBusy = () => SP.trips.filter(t => t.escort).length + SP.harvest.filt
 const spFrigFree = () => Math.max(0, SP.fleet.frigates - spFrigBusy());
 const spFrigCap = () => SP_FRIG_N[spRL("frigate")];
 const spScouting = () => !!(SP.drift.scout);
-const spSI = (n, cls = "spShipI") => `<img class="${cls}" src="assets/space/ship-${n}.webp" alt="" onerror="this.replaceWith(document.createTextNode('${{ courier: "🚀", harvester: "✨", frigate: "🛡️" }[n]}'))">`;
+const spSI = (n, cls = "spShipI") => `<img class="${cls}" src="assets/space/ship-${n}.webp" alt="" data-fb="${{ courier: "🚀", harvester: "✨", frigate: "🛡️" }[n]}">`;
 
 /* ----- 🔭 exploring the Drift (uses a courier ship) ----- */
 function spDriftExplore() {
@@ -136,7 +136,7 @@ function spDriftNode() {
   const f = SP.drift.found, n = SP.harvest.length;
   const lbl = f ? `Stardust Drift<small>${n ? `${SP.fleet.auto ? "🔁" : shDustIco} ${n} harvesting` : `${lgxI("pirates")}Pirate space`}</small>` : `Unknown signal<small>❓ Explore</small>`;
   return `<button class="spNode ${f ? "found" : "fog"} spDrift ${spSel === "drift" ? "sel" : ""}" data-sp="drift" style="left:${SP_DRIFT.pos[0]}%;top:${SP_DRIFT.pos[1]}%">
-    <img src="assets/space/${f ? "sys-drift" : "sys-unknown"}.webp" alt="" draggable="false" ${f ? `onerror="this.src='assets/space/sys-stardust.webp';this.classList.add('spDriftTmp')"` : ""}><span class="spLbl">${lbl}</span></button>`;
+    <img src="assets/space/${f ? "sys-drift" : "sys-unknown"}.webp" alt="" draggable="false" ${f ? `data-fbsrc="assets/space/sys-stardust.webp" data-fbcls="spDriftTmp"` : ""}><span class="spLbl">${lbl}</span></button>`;
 }
 
 /* ----- 🪧 panels ----- */

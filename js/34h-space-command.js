@@ -70,7 +70,7 @@ const cmCap = (t) => t === "frigate" ? spFrigCap() : CM_N[t][spRL(t)];
 const cmBusy = (t) => CM.run.reduce((a, r) => a + (r.ships[t] || 0), 0) + CM.fix.filter(f => f.t === t).length;
 const cmFree = (t) => t === "frigate" ? spFrigFree() : Math.max(0, cmOwned(t) - cmBusy(t));
 const cmMax = () => CM_FLEET[spRL("command")];
-const cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-${(typeof lgSkinImg === "function" && lgSkinImg(t)) || CM_SHIP[t].img}.webp" alt="${CM_SHIP[t].emoji}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
+const cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-${(typeof lgSkinImg === "function" && lgSkinImg(t)) || CM_SHIP[t].img}.webp" alt="${CM_SHIP[t].emoji}" data-fb="${CM_SHIP[t].emoji}">`;
 const cmFI = (f, cls = "cmFoeI") => `<img class="${cls}" src="assets/rift/foe-${f}.webp" alt="">`;
 const cmMI = (k, cls = "cmMI") => `<img class="${cls}" src="assets/rift/ms-${k}.webp" alt="">`;
 const cmHull = (t) => CM_SHIP[t].hull * (t === "dread" && spRL("dread") >= 3 ? 1.2 : 1);

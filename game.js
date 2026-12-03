@@ -21268,6 +21268,18 @@ $("petPage").addEventListener("focusout", (e) => {
 
 // ===== js/34-space.js =====
 __eocLoaded = 46;
+// 🖼️ Missing-picture fallbacks. The live site's security policy blocks inline onerror="…", so one listener does it:
+//   data-fbsrc = try this picture instead (data-fbcls is added to the <img>);
+//   data-fb = show this emoji instead (in a <span> with data-fbcls as its class, or as plain text).
+document.addEventListener("error", (e) => {
+  const im = e.target;
+  if (!(im instanceof HTMLImageElement)) return;
+  if (im.dataset.fbsrc) { const s = im.dataset.fbsrc; delete im.dataset.fbsrc; if (im.dataset.fbcls) im.classList.add(...im.dataset.fbcls.split(" ")); im.src = s; return; }
+  if (im.dataset.fb == null) return;
+  if (im.dataset.fbcls) { const sp = document.createElement("span"); sp.className = im.dataset.fbcls; sp.textContent = im.dataset.fb; im.replaceWith(sp); }
+  else im.replaceWith(document.createTextNode(im.dataset.fb));
+}, true);
+/* Empire of Coins © 2026 milkhunt3r. All rights reserved. */
 /* =====================================================================
    🌌 SPACE LOGISTICS (🚢 Logistics → 🌌 Space). Release 1: the star map, exploring and friendship.
    - Opens with the 🚀 Space Mission Center (1 ship). More ships: 🛸 Orbital Space Station +1, 🌕 Moon Base +2, 🔴 Mars Base +2.
@@ -22488,7 +22500,7 @@ if (SP.craft === undefined) SP.craft = null;
 // a cost key is an alien good ("crystal") or a crafted resource ("c_prism")
 var spHave = (key) => key.startsWith("c_") ? SP.crafted[key.slice(2)] || 0 : SP.goods[key] || 0;
 var spCI = (c, cls = "spGi") => `<img class="${cls}" src="assets/space/good-c-${c}.webp" alt="${SP_CRAFT[c].emoji}">`;   // painted crafted icon
-var spRI = (k, cls = "spResImg") => `<img class="${cls}" src="assets/space/sp-res-${k}.webp" alt="${SP_RESEARCH[k].icon}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
+var spRI = (k, cls = "spResImg") => `<img class="${cls}" src="assets/space/sp-res-${k}.webp" alt="${SP_RESEARCH[k].icon}" data-fb="${SP_RESEARCH[k].icon}">`;
 var spCostIco = (key) => key.startsWith("c_") ? spCI(key.slice(2)) : spGI(key);
 var spCostLbl = (key) => key.startsWith("c_") ? SP_CRAFT[key.slice(2)].name : SP_GOODS[key].name;
 function spResCost(k) { const L = spRL(k), D = SP_RESEARCH[k]; if (L >= 3) return null; return { sci: SP_R_SCI[L], money: (D.money || SP_R_MONEY)[L], goods: D.cost[L] }; }
@@ -22690,7 +22702,7 @@ var spFrigBusy = () => SP.trips.filter(t => t.escort).length + SP.harvest.filter
 var spFrigFree = () => Math.max(0, SP.fleet.frigates - spFrigBusy());
 var spFrigCap = () => SP_FRIG_N[spRL("frigate")];
 var spScouting = () => !!(SP.drift.scout);
-var spSI = (n, cls = "spShipI") => `<img class="${cls}" src="assets/space/ship-${n}.webp" alt="" onerror="this.replaceWith(document.createTextNode('${{ courier: "🚀", harvester: "✨", frigate: "🛡️" }[n]}'))">`;
+var spSI = (n, cls = "spShipI") => `<img class="${cls}" src="assets/space/ship-${n}.webp" alt="" data-fb="${{ courier: "🚀", harvester: "✨", frigate: "🛡️" }[n]}">`;
 
 /* ----- 🔭 exploring the Drift (uses a courier ship) ----- */
 function spDriftExplore() {
@@ -22788,7 +22800,7 @@ function spDriftNode() {
   const f = SP.drift.found, n = SP.harvest.length;
   const lbl = f ? `Stardust Drift<small>${n ? `${SP.fleet.auto ? "🔁" : shDustIco} ${n} harvesting` : `${lgxI("pirates")}Pirate space`}</small>` : `Unknown signal<small>❓ Explore</small>`;
   return `<button class="spNode ${f ? "found" : "fog"} spDrift ${spSel === "drift" ? "sel" : ""}" data-sp="drift" style="left:${SP_DRIFT.pos[0]}%;top:${SP_DRIFT.pos[1]}%">
-    <img src="assets/space/${f ? "sys-drift" : "sys-unknown"}.webp" alt="" draggable="false" ${f ? `onerror="this.src='assets/space/sys-stardust.webp';this.classList.add('spDriftTmp')"` : ""}><span class="spLbl">${lbl}</span></button>`;
+    <img src="assets/space/${f ? "sys-drift" : "sys-unknown"}.webp" alt="" draggable="false" ${f ? `data-fbsrc="assets/space/sys-stardust.webp" data-fbcls="spDriftTmp"` : ""}><span class="spLbl">${lbl}</span></button>`;
 }
 
 /* ----- 🪧 panels ----- */
@@ -22974,7 +22986,7 @@ var rfRingSites = (n) => RF.sites.filter(s => s.ring === n);
 var rfSite = (id) => RF.sites.find(s => s.id === id);
 var rfExpTo = (id) => RF.exp.find(x => x.site === id);
 var rfPos = (ring, slot) => { const R = RF_RINGS[ring], a = R.slots[slot] * Math.PI / 180; return [RF_C[0] + R.rx * Math.cos(a), RF_C[1] + R.ry * Math.sin(a)]; };
-var rfImg = (type, cls = "rfSiteImg") => `<img class="${cls}" src="assets/rift/site-${type}.webp" alt="${RF_SITES[type].emoji}" draggable="false" onerror="this.outerHTML='<span class=&quot;${cls} rfEmo&quot;>${RF_SITES[type].emoji}</span>'">`;
+var rfImg = (type, cls = "rfSiteImg") => `<img class="${cls}" src="assets/rift/site-${type}.webp" alt="${RF_SITES[type].emoji}" draggable="false" data-fb="${RF_SITES[type].emoji}" data-fbcls="${cls} rfEmo">`;
 var rfOneWay = (ring, type) => RF_RINGS[ring].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * rfWarp() * (type === "gravity" ? 1.5 : 1) * (typeof lgTripMult === "function" ? lgTripMult() : 1);
 var rfAmb = (s) => s.type === "nest" ? RF_EV.nest : RF_RINGS[s.ring].amb;
 var rfNine = () => Object.keys(SP_RACES).filter(k => !SP_RACES[k].rift && SP.races[k].found).length >= 9;
@@ -23364,7 +23376,7 @@ var cmCap = (t) => t === "frigate" ? spFrigCap() : CM_N[t][spRL(t)];
 var cmBusy = (t) => CM.run.reduce((a, r) => a + (r.ships[t] || 0), 0) + CM.fix.filter(f => f.t === t).length;
 var cmFree = (t) => t === "frigate" ? spFrigFree() : Math.max(0, cmOwned(t) - cmBusy(t));
 var cmMax = () => CM_FLEET[spRL("command")];
-var cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-${(typeof lgSkinImg === "function" && lgSkinImg(t)) || CM_SHIP[t].img}.webp" alt="${CM_SHIP[t].emoji}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
+var cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-${(typeof lgSkinImg === "function" && lgSkinImg(t)) || CM_SHIP[t].img}.webp" alt="${CM_SHIP[t].emoji}" data-fb="${CM_SHIP[t].emoji}">`;
 var cmFI = (f, cls = "cmFoeI") => `<img class="${cls}" src="assets/rift/foe-${f}.webp" alt="">`;
 var cmMI = (k, cls = "cmMI") => `<img class="${cls}" src="assets/rift/ms-${k}.webp" alt="">`;
 var cmHull = (t) => CM_SHIP[t].hull * (t === "dread" && spRL("dread") >= 3 ? 1.2 : 1);

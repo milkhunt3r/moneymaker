@@ -74,7 +74,7 @@ const rfRingSites = (n) => RF.sites.filter(s => s.ring === n);
 const rfSite = (id) => RF.sites.find(s => s.id === id);
 const rfExpTo = (id) => RF.exp.find(x => x.site === id);
 const rfPos = (ring, slot) => { const R = RF_RINGS[ring], a = R.slots[slot] * Math.PI / 180; return [RF_C[0] + R.rx * Math.cos(a), RF_C[1] + R.ry * Math.sin(a)]; };
-const rfImg = (type, cls = "rfSiteImg") => `<img class="${cls}" src="assets/rift/site-${type}.webp" alt="${RF_SITES[type].emoji}" draggable="false" onerror="this.outerHTML='<span class=&quot;${cls} rfEmo&quot;>${RF_SITES[type].emoji}</span>'">`;
+const rfImg = (type, cls = "rfSiteImg") => `<img class="${cls}" src="assets/rift/site-${type}.webp" alt="${RF_SITES[type].emoji}" draggable="false" data-fb="${RF_SITES[type].emoji}" data-fbcls="${cls} rfEmo">`;
 const rfOneWay = (ring, type) => RF_RINGS[ring].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * rfWarp() * (type === "gravity" ? 1.5 : 1) * (typeof lgTripMult === "function" ? lgTripMult() : 1);
 const rfAmb = (s) => s.type === "nest" ? RF_EV.nest : RF_RINGS[s.ring].amb;
 const rfNine = () => Object.keys(SP_RACES).filter(k => !SP_RACES[k].rift && SP.races[k].found).length >= 9;
