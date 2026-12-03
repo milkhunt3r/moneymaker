@@ -754,10 +754,10 @@ H("🗺️ <b>Level 5: Pirates' Lost Treasure</b> has no boss: survive for 5 min
   "🗺️ <b>Nivel 5: El tesoro perdido de los piratas</b> no tiene jefe: sobrevive 5 minutos mientras la acción no deja de crecer. Cuidado con los 🦈 tiburones espaciales, los monos de pólvora con sus grandes balas de cañón y las rocas malditas y mástiles rotos que no se pueden destruir (tus disparos rebotan en ellos, así que esquívalos). Sobrevive para ganar el mismo cofre del botín pirata.");
 
 /* 🌌 Space logistics (js/34-space.js) */
-const SP_ES_NAME = { "Kragg": "Kragg", "Aurumites": "Aurumitas", "Glimmerkin": "Glimmerkin", "Vynari": "Vynari", "Lumerians": "Lumerianos", "Void Corsairs": "Corsarios del Vacío", "Oracles of Vael": "Oráculos de Vael", "Cogitarium": "Cogitarium", "First Ones": "Primeros" };
-const SP_ES_GOOD = { "Star Crystals": "Cristales estelares", "Void Gold": "Oro del vacío", "Nebula Cores": "Núcleos de nebulosa", "Living Silk": "Seda viva", "Echo Pearls": "Perlas de eco", "Pirate Charts": "Cartas piratas", "Time Shards": "Fragmentos del tiempo", "Nano Parts": "Nanopiezas", "Ancient Relics": "Reliquias antiguas" };
+const SP_ES_NAME = { "Kragg": "Kragg", "Aurumites": "Aurumitas", "Glimmerkin": "Glimmerkin", "Vynari": "Vynari", "Lumerians": "Lumerianos", "Void Corsairs": "Corsarios del Vacío", "Oracles of Vael": "Oráculos de Vael", "Cogitarium": "Cogitarium", "First Ones": "Primeros", "Nyxari": "Nyxari" };
+const SP_ES_GOOD = { "Star Crystals": "Cristales estelares", "Void Gold": "Oro del vacío", "Nebula Cores": "Núcleos de nebulosa", "Living Silk": "Seda viva", "Echo Pearls": "Perlas de eco", "Pirate Charts": "Cartas piratas", "Time Shards": "Fragmentos del tiempo", "Nano Parts": "Nanopiezas", "Ancient Relics": "Reliquias antiguas", "Aegis Plating": "Blindaje Égida", "Exotic Matter": "Materia exótica" };
 const SP_ES_LV = { "Unknown": "Desconocida", "Contacted": "Contactada", "Acquainted": "Conocida", "Friendly": "Amistosa", "Trusted": "De confianza", "Allies": "Aliada" };
-const SP_ES_TITLE = { "Rock-eaters": "Comerrocas", "Bankers": "Banqueros", "Star-chasers": "Cazaestrellas", "Bio-collectors": "Biocoleccionistas", "Art lovers": "Amantes del arte", "Space pirates": "Piratas espaciales", "Mystics": "Místicos", "Machines": "Máquinas", "Ancients": "Ancestrales" };
+const SP_ES_TITLE = { "Rock-eaters": "Comerrocas", "Bankers": "Banqueros", "Star-chasers": "Cazaestrellas", "Bio-collectors": "Biocoleccionistas", "Art lovers": "Amantes del arte", "Space pirates": "Piratas espaciales", "Mystics": "Místicos", "Machines": "Máquinas", "Ancients": "Ancestrales", "Rift Wardens": "Guardianes de la Grieta" };
 const spN = (n) => SP_ES_NAME[n] || n, spG = (g) => SP_ES_GOOD[g] || g, spL = (l) => SP_ES_LV[l] || l;
 const SP_RX_NAME = Object.keys(SP_ES_NAME).join("|"), SP_RX_GOOD = Object.keys(SP_ES_GOOD).join("|"), SP_RX_LV = Object.keys(SP_ES_LV).join("|");
 Object.assign(ES, SP_ES_NAME, SP_ES_GOOD, SP_ES_LV, SP_ES_TITLE, {
@@ -952,7 +952,8 @@ function spBonusEs(x) {
     .replace(/^Gift and exploring trips 15% faster$/, "Viajes de regalo y exploración un 15 % más rápidos")
     .replace(/^\+1 spaceship( \(and trips stay 15% faster\))?$/, (m, a) => `+1 nave espacial${a ? " (y los viajes siguen un 15 % más rápidos)" : ""}`)
     .replace(/^\+1 spaceship · trips 15% faster$/, "+1 nave espacial · viajes un 15 % más rápidos")
-    .replace(/^\+(\d+)% on every 🏪 Market price$/, "+$1 % en todos los precios del 🏪 Mercado");
+    .replace(/^\+(\d+)% on every 🏪 Market price$/, "+$1 % en todos los precios del 🏪 Mercado")
+    .replace(/^\+(\d+)% Exotic Matter from the Rift's anomalies$/, "+$1 % de materia exótica de las anomalías de la Grieta");
 }
 rx(String.raw`(Trusted|Allies): (.+)`, (m, l, x) => { const o = spBonusEs(x); return o === x ? null : `${l === "Trusted" ? "De confianza" : "Aliada"}: ${o}`; });
 rx(String.raw`(${SP_RX_NAME}): (.+)`, (m, n, x) => { const o = spBonusEs(x); return o === x ? null : `${spN(n)}: ${o}`; });
@@ -1407,9 +1408,14 @@ H("🎡 Roulette: new <b>↶ Undo last bet</b> button. It takes back your last c
 ES["Free bet chips: what the bet pays goes to your money."] = "Fichas de apuesta gratis: lo que pague la apuesta va a tu dinero.";
 rx(String.raw`On the table now: (${NUM}) free\.`, "En la mesa ahora: $1 gratis.");
 // 🔬 space research & crafting (js/34d-space-research.js)
-const SP_ES_CRAFT = { "Resonance Prisms": "Prismas de resonancia", "Voidsteel Ingots": "Lingotes de acero del vacío", "Star Sails": "Velas estelares", "Chrono Chips": "Cronochips" };
+const SP_ES_CRAFT = { "Resonance Prisms": "Prismas de resonancia", "Voidsteel Ingots": "Lingotes de acero del vacío", "Star Sails": "Velas estelares", "Chrono Chips": "Cronochips", "Phase Cells": "Células de fase" };
 const SP_RX_CRAFT = Object.keys(SP_ES_CRAFT).join("|"), spC = (c) => SP_ES_CRAFT[c] || c;
-const SP_ES_RES = { "Space crafting": "Artesanía espacial", "Extra ship slots": "Hangares extra", "Cargo holds": "Bodegas de carga", "Ship engines": "Motores de nave", "Outposts": "Puestos avanzados",
+const SP_ES_RES = { "Rift Navigation": "Navegación de la Grieta", "Anomaly Scanners": "Escáneres de anomalías", "Exotic Containment": "Contención exótica",
+  "Opens the Shallow Rift": "Abre la Grieta superficial", "Opens the Deep Rift (also needs the Nyxari Acquainted)": "Abre la Grieta profunda (también necesita a los Nyxari Conocidos)",
+  "Opens the Rift Core (also needs the Nyxari Trusted)": "Abre el Núcleo de la Grieta (también necesita a los Nyxari De confianza)",
+  "3 anomalies per ring": "3 anomalías por anillo", "4 anomalies per ring": "4 anomalías por anillo", "5 anomalies per ring": "5 anomalías por anillo",
+  "+25% Exotic Matter, and Phase Cell crafting": "+25 % de materia exótica, y artesanía de células de fase", "+50% Exotic Matter": "+50 % de materia exótica", "+100% Exotic Matter": "+100 % de materia exótica",
+  "Space crafting": "Artesanía espacial", "Extra ship slots": "Hangares extra", "Cargo holds": "Bodegas de carga", "Ship engines": "Motores de nave", "Outposts": "Puestos avanzados",
   "Unlocks crafting: 60 s per unit": "Desbloquea la artesanía: 60 s por unidad", "Crafting: 45 s per unit": "Artesanía: 45 s por unidad", "Crafting: 30 s per unit": "Artesanía: 30 s por unidad", "Crafting: 30 s per unit, and batches of 150": "Artesanía: 30 s por unidad, y lotes de 150", "Space crafting level 3": "Artesanía espacial nivel 3",
   "+1 ship": "+1 nave", "+1 ship (2 in total)": "+1 nave (2 en total)", "+1 ship (3 in total)": "+1 nave (3 en total)",
   "+10 goods on every trip": "+10 bienes en cada viaje", "+10 goods on every trip (+20 in total)": "+10 bienes en cada viaje (+20 en total)", "+15 goods on every trip (+35 in total)": "+15 bienes en cada viaje (+35 en total)",
@@ -2418,6 +2424,135 @@ H("🃏 Play together tables are bigger: the table uses more of the screen on PC
   "🃏 Las mesas de jugar juntos son más grandes: en PC la mesa ocupa más pantalla y las cartas de Hold'em son más grandes. El nombre de la mano y el resultado de cada jugador aparecen ahora bajo su nombre en el borde de la mesa, así nada tapa las cartas.");
 H("📱 Full screen now works on phones too, in 🚀 Nebula Strike and 🚗 Rush Hour: tap the button under ⏸️ or tick <b>Play in full screen</b>. On Android the browser bars disappear and the phone turns the right way for the game. On iPhone the game covers the page, the menus are hidden and the page no longer slides up and down.",
   "📱 La pantalla completa ya funciona también en el móvil, en 🚀 Nebula Strike y 🚗 Rush Hour: toca el botón bajo ⏸️ o marca <b>Jugar en pantalla completa</b>. En Android desaparecen las barras del navegador y el móvil gira hacia el lado del juego. En iPhone el juego cubre la página, los menús se ocultan y la página ya no se desliza arriba y abajo.");
+/* 🌀 The Rift (js/34g-space-rift.js) */
+const RF_ES_SITE = { "Derelict Wreck": "Pecio abandonado", "Gravity Well": "Pozo gravitatorio", "Exotic Bloom": "Floración exótica", "Signal Beacon": "Baliza de señales", "Wormhole": "Agujero de gusano", "Voidspawn Nest": "Nido de engendros del vacío" };
+const RF_ES_RING = { "Shallow Rift": "Grieta superficial", "Deep Rift": "Grieta profunda", "Rift Core": "Núcleo de la Grieta" };
+const RF_RX_SITE = Object.keys(RF_ES_SITE).join("|"), RF_RX_RING = Object.keys(RF_ES_RING).join("|");
+const rfS = (x) => RF_ES_SITE[x] || x, rfR = (x) => RF_ES_RING[x] || x;
+const RF_ES_LOGS = {
+  "Day 1. The First Ones told us the tear was sealed forever. Then why is it glowing again?": "Día 1. Los Primeros nos dijeron que la grieta estaba sellada para siempre. Entonces, ¿por qué vuelve a brillar?",
+  "The crew says they hear whispers in the engines. I told them it's just the Rift bending the sound. I hope I'm right.": "La tripulación dice que oye susurros en los motores. Les dije que es la Grieta, que dobla el sonido. Espero tener razón.",
+  "We found crystals growing on empty rocks. Exotic Matter, the scientists call it. It hums when you hold it.": "Hemos encontrado cristales que crecen sobre rocas vacías. Materia exótica, la llaman los científicos. Zumba cuando la coges.",
+  "Something big moved behind the third ring today. Our scanners called it a 'gravity echo'. I called it a monster.": "Hoy algo enorme se ha movido detrás del tercer anillo. Los escáneres lo llamaron «eco gravitatorio». Yo lo llamé monstruo.",
+  "The Nyxari station answered our hail. Their captain only said one word: 'Leave.' We didn't.": "La estación Nyxari respondió a nuestra llamada. Su capitana solo dijo una palabra: «Marchaos». No lo hicimos.",
+  "The Voidspawn hunt in swarms, like insects. Alone they are small. Together they ate a cargo ship in a minute.": "Los engendros del vacío cazan en enjambres, como insectos. Solos son pequeños. Juntos se comieron un carguero en un minuto.",
+  "Time runs strangely near the Gravity Wells. Our clocks came back three hours younger than we did.": "El tiempo corre raro cerca de los pozos gravitatorios. Nuestros relojes volvieron tres horas más jóvenes que nosotros.",
+  "The Nyxari say the First Ones built a lock around the Heart, and they are its guards. The lock is cracking.": "Los Nyxari dicen que los Primeros construyeron un cerrojo alrededor del Corazón, y que ellos son sus guardianes. El cerrojo se está agrietando.",
+  "I saw the Heart through the telescope. A crystal as big as a moon, beating like a living thing.": "He visto el Corazón por el telescopio. Un cristal tan grande como una luna, que late como un ser vivo.",
+  "Our ship is torn and drifting. If someone finds this log: don't fly into the Core without warships.": "Nuestra nave está rota y a la deriva. Si alguien encuentra esta bitácora: no entréis en el Núcleo sin naves de guerra.",
+  "The Nyxari came for us after all. Warriors who respect courage. Maybe we can be allies one day.": "Al final los Nyxari vinieron a por nosotros. Guerreros que respetan el valor. Quizá algún día seamos aliados.",
+  "Last entry. Something with many eyes is waking up in the Heart. Whoever reads this: finish what the First Ones started.": "Última entrada. Algo con muchos ojos está despertando en el Corazón. Quien lea esto: termina lo que empezaron los Primeros.",
+};
+const rfLootEs = (l) => l.replace(new RegExp(`(\\d+) (${SP_RX_GOOD}|${SP_RX_CRAFT})`, "g"), (m, n, g) => `${n} ${SP_ES_GOOD[g] || SP_ES_CRAFT[g] || g}`)
+  .replace("a log page", "una página de bitácora").replace("a wormhole shortcut", "un atajo por agujero de gusano").replace(/^nothing$/, "nada");
+Object.assign(ES, RF_ES_SITE, RF_ES_RING, RF_ES_LOGS, {
+  "Rift": "Grieta", "The Rift": "La Grieta", "A tear in space": "Una grieta en el espacio", "Sealed": "Sellada", "Anomalies": "Anomalías", "To the Rift": "A la Grieta",
+  "Open the Rift map": "Abrir el mapa de la Grieta", "Expeditions": "Expediciones", "Log pages": "Páginas de bitácora", "Unknown station": "Estación desconocida",
+  "Heart of the Rift": "Corazón de la Grieta", "Couriers free": "Naves mensajeras libres", "Frigates free": "Fragatas libres", "Rings": "Anillos", "Explored": "Exploradas",
+  "Ambushes": "Emboscadas", "Exotic Matter found": "Materia exótica encontrada", "Loot": "Botín", "Voidspawn": "Engendros del vacío", "Onward": "Adelante", "arrives in": "llega en",
+  "A tear in space the First Ones sealed long ago. Strange anomalies drift around it, full of Exotic Matter, and the Nyxari stand guard.": "Una grieta en el espacio que los Primeros sellaron hace mucho. A su alrededor flotan extrañas anomalías llenas de materia exótica, y los Nyxari montan guardia.",
+  "A crack of magenta light near the First Ones' golden ruins. Your scanners can't see inside, and the First Ones won't talk about it.": "Una grieta de luz magenta cerca de las ruinas doradas de los Primeros. Tus escáneres no ven lo que hay dentro, y los Primeros no quieren hablar de ella.",
+  "Scan a ring to find anomalies, then send courier ships to explore them. Each anomaly lasts a few trips before it collapses. A 🛡️ frigate escort drives off the Voidspawn.": "Escanea un anillo para encontrar anomalías y envía naves mensajeras a explorarlas. Cada anomalía aguanta unos cuantos viajes antes de colapsar. Una escolta de 🛡️ fragata ahuyenta a los engendros del vacío.",
+  "An old ship torn in half by the Rift. Its cargo holds are still full, and sometimes its log survived.": "Una vieja nave partida en dos por la Grieta. Sus bodegas siguen llenas y a veces su bitácora ha sobrevivido.",
+  "Space folds in on itself here. Trips take 1.5× longer, but the bent time leaves lots of Time Shards behind.": "Aquí el espacio se pliega sobre sí mismo. Los viajes duran 1,5× más, pero el tiempo doblado deja muchos fragmentos del tiempo.",
+  "Crystals of raw Exotic Matter growing like a flower. The main source of the Rift's treasure.": "Cristales de materia exótica en bruto que crecen como una flor. La principal fuente del tesoro de la Grieta.",
+  "An ancient antenna still calling out into the dark. Someone, long ago, wanted to be found.": "Una antena antigua que sigue llamando en la oscuridad. Hace mucho, alguien quería que lo encontraran.",
+  "A tunnel through space. Flying through it charts a shortcut: every space trip is 30% faster for 24 hours.": "Un túnel a través del espacio. Atravesarlo traza un atajo: todos los viajes espaciales son un 30 % más rápidos durante 24 horas.",
+  "A hive of the creatures that crawl out of the Rift. Twice the Exotic Matter, but the Voidspawn attack most ships.": "Una colmena de las criaturas que salen de la Grieta. El doble de materia exótica, pero los engendros del vacío atacan a casi todas las naves.",
+  "Become Acquainted with the Nyxari": "Hazte Conocido de los Nyxari", "Become Trusted with the Nyxari": "Gánate la confianza de los Nyxari",
+  "This ring is full: explore the anomalies first": "Este anillo está lleno: explora antes sus anomalías", "This ring is closed.": "Este anillo está cerrado.",
+  "No free frigate right now.": "Ahora mismo no hay ninguna fragata libre.", "Research 🛡️ Escort Frigates to protect your couriers.": "Investiga 🛡️ Fragatas de escolta para proteger tus naves mensajeras.",
+  "All your courier ships are busy.": "Todas tus naves mensajeras están ocupadas.", "someone is calling...": "alguien está llamando...",
+  "a log page and Nyxari friendship": "una página de bitácora y amistad con los Nyxari", "24 h of 30% faster space trips, and a little Exotic Matter": "24 h de viajes espaciales un 30 % más rápidos, y un poco de materia exótica",
+  "The Rift": "La Grieta", "← The Rift": "← La Grieta", "A courier is back from the Rift": "Una nave mensajera ha vuelto de la Grieta", "A ring is empty: scan it for anomalies": "Un anillo está vacío: escanéalo en busca de anomalías",
+  "Pages from old ships lost in the Rift. Find them in 🛰️ wrecks and 📡 beacons.": "Páginas de viejas naves perdidas en la Grieta. Encuéntralas en 🛰️ pecios y 📡 balizas.",
+  "Research 🧪 Exotic Containment to craft them": "Investiga 🧪 Contención exótica para fabricarlas",
+  "The Nyxari": "Los Nyxari", "A stern order of armoured, star-freckled warriors who have guarded the Rift for ages. They respect strength and courage more than gold.": "Una orden severa de guerreros acorazados con pecas de estrellas que custodian la Grieta desde hace siglos. Respetan la fuerza y el valor más que el oro.",
+  "\"Long ago we sealed a tear in space, and set guards around it. Now the seal is cracking, and things are crawling out.\"": "«Hace mucho sellamos una grieta en el espacio y pusimos guardianes a su alrededor. Ahora el sello se resquebraja y algo está saliendo».",
+  "\"You followed our beacon. Few traders are that brave, or that foolish.\"": "«Has seguido nuestra baliza. Pocos comerciantes son tan valientes, o tan insensatos».",
+  "\"We are the Nyxari, the Wardens of the Rift. The First Ones left us here to guard the Heart. Bring us Exotic Matter and we will speak again.\"": "«Somos los Nyxari, los Guardianes de la Grieta. Los Primeros nos dejaron aquí para custodiar el Corazón. Tráenos materia exótica y volveremos a hablar».",
+  "A crystal as big as a moon, beating like a living thing inside the First Ones' cracked lock. Something with many eyes is waking up in there.": "Un cristal tan grande como una luna que late como un ser vivo dentro del cerrojo agrietado de los Primeros. Algo con muchos ojos está despertando ahí dentro.",
+  "A dark fortress at the edge of the Rift, ringed by turrets. It doesn't answer your hails. Maybe a beacon in the Shallow Rift will tell you more.": "Una fortaleza oscura en el borde de la Grieta, rodeada de torretas. No responde a tus llamadas. Quizá una baliza de la Grieta superficial te cuente más.",
+  "Voidspawn broke through the wall of their station!": "¡Los engendros del vacío han atravesado el muro de su estación!", "Their great crystal cracked and the future went dark!": "¡Su gran cristal se ha agrietado y el futuro se ha vuelto oscuro!",
+  "A virus is making their little helpers dance instead of work!": "¡Un virus hace que sus pequeños ayudantes bailen en vez de trabajar!", "Their golden ruins are crumbling in a gravity storm!": "¡Sus ruinas doradas se desmoronan en una tormenta gravitatoria!",
+  "Into the Rift": "Hacia la Grieta", "Open the Rift": "Abre la Grieta", "Anomaly hunter": "Cazador de anomalías", "Explore 25 anomalies in the Rift": "Explora 25 anomalías en la Grieta",
+  "Archivist": "Archivista", "Find all 12 log pages in the Rift": "Encuentra las 12 páginas de bitácora de la Grieta", "First Warden": "Primer Guardián", "Meet the Nyxari": "Conoce a los Nyxari",
+  "Shield-sister": "Hermanos de escudo", "Become Allies with the Nyxari": "Hazte Aliado de los Nyxari", "from the Nyxari": "de los Nyxari",
+});
+H(`"You have proven yourself, trader. Go to the Rift. Find our old guards, the <b>Nyxari</b>, and learn what wakes in the Heart."`, `«Has demostrado tu valía, comerciante. Ve a la Grieta. Encuentra a nuestros viejos guardianes, los <b>Nyxari</b>, y descubre qué despierta en el Corazón».`);
+H("Research <b>🌀 Rift Navigation</b> (🌌 Space → Research) to fly into the Shallow Rift.", "Investiga <b>🌀 Navegación de la Grieta</b> (🌌 Espacio → Investigación) para volar a la Grieta superficial.");
+H("🔬 Research <b>🌀 Rift Navigation</b> (🌌 Space → Research) to fly into the Rift.", "🔬 Investiga <b>🌀 Navegación de la Grieta</b> (🌌 Espacio → Investigación) para volar a la Grieta.");
+H("You met the <b>Nyxari</b>! Pick their station on the Rift map to send gifts. Their friendship opens the deeper rings.", "¡Has conocido a los <b>Nyxari</b>! Elige su estación en el mapa de la Grieta para enviarles regalos. Su amistad abre los anillos más profundos.");
+H("🌀 The First Ones trust you with their oldest secret: the <b>Rift</b>, a tear in space they sealed long ago. It is glowing again. See 🚢 Logistics → 🌌 Space → 🌀 Rift.", "🌀 Los Primeros te confían su secreto más antiguo: la <b>Grieta</b>, una grieta en el espacio que sellaron hace mucho. Vuelve a brillar. Mira en 🚢 Logística → 🌌 Espacio → 🌀 Grieta.");
+H("The First Ones trust you with their oldest secret: the <b>Rift</b>, a tear in space they sealed long ago. It is glowing again. See 🚢 Logistics → 🌌 Space → 🌀 Rift.", "Los Primeros te confían su secreto más antiguo: la <b>Grieta</b>, una grieta en el espacio que sellaron hace mucho. Vuelve a brillar. Mira en 🚢 Logística → 🌌 Espacio → 🌀 Grieta.");
+Object.assign(ES, { "The First Ones trust you with their oldest secret: the <b>Rift</b>, a tear in space they sealed long ago. It is glowing again. See 🚢 Logistics → 🌌 Space → 🌀 Rift.": "Los Primeros te confían su secreto más antiguo: la <b>Grieta</b>, una grieta en el espacio que sellaron hace mucho. Vuelve a brillar. Mira en 🚢 Logística → 🌌 Espacio → 🌀 Grieta.",
+  "First contact! The beacon led your courier to the <b>Nyxari</b>, the Wardens of the Rift.": "¡Primer contacto! La baliza llevó a tu nave mensajera hasta los <b>Nyxari</b>, los Guardianes de la Grieta." });
+H("First contact! The beacon led your courier to the <b>Nyxari</b>, the Wardens of the Rift.", "¡Primer contacto! La baliza llevó a tu nave mensajera hasta los <b>Nyxari</b>, los Guardianes de la Grieta.");
+H("🛡️ First contact! The beacon led your courier to the <b>Nyxari</b>, the Wardens of the Rift.", "🛡️ ¡Primer contacto! La baliza llevó a tu nave mensajera hasta los <b>Nyxari</b>, los Guardianes de la Grieta.");
+H("🔒 Only a war fleet could reach the Heart. The Nyxari are building one: <b>coming in a future update</b>.", "🔒 Solo una flota de guerra podría llegar al Corazón. Los Nyxari están construyendo una: <b>llegará en una próxima actualización</b>.");
+H("Become <b>{i}Trusted</b> with the <b>First Ones</b> and they might share their secret.", "Gánate la <b>{i}confianza</b> de los <b>Primeros</b> y quizá compartan su secreto.");
+H("A tear in space<small>🔒 Sealed</small>", "Una grieta en el espacio<small>🔒 Sellada</small>");
+H("Unknown station<small>❓</small>", "Estación desconocida<small>❓</small>");
+H("Heart of the Rift<small>🔒 Sealed</small>", "Corazón de la Grieta<small>🔒 Sellado</small>");
+H("The Rift<small>🌀 Anomalies</small>", "La Grieta<small>🌀 Anomalías</small>");
+hrx(String.raw`The Rift<small>🌀 (\d+) exploring<\/small>`, "La Grieta<small>🌀 $1 explorando</small>");
+hrx(String.raw`Nyxari<small>(${SP_RX_LV})<\/small>`, (m, l) => `Nyxari<small>${spL(l)}</small>`);
+hrx(String.raw`(${RF_RX_SITE})<small>(●+)<\/small>`, (m, n, d) => `${rfS(n)}<small>${d}</small>`);
+hrx(String.raw`(🔒 )?(${RF_RX_RING})`, (m, l, n) => `${l || ""}${rfR(n)}`);
+hrx(String.raw`\{i\}(${RF_RX_SITE})( \+ \{i\})? · (arrives in|coming home, back in) <b>([^<]+)<\/b>`, (m, n, e, w, c) => `{i}${rfS(n)}${e || ""} · ${w === "arrives in" ? "llega en" : "vuelve a casa, de vuelta en"} <b>${c}</b>`);
+rx(String.raw`(${RF_RX_SITE})( \+)? · (arrives in|coming home, back in)`, (m, n, e, w) => `${rfS(n)}${e || ""} · ${w === "arrives in" ? "llega en" : "vuelve a casa, de vuelta en"}`);
+rx(String.raw`(${RF_RX_SITE}) \+`, (m, n) => `${rfS(n)} +`);
+rx(String.raw`(\d+) min round trip · 👾 (\d+)% ambush`, "$1 min ida y vuelta · 👾 $2 % de emboscada");
+rx(String.raw`Anomalies: (\d+) \/ (\d+)`, "Anomalías: $1 / $2");
+rx(String.raw`Research 🌀 Rift Navigation (\d)`, "Investiga 🌀 Navegación de la Grieta $1");
+rx(String.raw`Scan · 🔬 (\d+)( \+)?`, (m, n, p) => `Escanear · 🔬 ${n}${p || ""}`);
+hrx(String.raw`📡 Scan · 🔬 (\d+)( \+ \{i\} (\d+))?`, (m, n, p) => `📡 Escanear · 🔬 ${n}${p || ""}`);
+rx(String.raw`(${RF_RX_RING}) · trips left`, (m, n) => `${rfR(n)} · viajes restantes`);
+hrx(String.raw`<b>Distance:<\/b> (\d+) min there, (\d+) min back`, "<b>Distancia:</b> $1 min de ida, $2 min de vuelta");
+rx(String.raw`(\d+) min there, (\d+) min back`, "$1 min de ida, $2 min de vuelta");
+const rfHintEs = (t) => t.replace(/^about (\d+) Exotic Matter$/, "unos $1 de materia exótica").replace(/^about (\d+) Time Shards and a little Exotic Matter$/, "unos $1 fragmentos del tiempo y un poco de materia exótica")
+  .replace(/^about (\d+) crafted resources, money, maybe a 📜 log page$/, "unos $1 recursos fabricados, dinero y quizá una 📜 página de bitácora");
+rx(String.raw`about (\d+) Exotic Matter`, "unos $1 de materia exótica");
+rx(String.raw`about (\d+) Time Shards and a little Exotic Matter`, "unos $1 fragmentos del tiempo y un poco de materia exótica");
+rx(String.raw`about (\d+) crafted resources, money, maybe a 📜 log page`, "unos $1 recursos fabricados, dinero y quizá una 📜 página de bitácora");
+hrx(String.raw`<b>Loot:<\/b> (\S+) (.+)`, (m, e, t) => `<b>Botín:</b> ${e} ${ES[t] || rfHintEs(t)}`);
+const rfAmbEs = (n, all, f) => `${n} % de probabilidad de emboscada. ${all ? "Sin escolta se lo llevan todo." : "Sin escolta se llevan la mitad del botín."} Una fragata los ahuyenta (${f} % de probabilidad de que la destruyan).`;
+rx(String.raw`(\d+)% chance of an ambush\. Without an escort they take (everything|half the loot)\. A frigate drives them off \((\d+)% chance it is destroyed\)\.`, (m, n, w, f) => rfAmbEs(n, w === "everything", f));
+hrx(String.raw`<b>Voidspawn:<\/b> (\d+)% chance of an ambush\. Without an escort they take (everything|half the loot)\. A frigate drives them off \((\d+)% chance it is destroyed\)\.`, (m, n, w, f) => `<b>Engendros del vacío:</b> ${rfAmbEs(n, w === "everything", f)}`);
+rx(String.raw`(🛡️ )?Frigates free: (\d+)`, (m, e, a) => `${e || ""}Fragatas libres: ${a}`);
+rx(String.raw`(📜 )?Log pages \((\d+) \/ (\d+)\)`, (m, e, a, b) => `${e || ""}Páginas de bitácora (${a} / ${b})`);
+hrx(String.raw`<b>#(\d+)<\/b> (.+)`, (m, n, t) => `<b>#${n}</b> ${RF_ES_LOGS[t] || t}`);
+hrx(String.raw`<b>Wormhole shortcut:<\/b> every space trip is 30% faster for <b>([^<]+)<\/b>\.`, "<b>Atajo por agujero de gusano:</b> todos los viajes espaciales son un 30 % más rápidos durante <b>$1</b>.");
+rx(String.raw`(📡 )?Scan done: (\d+) new (?:anomaly|anomalies) in the (${RF_RX_RING})\.`, (m, e, n, r) => `${e || ""}Escaneo terminado: ${n} ${n === "1" ? "anomalía nueva" : "anomalías nuevas"} en la ${rfR(r)}.`);
+rx(String.raw`(🚀 )?A courier ship is on its way to the (${RF_RX_SITE})( with a 🛡️ frigate escort)? \((\d+) min there\)\.`, (m, e, n, x, t) => `${e || ""}Una nave mensajera va de camino a ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())}${x ? " con una escolta de 🛡️ fragata" : ""} (${t} min de ida).`);
+rx(String.raw`(🌀 )?Back from the (${RF_RX_SITE}): (.+)\.`, (m, e, n, l) => `${e || ""}De vuelta de ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())}: ${rfLootEs(l)}.`);
+rx(String.raw`(⚡ )?Exotic Surge at the (${RF_RX_SITE}): double loot!`, (m, e, n) => `${e || ""}¡Oleada exótica en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())}: botín doble!`);
+rx(String.raw`(🛡️ )?Voidspawn attacked your courier at the (${RF_RX_SITE}), but your frigate drove them off!`, (m, e, n) => `${e || ""}¡Los engendros del vacío atacaron a tu nave mensajera en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())}, pero tu fragata los ahuyentó!`);
+rx(String.raw`(💥 )?Voidspawn destroyed your escort frigate at the (${RF_RX_SITE}) and took half the loot! Build a new frigate at 🌍 Home\.`, (m, e, n) => `${e || ""}¡Los engendros del vacío destruyeron tu fragata de escolta en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())} y se llevaron la mitad del botín! Construye otra fragata en 🌍 Hogar.`);
+rx(String.raw`(👾 )?Voidspawn swarmed your courier at the (${RF_RX_SITE}) and took everything! Send a frigate along next time\.`, (m, e, n) => `${e || ""}¡Un enjambre de engendros del vacío asaltó a tu nave mensajera en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())} y se lo llevó todo! La próxima vez envía una fragata.`);
+rx(String.raw`(👾 )?Voidspawn attacked your courier at the (${RF_RX_SITE}) and took half the loot! A frigate escort would drive them off\.`, (m, e, n) => `${e || ""}¡Los engendros del vacío atacaron a tu nave mensajera en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())} y se llevaron la mitad del botín! Una escolta de fragata los ahuyentaría.`);
+rx(String.raw`(⏳ )?A time slip at the (${RF_RX_SITE}) threw your courier home in no time!`, (m, e, n) => `${e || ""}¡Un salto temporal en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())} mandó a tu nave mensajera a casa en un instante!`);
+rx(String.raw`(💥 )?The (${RF_RX_SITE}) collapsed\. Scan the (${RF_RX_RING}) again to find new anomalies\.`, (m, e, n, r) => `${e || ""}${rfS(n)} ha colapsado. Vuelve a escanear la ${rfR(r)} para encontrar nuevas anomalías.`);
+rx(String.raw`(📜 )?New log page found \((\d+) \/ (\d+)\)\. Read it on the 🌀 Rift page\.`, (m, e, a, b) => `${e || ""}Nueva página de bitácora (${a} / ${b}). Léela en la página 🌀 Grieta.`);
+rx(String.raw`(📡 )?The Nyxari picked up your beacon report: \+(\d+) friendship\.`, (m, e, n) => `${e || ""}Los Nyxari recibieron el informe de tu baliza: +${n} de amistad.`);
+rx(String.raw`(\+\d+)% Exotic Matter from the Rift's anomalies`, "$1 % de materia exótica de las anomalías de la Grieta");
+Object.assign(ES, { "Anomaly": "Anomalía", "What you find": "Qué encuentras", "Crafted resources, money, sometimes a 📜 log page": "Recursos fabricados, dinero y a veces una 📜 página de bitácora",
+  "Time Shards (the trip takes 1.5× longer)": "Fragmentos del tiempo (el viaje dura 1,5× más)", "The Nyxari (the first one), then log pages and Nyxari friendship": "Los Nyxari (la primera), luego páginas de bitácora y amistad con los Nyxari",
+  "Every space trip 30% faster for 24 hours": "Todos los viajes espaciales un 30 % más rápidos durante 24 horas", "Twice the Exotic Matter, but 60% ambushes (Deep Rift and Core only)": "El doble de materia exótica, pero un 60 % de emboscadas (solo en la Grieta profunda y el Núcleo)" });
+H("🌀 <b>The Rift</b> (🌌 Space → 🌀 Rift): opened by the First Ones once you met all 9 races and they trust you. It has 3 rings: the Shallow Rift (🌀 Rift Navigation 1), the Deep Rift (level 2, and the Nyxari 🙂 Acquainted) and the Rift Core (level 3, and the Nyxari 💛 Trusted).",
+  "🌀 <b>La Grieta</b> (🌌 Espacio → 🌀 Grieta): los Primeros te la abren cuando conoces a las 9 razas y confían en ti. Tiene 3 anillos: la Grieta superficial (🌀 Navegación de la Grieta 1), la Grieta profunda (nivel 2, y los Nyxari 🙂 Conocidos) y el Núcleo de la Grieta (nivel 3, y los Nyxari 💛 De confianza).");
+hrx(String.raw`📡 <b>Anomalies:<\/b> scan a ring \((\d+) 🔬 scientists, plus Exotic Matter for the deeper rings\) to find (\d+) to (\d+) anomalies \(📡 Anomaly Scanners research\), then send a courier ship to one\. Each anomaly lasts 3 to 5 trips, then collapses\.`,
+  "📡 <b>Anomalías:</b> escanea un anillo ($1 🔬 científicos, más materia exótica en los anillos profundos) para encontrar de $2 a $3 anomalías (investigación 📡 Escáneres de anomalías) y envía una nave mensajera a una. Cada anomalía aguanta de 3 a 5 viajes y luego colapsa.");
+hrx(String.raw`👾 <b>Voidspawn:<\/b> ambushes happen on (\d+)% of trips in the Shallow Rift, (\d+)% in the Deep Rift and (\d+)% in the Core\. Without an escort they take half the loot \(everything at a nest\)\. A 🛡️ frigate drives them off, but has a (\d+)% chance to be destroyed \(and then half the loot is lost\)\. Sometimes an ⚡ Exotic Surge doubles the loot, or a ⏳ time slip sends your ship home at once\.`,
+  "👾 <b>Engendros del vacío:</b> hay emboscadas en el $1 % de los viajes a la Grieta superficial, el $2 % en la Grieta profunda y el $3 % en el Núcleo. Sin escolta se llevan la mitad del botín (todo en un nido). Una 🛡️ fragata los ahuyenta, pero tiene un $4 % de probabilidad de ser destruida (y entonces se pierde la mitad del botín). A veces una ⚡ oleada exótica duplica el botín, o un ⏳ salto temporal manda tu nave a casa al instante.");
+hrx(String.raw`⚛️ <b>Exotic Matter<\/b> is found only in the Rift and can't be sold\. It pays for the Rift research, the Nyxari love it as a gift, and with 🧪 Exotic Containment you craft 🔋 Phase Cells \(2 Exotic Matter \+ 2 Ancient Relics\)\. 📜 Find all (\d+) log pages to learn the Rift's story\.`,
+  "⚛️ La <b>materia exótica</b> solo se encuentra en la Grieta y no se puede vender. Paga la investigación de la Grieta, a los Nyxari les encanta como regalo, y con 🧪 Contención exótica fabricas 🔋 células de fase (2 de materia exótica + 2 reliquias antiguas). 📜 Encuentra las $1 páginas de bitácora para conocer la historia de la Grieta.");
+H("🌀 <b>The Rift</b>, the first part of the Space Logistics finale. Once you have met all 9 races and the First Ones trust you, they reveal a glowing tear in space (🌌 Space → 🌀 Rift). Scan its rings for anomalies (wrecks, Exotic Blooms, Gravity Wells, Wormholes, Voidspawn Nests and beacons), send courier ships to explore them, and watch out for Voidspawn ambushes. Bring home ⚛️ Exotic Matter, find 12 log pages, meet the <b>Nyxari</b>, the Wardens of the Rift, and unlock 3 new research lines and 🔋 Phase Cell crafting.",
+  "🌀 <b>La Grieta</b>, la primera parte del final de Logística espacial. Cuando conozcas a las 9 razas y los Primeros confíen en ti, te revelarán una grieta brillante en el espacio (🌌 Espacio → 🌀 Grieta). Escanea sus anillos en busca de anomalías (pecios, floraciones exóticas, pozos gravitatorios, agujeros de gusano, nidos de engendros del vacío y balizas), envía naves mensajeras a explorarlas y cuidado con las emboscadas de los engendros del vacío. Trae ⚛️ materia exótica, encuentra 12 páginas de bitácora, conoce a los <b>Nyxari</b>, los Guardianes de la Grieta, y desbloquea 3 nuevas líneas de investigación y la artesanía de 🔋 células de fase.");
+H("🏆 5 new 🪐 Space achievements for the Rift: open it, explore 25 anomalies, find all 12 log pages, meet the Nyxari and become their Allies.",
+  "🏆 5 logros nuevos de 🪐 Espacio para la Grieta: ábrela, explora 25 anomalías, encuentra las 12 páginas de bitácora, conoce a los Nyxari y hazte su aliado.");
+H("🆘 Alien emergencies now also come from the Oracles of Vael, the Cogitarium and the First Ones (they used to show an empty message).",
+  "🆘 Las emergencias alienígenas ahora también llegan de los Oráculos de Vael, el Cogitarium y los Primeros (antes mostraban un mensaje vacío).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

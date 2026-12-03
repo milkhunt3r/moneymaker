@@ -285,6 +285,12 @@ const ACHIEVEMENTS = [
       { id: "spAllies3", icon: "👑", name: "Friends forever",        desc: "Become Allies with 3 alien races",             goal: 3,  get: () => races().filter(r => r.found && (r.pts || 0) >= 5000).length },
       { id: "spRoute1",  icon: "🛣️", name: "Open for business",      desc: "Open your first trade route",                   goal: 1,  get: () => (S().stats || {}).routes || 0 },
       { id: "spSold1k",  icon: "🏪", name: "Galactic merchant",      desc: "Sell 1,000 alien goods at the market",          goal: 1000, get: () => (S().stats || {}).sold || 0 },
+      // 🌀 the Rift (js/34g-space-rift.js)
+      { id: "rfOpen",    icon: "🌀", name: "Into the Rift",          desc: "Open the Rift",                                 goal: 1,  get: () => (S().rift || {}).open ? 1 : 0 },
+      { id: "rfScan25",  icon: "📡", name: "Anomaly hunter",         desc: "Explore 25 anomalies in the Rift",              goal: 25, get: () => ((S().rift || {}).stats || {}).exp || 0 },
+      { id: "rfLogs",    icon: "📜", name: "Archivist",              desc: "Find all 12 log pages in the Rift",             goal: 12, get: () => ((S().rift || {}).logs || []).length },
+      { id: "rfNyx",     icon: "🛡️", name: "First Warden",           desc: "Meet the Nyxari",                               goal: 1,  get: () => ((S().races || {}).nyxari || {}).found ? 1 : 0 },
+      { id: "rfNyxAlly", icon: "🤝", name: "Shield-sister",          desc: "Become Allies with the Nyxari",                 goal: 1,  get: () => (((S().races || {}).nyxari || {}).pts || 0) >= 5000 ? 1 : 0 },
     ].map(a => ({ ...a, cat: "space" }));
   })(),
   { id: "satellite", cat: "logistics", icon: "🛰️", name: "Eye in the sky", desc: "Launch a satellite", goal: 1, get: () => state.science && state.science.satellite ? 1 : 0 },
@@ -345,7 +351,7 @@ if (state.achievements.bigWin) { if (!state.achievements.royal) state.achievemen
 
 // 🏅 painted achievement badges (assets/ach/<id>.webp); achievements without one keep their emoji
 const petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned].filter(Boolean).length;
-const ACH_PICS = new Set(["giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
+const ACH_PICS = new Set(["rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
   "tax10", "tax100", "tax1000", "cosmetic1", "emperor", "fullSet",
   "click100", "click1k", "click10k", "click100k", "inc5k", "inc10k", "nobel1", "nobel5", "nobel10", "sciSpace", "spaceOk", "spaceFail",
   "glevel5", "bet1s", "glevel25", "bet100s", "glevel50", "glevel99", "bj500", "casinoUp", "vp500", "uth500", "plinko250", "rouNumber",
@@ -360,7 +366,7 @@ const ACH_PICS = new Set(["giftSend10", "giftSend50", "giftOpen20", "baoFind", "
   // built from existing art in a badge rim (bronze rim = the first step, gold = the bigger one)
   "astro", "station", "wash3", "repair3", "salon3", "casino2", "hotel2", "warehouse5", "law10", "agents100", "mine1", "mine4", "port", "recruit", "artbiz", "sciUni", "sciLab", "parks2", "boost-energy-10", "boost-energy-100", "boost-pill-10", "boost-pill-100", "boost-influence-10", "boost-influence-100", "mineCoal", "mineSilver", "mineGold", "mineDiamond", "mineChest1", "mineLift1", "mineLift20", "gene10", "gene50", "satellite", "play-roulette-100", "play-roulette-1000", "play-blackjack-100", "play-blackjack-1000", "play-plinko-100", "play-plinko-1000", "play-climb-100", "play-climb-1000", "play-vp-100", "play-vp-1000", "play-uth-100", "play-uth-1000", "bac50", "bac100", "bac500", "bacStreak3", "gc50", "gc100", "gc500", "gcFree", "gcBuy",
   // 🚀 Nebula Strike
-  "duelRps1", "duelRps5", "duelRps20", "duelDice1", "duelDice5", "duelDice20", "duelChest1", "duelChest5", "duelChest20", "duelRace1", "duelRace5", "duelRace20", "spMeet1", "spMeet6", "spFriend", "spAlly", "spGifts50", "spMeet9", "spAllies3", "spRoute1", "spSold1k",
+  "duelRps1", "duelRps5", "duelRps20", "duelDice1", "duelDice5", "duelDice20", "duelChest1", "duelChest5", "duelChest20", "duelRace1", "duelRace5", "duelRace20", "spMeet1", "spMeet6", "spFriend", "spAlly", "spGifts50", "spMeet9", "spAllies3", "spRoute1", "spSold1k", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly",
   "shLv1", "shLv2", "shLv3", "shLv4", "shLv5", "shLoot10", "petLove", "petTaps", "shPet", "shPerfect", "shBlock50", "shKill1k", "shWins10", "shFleet", "shMaxShip", "shDust5k"]);
 const achIcon = (a, cls = "") => {
   if (!ACH_PICS.has(a.id)) return a.icon;

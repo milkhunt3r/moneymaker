@@ -2132,10 +2132,10 @@ H("🗺️ <b>Level 5: Pirates' Lost Treasure</b> has no boss: survive for 5 min
   "🗺️ <b>Nivel 5: El tesoro perdido de los piratas</b> no tiene jefe: sobrevive 5 minutos mientras la acción no deja de crecer. Cuidado con los 🦈 tiburones espaciales, los monos de pólvora con sus grandes balas de cañón y las rocas malditas y mástiles rotos que no se pueden destruir (tus disparos rebotan en ellos, así que esquívalos). Sobrevive para ganar el mismo cofre del botín pirata.");
 
 /* 🌌 Space logistics (js/34-space.js) */
-var SP_ES_NAME = { "Kragg": "Kragg", "Aurumites": "Aurumitas", "Glimmerkin": "Glimmerkin", "Vynari": "Vynari", "Lumerians": "Lumerianos", "Void Corsairs": "Corsarios del Vacío", "Oracles of Vael": "Oráculos de Vael", "Cogitarium": "Cogitarium", "First Ones": "Primeros" };
-var SP_ES_GOOD = { "Star Crystals": "Cristales estelares", "Void Gold": "Oro del vacío", "Nebula Cores": "Núcleos de nebulosa", "Living Silk": "Seda viva", "Echo Pearls": "Perlas de eco", "Pirate Charts": "Cartas piratas", "Time Shards": "Fragmentos del tiempo", "Nano Parts": "Nanopiezas", "Ancient Relics": "Reliquias antiguas" };
+var SP_ES_NAME = { "Kragg": "Kragg", "Aurumites": "Aurumitas", "Glimmerkin": "Glimmerkin", "Vynari": "Vynari", "Lumerians": "Lumerianos", "Void Corsairs": "Corsarios del Vacío", "Oracles of Vael": "Oráculos de Vael", "Cogitarium": "Cogitarium", "First Ones": "Primeros", "Nyxari": "Nyxari" };
+var SP_ES_GOOD = { "Star Crystals": "Cristales estelares", "Void Gold": "Oro del vacío", "Nebula Cores": "Núcleos de nebulosa", "Living Silk": "Seda viva", "Echo Pearls": "Perlas de eco", "Pirate Charts": "Cartas piratas", "Time Shards": "Fragmentos del tiempo", "Nano Parts": "Nanopiezas", "Ancient Relics": "Reliquias antiguas", "Aegis Plating": "Blindaje Égida", "Exotic Matter": "Materia exótica" };
 var SP_ES_LV = { "Unknown": "Desconocida", "Contacted": "Contactada", "Acquainted": "Conocida", "Friendly": "Amistosa", "Trusted": "De confianza", "Allies": "Aliada" };
-var SP_ES_TITLE = { "Rock-eaters": "Comerrocas", "Bankers": "Banqueros", "Star-chasers": "Cazaestrellas", "Bio-collectors": "Biocoleccionistas", "Art lovers": "Amantes del arte", "Space pirates": "Piratas espaciales", "Mystics": "Místicos", "Machines": "Máquinas", "Ancients": "Ancestrales" };
+var SP_ES_TITLE = { "Rock-eaters": "Comerrocas", "Bankers": "Banqueros", "Star-chasers": "Cazaestrellas", "Bio-collectors": "Biocoleccionistas", "Art lovers": "Amantes del arte", "Space pirates": "Piratas espaciales", "Mystics": "Místicos", "Machines": "Máquinas", "Ancients": "Ancestrales", "Rift Wardens": "Guardianes de la Grieta" };
 var spN = (n) => SP_ES_NAME[n] || n, spG = (g) => SP_ES_GOOD[g] || g, spL = (l) => SP_ES_LV[l] || l;
 var SP_RX_NAME = Object.keys(SP_ES_NAME).join("|"), SP_RX_GOOD = Object.keys(SP_ES_GOOD).join("|"), SP_RX_LV = Object.keys(SP_ES_LV).join("|");
 Object.assign(ES, SP_ES_NAME, SP_ES_GOOD, SP_ES_LV, SP_ES_TITLE, {
@@ -2330,7 +2330,8 @@ function spBonusEs(x) {
     .replace(/^Gift and exploring trips 15% faster$/, "Viajes de regalo y exploración un 15 % más rápidos")
     .replace(/^\+1 spaceship( \(and trips stay 15% faster\))?$/, (m, a) => `+1 nave espacial${a ? " (y los viajes siguen un 15 % más rápidos)" : ""}`)
     .replace(/^\+1 spaceship · trips 15% faster$/, "+1 nave espacial · viajes un 15 % más rápidos")
-    .replace(/^\+(\d+)% on every 🏪 Market price$/, "+$1 % en todos los precios del 🏪 Mercado");
+    .replace(/^\+(\d+)% on every 🏪 Market price$/, "+$1 % en todos los precios del 🏪 Mercado")
+    .replace(/^\+(\d+)% Exotic Matter from the Rift's anomalies$/, "+$1 % de materia exótica de las anomalías de la Grieta");
 }
 rx(String.raw`(Trusted|Allies): (.+)`, (m, l, x) => { const o = spBonusEs(x); return o === x ? null : `${l === "Trusted" ? "De confianza" : "Aliada"}: ${o}`; });
 rx(String.raw`(${SP_RX_NAME}): (.+)`, (m, n, x) => { const o = spBonusEs(x); return o === x ? null : `${spN(n)}: ${o}`; });
@@ -2785,9 +2786,14 @@ H("🎡 Roulette: new <b>↶ Undo last bet</b> button. It takes back your last c
 ES["Free bet chips: what the bet pays goes to your money."] = "Fichas de apuesta gratis: lo que pague la apuesta va a tu dinero.";
 rx(String.raw`On the table now: (${NUM}) free\.`, "En la mesa ahora: $1 gratis.");
 // 🔬 space research & crafting (js/34d-space-research.js)
-var SP_ES_CRAFT = { "Resonance Prisms": "Prismas de resonancia", "Voidsteel Ingots": "Lingotes de acero del vacío", "Star Sails": "Velas estelares", "Chrono Chips": "Cronochips" };
+var SP_ES_CRAFT = { "Resonance Prisms": "Prismas de resonancia", "Voidsteel Ingots": "Lingotes de acero del vacío", "Star Sails": "Velas estelares", "Chrono Chips": "Cronochips", "Phase Cells": "Células de fase" };
 var SP_RX_CRAFT = Object.keys(SP_ES_CRAFT).join("|"), spC = (c) => SP_ES_CRAFT[c] || c;
-var SP_ES_RES = { "Space crafting": "Artesanía espacial", "Extra ship slots": "Hangares extra", "Cargo holds": "Bodegas de carga", "Ship engines": "Motores de nave", "Outposts": "Puestos avanzados",
+var SP_ES_RES = { "Rift Navigation": "Navegación de la Grieta", "Anomaly Scanners": "Escáneres de anomalías", "Exotic Containment": "Contención exótica",
+  "Opens the Shallow Rift": "Abre la Grieta superficial", "Opens the Deep Rift (also needs the Nyxari Acquainted)": "Abre la Grieta profunda (también necesita a los Nyxari Conocidos)",
+  "Opens the Rift Core (also needs the Nyxari Trusted)": "Abre el Núcleo de la Grieta (también necesita a los Nyxari De confianza)",
+  "3 anomalies per ring": "3 anomalías por anillo", "4 anomalies per ring": "4 anomalías por anillo", "5 anomalies per ring": "5 anomalías por anillo",
+  "+25% Exotic Matter, and Phase Cell crafting": "+25 % de materia exótica, y artesanía de células de fase", "+50% Exotic Matter": "+50 % de materia exótica", "+100% Exotic Matter": "+100 % de materia exótica",
+  "Space crafting": "Artesanía espacial", "Extra ship slots": "Hangares extra", "Cargo holds": "Bodegas de carga", "Ship engines": "Motores de nave", "Outposts": "Puestos avanzados",
   "Unlocks crafting: 60 s per unit": "Desbloquea la artesanía: 60 s por unidad", "Crafting: 45 s per unit": "Artesanía: 45 s por unidad", "Crafting: 30 s per unit": "Artesanía: 30 s por unidad", "Crafting: 30 s per unit, and batches of 150": "Artesanía: 30 s por unidad, y lotes de 150", "Space crafting level 3": "Artesanía espacial nivel 3",
   "+1 ship": "+1 nave", "+1 ship (2 in total)": "+1 nave (2 en total)", "+1 ship (3 in total)": "+1 nave (3 en total)",
   "+10 goods on every trip": "+10 bienes en cada viaje", "+10 goods on every trip (+20 in total)": "+10 bienes en cada viaje (+20 en total)", "+15 goods on every trip (+35 in total)": "+15 bienes en cada viaje (+35 en total)",
@@ -3796,6 +3802,135 @@ H("🃏 Play together tables are bigger: the table uses more of the screen on PC
   "🃏 Las mesas de jugar juntos son más grandes: en PC la mesa ocupa más pantalla y las cartas de Hold'em son más grandes. El nombre de la mano y el resultado de cada jugador aparecen ahora bajo su nombre en el borde de la mesa, así nada tapa las cartas.");
 H("📱 Full screen now works on phones too, in 🚀 Nebula Strike and 🚗 Rush Hour: tap the button under ⏸️ or tick <b>Play in full screen</b>. On Android the browser bars disappear and the phone turns the right way for the game. On iPhone the game covers the page, the menus are hidden and the page no longer slides up and down.",
   "📱 La pantalla completa ya funciona también en el móvil, en 🚀 Nebula Strike y 🚗 Rush Hour: toca el botón bajo ⏸️ o marca <b>Jugar en pantalla completa</b>. En Android desaparecen las barras del navegador y el móvil gira hacia el lado del juego. En iPhone el juego cubre la página, los menús se ocultan y la página ya no se desliza arriba y abajo.");
+/* 🌀 The Rift (js/34g-space-rift.js) */
+var RF_ES_SITE = { "Derelict Wreck": "Pecio abandonado", "Gravity Well": "Pozo gravitatorio", "Exotic Bloom": "Floración exótica", "Signal Beacon": "Baliza de señales", "Wormhole": "Agujero de gusano", "Voidspawn Nest": "Nido de engendros del vacío" };
+var RF_ES_RING = { "Shallow Rift": "Grieta superficial", "Deep Rift": "Grieta profunda", "Rift Core": "Núcleo de la Grieta" };
+var RF_RX_SITE = Object.keys(RF_ES_SITE).join("|"), RF_RX_RING = Object.keys(RF_ES_RING).join("|");
+var rfS = (x) => RF_ES_SITE[x] || x, rfR = (x) => RF_ES_RING[x] || x;
+var RF_ES_LOGS = {
+  "Day 1. The First Ones told us the tear was sealed forever. Then why is it glowing again?": "Día 1. Los Primeros nos dijeron que la grieta estaba sellada para siempre. Entonces, ¿por qué vuelve a brillar?",
+  "The crew says they hear whispers in the engines. I told them it's just the Rift bending the sound. I hope I'm right.": "La tripulación dice que oye susurros en los motores. Les dije que es la Grieta, que dobla el sonido. Espero tener razón.",
+  "We found crystals growing on empty rocks. Exotic Matter, the scientists call it. It hums when you hold it.": "Hemos encontrado cristales que crecen sobre rocas vacías. Materia exótica, la llaman los científicos. Zumba cuando la coges.",
+  "Something big moved behind the third ring today. Our scanners called it a 'gravity echo'. I called it a monster.": "Hoy algo enorme se ha movido detrás del tercer anillo. Los escáneres lo llamaron «eco gravitatorio». Yo lo llamé monstruo.",
+  "The Nyxari station answered our hail. Their captain only said one word: 'Leave.' We didn't.": "La estación Nyxari respondió a nuestra llamada. Su capitana solo dijo una palabra: «Marchaos». No lo hicimos.",
+  "The Voidspawn hunt in swarms, like insects. Alone they are small. Together they ate a cargo ship in a minute.": "Los engendros del vacío cazan en enjambres, como insectos. Solos son pequeños. Juntos se comieron un carguero en un minuto.",
+  "Time runs strangely near the Gravity Wells. Our clocks came back three hours younger than we did.": "El tiempo corre raro cerca de los pozos gravitatorios. Nuestros relojes volvieron tres horas más jóvenes que nosotros.",
+  "The Nyxari say the First Ones built a lock around the Heart, and they are its guards. The lock is cracking.": "Los Nyxari dicen que los Primeros construyeron un cerrojo alrededor del Corazón, y que ellos son sus guardianes. El cerrojo se está agrietando.",
+  "I saw the Heart through the telescope. A crystal as big as a moon, beating like a living thing.": "He visto el Corazón por el telescopio. Un cristal tan grande como una luna, que late como un ser vivo.",
+  "Our ship is torn and drifting. If someone finds this log: don't fly into the Core without warships.": "Nuestra nave está rota y a la deriva. Si alguien encuentra esta bitácora: no entréis en el Núcleo sin naves de guerra.",
+  "The Nyxari came for us after all. Warriors who respect courage. Maybe we can be allies one day.": "Al final los Nyxari vinieron a por nosotros. Guerreros que respetan el valor. Quizá algún día seamos aliados.",
+  "Last entry. Something with many eyes is waking up in the Heart. Whoever reads this: finish what the First Ones started.": "Última entrada. Algo con muchos ojos está despertando en el Corazón. Quien lea esto: termina lo que empezaron los Primeros.",
+};
+var rfLootEs = (l) => l.replace(new RegExp(`(\\d+) (${SP_RX_GOOD}|${SP_RX_CRAFT})`, "g"), (m, n, g) => `${n} ${SP_ES_GOOD[g] || SP_ES_CRAFT[g] || g}`)
+  .replace("a log page", "una página de bitácora").replace("a wormhole shortcut", "un atajo por agujero de gusano").replace(/^nothing$/, "nada");
+Object.assign(ES, RF_ES_SITE, RF_ES_RING, RF_ES_LOGS, {
+  "Rift": "Grieta", "The Rift": "La Grieta", "A tear in space": "Una grieta en el espacio", "Sealed": "Sellada", "Anomalies": "Anomalías", "To the Rift": "A la Grieta",
+  "Open the Rift map": "Abrir el mapa de la Grieta", "Expeditions": "Expediciones", "Log pages": "Páginas de bitácora", "Unknown station": "Estación desconocida",
+  "Heart of the Rift": "Corazón de la Grieta", "Couriers free": "Naves mensajeras libres", "Frigates free": "Fragatas libres", "Rings": "Anillos", "Explored": "Exploradas",
+  "Ambushes": "Emboscadas", "Exotic Matter found": "Materia exótica encontrada", "Loot": "Botín", "Voidspawn": "Engendros del vacío", "Onward": "Adelante", "arrives in": "llega en",
+  "A tear in space the First Ones sealed long ago. Strange anomalies drift around it, full of Exotic Matter, and the Nyxari stand guard.": "Una grieta en el espacio que los Primeros sellaron hace mucho. A su alrededor flotan extrañas anomalías llenas de materia exótica, y los Nyxari montan guardia.",
+  "A crack of magenta light near the First Ones' golden ruins. Your scanners can't see inside, and the First Ones won't talk about it.": "Una grieta de luz magenta cerca de las ruinas doradas de los Primeros. Tus escáneres no ven lo que hay dentro, y los Primeros no quieren hablar de ella.",
+  "Scan a ring to find anomalies, then send courier ships to explore them. Each anomaly lasts a few trips before it collapses. A 🛡️ frigate escort drives off the Voidspawn.": "Escanea un anillo para encontrar anomalías y envía naves mensajeras a explorarlas. Cada anomalía aguanta unos cuantos viajes antes de colapsar. Una escolta de 🛡️ fragata ahuyenta a los engendros del vacío.",
+  "An old ship torn in half by the Rift. Its cargo holds are still full, and sometimes its log survived.": "Una vieja nave partida en dos por la Grieta. Sus bodegas siguen llenas y a veces su bitácora ha sobrevivido.",
+  "Space folds in on itself here. Trips take 1.5× longer, but the bent time leaves lots of Time Shards behind.": "Aquí el espacio se pliega sobre sí mismo. Los viajes duran 1,5× más, pero el tiempo doblado deja muchos fragmentos del tiempo.",
+  "Crystals of raw Exotic Matter growing like a flower. The main source of the Rift's treasure.": "Cristales de materia exótica en bruto que crecen como una flor. La principal fuente del tesoro de la Grieta.",
+  "An ancient antenna still calling out into the dark. Someone, long ago, wanted to be found.": "Una antena antigua que sigue llamando en la oscuridad. Hace mucho, alguien quería que lo encontraran.",
+  "A tunnel through space. Flying through it charts a shortcut: every space trip is 30% faster for 24 hours.": "Un túnel a través del espacio. Atravesarlo traza un atajo: todos los viajes espaciales son un 30 % más rápidos durante 24 horas.",
+  "A hive of the creatures that crawl out of the Rift. Twice the Exotic Matter, but the Voidspawn attack most ships.": "Una colmena de las criaturas que salen de la Grieta. El doble de materia exótica, pero los engendros del vacío atacan a casi todas las naves.",
+  "Become Acquainted with the Nyxari": "Hazte Conocido de los Nyxari", "Become Trusted with the Nyxari": "Gánate la confianza de los Nyxari",
+  "This ring is full: explore the anomalies first": "Este anillo está lleno: explora antes sus anomalías", "This ring is closed.": "Este anillo está cerrado.",
+  "No free frigate right now.": "Ahora mismo no hay ninguna fragata libre.", "Research 🛡️ Escort Frigates to protect your couriers.": "Investiga 🛡️ Fragatas de escolta para proteger tus naves mensajeras.",
+  "All your courier ships are busy.": "Todas tus naves mensajeras están ocupadas.", "someone is calling...": "alguien está llamando...",
+  "a log page and Nyxari friendship": "una página de bitácora y amistad con los Nyxari", "24 h of 30% faster space trips, and a little Exotic Matter": "24 h de viajes espaciales un 30 % más rápidos, y un poco de materia exótica",
+  "The Rift": "La Grieta", "← The Rift": "← La Grieta", "A courier is back from the Rift": "Una nave mensajera ha vuelto de la Grieta", "A ring is empty: scan it for anomalies": "Un anillo está vacío: escanéalo en busca de anomalías",
+  "Pages from old ships lost in the Rift. Find them in 🛰️ wrecks and 📡 beacons.": "Páginas de viejas naves perdidas en la Grieta. Encuéntralas en 🛰️ pecios y 📡 balizas.",
+  "Research 🧪 Exotic Containment to craft them": "Investiga 🧪 Contención exótica para fabricarlas",
+  "The Nyxari": "Los Nyxari", "A stern order of armoured, star-freckled warriors who have guarded the Rift for ages. They respect strength and courage more than gold.": "Una orden severa de guerreros acorazados con pecas de estrellas que custodian la Grieta desde hace siglos. Respetan la fuerza y el valor más que el oro.",
+  "\"Long ago we sealed a tear in space, and set guards around it. Now the seal is cracking, and things are crawling out.\"": "«Hace mucho sellamos una grieta en el espacio y pusimos guardianes a su alrededor. Ahora el sello se resquebraja y algo está saliendo».",
+  "\"You followed our beacon. Few traders are that brave, or that foolish.\"": "«Has seguido nuestra baliza. Pocos comerciantes son tan valientes, o tan insensatos».",
+  "\"We are the Nyxari, the Wardens of the Rift. The First Ones left us here to guard the Heart. Bring us Exotic Matter and we will speak again.\"": "«Somos los Nyxari, los Guardianes de la Grieta. Los Primeros nos dejaron aquí para custodiar el Corazón. Tráenos materia exótica y volveremos a hablar».",
+  "A crystal as big as a moon, beating like a living thing inside the First Ones' cracked lock. Something with many eyes is waking up in there.": "Un cristal tan grande como una luna que late como un ser vivo dentro del cerrojo agrietado de los Primeros. Algo con muchos ojos está despertando ahí dentro.",
+  "A dark fortress at the edge of the Rift, ringed by turrets. It doesn't answer your hails. Maybe a beacon in the Shallow Rift will tell you more.": "Una fortaleza oscura en el borde de la Grieta, rodeada de torretas. No responde a tus llamadas. Quizá una baliza de la Grieta superficial te cuente más.",
+  "Voidspawn broke through the wall of their station!": "¡Los engendros del vacío han atravesado el muro de su estación!", "Their great crystal cracked and the future went dark!": "¡Su gran cristal se ha agrietado y el futuro se ha vuelto oscuro!",
+  "A virus is making their little helpers dance instead of work!": "¡Un virus hace que sus pequeños ayudantes bailen en vez de trabajar!", "Their golden ruins are crumbling in a gravity storm!": "¡Sus ruinas doradas se desmoronan en una tormenta gravitatoria!",
+  "Into the Rift": "Hacia la Grieta", "Open the Rift": "Abre la Grieta", "Anomaly hunter": "Cazador de anomalías", "Explore 25 anomalies in the Rift": "Explora 25 anomalías en la Grieta",
+  "Archivist": "Archivista", "Find all 12 log pages in the Rift": "Encuentra las 12 páginas de bitácora de la Grieta", "First Warden": "Primer Guardián", "Meet the Nyxari": "Conoce a los Nyxari",
+  "Shield-sister": "Hermanos de escudo", "Become Allies with the Nyxari": "Hazte Aliado de los Nyxari", "from the Nyxari": "de los Nyxari",
+});
+H(`"You have proven yourself, trader. Go to the Rift. Find our old guards, the <b>Nyxari</b>, and learn what wakes in the Heart."`, `«Has demostrado tu valía, comerciante. Ve a la Grieta. Encuentra a nuestros viejos guardianes, los <b>Nyxari</b>, y descubre qué despierta en el Corazón».`);
+H("Research <b>🌀 Rift Navigation</b> (🌌 Space → Research) to fly into the Shallow Rift.", "Investiga <b>🌀 Navegación de la Grieta</b> (🌌 Espacio → Investigación) para volar a la Grieta superficial.");
+H("🔬 Research <b>🌀 Rift Navigation</b> (🌌 Space → Research) to fly into the Rift.", "🔬 Investiga <b>🌀 Navegación de la Grieta</b> (🌌 Espacio → Investigación) para volar a la Grieta.");
+H("You met the <b>Nyxari</b>! Pick their station on the Rift map to send gifts. Their friendship opens the deeper rings.", "¡Has conocido a los <b>Nyxari</b>! Elige su estación en el mapa de la Grieta para enviarles regalos. Su amistad abre los anillos más profundos.");
+H("🌀 The First Ones trust you with their oldest secret: the <b>Rift</b>, a tear in space they sealed long ago. It is glowing again. See 🚢 Logistics → 🌌 Space → 🌀 Rift.", "🌀 Los Primeros te confían su secreto más antiguo: la <b>Grieta</b>, una grieta en el espacio que sellaron hace mucho. Vuelve a brillar. Mira en 🚢 Logística → 🌌 Espacio → 🌀 Grieta.");
+H("The First Ones trust you with their oldest secret: the <b>Rift</b>, a tear in space they sealed long ago. It is glowing again. See 🚢 Logistics → 🌌 Space → 🌀 Rift.", "Los Primeros te confían su secreto más antiguo: la <b>Grieta</b>, una grieta en el espacio que sellaron hace mucho. Vuelve a brillar. Mira en 🚢 Logística → 🌌 Espacio → 🌀 Grieta.");
+Object.assign(ES, { "The First Ones trust you with their oldest secret: the <b>Rift</b>, a tear in space they sealed long ago. It is glowing again. See 🚢 Logistics → 🌌 Space → 🌀 Rift.": "Los Primeros te confían su secreto más antiguo: la <b>Grieta</b>, una grieta en el espacio que sellaron hace mucho. Vuelve a brillar. Mira en 🚢 Logística → 🌌 Espacio → 🌀 Grieta.",
+  "First contact! The beacon led your courier to the <b>Nyxari</b>, the Wardens of the Rift.": "¡Primer contacto! La baliza llevó a tu nave mensajera hasta los <b>Nyxari</b>, los Guardianes de la Grieta." });
+H("First contact! The beacon led your courier to the <b>Nyxari</b>, the Wardens of the Rift.", "¡Primer contacto! La baliza llevó a tu nave mensajera hasta los <b>Nyxari</b>, los Guardianes de la Grieta.");
+H("🛡️ First contact! The beacon led your courier to the <b>Nyxari</b>, the Wardens of the Rift.", "🛡️ ¡Primer contacto! La baliza llevó a tu nave mensajera hasta los <b>Nyxari</b>, los Guardianes de la Grieta.");
+H("🔒 Only a war fleet could reach the Heart. The Nyxari are building one: <b>coming in a future update</b>.", "🔒 Solo una flota de guerra podría llegar al Corazón. Los Nyxari están construyendo una: <b>llegará en una próxima actualización</b>.");
+H("Become <b>{i}Trusted</b> with the <b>First Ones</b> and they might share their secret.", "Gánate la <b>{i}confianza</b> de los <b>Primeros</b> y quizá compartan su secreto.");
+H("A tear in space<small>🔒 Sealed</small>", "Una grieta en el espacio<small>🔒 Sellada</small>");
+H("Unknown station<small>❓</small>", "Estación desconocida<small>❓</small>");
+H("Heart of the Rift<small>🔒 Sealed</small>", "Corazón de la Grieta<small>🔒 Sellado</small>");
+H("The Rift<small>🌀 Anomalies</small>", "La Grieta<small>🌀 Anomalías</small>");
+hrx(String.raw`The Rift<small>🌀 (\d+) exploring<\/small>`, "La Grieta<small>🌀 $1 explorando</small>");
+hrx(String.raw`Nyxari<small>(${SP_RX_LV})<\/small>`, (m, l) => `Nyxari<small>${spL(l)}</small>`);
+hrx(String.raw`(${RF_RX_SITE})<small>(●+)<\/small>`, (m, n, d) => `${rfS(n)}<small>${d}</small>`);
+hrx(String.raw`(🔒 )?(${RF_RX_RING})`, (m, l, n) => `${l || ""}${rfR(n)}`);
+hrx(String.raw`\{i\}(${RF_RX_SITE})( \+ \{i\})? · (arrives in|coming home, back in) <b>([^<]+)<\/b>`, (m, n, e, w, c) => `{i}${rfS(n)}${e || ""} · ${w === "arrives in" ? "llega en" : "vuelve a casa, de vuelta en"} <b>${c}</b>`);
+rx(String.raw`(${RF_RX_SITE})( \+)? · (arrives in|coming home, back in)`, (m, n, e, w) => `${rfS(n)}${e || ""} · ${w === "arrives in" ? "llega en" : "vuelve a casa, de vuelta en"}`);
+rx(String.raw`(${RF_RX_SITE}) \+`, (m, n) => `${rfS(n)} +`);
+rx(String.raw`(\d+) min round trip · 👾 (\d+)% ambush`, "$1 min ida y vuelta · 👾 $2 % de emboscada");
+rx(String.raw`Anomalies: (\d+) \/ (\d+)`, "Anomalías: $1 / $2");
+rx(String.raw`Research 🌀 Rift Navigation (\d)`, "Investiga 🌀 Navegación de la Grieta $1");
+rx(String.raw`Scan · 🔬 (\d+)( \+)?`, (m, n, p) => `Escanear · 🔬 ${n}${p || ""}`);
+hrx(String.raw`📡 Scan · 🔬 (\d+)( \+ \{i\} (\d+))?`, (m, n, p) => `📡 Escanear · 🔬 ${n}${p || ""}`);
+rx(String.raw`(${RF_RX_RING}) · trips left`, (m, n) => `${rfR(n)} · viajes restantes`);
+hrx(String.raw`<b>Distance:<\/b> (\d+) min there, (\d+) min back`, "<b>Distancia:</b> $1 min de ida, $2 min de vuelta");
+rx(String.raw`(\d+) min there, (\d+) min back`, "$1 min de ida, $2 min de vuelta");
+var rfHintEs = (t) => t.replace(/^about (\d+) Exotic Matter$/, "unos $1 de materia exótica").replace(/^about (\d+) Time Shards and a little Exotic Matter$/, "unos $1 fragmentos del tiempo y un poco de materia exótica")
+  .replace(/^about (\d+) crafted resources, money, maybe a 📜 log page$/, "unos $1 recursos fabricados, dinero y quizá una 📜 página de bitácora");
+rx(String.raw`about (\d+) Exotic Matter`, "unos $1 de materia exótica");
+rx(String.raw`about (\d+) Time Shards and a little Exotic Matter`, "unos $1 fragmentos del tiempo y un poco de materia exótica");
+rx(String.raw`about (\d+) crafted resources, money, maybe a 📜 log page`, "unos $1 recursos fabricados, dinero y quizá una 📜 página de bitácora");
+hrx(String.raw`<b>Loot:<\/b> (\S+) (.+)`, (m, e, t) => `<b>Botín:</b> ${e} ${ES[t] || rfHintEs(t)}`);
+var rfAmbEs = (n, all, f) => `${n} % de probabilidad de emboscada. ${all ? "Sin escolta se lo llevan todo." : "Sin escolta se llevan la mitad del botín."} Una fragata los ahuyenta (${f} % de probabilidad de que la destruyan).`;
+rx(String.raw`(\d+)% chance of an ambush\. Without an escort they take (everything|half the loot)\. A frigate drives them off \((\d+)% chance it is destroyed\)\.`, (m, n, w, f) => rfAmbEs(n, w === "everything", f));
+hrx(String.raw`<b>Voidspawn:<\/b> (\d+)% chance of an ambush\. Without an escort they take (everything|half the loot)\. A frigate drives them off \((\d+)% chance it is destroyed\)\.`, (m, n, w, f) => `<b>Engendros del vacío:</b> ${rfAmbEs(n, w === "everything", f)}`);
+rx(String.raw`(🛡️ )?Frigates free: (\d+)`, (m, e, a) => `${e || ""}Fragatas libres: ${a}`);
+rx(String.raw`(📜 )?Log pages \((\d+) \/ (\d+)\)`, (m, e, a, b) => `${e || ""}Páginas de bitácora (${a} / ${b})`);
+hrx(String.raw`<b>#(\d+)<\/b> (.+)`, (m, n, t) => `<b>#${n}</b> ${RF_ES_LOGS[t] || t}`);
+hrx(String.raw`<b>Wormhole shortcut:<\/b> every space trip is 30% faster for <b>([^<]+)<\/b>\.`, "<b>Atajo por agujero de gusano:</b> todos los viajes espaciales son un 30 % más rápidos durante <b>$1</b>.");
+rx(String.raw`(📡 )?Scan done: (\d+) new (?:anomaly|anomalies) in the (${RF_RX_RING})\.`, (m, e, n, r) => `${e || ""}Escaneo terminado: ${n} ${n === "1" ? "anomalía nueva" : "anomalías nuevas"} en la ${rfR(r)}.`);
+rx(String.raw`(🚀 )?A courier ship is on its way to the (${RF_RX_SITE})( with a 🛡️ frigate escort)? \((\d+) min there\)\.`, (m, e, n, x, t) => `${e || ""}Una nave mensajera va de camino a ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())}${x ? " con una escolta de 🛡️ fragata" : ""} (${t} min de ida).`);
+rx(String.raw`(🌀 )?Back from the (${RF_RX_SITE}): (.+)\.`, (m, e, n, l) => `${e || ""}De vuelta de ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())}: ${rfLootEs(l)}.`);
+rx(String.raw`(⚡ )?Exotic Surge at the (${RF_RX_SITE}): double loot!`, (m, e, n) => `${e || ""}¡Oleada exótica en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())}: botín doble!`);
+rx(String.raw`(🛡️ )?Voidspawn attacked your courier at the (${RF_RX_SITE}), but your frigate drove them off!`, (m, e, n) => `${e || ""}¡Los engendros del vacío atacaron a tu nave mensajera en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())}, pero tu fragata los ahuyentó!`);
+rx(String.raw`(💥 )?Voidspawn destroyed your escort frigate at the (${RF_RX_SITE}) and took half the loot! Build a new frigate at 🌍 Home\.`, (m, e, n) => `${e || ""}¡Los engendros del vacío destruyeron tu fragata de escolta en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())} y se llevaron la mitad del botín! Construye otra fragata en 🌍 Hogar.`);
+rx(String.raw`(👾 )?Voidspawn swarmed your courier at the (${RF_RX_SITE}) and took everything! Send a frigate along next time\.`, (m, e, n) => `${e || ""}¡Un enjambre de engendros del vacío asaltó a tu nave mensajera en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())} y se lo llevó todo! La próxima vez envía una fragata.`);
+rx(String.raw`(👾 )?Voidspawn attacked your courier at the (${RF_RX_SITE}) and took half the loot! A frigate escort would drive them off\.`, (m, e, n) => `${e || ""}¡Los engendros del vacío atacaron a tu nave mensajera en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())} y se llevaron la mitad del botín! Una escolta de fragata los ahuyentaría.`);
+rx(String.raw`(⏳ )?A time slip at the (${RF_RX_SITE}) threw your courier home in no time!`, (m, e, n) => `${e || ""}¡Un salto temporal en ${rfS(n).replace(/^(\S)/, (c) => c.toLowerCase())} mandó a tu nave mensajera a casa en un instante!`);
+rx(String.raw`(💥 )?The (${RF_RX_SITE}) collapsed\. Scan the (${RF_RX_RING}) again to find new anomalies\.`, (m, e, n, r) => `${e || ""}${rfS(n)} ha colapsado. Vuelve a escanear la ${rfR(r)} para encontrar nuevas anomalías.`);
+rx(String.raw`(📜 )?New log page found \((\d+) \/ (\d+)\)\. Read it on the 🌀 Rift page\.`, (m, e, a, b) => `${e || ""}Nueva página de bitácora (${a} / ${b}). Léela en la página 🌀 Grieta.`);
+rx(String.raw`(📡 )?The Nyxari picked up your beacon report: \+(\d+) friendship\.`, (m, e, n) => `${e || ""}Los Nyxari recibieron el informe de tu baliza: +${n} de amistad.`);
+rx(String.raw`(\+\d+)% Exotic Matter from the Rift's anomalies`, "$1 % de materia exótica de las anomalías de la Grieta");
+Object.assign(ES, { "Anomaly": "Anomalía", "What you find": "Qué encuentras", "Crafted resources, money, sometimes a 📜 log page": "Recursos fabricados, dinero y a veces una 📜 página de bitácora",
+  "Time Shards (the trip takes 1.5× longer)": "Fragmentos del tiempo (el viaje dura 1,5× más)", "The Nyxari (the first one), then log pages and Nyxari friendship": "Los Nyxari (la primera), luego páginas de bitácora y amistad con los Nyxari",
+  "Every space trip 30% faster for 24 hours": "Todos los viajes espaciales un 30 % más rápidos durante 24 horas", "Twice the Exotic Matter, but 60% ambushes (Deep Rift and Core only)": "El doble de materia exótica, pero un 60 % de emboscadas (solo en la Grieta profunda y el Núcleo)" });
+H("🌀 <b>The Rift</b> (🌌 Space → 🌀 Rift): opened by the First Ones once you met all 9 races and they trust you. It has 3 rings: the Shallow Rift (🌀 Rift Navigation 1), the Deep Rift (level 2, and the Nyxari 🙂 Acquainted) and the Rift Core (level 3, and the Nyxari 💛 Trusted).",
+  "🌀 <b>La Grieta</b> (🌌 Espacio → 🌀 Grieta): los Primeros te la abren cuando conoces a las 9 razas y confían en ti. Tiene 3 anillos: la Grieta superficial (🌀 Navegación de la Grieta 1), la Grieta profunda (nivel 2, y los Nyxari 🙂 Conocidos) y el Núcleo de la Grieta (nivel 3, y los Nyxari 💛 De confianza).");
+hrx(String.raw`📡 <b>Anomalies:<\/b> scan a ring \((\d+) 🔬 scientists, plus Exotic Matter for the deeper rings\) to find (\d+) to (\d+) anomalies \(📡 Anomaly Scanners research\), then send a courier ship to one\. Each anomaly lasts 3 to 5 trips, then collapses\.`,
+  "📡 <b>Anomalías:</b> escanea un anillo ($1 🔬 científicos, más materia exótica en los anillos profundos) para encontrar de $2 a $3 anomalías (investigación 📡 Escáneres de anomalías) y envía una nave mensajera a una. Cada anomalía aguanta de 3 a 5 viajes y luego colapsa.");
+hrx(String.raw`👾 <b>Voidspawn:<\/b> ambushes happen on (\d+)% of trips in the Shallow Rift, (\d+)% in the Deep Rift and (\d+)% in the Core\. Without an escort they take half the loot \(everything at a nest\)\. A 🛡️ frigate drives them off, but has a (\d+)% chance to be destroyed \(and then half the loot is lost\)\. Sometimes an ⚡ Exotic Surge doubles the loot, or a ⏳ time slip sends your ship home at once\.`,
+  "👾 <b>Engendros del vacío:</b> hay emboscadas en el $1 % de los viajes a la Grieta superficial, el $2 % en la Grieta profunda y el $3 % en el Núcleo. Sin escolta se llevan la mitad del botín (todo en un nido). Una 🛡️ fragata los ahuyenta, pero tiene un $4 % de probabilidad de ser destruida (y entonces se pierde la mitad del botín). A veces una ⚡ oleada exótica duplica el botín, o un ⏳ salto temporal manda tu nave a casa al instante.");
+hrx(String.raw`⚛️ <b>Exotic Matter<\/b> is found only in the Rift and can't be sold\. It pays for the Rift research, the Nyxari love it as a gift, and with 🧪 Exotic Containment you craft 🔋 Phase Cells \(2 Exotic Matter \+ 2 Ancient Relics\)\. 📜 Find all (\d+) log pages to learn the Rift's story\.`,
+  "⚛️ La <b>materia exótica</b> solo se encuentra en la Grieta y no se puede vender. Paga la investigación de la Grieta, a los Nyxari les encanta como regalo, y con 🧪 Contención exótica fabricas 🔋 células de fase (2 de materia exótica + 2 reliquias antiguas). 📜 Encuentra las $1 páginas de bitácora para conocer la historia de la Grieta.");
+H("🌀 <b>The Rift</b>, the first part of the Space Logistics finale. Once you have met all 9 races and the First Ones trust you, they reveal a glowing tear in space (🌌 Space → 🌀 Rift). Scan its rings for anomalies (wrecks, Exotic Blooms, Gravity Wells, Wormholes, Voidspawn Nests and beacons), send courier ships to explore them, and watch out for Voidspawn ambushes. Bring home ⚛️ Exotic Matter, find 12 log pages, meet the <b>Nyxari</b>, the Wardens of the Rift, and unlock 3 new research lines and 🔋 Phase Cell crafting.",
+  "🌀 <b>La Grieta</b>, la primera parte del final de Logística espacial. Cuando conozcas a las 9 razas y los Primeros confíen en ti, te revelarán una grieta brillante en el espacio (🌌 Espacio → 🌀 Grieta). Escanea sus anillos en busca de anomalías (pecios, floraciones exóticas, pozos gravitatorios, agujeros de gusano, nidos de engendros del vacío y balizas), envía naves mensajeras a explorarlas y cuidado con las emboscadas de los engendros del vacío. Trae ⚛️ materia exótica, encuentra 12 páginas de bitácora, conoce a los <b>Nyxari</b>, los Guardianes de la Grieta, y desbloquea 3 nuevas líneas de investigación y la artesanía de 🔋 células de fase.");
+H("🏆 5 new 🪐 Space achievements for the Rift: open it, explore 25 anomalies, find all 12 log pages, meet the Nyxari and become their Allies.",
+  "🏆 5 logros nuevos de 🪐 Espacio para la Grieta: ábrela, explora 25 anomalías, encuentra las 12 páginas de bitácora, conoce a los Nyxari y hazte su aliado.");
+H("🆘 Alien emergencies now also come from the Oracles of Vael, the Cogitarium and the First Ones (they used to show an empty message).",
+  "🆘 Las emergencias alienígenas ahora también llegan de los Oráculos de Vael, el Cogitarium y los Primeros (antes mostraban un mensaje vacío).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -5043,7 +5178,7 @@ $("shop").addEventListener("click", (event) => {
     state.special.gallery = { bought: true };
     showNotice(`🏛️ Art Gallery opened! +${fmt(GALLERY_PER_PAINTING)} / sec for each painting in your collection.`);
   }
-  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 55 && typeof giftBuy === "function")) giftBuy();
+  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 56 && typeof giftBuy === "function")) giftBuy();
   if (action === "buySpecial" && btn.dataset.special === "port") {
     if (state.special.port || tankersOwned() < 1 || state.money < PORT_PRICE) return;
     state.money -= PORT_PRICE;
@@ -5537,7 +5672,7 @@ function showView(view) {
   $("achievementsView").hidden = view !== "achievements";
   $("wikiView").hidden = view !== "wiki";
   if ($("profileView")) $("profileView").hidden = view !== "profile";
-  if (view === "profile" && (__eocLoaded >= 53 && typeof renderProfile === "function")) renderProfile();
+  if (view === "profile" && (__eocLoaded >= 54 && typeof renderProfile === "function")) renderProfile();
   if ($("profileBtn")) $("profileBtn").classList.toggle("on", view === "profile");
   // 🎮 Mini-games: the hub, or one game page (state.gamePage: null = hub, "art", "mine")
   const gp = view === "games" ? (state.gamePage || null) : undefined;
@@ -9628,7 +9763,7 @@ function renderSpecialBusinesses() {
     [PORT_PRICE, renderPort],              // 25M
     [GALLERY_PRICE, renderGalleryBiz],     // 50M
     [RECRUIT_PRICE, renderRecruit],        // 10 scoin
-    ...((__eocLoaded >= 55 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
+    ...((__eocLoaded >= 56 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
   ].sort((a, b) => a[0] - b[0]);
   return `<h2 class="specialHead">⭐ Special businesses</h2>` + list.map(([, fn]) => fn()).join("");
 }
@@ -11737,6 +11872,12 @@ var ACHIEVEMENTS = [
       { id: "spAllies3", icon: "👑", name: "Friends forever",        desc: "Become Allies with 3 alien races",             goal: 3,  get: () => races().filter(r => r.found && (r.pts || 0) >= 5000).length },
       { id: "spRoute1",  icon: "🛣️", name: "Open for business",      desc: "Open your first trade route",                   goal: 1,  get: () => (S().stats || {}).routes || 0 },
       { id: "spSold1k",  icon: "🏪", name: "Galactic merchant",      desc: "Sell 1,000 alien goods at the market",          goal: 1000, get: () => (S().stats || {}).sold || 0 },
+      // 🌀 the Rift (js/34g-space-rift.js)
+      { id: "rfOpen",    icon: "🌀", name: "Into the Rift",          desc: "Open the Rift",                                 goal: 1,  get: () => (S().rift || {}).open ? 1 : 0 },
+      { id: "rfScan25",  icon: "📡", name: "Anomaly hunter",         desc: "Explore 25 anomalies in the Rift",              goal: 25, get: () => ((S().rift || {}).stats || {}).exp || 0 },
+      { id: "rfLogs",    icon: "📜", name: "Archivist",              desc: "Find all 12 log pages in the Rift",             goal: 12, get: () => ((S().rift || {}).logs || []).length },
+      { id: "rfNyx",     icon: "🛡️", name: "First Warden",           desc: "Meet the Nyxari",                               goal: 1,  get: () => ((S().races || {}).nyxari || {}).found ? 1 : 0 },
+      { id: "rfNyxAlly", icon: "🤝", name: "Shield-sister",          desc: "Become Allies with the Nyxari",                 goal: 1,  get: () => (((S().races || {}).nyxari || {}).pts || 0) >= 5000 ? 1 : 0 },
     ].map(a => ({ ...a, cat: "space" }));
   })(),
   { id: "satellite", cat: "logistics", icon: "🛰️", name: "Eye in the sky", desc: "Launch a satellite", goal: 1, get: () => state.science && state.science.satellite ? 1 : 0 },
@@ -11797,7 +11938,7 @@ if (state.achievements.bigWin) { if (!state.achievements.royal) state.achievemen
 
 // 🏅 painted achievement badges (assets/ach/<id>.webp); achievements without one keep their emoji
 var petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned].filter(Boolean).length;
-var ACH_PICS = new Set(["giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
+var ACH_PICS = new Set(["rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
   "tax10", "tax100", "tax1000", "cosmetic1", "emperor", "fullSet",
   "click100", "click1k", "click10k", "click100k", "inc5k", "inc10k", "nobel1", "nobel5", "nobel10", "sciSpace", "spaceOk", "spaceFail",
   "glevel5", "bet1s", "glevel25", "bet100s", "glevel50", "glevel99", "bj500", "casinoUp", "vp500", "uth500", "plinko250", "rouNumber",
@@ -11812,7 +11953,7 @@ var ACH_PICS = new Set(["giftSend10", "giftSend50", "giftOpen20", "baoFind", "ba
   // built from existing art in a badge rim (bronze rim = the first step, gold = the bigger one)
   "astro", "station", "wash3", "repair3", "salon3", "casino2", "hotel2", "warehouse5", "law10", "agents100", "mine1", "mine4", "port", "recruit", "artbiz", "sciUni", "sciLab", "parks2", "boost-energy-10", "boost-energy-100", "boost-pill-10", "boost-pill-100", "boost-influence-10", "boost-influence-100", "mineCoal", "mineSilver", "mineGold", "mineDiamond", "mineChest1", "mineLift1", "mineLift20", "gene10", "gene50", "satellite", "play-roulette-100", "play-roulette-1000", "play-blackjack-100", "play-blackjack-1000", "play-plinko-100", "play-plinko-1000", "play-climb-100", "play-climb-1000", "play-vp-100", "play-vp-1000", "play-uth-100", "play-uth-1000", "bac50", "bac100", "bac500", "bacStreak3", "gc50", "gc100", "gc500", "gcFree", "gcBuy",
   // 🚀 Nebula Strike
-  "duelRps1", "duelRps5", "duelRps20", "duelDice1", "duelDice5", "duelDice20", "duelChest1", "duelChest5", "duelChest20", "duelRace1", "duelRace5", "duelRace20", "spMeet1", "spMeet6", "spFriend", "spAlly", "spGifts50", "spMeet9", "spAllies3", "spRoute1", "spSold1k",
+  "duelRps1", "duelRps5", "duelRps20", "duelDice1", "duelDice5", "duelDice20", "duelChest1", "duelChest5", "duelChest20", "duelRace1", "duelRace5", "duelRace20", "spMeet1", "spMeet6", "spFriend", "spAlly", "spGifts50", "spMeet9", "spAllies3", "spRoute1", "spSold1k", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly",
   "shLv1", "shLv2", "shLv3", "shLv4", "shLv5", "shLoot10", "petLove", "petTaps", "shPet", "shPerfect", "shBlock50", "shKill1k", "shWins10", "shFleet", "shMaxShip", "shDust5k"]);
 var achIcon = (a, cls = "") => {
   if (!ACH_PICS.has(a.id)) return a.icon;
@@ -12612,14 +12753,19 @@ function wikiLogistics() {
     <p>🔁 <b>Trading goods</b> (🌌 Space → Market): swap your alien goods with races that are 😊 Friendly or better: you give 2 of any good and get 1 of theirs. 🏺 Ancient Relics can't be traded.</p>
     <p>⭐ <b>Special requests:</b> sometimes a race asks for 50% more within 12 hours, for ${SP_SPECIAL.pts}× friendship and extra goods. Let it run out and they are offended (−${SP_SPECIAL.offend} friendship).</p>
     <p>☄️ <b>On the way:</b> an asteroid field can make a trip ${SP_EV.delay * 100}% longer; your ship may rescue a lost alien ship (+${SP_EV.rescue} friendship); and pirates may stop it: pay a toll (${SP_EV.toll} min of income) or run for it (50% chance to lose the cargo). Pirates leave you alone once the Void Corsairs are 💛 Trusted.</p>
-    ${wt(["Race", "💛 Trusted", "💖 Allies"], Object.entries(SP_BONUS).map(([k, B]) => [SP.races[k].found ? `${SP_RACES[k].emoji} ${SP_RACES[k].name}` : "❓ Unknown", B.text(B.val[0], 0), B.text(B.val[1], 1)]))}
+    ${wt(["Race", "💛 Trusted", "💖 Allies"], Object.entries(SP_BONUS).filter(([k]) => !SP_RACES[k].rift || spVisible(k)).map(([k, B]) => [SP.races[k].found ? `${SP_RACES[k].emoji} ${SP_RACES[k].name}` : "❓ Unknown", B.text(B.val[0], 0), B.text(B.val[1], 1)]))}
     <p class="muted">🏅 Alliance bonuses last while you keep that friendship level.</p>
     <p>🆘 <b>Alien emergencies:</b> while you play, a race you know may suddenly need help. Send ${SP_SOS_SCI} 🔬 scientists within ${SP_SOS_TIME / 60e3} minutes for +${SP_SOS_WIN} friendship; if nobody comes, they lose ${SP_SOS_LOSE} friendship with you. Exploring takes ${SP_EXPLORE_SCI} scientists.</p>
     <p><b>3. Alien goods:</b> your ship comes back with the race's own goods (more at higher friendship, plus a thank-you shipment at every new level). Sell them at the 🏪 Market.</p>
-    ${wt(["Race", "Lives", "Favourite", "Also likes", "Sends back", "Each way"], Object.entries(SP_RACES).map(([k, R]) =>
+    ${wt(["Race", "Lives", "Favourite", "Also likes", "Sends back", "Each way"], Object.entries(SP_RACES).filter(([k, R]) => !R.rift || spVisible(k)).map(([k, R]) =>
       [SP.races[k].found ? `${R.emoji} ${R.name}` : "❓ Unknown", SP.races[k].found ? R.title : "?", SP.races[k].found ? spKindName(R.wants[0]) : "?", SP.races[k].found ? spKindName(R.wants[1]) : "?",
         SP.races[k].found ? spGood(R.good) : "?", `${R.min} min`]))}
     ${wt(["Friendship", "Needed"], SP_LEVELS.slice(1).map(l => [`${l.icon} ${l.name}`, l.pts ? l.pts.toLocaleString() : "First contact"]))}
+    ${typeof rfOpen === "function" && rfOpen() ? `<p>🌀 <b>The Rift</b> (🌌 Space → 🌀 Rift): opened by the First Ones once you met all 9 races and they trust you. It has 3 rings: the Shallow Rift (🌀 Rift Navigation 1), the Deep Rift (level 2, and the Nyxari 🙂 Acquainted) and the Rift Core (level 3, and the Nyxari 💛 Trusted).</p>
+    <p>📡 <b>Anomalies:</b> scan a ring (${RF_SCAN_SCI} 🔬 scientists, plus Exotic Matter for the deeper rings) to find ${2} to ${5} anomalies (📡 Anomaly Scanners research), then send a courier ship to one. Each anomaly lasts 3 to 5 trips, then collapses.</p>
+    ${wt(["Anomaly", "What you find"], [["🛰️ Derelict Wreck", "Crafted resources, money, sometimes a 📜 log page"], ["🌀 Gravity Well", "Time Shards (the trip takes 1.5× longer)"], ["💎 Exotic Bloom", "⚛️ Exotic Matter"], ["📡 Signal Beacon", "The Nyxari (the first one), then log pages and Nyxari friendship"], ["🕳️ Wormhole", "Every space trip 30% faster for 24 hours"], ["👾 Voidspawn Nest", "Twice the Exotic Matter, but 60% ambushes (Deep Rift and Core only)"]])}
+    <p>👾 <b>Voidspawn:</b> ambushes happen on ${Math.round(RF_RINGS[1].amb * 100)}% of trips in the Shallow Rift, ${Math.round(RF_RINGS[2].amb * 100)}% in the Deep Rift and ${Math.round(RF_RINGS[3].amb * 100)}% in the Core. Without an escort they take half the loot (everything at a nest). A 🛡️ frigate drives them off, but has a ${RF_EV.frigLose * 100}% chance to be destroyed (and then half the loot is lost). Sometimes an ⚡ Exotic Surge doubles the loot, or a ⏳ time slip sends your ship home at once.</p>
+    <p>⚛️ <b>Exotic Matter</b> is found only in the Rift and can't be sold. It pays for the Rift research, the Nyxari love it as a gift, and with 🧪 Exotic Containment you craft 🔋 Phase Cells (2 Exotic Matter + 2 Ancient Relics). 📜 Find all ${RF_LOGS.length} log pages to learn the Rift's story.</p>` : ""}
     <p>A prestige never resets the races, your friendship or your goods. Ships come from your buildings, so you get them back as you rebuild them (or keep them with Tycoon's Legacy).</p>` : ""}`;
 }
 
@@ -14912,6 +15058,9 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "3 December 2026", title: "Empire of Coins", items: [
+    "🌀 <b>The Rift</b>, the first part of the Space Logistics finale. Once you have met all 9 races and the First Ones trust you, they reveal a glowing tear in space (🌌 Space → 🌀 Rift). Scan its rings for anomalies (wrecks, Exotic Blooms, Gravity Wells, Wormholes, Voidspawn Nests and beacons), send courier ships to explore them, and watch out for Voidspawn ambushes. Bring home ⚛️ Exotic Matter, find 12 log pages, meet the <b>Nyxari</b>, the Wardens of the Rift, and unlock 3 new research lines and 🔋 Phase Cell crafting.",
+    "🏆 5 new 🪐 Space achievements for the Rift: open it, explore 25 anomalies, find all 12 log pages, meet the Nyxari and become their Allies.",
+    "🆘 Alien emergencies now also come from the Oracles of Vael, the Cogitarium and the First Ones (they used to show an empty message).",
     "📱 Full screen now works on phones too, in 🚀 Nebula Strike and 🚗 Rush Hour: tap the button under ⏸️ or tick <b>Play in full screen</b>. On Android the browser bars disappear and the phone turns the right way for the game. On iPhone the game covers the page, the menus are hidden and the page no longer slides up and down.",
   ] },
   { date: "2 December 2026", title: "Empire of Coins", items: [
@@ -16270,7 +16419,7 @@ function renderGames() {
         <p class="muted">Dig 250 m deep for coal, copper, silver, gold, diamonds, rubies and treasure chests before your lamp runs out.</p>
         ${mgWhy(rd.mine)}
         <div class="gameStatus">${mine ? `${energyIcons(e)}${M.run ? " · ⛏️ run in progress" : ""}` : "🔒 Buy your first ⛏️ gold mine (💰 Income → ⭐ Special)"}</div>
-        ${mine && (__eocLoaded >= 52 && typeof digyHubLine === "function") ? digyHubLine() : ""}
+        ${mine && (__eocLoaded >= 53 && typeof digyHubLine === "function") ? digyHubLine() : ""}
         ${mine ? vaultLine("small") : ""}
         <button class="btn" data-game="mine" ${mine ? "" : "disabled"}>${M.run ? "▶ Continue" : "▶ Play"}</button>
       </div>
@@ -20878,11 +21027,19 @@ Object.assign(SP_RACES, {
   ancient: { name: "First Ones", title: "Ancients", emoji: "👑", pos: [70, 82], min: 40, viaTrusted: 3, mix: true, wants: ["g:chart", "g:silk", "g:shard", "g:nano"], good: "relic",
              bio: "The oldest beings in the galaxy, sleeping in their golden ruins. Only the most trusted traders may visit them." },
 });
+// 🌀 the Nyxari live in the Rift (js/34g-space-rift.js). They have no node of their own on the star map: ships to them fly to the Rift.
+var RF_POS = [85, 79];
+Object.assign(SP_RACES, {
+  nyxari: { name: "Nyxari", title: "Rift Wardens", emoji: "🛡️", pos: RF_POS, min: 45, rift: true, wants: ["exotic", "g:relic"], good: "aegis",
+            bio: "A stern order of armoured, star-freckled warriors who have guarded the Rift for ages. They respect strength and courage more than gold." },
+});
 var SP_FAR = {};
 var SP_GOODS = {
   crystal: { name: "Star Crystals", emoji: "💠" }, vgold: { name: "Void Gold", emoji: "🪙" }, core: { name: "Nebula Cores", emoji: "🔮" },
   silk: { name: "Living Silk", emoji: "🧵" }, pearl: { name: "Echo Pearls", emoji: "🫧" }, chart: { name: "Pirate Charts", emoji: "🗺️" },
   shard: { name: "Time Shards", emoji: "⏳" }, nano: { name: "Nano Parts", emoji: "⚙️" }, relic: { name: "Ancient Relics", emoji: "🏺" },
+  aegis: { name: "Aegis Plating", emoji: "🛡️" },
+  exotic: { name: "Exotic Matter", emoji: "⚛️", noMarket: true },   // 🌀 found only in the Rift's anomalies: not sold at the market
 };
 // 🏅 alliance bonuses: [at 💛 Trusted, at 💖 Allies] (only while you keep that level). Used through alienBonus() in js/01-core.js.
 var SP_BONUS = {
@@ -20895,6 +21052,7 @@ var SP_BONUS = {
   mystic:   { key: "route",   val: [0.1, 0.2],   text: (v) => `Trade routes ${v * 100}% faster` },
   machine:  { key: "ship",    val: [0, 1],       text: (v, i) => i ? "+1 spaceship" : "Gift and exploring trips 15% faster" },
   ancient:  { key: "market",  val: [0.1, 0.25],  text: (v) => `+${v * 100}% on every 🏪 Market price` },
+  nyxari:   { key: "exotic",  val: [0.25, 0.5],  text: (v) => `+${v * 100}% Exotic Matter from the Rift's anomalies` },
 };
 function spAllyBonus(key) {
   let b = 0;
@@ -20910,7 +21068,7 @@ var SP_LEVELS = [
   { name: "Unknown", pts: 0, icon: "❔" }, { name: "Contacted", pts: 0, icon: "🤝" }, { name: "Acquainted", pts: 300, icon: "🙂" },
   { name: "Friendly", pts: 1000, icon: "😊" }, { name: "Trusted", pts: 2500, icon: "💛" }, { name: "Allies", pts: 5000, icon: "💖" },
 ];
-var SP_KINDS = { money: "💰 Money", ore: "⛏️ Ore", dna: "🧬 DNA samples", art: "🖼️ Paintings", dust: "✨ Stardust" };
+var SP_KINDS = { money: "💰 Money", ore: "⛏️ Ore", dna: "🧬 DNA samples", art: "🖼️ Paintings", dust: "✨ Stardust", exotic: "⚛️ Exotic Matter" };
 // 🎨 painted icons for the alien card (assets/space/sp-ico-*.webp, sp-kind-*.webp) and portraits (assets/space/aliens/)
 // friendship levels, gifts, routes and bonuses use the painted Logistics set (assets/icons/ico-lgx-*)
 var SP_LGX = { contacted: 1, acquainted: 1, friendly: 1, trusted: 1, allies: 1, gift: 1, route: 1, bonus: 1, unknown: 1 };
@@ -20918,7 +21076,7 @@ var spI = (n, cls = "spI") => `<img class="${cls}" src="${SP_LGX[n] ? `assets/ic
 var SP_LV_ICO = [null, "contacted", "acquainted", "friendly", "trusted", "allies"];
 var spLvI = (L, cls) => spI(L ? SP_LV_ICO[L] : "unknown", cls);
 var SP_KIND_ICO = { money: "money", ore: "ore", art: "art", dust: "dust" };
-var spKindI = (kind) => SP_KIND_ICO[kind] ? `<img class="spI" src="assets/space/sp-kind-${SP_KIND_ICO[kind]}.webp" alt="">` : SP_KINDS[kind].split(" ")[0];
+var spKindI = (kind) => kind === "exotic" ? `<img class="spI" src="assets/space/good-exotic.webp" alt="">` : SP_KIND_ICO[kind] ? `<img class="spI" src="assets/space/sp-kind-${SP_KIND_ICO[kind]}.webp" alt="">` : SP_KINDS[kind].split(" ")[0];
 var spPortrait = (k) => `assets/space/aliens/alien-${k}${spLevel(k) >= 4 ? "-happy" : ""}.webp`;
 var SP_FAV_PTS = 200, SP_PTS = 120, SP_REQ_LIFE = 24 * 3600e3, SP_REROLL = 4 * 3600e3;
 var SP_EXPLORE_SCI = 10;   // 🔬 scientists on board an exploring ship (they stay out there)
@@ -20928,6 +21086,8 @@ var SP_SOS = {
   rock: "A quake is splitting their home asteroid apart!", bank: "Their central vault computer crashed and nobody can count anything!",
   stardust: "A solar storm is blowing their starlight jars away!", bio: "A strange blight is spreading through their jungle world!",
   art: "Their colour crystals went grey and they can't paint anymore!", pirate: "Their flagship reactor is overheating!",
+  mystic: "Their great crystal cracked and the future went dark!", machine: "A virus is making their little helpers dance instead of work!",
+  ancient: "Their golden ruins are crumbling in a gravity storm!", nyxari: "Voidspawn broke through the wall of their station!",
 };
 // 🛣️ trade routes (from 😊 Friendly): a ship flies back and forth for good, bringing goods every trip (faster and fuller as friendship grows)
 var SP_ROUTE_LV = 3, SP_ROUTE_GOODS = { 3: 8, 4: 10, 5: 12 }, SP_ROUTE_SPEED = { 3: 1, 4: 0.85, 5: 0.7 };
@@ -20952,17 +21112,18 @@ var spSci = () => state.science || {};
 // 🚀 ship slots come from the space buildings
 var SP_SLOTS = [["space", 1, "🚀 Space Mission Center"], ["station", 1, "🛸 Orbital Space Station"], ["moon", 2, "🌕 Moon Base"], ["mars", 2, "🔴 Mars Base"]];
 var spShips = () => { const n = SP_SLOTS.reduce((a, [k, n]) => a + (spSci()[k] ? n : 0), 0); return n ? n + spAllyBonus("ship") + SP_R_SHIPS[spRL("ships")] : 0; };
-var spFree = () => Math.max(0, spShips() - SP.trips.length - (SP.drift && SP.drift.scout ? 1 : 0));   // 🚀 free courier ships
+var spFree = () => Math.max(0, spShips() - SP.trips.length - (SP.drift && SP.drift.scout ? 1 : 0) - (SP.rift && SP.rift.exp ? SP.rift.exp.length : 0));   // 🚀 free courier ships (🌀 Rift expeditions use them too)
 var spRouteOf = (k) => SP.trips.find(tr => tr.to === k && tr.k === "route");
 var spRouteMs = (k) => spMs(k) * SP_ROUTE_SPEED[Math.max(SP_ROUTE_LV, spLevel(k))] * (1 - spAllyBonus("route"));
 var spOpen = () => !!(SP.unlocked || spSci().space);
 var spLevel = (k) => { const r = SP.races[k]; if (!r.found) return 0; let L = 1; SP_LEVELS.forEach((l, i) => { if (i >= 2 && r.pts >= l.pts) L = i; }); return L; };
 var spTrustedCount = () => Object.keys(SP_RACES).filter(k => spLevel(k) >= 4).length;
 var spVisible = (k) => { const R = SP_RACES[k];
+  if (R.rift) return !!(SP.rift && SP.rift.open);
   if (R.viaTrusted) return spTrustedCount() >= R.viaTrusted;
   return !R.via || spLevel(R.via) >= (R.viaLv || 2); };
 var spTripTo = (k, kind) => SP.trips.find(tr => tr.to === k && (!kind || tr.k === kind));
-var spMs = (k) => SP_RACES[k].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]);   // one way (🔧 engine research makes it shorter)
+var spMs = (k) => SP_RACES[k].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * (typeof rfWarp === "function" ? rfWarp() : 1);   // one way (🔧 engine research makes it shorter, a 🕳️ wormhole too)
 var spMin = (k) => Math.max(1, Math.round(spMs(k) / 60e3));   // one way, in minutes, for the texts
 var spRouteGoods = (L) => SP_ROUTE_GOODS[Math.max(SP_ROUTE_LV, L)] + SP_R_CARGO[spRL("cargo")];   // 📦 cargo research adds to every trip
 var spClock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
@@ -20977,6 +21138,7 @@ var spKindOpen = {
   dna: () => !!(state.genetics && state.genetics.unlocked),
   art: () => !!(state.art && state.art.unlocked),
   dust: () => !!(state.shooter && state.shooter.unlocked),
+  exotic: () => !!(SP.rift && SP.rift.open),
 };
 var spKindName = (kind) => kind.startsWith("g:") ? `${spGI(kind.slice(2))} ${SP_GOODS[kind.slice(2)].name}`
   : kind === "dna" && !spKindOpen.dna() ? "❓ Something you haven't discovered yet" : `${spKindI(kind)} ${SP_KINDS[kind].replace(/^\S+ /, "")}`;
@@ -20998,6 +21160,7 @@ function spMakeReq(k, skip) {
   const q = { kind, fav: kind === R.wants[0], until: Date.now() + SP_REQ_LIFE };
   if (kind === "money") q.amount = Math.max(1e6, spRound(mineBase() * 60 * (20 + 10 * L)));   // 30–70 minutes of business income
   if (kind === "dust") q.amount = 600 + 300 * L;
+  if (kind === "exotic") q.amount = 15 + 10 * L;
   if (kind === "dna") q.amount = 8 + Math.floor(Math.random() * 3);   // 8–10 samples, you choose which
   if (kind === "art") q.amount = 3 + Math.floor(Math.random() * 2);   // 3–4 paintings, you choose which
   if (kind === "ore") {
@@ -21020,6 +21183,7 @@ function spSpecial(k, q) {
 var spReqPts = (q) => Math.round((q.fav ? SP_FAV_PTS : SP_PTS) * (q.special ? SP_SPECIAL.pts : 1));
 var spReqText = (q) => q.kind === "money" ? `${spKindI("money")} <b>${fmt(q.amount)}</b>`
   : q.kind === "dust" ? `${spKindI("dust")} <b>${q.amount.toLocaleString()}</b> stardust`
+  : q.kind === "exotic" ? `${spKindI("exotic")} <b>${q.amount.toLocaleString()}</b> Exotic Matter`
   : q.kind === "dna" ? `🧬 <b>${q.amount}</b> DNA samples (you choose which)`
   : q.kind === "art" ? `${spKindI("art")} <b>${q.amount}</b> paintings (you choose which)`
   : q.kind === "goods" ? Object.entries(q.goods).map(([g, n]) => `${spGI(g)} <b>${n}</b> ${SP_GOODS[g].name}`).join(" + ")
@@ -21027,6 +21191,7 @@ var spReqText = (q) => q.kind === "money" ? `${spKindI("money")} <b>${fmt(q.amou
 function spCanPay(q) {
   if (q.kind === "money") return state.money >= q.amount;
   if (q.kind === "dust") return ((state.shooter || {}).dust || 0) >= q.amount;
+  if (q.kind === "exotic") return (SP.goods.exotic || 0) >= q.amount;
   if (q.kind === "ore") return Object.entries(q.ore).every(([o, n]) => ((state.mine.vault || {})[o] || 0) >= n);
   if (q.kind === "dna") return Object.values(state.genetics.dna || {}).reduce((a, b) => a + b, 0) >= q.amount;
   if (q.kind === "art") return (state.art.items || []).length >= q.amount;
@@ -21129,6 +21294,7 @@ function spSendGift(k, pick) {
   let what = spReqText(q);
   if (q.kind === "money") state.money -= q.amount;
   if (q.kind === "dust") state.shooter.dust -= q.amount;
+  if (q.kind === "exotic") SP.goods.exotic -= q.amount;
   if (q.kind === "ore") Object.entries(q.ore).forEach(([o, n]) => { state.mine.vault[o] -= n; });
   if (q.kind === "goods") Object.entries(q.goods).forEach(([g, n]) => { SP.goods[g] -= n; });
   if (q.kind === "dna") {
@@ -21219,6 +21385,7 @@ function spProcess() {
   }
   if ((__eocLoaded >= 48 && typeof spResTick === "function") && spResTick(now, msgs)) changed = true;
   if ((__eocLoaded >= 49 && typeof spFleetTick === "function") && spFleetTick(now, msgs)) changed = true;
+  if ((__eocLoaded >= 50 && typeof rfTick === "function") && rfTick(now, msgs)) changed = true;
   if ((__eocLoaded >= 47 && typeof spConTick === "function")) { const n0 = SP.con.offers.length + SP.con.active.length; spCoolTick(now, msgs); spConTick(now, msgs);
     if (n0 !== SP.con.offers.length + SP.con.active.length) changed = true; }
   if (msgs.length > 3) showNotice(`🌌 Space: ${msgs.length} updates while you were away. See 🚢 Logistics → 🌌 Space.`);
@@ -21227,7 +21394,7 @@ function spProcess() {
 }
 
 /* ----- 🖼️ page ----- */
-var spPageOn = () => ["space", "market", "contracts", "research"].includes(state.logiPage);
+var spPageOn = () => ["space", "rift", "market", "contracts", "research"].includes(state.logiPage);
 var spShown = () => state.view === "logistics" && spPageOn() && !$("logisticsView").hidden;
 // 🛰️ flight paths are gentle curves bending away from the middle; a ship flies from the edge of Home to the edge of the system
 var spAsp = () => { const m = document.querySelector(".spMap"); return m && m.clientHeight ? m.clientWidth / m.clientHeight : 16 / 9; };
@@ -21251,10 +21418,10 @@ var spEscLag = (tr) => Math.min(25e3, (tr.t1 - tr.t0) * 0.06);   // how far behi
 var spShipCss = (s) => `left:${s.x}%;top:${s.y}%;opacity:${s.op};transform:translate(-50%,-50%) rotate(${s.ang}deg)${Math.abs(s.ang) > 90 ? " scaleY(-1)" : ""}`;
 function spMapHtml() {
   const now = Date.now(), V = (q) => `${(q[0] * 1.6).toFixed(2)} ${(q[1] * 0.9).toFixed(2)}`;
-  const lines = Object.entries(SP_RACES).filter(([k]) => spVisible(k)).map(([k]) => {
+  const lines = Object.entries(SP_RACES).filter(([k, R]) => spVisible(k) && (!R.rift || SP.races[k].found)).map(([k]) => {
     const C = spCurve(k), d = `M${V(C.a)} Q${V(C.c)} ${V(C.b)}`, cls = spRouteOf(k) ? "route" : spTripTo(k) ? "busy" : SP.races[k].found ? "known" : "";
     return (cls === "route" || cls === "busy" ? `<path d="${d}" class="glow ${cls}"/>` : "") + `<path d="${d}" class="${cls}"/>`; }).join("");
-  const nodes = Object.entries(SP_RACES).map(([k, R]) => {
+  const nodes = Object.entries(SP_RACES).filter(([k, R]) => !R.rift).map(([k, R]) => {
     const r = SP.races[k], vis = spVisible(k), L = spLevel(k);
     const img = r.found ? `sys-${k}` : "sys-unknown";
     const rt = r.found && spRouteOf(k), lbl = r.found ? `${R.name}<small>${SP_LEVELS[L].name}</small>${rt && !rt.stop ? `<small class="spRtLbl">${lgxI("route")}Active trade route</small>` : ""}` : vis ? `Unknown signal<small>❓ Explore</small>` : `<small>🔒 Uncharted</small>`;
@@ -21266,7 +21433,7 @@ function spMapHtml() {
     + (typeof spHarvShipsHtml === "function" ? spHarvShipsHtml(now) : "");
   return `<div class="spMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${lines}${(__eocLoaded >= 49 && typeof spDriftLine === "function") ? spDriftLine() : ""}</svg>
     <button class="spNode sol ${spSel === "sol" ? "sel" : ""}" data-sp="sol" style="left:50%;top:50%"><span class="spHalo"></span><img src="assets/space/sys-sol.webp" alt="" draggable="false"><span class="spLbl">Home<small>🌍 Solar System</small></span></button>
-    ${nodes}${(__eocLoaded >= 49 && typeof spDriftNode === "function") ? spDriftNode() : ""}${ships}</div>
+    ${nodes}${(__eocLoaded >= 49 && typeof spDriftNode === "function") ? spDriftNode() : ""}${(__eocLoaded >= 50 && typeof rfStarNode === "function") ? rfStarNode() : ""}${ships}</div>
     <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
 }
 /* ----- 🔍 zoom and pan: buttons, mouse wheel, drag, and two-finger pinch on phones ----- */
@@ -21334,6 +21501,7 @@ function spTripLine(tr) {
 }
 function spPanelHtml() {
   if (spSel === "drift") return (__eocLoaded >= 49 && typeof spDriftPanel === "function") ? spDriftPanel() : "";
+  if (spSel === "rift") return (__eocLoaded >= 50 && typeof rfStarPanel === "function") ? rfStarPanel() : "";
   if (spSel === "sol") {
     const ships = spShips(), slots = SP_SLOTS.map(([k, n, name]) => {
       const has = !!spSci()[k], secret = k !== "space" && !has;
@@ -21341,7 +21509,7 @@ function spPanelHtml() {
       + (spAllyBonus("ship") ? `<li>✅ 🤖 Cogitarium (💖 Allies): <b>+1</b> ship</li>` : "");
     return `<h3>🌍 Home: the Solar System</h3>
       <p>Your spaceport. Pick a system on the map to explore it or send gifts. Ships keep flying while the game is closed.</p>
-      <div class="spStats"><span>${lgxI("send")}Courier ships: <b>${ships - spFree()} / ${ships}</b> busy</span><span>👽 Races met: <b>${Object.values(SP.races).filter(r => r.found).length} / ${Object.keys(SP_RACES).length}</b></span><span>${lgxI("gift")}Gifts delivered: <b>${SP.stats.gifts}</b></span></div>
+      <div class="spStats"><span>${lgxI("send")}Courier ships: <b>${ships - spFree()} / ${ships}</b> busy</span><span>👽 Races met: <b>${Object.values(SP.races).filter(r => r.found).length} / ${Object.keys(SP_RACES).filter(k => !SP_RACES[k].rift || spVisible(k)).length}</b></span><span>${lgxI("gift")}Gifts delivered: <b>${SP.stats.gifts}</b></span></div>
       ${ships ? "" : `<p class="spWarn">⚠️ You have no ships right now. Build the 🚀 Space Mission Center (💰 Income → 🔬 Science) to get your first one back.</p>`}
       <ul class="spSlots">${slots}</ul>
       ${(__eocLoaded >= 49 && typeof spFleetHtml === "function") ? spFleetHtml() : ""}
@@ -21376,8 +21544,8 @@ function spPanelHtml() {
       <span class="spChip" title="They send back ${spReturnGoods(L)} per gift (more when you level up)">${spI("sendback")}${spGI(R.good)} ×${spReturnGoods(L)}</span>
       <span class="spChip" title="Distance: one way">${spI("distance")}${spMin(spSel)} min</span>
       ${(__eocLoaded >= 47 && typeof spPoliticsChips === "function") ? spPoliticsChips(spSel) : ""}</div>
-    ${(__eocLoaded >= 51 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
-    ${(__eocLoaded >= 52 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 52 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 53 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
     <div class="spTabs"><button class="spTab ${spPTab === "trade" ? "on" : ""}" data-sptab="trade">${spI("route")}Trade</button><button class="spTab ${spPTab === "bonus" ? "on" : ""}" data-sptab="bonus">${spI("bonus")}Relations & bonuses</button></div>
     ${spPTab === "trade" ? spRouteHtml(spSel) + ((__eocLoaded >= 48 && typeof spOutpostHtml === "function") ? spOutpostHtml(spSel) : "")
       : ((__eocLoaded >= 47 && typeof spPoliticsHtml === "function") ? spPoliticsHtml(spSel) : "") + spBonusHtml(spSel)}`;
@@ -21469,11 +21637,12 @@ function spSosHtml() {
 }
 // ❗ red warnings: on the 🚢 Logistics tab (see refreshUnlocks) and on the 🌌 Space page button
 // 🔔 "!" on the Space sub-tabs: red for an alien emergency, gold for things worth a look (js/34e-space-fleet.js: spTabAlerts)
-var SP_TAB_LBL = { space: ["ico-lg-space", "Space"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
+var SP_TAB_LBL = { space: ["ico-lg-space", "Space"], rift: ["../space/sys-rift", "Rift"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
 function spRefreshWarn() {
   const al = spOpen() && (__eocLoaded >= 49 && typeof spTabAlerts === "function") ? spTabAlerts() : {};
   for (const [k, [ico, name]] of Object.entries(SP_TAB_LBL)) {
     const b = document.querySelector(`[data-logipage="${k}"]`); if (!b) continue;
+    if (k === "rift") { const on = !!(SP.rift && SP.rift.open); if (b.hidden === on) b.hidden = !on; }   // 🌀 the Rift tab shows once it's open
     const why = al[k] || [];
     const html = (k === "space" && !spOpen() ? '<img class="ico lockS" src="assets/icons/ico-lock.webp" alt="">' : "") + `<img class="ico" src="assets/icons/${ico}.webp" alt="">${name}`
       + (k === "space" && SP.sos ? ' <span class="tabWarn" title="Alien emergency">!</span>' : why.length ? ` <span class="tabWarn gold" title="${why.join(" · ")}">!</span>` : "");
@@ -21522,7 +21691,7 @@ function spSpark(g) {
 }
 function spMarketHtml() {
   const next = (spSlot() + 1) * SP_SLOT;
-  const rows = Object.keys(SP_GOODS).map(g => {
+  const rows = Object.keys(SP_GOODS).filter(g => !SP_GOODS[g].noMarket && (!SP_RACES[SP_GOOD_RACE[g]].rift || spVisible(SP_GOOD_RACE[g]))).map(g => {
     const R = SP_RACES[SP_GOOD_RACE[g]], known = SP.races[SP_GOOD_RACE[g]].found, have = SP.goods[g] || 0;
     if (!known && !have) return `<tr class="spMkLocked"><td>❓ Unknown goods</td><td colspan="5" class="muted">Meet more alien races to trade their goods.</td></tr>`;
     const p = spPrice(g), prev = spPrice(g, spSlot() - 1, true), ch = (spPrice(g, spSlot(), true) - prev) / prev * 100;
@@ -21553,6 +21722,13 @@ function renderSpace() {
   if (state.logiPage === "market") { box.innerHTML = spSosHtml() + spMarketHtml() + ((__eocLoaded >= 47 && typeof spBarterHtml === "function") ? spBarterHtml() : ""); return; }
   if (state.logiPage === "research" && (__eocLoaded >= 48 && typeof spResearchHtml === "function")) { box.innerHTML = spSosHtml() + spResearchHtml(); return; }
   if (state.logiPage === "contracts" && (__eocLoaded >= 47 && typeof spContractsHtml === "function")) { box.innerHTML = spSosHtml() + spContractsHtml(); return; }
+  if (state.logiPage === "rift" && (__eocLoaded >= 50 && typeof rfPageHtml === "function")) {   // 🌀 the Rift: its own map, the same layout as the star map
+    const oldP = box.querySelector(".spPanel"), keepR = oldP && oldP.dataset.sel === rfSel ? oldP.scrollTop : 0;
+    box.innerHTML = spSosHtml() + rfPageHtml();
+    const npR = box.querySelector(".spPanel"); if (npR && keepR) npR.scrollTop = keepR;
+    if (spSheetNew) { spSheetNew = false; const mc = box.querySelector(".spMapCard"); if (mc && (mc.getBoundingClientRect().top < 0 || mc.getBoundingClientRect().top > 120)) mc.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    spZoomApply(); return;
+  }
   // 🗺️ wide screens: the map on the left, the system panel beside it (sticky). Phones: the panel slides up as a bottom sheet.
   const oldPanel = box.querySelector(".spPanel"), keep = oldPanel && oldPanel.dataset.sel === spSel ? oldPanel.scrollTop : 0;
   box.innerHTML = `${spSosHtml()}<div class="card spResBar" id="spResBar">${spResHtml()}</div><div class="spMapLayout ${spSheet ? "sheetOpen" : ""}"><div class="card spMapCard"><div class="row"><h2 style="margin:0">🌌 Star map</h2><span class="spFreeBadge ${spFree() ? "" : "none"}" title="Free courier ships">🚀 <b>${spFree()}</b><small>/ ${spShips()}</small><span>${spFree() === 1 ? "courier free" : "couriers free"}</span></span></div>${spMapHtml()}</div>
@@ -21670,7 +21846,7 @@ var spSheet = false, spSheetNew = false;   // 📱 the system panel is open as a
 function spApplyPage() {
   const space = spPageOn();
   $("logisticsView").classList.toggle("spaceMode", space);
-  $("logisticsView").classList.toggle("spMapPage", space && state.logiPage === "space");   // the star map page gets a wider layout
+  $("logisticsView").classList.toggle("spMapPage", space && (state.logiPage === "space" || state.logiPage === "rift"));   // the star map page gets a wider layout
   if (state.logiPage !== "space") spSheet = false;
   $("spaceView").hidden = !space;
   document.querySelectorAll("[data-logipage]").forEach(b => b.classList.toggle("active", b.dataset.logipage === (space ? state.logiPage : "earth")));
@@ -21679,9 +21855,10 @@ function spApplyPage() {
 }
 (function spSetup() {
   const view = $("logisticsView");
+  if ($("logiTabs") && !document.querySelector('[data-logipage="rift"]')) document.querySelector('[data-logipage="space"]').insertAdjacentHTML("afterend", `<button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button>`);
   if (!$("logiTabs")) {   // left-side page menu (like Investing): everything after the lock card moves into the main column
     const layout = document.createElement("div"); layout.className = "subLayout"; layout.id = "logiLayout";
-    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
+    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
     const main = layout.querySelector("#logiMain");
     [...view.children].filter(el => !el.classList.contains("debtBanner") && el.id !== "logiLocked").forEach(el => main.appendChild(el));
     const sv = document.createElement("div"); sv.id = "spaceView"; sv.hidden = true; main.appendChild(sv);
@@ -21884,7 +22061,7 @@ function spPoliticsHtml(k) {
 
 /* ----- 🔁 BARTER (🌌 Space → Market): swap 2 of your goods for 1 good of a race that is 😊 Friendly or better.
    Any alien good can be given or taken, except 🏺 Ancient Relics (the First Ones don't trade them away). ----- */
-var SP_BARTER_RATE = 2, SP_BARTER_NO = ["relic"];
+var SP_BARTER_RATE = 2, SP_BARTER_NO = ["relic", "exotic"];
 var spBarter = { give: null, get: null, n: 10 };
 var spBarterGive = () => Object.keys(SP_GOODS).filter(g => !SP_BARTER_NO.includes(g) && (SP.goods[g] || 0) >= SP_BARTER_RATE);
 var spBarterGet = () => Object.keys(SP_GOODS).filter(g => !SP_BARTER_NO.includes(g) && spLevel(SP_GOOD_RACE[g]) >= 3);
@@ -22004,7 +22181,8 @@ function spResearch(k) {
 
 /* ----- 🛠️ crafting ----- */
 var spCraftSec = () => SP_CRAFT_SEC[spRL("craft")];
-var spCraftCan = (c, n) => spRL("craft") > 0 && !SP.craft && SP_CRAFT[c].from.every(g => (SP.goods[g] || 0) >= n * SP_CRAFT_EACH);
+var spCraftOpen = (c) => !SP_CRAFT[c].need || SP_CRAFT[c].need();   // 🌀 the Rift recipe needs its research
+var spCraftCan = (c, n) => spRL("craft") > 0 && !SP.craft && spCraftOpen(c) && SP_CRAFT[c].from.every(g => (SP.goods[g] || 0) >= n * SP_CRAFT_EACH);
 function spCraftStart(c, n) {
   if (isPaused() || !spCraftSizes().includes(n) || !spCraftCan(c, n)) return;
   SP_CRAFT[c].from.forEach(g => { SP.goods[g] -= n * SP_CRAFT_EACH; });
@@ -22065,7 +22243,7 @@ function spResTick(now, msgs) {
 /* ----- 🖼️ the Research page ----- */
 function spResearchHtml() {
   const now = Date.now();
-  const rows = Object.entries(SP_RESEARCH).map(([k, D]) => {
+  const rows = Object.entries(SP_RESEARCH).filter(([k, D]) => !D.rift || (SP.rift && SP.rift.open)).map(([k, D]) => {
     const L = spRL(k), c = spResCost(k);
     const pips = [0, 1, 2].map(i => `<span class="spPip ${i < L ? "on" : ""}" title="${D.lv[i]}">${i + 1}</span>`).join("");
     const costHtml = c ? `<div class="spResCost">
@@ -22085,7 +22263,7 @@ function spResearchHtml() {
       <div class="xpBar"><div class="xpFill" id="spCraftFill" style="width:${pct}%"></div></div>
       <div class="spBtns"><button class="btn ghost small" data-spk="cancel">✖ Cancel (get your goods back)</button></div></div>`;
   } else craft = "";
-  const recipes = spRL("craft") ? Object.entries(SP_CRAFT).map(([c, C]) => `<div class="spRecipe">
+  const recipes = spRL("craft") ? Object.entries(SP_CRAFT).filter(([c, C]) => !C.need || (SP.rift && SP.rift.open)).map(([c, C]) => !spCraftOpen(c) ? `<div class="spRecipe locked"><div class="spRecipeMix">${spCI(c)} <b>${C.name}</b> <span class="muted">· ${C.needTxt}</span></div></div>` : `<div class="spRecipe">
       <div class="spRecipeMix">${C.from.map(g => `<span class="spNeed ${(SP.goods[g] || 0) >= SP_CRAFT_SIZES[0] * SP_CRAFT_EACH ? "ok" : ""}">${spGI(g)} <b>${SP_CRAFT_EACH}</b> ${SP_GOODS[g].name} <small>(${(SP.goods[g] || 0).toLocaleString()})</small></span>`).join(" + ")}
         <span class="spArrow">→</span><span class="spCraftOut">${spCI(c)} <b>1</b> ${C.name} <small>(${(SP.crafted[c] || 0).toLocaleString()})</small></span></div>
       <div class="spCraftBtns">${spCraftSizes().map(n => `<button class="btn small" data-spk="${c}" data-n="${n}" ${spCraftCan(c, n) ? "" : "disabled"} title="${spClock(n * spCraftSec() * 1000)}">×${n}</button>`).join("")}${spRL("craft") >= 3 ? "" : `<button class="btn small" disabled title="Space crafting level 3">🔒×${SP_CRAFT_BIG}</button>`}</div></div>`).join("") : "";
@@ -22155,7 +22333,7 @@ function spFrigSync() { const cap = SP_FRIG_N[spRL("frigate")]; if ((SP.fleet.go
 spFrigSync();
 var spHarvMax = () => SP_HARV_N[spRL("harvest")];
 var spHarvFree = () => Math.max(0, spHarvMax() - SP.harvest.length);
-var spFrigBusy = () => SP.trips.filter(t => t.escort).length + SP.harvest.filter(h => h.escort).length;
+var spFrigBusy = () => SP.trips.filter(t => t.escort).length + SP.harvest.filter(h => h.escort).length + (SP.rift && SP.rift.exp ? SP.rift.exp.filter(x => x.escort).length : 0);
 var spFrigFree = () => Math.max(0, SP.fleet.frigates - spFrigBusy());
 var spFrigCap = () => SP_FRIG_N[spRL("frigate")];
 var spScouting = () => !!(SP.drift.scout);
@@ -22324,7 +22502,7 @@ document.addEventListener("change", (e) => {
 
 /* ----- 🔔 tab alerts: what is worth a look on each Space page ----- */
 function spTabAlerts() {
-  const A = SP.alert, out = { space: [], contracts: [], research: [] };
+  const A = SP.alert, out = { space: [], rift: [], contracts: [], research: [] };
   // seen: opening the page (or the Drift) clears the one-time alerts
   if (spShown() && state.logiPage === "research") A.craft = false;
   if (spShown() && state.logiPage === "space" && spSel === "drift") A.harv = false;
@@ -22333,7 +22511,8 @@ function spTabAlerts() {
   if (C.active.some(c => !c.sent && spConHave(c)) && spFree()) out.contracts.push("A contract is ready to deliver");
   else if (C.active.length < SP_CON.maxActive && C.offers.some(spConHave)) out.contracts.push("You already have the goods for a contract offer");
   if (A.craft) out.research.push("Crafting is done");
-  if (Object.keys(SP_RESEARCH).some(k => spResCan(spResCost(k)))) out.research.push("You can afford a research level");
+  if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
+  if ((__eocLoaded >= 50 && typeof rfTabAlerts === "function")) out.rift = rfTabAlerts();
   return out;
 }
 spProcess();   // catch up on everything that happened while the game was closed (needs all the space files)
@@ -22363,8 +22542,381 @@ function spHarvAnimate(now) {
   }
 }
 
-// ===== js/34f-earth-ui.js =====
+// ===== js/34g-space-rift.js =====
 __eocLoaded = 50;
+/* =====================================================================
+   🌀 THE RIFT (loaded after js/34e-space-fleet.js) · 🚢 Logistics → 🌌 Space → 🌀 Rift
+   Update 1 of the Space finale: the Rift, its anomalies, Exotic Matter and the Nyxari.
+   · Opens when you have met all 9 races and the First Ones (👑) are 💛 Trusted. It stays open.
+   · The Rift has 3 rings. Each needs 🌀 Rift Navigation research; the Deep Rift also needs the Nyxari 🙂 Acquainted,
+     the Rift Core needs them 💛 Trusted.
+   · 📡 Scan a ring (scientists, and Exotic Matter for the deeper rings) to find anomalies: 2 + 📡 Anomaly Scanners level per ring.
+   · Send a courier ship to an anomaly (a frigate can fly along). Each anomaly holds 3–5 trips, then collapses.
+       🛰️ Derelict Wreck: crafted resources, money and sometimes a 📜 log page · 🌀 Gravity Well: Time Shards (the trip takes 1.5× longer)
+       💎 Exotic Bloom: lots of ⚛️ Exotic Matter · 📡 Signal Beacon: the Nyxari (the first one), then log pages and Nyxari friendship
+       🕳️ Wormhole: every space trip 30% faster for 24 h · 👾 Voidspawn Nest (Deep Rift and Core): twice the Exotic Matter, but 60% ambushes
+   · On the way: 👾 ambush (Shallow 10%, Deep 18%, Core 28%): a frigate drives it off (3% chance it is destroyed, and then half the
+     loot is lost), without one they take half the loot (all of it at a nest) · ⚡ Exotic Surge (10%): double loot ·
+     ⏳ Time Slip (6%): home in no time.
+   · 🔋 Phase Cells (crafting, after 🧪 Exotic Containment 1): 2 Exotic Matter + 2 Ancient Relics.
+   · The Heart of the Rift (the middle of the map) is the finale of a later update.
+   ===================================================================== */
+var RF_RINGS = [null,
+  { name: "Shallow Rift", min: 10, nav: 1, nyx: 0, scanExo: 0,  rx: 41, ry: 37, amb: 0.10, slots: [8, 45, 88, 128, 162, 292, 328] },
+  { name: "Deep Rift",    min: 20, nav: 2, nyx: 2, scanExo: 25, rx: 30, ry: 27, amb: 0.18, slots: [18, 66, 112, 158, 200, 252, 312] },
+  { name: "Rift Core",    min: 40, nav: 3, nyx: 4, scanExo: 60, rx: 19, ry: 19, amb: 0.28, slots: [0, 52, 128, 180, 232, 308] },
+];
+var RF_C = [52, 52], RF_NYX = [16, 20], RF_ENTRY = [97, 97];   // map: the Heart, the Nyxari station, where your ships come in
+var RF_SITES = {
+  wreck:    { name: "Derelict Wreck",  emoji: "🛰️", desc: "An old ship torn in half by the Rift. Its cargo holds are still full, and sometimes its log survived." },
+  gravity:  { name: "Gravity Well",    emoji: "🌀", desc: "Space folds in on itself here. Trips take 1.5× longer, but the bent time leaves lots of Time Shards behind." },
+  bloom:    { name: "Exotic Bloom",    emoji: "💎", desc: "Crystals of raw Exotic Matter growing like a flower. The main source of the Rift's treasure." },
+  beacon:   { name: "Signal Beacon",   emoji: "📡", desc: "An ancient antenna still calling out into the dark. Someone, long ago, wanted to be found." },
+  wormhole: { name: "Wormhole",        emoji: "🕳️", desc: "A tunnel through space. Flying through it charts a shortcut: every space trip is 30% faster for 24 hours." },
+  nest:     { name: "Voidspawn Nest",  emoji: "👾", desc: "A hive of the creatures that crawl out of the Rift. Twice the Exotic Matter, but the Voidspawn attack most ships." },
+};
+var RF_W = { 1: { wreck: 30, bloom: 32, gravity: 20, wormhole: 10, beacon: 8 }, 2: { wreck: 24, bloom: 28, gravity: 14, wormhole: 8, nest: 18, beacon: 8 }, 3: { wreck: 20, bloom: 28, gravity: 12, wormhole: 6, nest: 26, beacon: 8 } };
+var RF_SCAN_SCI = 10, RF_EXO = [0, 24, 55, 110], RF_CONTAIN = [0, 0.25, 0.5, 1], RF_WARP = { mult: 0.7, ms: 24 * 3600e3 };
+var RF_EV = { surge: 0.10, slip: 0.06, nest: 0.6, frigLose: 0.03 };
+var RF_LOGS = [
+  "Day 1. The First Ones told us the tear was sealed forever. Then why is it glowing again?",
+  "The crew says they hear whispers in the engines. I told them it's just the Rift bending the sound. I hope I'm right.",
+  "We found crystals growing on empty rocks. Exotic Matter, the scientists call it. It hums when you hold it.",
+  "Something big moved behind the third ring today. Our scanners called it a 'gravity echo'. I called it a monster.",
+  "The Nyxari station answered our hail. Their captain only said one word: 'Leave.' We didn't.",
+  "The Voidspawn hunt in swarms, like insects. Alone they are small. Together they ate a cargo ship in a minute.",
+  "Time runs strangely near the Gravity Wells. Our clocks came back three hours younger than we did.",
+  "The Nyxari say the First Ones built a lock around the Heart, and they are its guards. The lock is cracking.",
+  "I saw the Heart through the telescope. A crystal as big as a moon, beating like a living thing.",
+  "Our ship is torn and drifting. If someone finds this log: don't fly into the Core without warships.",
+  "The Nyxari came for us after all. Warriors who respect courage. Maybe we can be allies one day.",
+  "Last entry. Something with many eyes is waking up in the Heart. Whoever reads this: finish what the First Ones started.",
+];
+// 🔬 research (shown once the Rift is open)
+Object.assign(SP_RESEARCH, {
+  riftnav: { name: "Rift Navigation", icon: "🌀", rift: true, money: [5, 10, 20].map(n => n * GCOIN),
+             lv: ["Opens the Shallow Rift", "Opens the Deep Rift (also needs the Nyxari Acquainted)", "Opens the Rift Core (also needs the Nyxari Trusted)"],
+             cost: [{ relic: 100, c_chip: 100 }, { exotic: 150, c_chip: 150 }, { c_phase: 150, aegis: 100 }] },
+  scan:    { name: "Anomaly Scanners", icon: "📡", rift: true, money: [5, 10, 20].map(n => n * GCOIN),
+             lv: ["3 anomalies per ring", "4 anomalies per ring", "5 anomalies per ring"],
+             cost: [{ exotic: 50, c_prism: 100 }, { exotic: 150, nano: 150 }, { c_phase: 100, aegis: 100 }] },
+  contain: { name: "Exotic Containment", icon: "🧪", rift: true, money: [5, 10, 20].map(n => n * GCOIN),
+             lv: ["+25% Exotic Matter, and Phase Cell crafting", "+50% Exotic Matter", "+100% Exotic Matter"],
+             cost: [{ exotic: 60, shard: 100 }, { exotic: 200, c_alloy: 150 }, { c_phase: 150, aegis: 100 }] },
+});
+Object.assign(SP_CRAFT, { phase: { name: "Phase Cells", emoji: "🔋", from: ["exotic", "relic"], need: () => spRL("contain") >= 1, needTxt: "Research 🧪 Exotic Containment to craft them" } });
+
+SP.rift = SP.rift || {};
+var RF = SP.rift;
+RF.sites = RF.sites || []; RF.exp = RF.exp || []; RF.logs = RF.logs || []; RF.stats = RF.stats || {};
+var rfSel = "home";
+var rfOpen = () => !!RF.open;
+var rfWarp = () => (RF.warpUntil || 0) > Date.now() ? RF_WARP.mult : 1;
+var rfMax = () => 2 + spRL("scan");
+var rfExoMult = () => (1 + RF_CONTAIN[spRL("contain")]) * (1 + spAllyBonus("exotic"));
+var rfRingOpen = (n) => spRL("riftnav") >= RF_RINGS[n].nav && spLevel("nyxari") >= RF_RINGS[n].nyx;
+var rfRingSites = (n) => RF.sites.filter(s => s.ring === n);
+var rfSite = (id) => RF.sites.find(s => s.id === id);
+var rfExpTo = (id) => RF.exp.find(x => x.site === id);
+var rfPos = (ring, slot) => { const R = RF_RINGS[ring], a = R.slots[slot] * Math.PI / 180; return [RF_C[0] + R.rx * Math.cos(a), RF_C[1] + R.ry * Math.sin(a)]; };
+var rfImg = (type, cls = "rfSiteImg") => `<img class="${cls}" src="assets/rift/site-${type}.webp" alt="${RF_SITES[type].emoji}" draggable="false" onerror="this.outerHTML='<span class=&quot;${cls} rfEmo&quot;>${RF_SITES[type].emoji}</span>'">`;
+var rfOneWay = (ring, type) => RF_RINGS[ring].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * rfWarp() * (type === "gravity" ? 1.5 : 1);
+var rfAmb = (s) => s.type === "nest" ? RF_EV.nest : RF_RINGS[s.ring].amb;
+var rfNine = () => Object.keys(SP_RACES).filter(k => !SP_RACES[k].rift && SP.races[k].found).length >= 9;
+
+/* ----- 🔓 opening the Rift ----- */
+function rfCheckOpen(msgs) {
+  if (RF.open || !rfNine() || spLevel("ancient") < 4) return false;
+  RF.open = true; RF.openAt = Date.now();
+  msgs.push(`🌀 The First Ones trust you with their oldest secret: the <b>Rift</b>, a tear in space they sealed long ago. It is glowing again. See 🚢 Logistics → 🌌 Space → 🌀 Rift.`);
+  if (!document.hidden) setTimeout(() => rfStory("open"), 400);
+  return true;
+}
+function rfStory(kind) {
+  if (!$("modal").hidden) return;
+  if (kind === "open") showModal(`<div class="rfStory"><img src="assets/space/aliens/alien-ancient-happy.webp" alt=""><div>
+    <h2>🌀 The Rift</h2><p>"Long ago we sealed a tear in space, and set guards around it. Now the seal is cracking, and things are crawling out."</p>
+    <p>"You have proven yourself, trader. Go to the Rift. Find our old guards, the <b>Nyxari</b>, and learn what wakes in the Heart."</p>
+    <p class="muted">Research <b>🌀 Rift Navigation</b> (🌌 Space → Research) to fly into the Shallow Rift.</p></div></div>
+    <div class="row" style="justify-content:center"><button class="btn big" data-rfgo="1">🌀 To the Rift</button></div>`);
+  if (kind === "nyxari") showModal(`<div class="rfStory"><img src="assets/space/aliens/alien-nyxari.webp" alt=""><div>
+    <h2>🛡️ The Nyxari</h2><p>"You followed our beacon. Few traders are that brave, or that foolish."</p>
+    <p>"We are the Nyxari, the Wardens of the Rift. The First Ones left us here to guard the Heart. Bring us Exotic Matter and we will speak again."</p>
+    <p class="muted">You met the <b>Nyxari</b>! Pick their station on the Rift map to send gifts. Their friendship opens the deeper rings.</p></div></div>
+    <div class="row" style="justify-content:center"><button class="btn big" data-modal="close">Onward</button></div>`);
+}
+
+/* ----- 📡 scanning ----- */
+function rfScanCost(n) { return { sci: RF_SCAN_SCI, exo: RF_RINGS[n].scanExo }; }
+var rfScanCan = (n) => rfOpen() && rfRingOpen(n) && rfRingSites(n).length < rfMax() && spSci2() >= RF_SCAN_SCI && (SP.goods.exotic || 0) >= RF_RINGS[n].scanExo;
+function rfPickType(n, have) {
+  if (n === 1 && !SP.races.nyxari.found && !RF.sites.some(s => s.type === "beacon") && !RF.exp.some(x => x.type === "beacon")) return "beacon";   // 📡 the first one: the Nyxari
+  const w = Object.assign({}, RF_W[n]);
+  if (have.includes("beacon") || (SP.races.nyxari.found && RF.logs.length >= RF_LOGS.length)) delete w.beacon;
+  if (have.includes("wormhole")) delete w.wormhole;
+  const sum = Object.values(w).reduce((a, b) => a + b, 0); let r = Math.random() * sum;
+  for (const [t, x] of Object.entries(w)) if ((r -= x) < 0) return t;
+  return "bloom";
+}
+function rfScan(n) {
+  if (isPaused() || !rfScanCan(n)) return;
+  spendScientists(RF_SCAN_SCI); SP.goods.exotic = (SP.goods.exotic || 0) - RF_RINGS[n].scanExo;
+  const used = rfRingSites(n).map(s => s.slot).concat(RF.exp.filter(x => x.ring === n).map(x => x.slot));
+  const free = RF_RINGS[n].slots.map((_, i) => i).filter(i => !used.includes(i)).sort(() => Math.random() - 0.5);
+  let added = 0;
+  while (rfRingSites(n).length < rfMax() && free.length) {
+    const type = rfPickType(n, rfRingSites(n).map(s => s.type));
+    RF.sites.push({ id: SP.nextId++, ring: n, type, slot: free.shift(), ch: type === "beacon" ? 1 : 3 + Math.floor(Math.random() * 3) });
+    added++;
+  }
+  RF.stats.scans = (RF.stats.scans || 0) + 1;
+  showNotice(`📡 Scan done: ${added} new ${added === 1 ? "anomaly" : "anomalies"} in the ${RF_RINGS[n].name}.`);
+  updateCounter(); save(); renderSpace();
+}
+
+/* ----- 🚀 expeditions ----- */
+function rfSend(id, escort) {
+  const s = rfSite(id);
+  if (isPaused() || !s || rfExpTo(id) || !spFree() || !rfRingOpen(s.ring)) return;
+  if (escort && !(typeof spFrigFree === "function" && spFrigFree() > 0)) escort = false;
+  const now = Date.now(), ms = rfOneWay(s.ring, s.type), x = Math.random();
+  const ev = { amb: Math.random() < rfAmb(s), surge: Math.random() < RF_EV.surge, slip: x < RF_EV.slip };
+  RF.exp.push({ id: SP.nextId++, site: s.id, type: s.type, ring: s.ring, slot: s.slot, t0: now, t1: now + ms, t2: now + 2 * ms, escort: !!escort, ev });
+  showNotice(`🚀 A courier ship is on its way to the ${RF_SITES[s.type].name}${escort ? " with a 🛡️ frigate escort" : ""} (${Math.max(1, Math.round(ms / 60e3))} min there).`);
+  save(); renderSpace();
+}
+var rfRand = (a) => Math.round(a * (0.8 + Math.random() * 0.4));
+// what an expedition brings back (rolled when it arrives)
+function rfLoot(x) {
+  const L = {}, n = x.ring, exo = (k) => Math.max(1, Math.round(rfRand(k) * rfExoMult()));
+  if (x.type === "bloom") L.exotic = exo(RF_EXO[n]);
+  if (x.type === "nest") L.exotic = exo(RF_EXO[n] * 2);
+  if (x.type === "gravity") { L.shard = rfRand(30 * n); L.exotic = exo(6 * n); }
+  if (x.type === "wormhole") { L.exotic = exo(6 * n); L.warp = 1; }
+  if (x.type === "wreck") {
+    const c = Object.keys(SP_CRAFT).filter(k => !SP_CRAFT[k].need)[Math.floor(Math.random() * 4)];
+    L["c_" + c] = rfRand(12 * n); L.money = Math.max(1e6, spRound(mineBase() * 60 * 15 * n));
+    if (Math.random() < 0.4) L.log = 1;
+  }
+  if (x.type === "beacon") {
+    if (!SP.races.nyxari.found) L.nyxari = 1;
+    else { L.log = 1; L.pts = 60; }
+  }
+  if (L.log && RF.logs.length >= RF_LOGS.length) { delete L.log; L.exotic = (L.exotic || 0) + exo(10 * n); }
+  if (x.ev.surge) for (const k of ["exotic", "shard", "c_prism", "c_alloy", "c_sail", "c_chip"]) if (L[k]) L[k] *= 2;
+  return L;
+}
+var rfHalf = (L) => { for (const k of Object.keys(L)) if (typeof L[k] === "number" && !["log", "warp", "nyxari", "pts"].includes(k)) L[k] = Math.floor(L[k] / 2); };
+function rfLootTxt(L) {
+  const out = [];
+  if (L.exotic) out.push(`⚛️ ${L.exotic} Exotic Matter`);
+  if (L.shard) out.push(`⏳ ${L.shard} Time Shards`);
+  for (const c of Object.keys(SP_CRAFT)) if (L["c_" + c]) out.push(`${SP_CRAFT[c].emoji} ${L["c_" + c]} ${SP_CRAFT[c].name}`);
+  if (L.money) out.push(`💰 ${fmt(L.money)}`);
+  if (L.log) out.push(`📜 a log page`);
+  if (L.warp) out.push(`🕳️ a wormhole shortcut`);
+  return out.join(", ") || "nothing";
+}
+function rfArrive(x, now, msgs) {
+  const s = rfSite(x.site), name = RF_SITES[x.type].name;
+  x.loot = rfLoot(x);
+  if (x.ev.surge) msgs.push(`⚡ Exotic Surge at the ${name}: double loot!`);
+  if (x.ev.amb) {
+    RF.stats.ambush = (RF.stats.ambush || 0) + 1;
+    if (x.escort && Math.random() >= RF_EV.frigLose) { RF.stats.ambushWon = (RF.stats.ambushWon || 0) + 1; msgs.push(`🛡️ Voidspawn attacked your courier at the ${name}, but your frigate drove them off!`); }
+    else if (x.escort) {
+      x.escort = false; SP.fleet.frigates = Math.max(0, SP.fleet.frigates - 1); SP.fleet.lost = (SP.fleet.lost || 0) + 1; rfHalf(x.loot);
+      msgs.push(`💥 Voidspawn destroyed your escort frigate at the ${name} and took half the loot! Build a new frigate at 🌍 Home.`);
+    } else if (x.type === "nest") { x.loot = {}; msgs.push(`👾 Voidspawn swarmed your courier at the ${name} and took everything! Send a frigate along next time.`); }
+    else { rfHalf(x.loot); msgs.push(`👾 Voidspawn attacked your courier at the ${name} and took half the loot! A frigate escort would drive them off.`); }
+  }
+  if (x.ev.slip) { x.t2 = Math.min(x.t2, now + 5000); msgs.push(`⏳ A time slip at the ${name} threw your courier home in no time!`); }
+  if (s) { s.ch--; if (s.ch <= 0) { RF.sites = RF.sites.filter(o => o !== s); RF.stats.collapsed = (RF.stats.collapsed || 0) + 1;
+    if (x.type !== "beacon") msgs.push(`💥 The ${name} collapsed. Scan the ${RF_RINGS[x.ring].name} again to find new anomalies.`); } }
+  x.arrived = true;
+}
+function rfHome(x, now, msgs) {
+  const L = x.loot || {};
+  if (L.exotic) { SP.goods.exotic = (SP.goods.exotic || 0) + L.exotic; RF.stats.exotic = (RF.stats.exotic || 0) + L.exotic; }
+  if (L.shard) SP.goods.shard = (SP.goods.shard || 0) + L.shard;
+  for (const c of Object.keys(SP_CRAFT)) if (L["c_" + c]) SP.crafted[c] = (SP.crafted[c] || 0) + L["c_" + c];
+  if (L.money) { state.money += L.money; clickedThisSecond += L.money; }
+  if (L.warp) RF.warpUntil = Math.max(RF.warpUntil || 0, now) + RF_WARP.ms;
+  if (L.log && RF.logs.length < RF_LOGS.length) { const left = RF_LOGS.map((_, i) => i).filter(i => !RF.logs.includes(i)); RF.logs.push(left[0]); }
+  RF.stats.exp = (RF.stats.exp || 0) + 1;
+  if ((__eocLoaded >= 18 && typeof addLogiXp === "function")) addLogiXp("ship", (x.t2 - x.t0) / 1000);
+  if (L.nyxari && !SP.races.nyxari.found) {
+    const r = SP.races.nyxari; r.found = true; r.foundAt = now; r.warmAt = now; SP.stats.explored = (SP.stats.explored || 0) + 1; spMakeReq("nyxari");
+    msgs.push(`🛡️ First contact! The beacon led your courier to the <b>Nyxari</b>, the Wardens of the Rift.`);
+    if (!document.hidden) setTimeout(() => rfStory("nyxari"), 400);
+  } else if (L.pts && SP.races.nyxari.found) {
+    const before = spLevel("nyxari"); SP.races.nyxari.pts += L.pts; if ((__eocLoaded >= 47 && typeof spWarm === "function")) spWarm("nyxari");
+    msgs.push(`📡 The Nyxari picked up your beacon report: +${L.pts} friendship.`);
+    if (spLevel("nyxari") > before) msgs.push(`${SP_LEVELS[spLevel("nyxari")].icon} The Nyxari are now ${SP_LEVELS[spLevel("nyxari")].name}!`);
+  }
+  SP.alert.rift = true;
+  msgs.push(`🌀 Back from the ${RF_SITES[x.type].name}: ${rfLootTxt(L)}.`);
+  if (L.log) msgs.push(`📜 New log page found (${RF.logs.length} / ${RF_LOGS.length}). Read it on the 🌀 Rift page.`);
+}
+// every second (from spProcess). Returns true when the page should redraw.
+function rfTick(now, msgs) {
+  let changed = rfCheckOpen(msgs);
+  if (!RF.exp.length) return changed;
+  for (const x of RF.exp) {
+    if (!x.arrived && now >= x.t1) { rfArrive(x, now, msgs); changed = true; }
+    if (x.arrived && now >= x.t2) { x.done = true; rfHome(x, now, msgs); changed = true; }
+  }
+  if (changed) RF.exp = RF.exp.filter(x => !x.done);
+  return changed;
+}
+function rfTabAlerts() {
+  if (spShown() && state.logiPage === "rift") SP.alert.rift = false;
+  const out = [];
+  if (SP.alert.rift && spFree()) out.push("A courier is back from the Rift");
+  if (rfOpen() && [1, 2, 3].some(n => rfRingOpen(n) && !rfRingSites(n).length && !RF.exp.some(x => x.ring === n) && rfScanCan(n))) out.push("A ring is empty: scan it for anomalies");
+  return out;
+}
+
+/* ----- 🗺️ the star map: the tear near the First Ones ----- */
+function rfStarNode() {
+  if (!rfNine()) return "";
+  const lbl = rfOpen() ? `The Rift<small>🌀 ${RF.exp.length ? `${RF.exp.length} exploring` : "Anomalies"}</small>` : `A tear in space<small>🔒 Sealed</small>`;
+  return `<button class="spNode ${rfOpen() ? "found" : "fog"} rfStar ${spSel === "rift" ? "sel" : ""}" data-sp="rift" style="left:${RF_POS[0]}%;top:${RF_POS[1]}%">
+    <img src="assets/space/sys-rift.webp" alt="" draggable="false"><span class="spLbl">${lbl}</span></button>`;
+}
+function rfStarPanel() {
+  if (!rfOpen()) return `<h3 class="spH"><img class="spI big" src="assets/space/sys-rift.webp" alt="">A tear in space</h3>
+    <p>A crack of magenta light near the First Ones' golden ruins. Your scanners can't see inside, and the First Ones won't talk about it.</p>
+    <p>Become <b>${lgxI("trusted")}Trusted</b> with the <b>First Ones</b> and they might share their secret.</p>`;
+  return `<div class="spCardHead"><div class="spCardSys" style="background-image:url(assets/space/sys-rift.webp)"></div>
+      <div class="spHeadTxt"><h3 class="spH"><img class="spI big" src="assets/space/sys-rift.webp" alt="">The Rift</h3>
+        <p class="spBio">A tear in space the First Ones sealed long ago. Strange anomalies drift around it, full of Exotic Matter, and the Nyxari stand guard.</p></div></div>
+    <div class="spStats"><span><img class="spGi" src="assets/space/good-exotic.webp" alt=""> Exotic Matter: <b>${(SP.goods.exotic || 0).toLocaleString()}</b></span><span>🚀 Expeditions: <b>${RF.exp.length}</b></span><span>📜 Log pages: <b>${RF.logs.length} / ${RF_LOGS.length}</b></span></div>
+    <div class="spBtns"><button class="btn big" data-rfgo="1">🌀 Open the Rift map</button></div>`;
+}
+
+/* ----- 🗺️ the Rift map ----- */
+function rfShipPos(x, now) {
+  const [sx, sy] = rfPos(x.ring, x.slot), out = now < x.t1;
+  const p = Math.max(0, Math.min(1, out ? (now - x.t0) / (x.t1 - x.t0) : (now - x.t1) / Math.max(1, x.t2 - x.t1)));
+  const t = 0.08 + 0.84 * (out ? p : 1 - p), X = RF_ENTRY[0] + (sx - RF_ENTRY[0]) * t, Y = RF_ENTRY[1] + (sy - RF_ENTRY[1]) * t;
+  let ang = Math.atan2((sy - RF_ENTRY[1]), (sx - RF_ENTRY[0]) * spAsp()) * 180 / Math.PI; if (!out) ang += 180; if (ang > 180) ang -= 360;
+  return { x: X, y: Y, ang, op: Math.max(0.15, Math.min(1, p / 0.05, (1 - p) / 0.05)) };
+}
+function rfMapHtml() {
+  const now = Date.now();
+  const rings = [3, 2, 1].map(n => { const R = RF_RINGS[n], on = rfRingOpen(n);
+    return `<ellipse cx="${RF_C[0] * 1.6}" cy="${RF_C[1] * 0.9}" rx="${R.rx * 1.6}" ry="${R.ry * 0.9}" class="rfRing ${on ? "on" : ""}"/>`; }).join("");
+  const ringLbl = "";   // (the rings are named in the panel: on the map their labels only crowded the anomalies)
+  const sites = RF.sites.map(s => { const [x, y] = rfPos(s.ring, s.slot), busy = rfExpTo(s.id);
+    return `<button class="rfSite ${busy ? "busy" : ""} ${rfSel === "site:" + s.id ? "sel" : ""} ${rfRingOpen(s.ring) ? "" : "off"}" data-rf="site:${s.id}" style="left:${x}%;top:${y}%">${rfImg(s.type)}<span class="spLbl"><span class="rfName">${RF_SITES[s.type].name}</span><small>${"●".repeat(s.ch)}</small></span></button>`; }).join("");
+  const nyx = SP.races.nyxari.found;
+  const ships = RF.exp.map(x => `<img class="spShip courier rfShip" data-rfs="${x.id}" src="assets/space/ship-courier.webp" alt="" draggable="false" style="${spShipCss(rfShipPos(x, now))}">`
+    + (x.escort ? `<img class="spShip frigate rfShip" data-rfe="${x.id}" src="assets/space/ship-frigate.webp" alt="" draggable="false" style="${spShipCss(rfShipPos(x, now - 12e3))}">` : "")).join("");
+  return `<div class="spMap rfMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${rings}</svg>${ringLbl}
+    <button class="rfSpot rfNyx ${rfSel === "nyxari" ? "sel" : ""}" data-rf="nyxari" style="left:${RF_NYX[0]}%;top:${RF_NYX[1]}%"><span class="spLbl">${nyx ? `Nyxari<small>${SP_LEVELS[spLevel("nyxari")].name}</small>` : `Unknown station<small>❓</small>`}</span></button>
+    <button class="rfSpot rfHeart ${rfSel === "heart" ? "sel" : ""}" data-rf="heart" style="left:${RF_C[0]}%;top:${RF_C[1]}%"><span class="spLbl">Heart of the Rift<small>🔒 Sealed</small></span></button>
+    ${sites}${ships}</div>
+    <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
+}
+function rfExpLine(x) {
+  const now = Date.now(), name = RF_SITES[x.type].name;
+  const st = now < x.t1 ? `arrives in <b data-spt="${x.t1}">${spClock(x.t1 - now)}</b>` : `coming home, back in <b data-spt="${x.t2}">${spClock(x.t2 - now)}</b>`;
+  return `<div class="spTrip">${lgxI("send")}${name}${x.escort ? ` + ${spSI("frigate")}` : ""} · ${st}</div>`;
+}
+function rfRingHtml(n) {
+  const R = RF_RINGS[n], on = rfRingOpen(n), sites = rfRingSites(n).length, mins = Math.round(rfOneWay(n) * 2 / 60e3);
+  let why = "";
+  if (spRL("riftnav") < R.nav) why = `Research 🌀 Rift Navigation ${R.nav}`;
+  else if (spLevel("nyxari") < R.nyx) why = R.nyx >= 4 ? "Become Trusted with the Nyxari" : "Become Acquainted with the Nyxari";
+  const can = rfScanCan(n);
+  return `<div class="rfRingRow ${on ? "" : "locked"}"><div><b>${on ? "" : "🔒 "}${R.name}</b> <span class="muted">· ${mins} min round trip · 👾 ${Math.round(R.amb * 100)}% ambush</span>
+      <div class="muted">${on ? `Anomalies: ${sites} / ${rfMax()}` : why}</div></div>
+    ${on ? `<button class="btn small" data-rfscan="${n}" ${can ? "" : "disabled"} title="${sites >= rfMax() ? "This ring is full: explore the anomalies first" : ""}">📡 Scan · 🔬 ${RF_SCAN_SCI}${R.scanExo ? ` + <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${R.scanExo}` : ""}</button>` : ""}</div>`;
+}
+function rfHomePanel() {
+  const warp = (RF.warpUntil || 0) - Date.now();
+  return `<h3 class="spH"><img class="spI big" src="assets/space/sys-rift.webp" alt="">The Rift</h3>
+    <p>Scan a ring to find anomalies, then send courier ships to explore them. Each anomaly lasts a few trips before it collapses. A 🛡️ frigate escort drives off the Voidspawn.</p>
+    <div class="spStats"><span><img class="spGi" src="assets/space/good-exotic.webp" alt=""> Exotic Matter: <b>${(SP.goods.exotic || 0).toLocaleString()}</b></span><span>${lgxI("send")}Couriers free: <b>${spFree()} / ${spShips()}</b></span>${spRL("frigate") ? `<span>${spSI("frigate")} Frigates free: <b>${spFrigFree()} / ${SP.fleet.frigates}</b></span>` : ""}</div>
+    ${warp > 0 ? `<div class="spRow rfWarp">🕳️ <span><b>Wormhole shortcut:</b> every space trip is 30% faster for <b data-spt="${RF.warpUntil}">${spClock(warp)}</b>.</span></div>` : ""}
+    ${!spRL("riftnav") ? `<p class="spWarn">🔬 Research <b>🌀 Rift Navigation</b> (🌌 Space → Research) to fly into the Rift.</p>` : ""}
+    <h4>📡 Rings</h4>${[1, 2, 3].map(rfRingHtml).join("")}
+    ${RF.exp.length ? `<h4>Expeditions</h4>${RF.exp.map(rfExpLine).join("")}` : ""}
+    <div class="spBtns"><button class="btn ghost" data-rflogs="1">📜 Log pages (${RF.logs.length} / ${RF_LOGS.length})</button></div>
+    <div class="spStats"><span>🚀 Explored: <b>${RF.stats.exp || 0}</b></span><span>👾 Ambushes: <b>${RF.stats.ambush || 0}</b></span><span>⚛️ Exotic Matter found: <b>${(RF.stats.exotic || 0).toLocaleString()}</b></span></div>`;
+}
+function rfLootHint(t, n) {
+  const e = Math.round(RF_EXO[n] * rfExoMult());
+  return { bloom: `⚛️ about ${e} Exotic Matter`, nest: `⚛️ about ${e * 2} Exotic Matter`, gravity: `⏳ about ${30 * n} Time Shards and a little Exotic Matter`,
+    wormhole: `🕳️ 24 h of 30% faster space trips, and a little Exotic Matter`, wreck: `🛠️ about ${12 * n} crafted resources, money, maybe a 📜 log page`,
+    beacon: SP.races.nyxari.found ? `📜 a log page and Nyxari friendship` : `📡 someone is calling...` }[t];
+}
+function rfSitePanel(s) {
+  if (!s) { rfSel = "home"; return rfHomePanel(); }
+  const D = RF_SITES[s.type], R = RF_RINGS[s.ring], x = rfExpTo(s.id), mins = Math.max(1, Math.round(rfOneWay(s.ring, s.type) / 60e3));
+  const fr = typeof spFrigFree === "function" && spFrigFree() > 0, amb = Math.round(rfAmb(s) * 100), on = rfRingOpen(s.ring);
+  return `<div class="rfSiteHead">${rfImg(s.type, "rfSiteBig")}<div><h3>${D.name}</h3><div class="muted">${R.name} · trips left: <b>${s.ch}</b></div></div></div>
+    <p class="spBio">${D.desc}</p>
+    <div class="spInfo"><div class="spRow">${spI("distance")}<span><b>Distance:</b> ${mins} min there, ${mins} min back</span></div>
+      <div class="spRow">🎁 <span><b>Loot:</b> ${rfLootHint(s.type, s.ring)}</span></div>
+      <div class="spRow">👾 <span><b>Voidspawn:</b> ${amb}% chance of an ambush. ${s.type === "nest" ? "Without an escort they take everything." : "Without an escort they take half the loot."} A frigate drives them off (${RF_EV.frigLose * 100}% chance it is destroyed).</span></div></div>
+    ${x ? rfExpLine(x) : !on ? `<p class="muted">🔒 This ring is closed.</p>` : `<div class="spBtns"><button class="btn big" data-rfsend="1" ${spFree() && fr ? "" : "disabled"}>${spSI("frigate", "spShipI btnI")}Send with escort</button>
+      <button class="btn ${s.type === "nest" ? "ghost dangerBtn" : "ghost"}" data-rfsend="0" ${spFree() ? "" : "disabled"}>${spSI("courier", "spShipI btnI")}Send without escort</button></div>
+      <div class="muted">${!spFree() ? "All your courier ships are busy." : !fr ? (spRL("frigate") ? "No free frigate right now." : "Research 🛡️ Escort Frigates to protect your couriers.") : `🛡️ Frigates free: ${spFrigFree()}`}</div>`}
+    <div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
+}
+function rfPanelHtml() {
+  if (rfSel === "nyxari") {
+    if (!SP.races.nyxari.found) return `<h3 class="spH"><img class="spI big" src="assets/space/sys-nyxari.webp" alt="">Unknown station</h3><p>A dark fortress at the edge of the Rift, ringed by turrets. It doesn't answer your hails. Maybe a beacon in the Shallow Rift will tell you more.</p><div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
+    spSel = "nyxari"; return spPanelHtml() + `<div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
+  }
+  if (rfSel === "heart") return `<h3 class="spH"><img class="spI big" src="assets/space/sys-heart.webp" alt="">Heart of the Rift</h3>
+    <p class="spBio">A crystal as big as a moon, beating like a living thing inside the First Ones' cracked lock. Something with many eyes is waking up in there.</p>
+    <p>🔒 Only a war fleet could reach the Heart. The Nyxari are building one: <b>coming in a future update</b>.</p><div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
+  if (rfSel.startsWith("site:")) return rfSitePanel(rfSite(Number(rfSel.slice(5))));
+  return rfHomePanel();
+}
+function rfPageHtml() {
+  if (!rfOpen()) { state.logiPage = "space"; return ""; }
+  return `<div class="card spResBar" id="spResBar">${spResHtml()}</div><div class="spMapLayout ${spSheet ? "sheetOpen" : ""}"><div class="card spMapCard"><div class="row"><h2 style="margin:0">🌀 The Rift</h2><span class="spFreeBadge ${spFree() ? "" : "none"}" title="Free courier ships">🚀 <b>${spFree()}</b><small>/ ${spShips()}</small><span>${spFree() === 1 ? "courier free" : "couriers free"}</span></span></div>${rfMapHtml()}</div>
+    <div class="card spPanel ${spSheet ? `sheet${spSheetNew ? " anim" : ""}` : ""}" data-sel="${rfSel}"><button class="spSheetX" data-spsheet="close" title="Close">✕</button>${rfPanelHtml()}</div></div>`;
+}
+function rfLogsModal() {
+  showModal(`<h2>📜 Log pages (${RF.logs.length} / ${RF_LOGS.length})</h2>
+    <p class="muted">Pages from old ships lost in the Rift. Find them in 🛰️ wrecks and 📡 beacons.</p>
+    <div class="rfLogs">${RF_LOGS.map((t, i) => RF.logs.includes(i) ? `<div class="rfLog"><b>#${i + 1}</b> ${t}</div>` : `<div class="rfLog off"><b>#${i + 1}</b> ???</div>`).join("")}</div>
+    <div class="row" style="justify-content:center"><button class="btn" data-modal="close">Close</button></div>`);
+  $("modalBox").classList.add("wide");
+}
+// every second: move the Rift ships (no full rebuild)
+setInterval(() => {
+  if (!spShown() || state.logiPage !== "rift") return;
+  const now = Date.now();
+  for (const x of RF.exp) {
+    const el = document.querySelector(`.rfShip[data-rfs="${x.id}"]`); if (el) el.style.cssText = spShipCss(rfShipPos(x, now));
+    const es = document.querySelector(`.rfShip[data-rfe="${x.id}"]`); if (es) { if (!x.escort) es.remove(); else es.style.cssText = spShipCss(rfShipPos(x, now - 12e3)); }
+  }
+}, 1000);
+
+/* ----- 🔘 clicks ----- */
+document.addEventListener("click", (e) => {
+  const go = e.target.closest("[data-rfgo]");
+  if (go) { if (!$("modal").hidden) hideModal(); if (!rfOpen()) return; rfSel = "home"; state.logiPage = "rift"; if (state.view !== "logistics") showView("logistics"); spApplyPage(); save(); return; }
+  if (!e.target.closest("#spaceView")) return;
+  const n = e.target.closest("[data-rf]");
+  if (n) { rfSel = n.dataset.rf; if (rfSel === "nyxari" && SP.races.nyxari.found) spSel = SP.sel = "nyxari";
+    spSheetNew = spSheet = document.body.classList.contains("phone") && rfSel !== "home"; renderSpace(); return; }
+  if (isPaused()) return;
+  const sc = e.target.closest("[data-rfscan]"); if (sc) return rfScan(Number(sc.dataset.rfscan));
+  const sd = e.target.closest("[data-rfsend]"); if (sd && rfSel.startsWith("site:")) return rfSend(Number(rfSel.slice(5)), sd.dataset.rfsend === "1");
+  if (e.target.closest("[data-rflogs]")) rfLogsModal();
+});
+// catch up on what happened in the Rift while the game was closed
+(() => { const msgs = []; if (rfTick(Date.now(), msgs)) save(); msgs.slice(0, 3).forEach(m => showNotice(m)); spRefreshWarn(); })();
+
+// ===== js/34f-earth-ui.js =====
+__eocLoaded = 51;
 /* =====================================================================
    🌍 EARTH LOGISTICS LAYOUT (loaded after the space files: the left menu is built by then)
    · One slim bar (level, money, vehicles on the road, contracts) instead of the level card and the wallet card.
@@ -22419,7 +22971,7 @@ lgApply(); lgRefresh();
 setInterval(lgRefresh, 1000);
 
 // ===== js/36-pip.js =====
-__eocLoaded = 51;
+__eocLoaded = 52;
 /* =====================================================================
    🐾🎨 PIP, the painter pet (an alien mouse from the Lumerians).
    - Adopt him in 🌌 Space Logistics → Lumerians, once you are 😊 Friendly, for 10 paintings from your collection.
@@ -22653,7 +23205,7 @@ if (pipOwned()) pipProcess(true);
 if (state.view === "games" && state.gamePage === "art") renderPipCorner();   // the page opened straight on the Art Gallery
 
 // ===== js/36b-digy.js =====
-__eocLoaded = 52;
+__eocLoaded = 53;
 /* =====================================================================
    🤖 DIGY, the mining robot pet (the digging logic is in js/23-minigames.js: digyAdvance).
    · Bought from the 🗿 Kragg (Space Logistics) once they are 😊 Friendly: 💎 50 diamonds + 🔴 10 rubies from your 🏦 vault.
@@ -22882,7 +23434,7 @@ renderMine = function () { digyRenderMineOrig(); renderDigyCorner(); };
 if (digyOwned()) { digyAdvance(Date.now()); setTimeout(digyAwayNotice, 1500); }
 
 // ===== js/37-profile.js =====
-__eocLoaded = 53;
+__eocLoaded = 54;
 /* =====================================================================
    👤 PLAYER PROFILE: nickname, avatar (the emblem of one of your 🎁 reward collections), achievements and prestige count.
    · Opened with the round 👤 button next to ⚙️ Settings.
@@ -23064,7 +23616,7 @@ function renderProfile() {
   // 👈 Profile / Friends on the left, like the other pages (.subLayout)
   const tabs = `<div class="subLayout"><nav class="subNav"><button class="subTab ${prof.tab !== "friends" ? "active" : ""}" data-prof="tab-me">👤 Profile</button>
     <button class="subTab ${prof.tab === "friends" ? "active" : ""}" data-prof="tab-friends">${acI("friends")}Friends${inc ? ` <span class="profBadge">${inc}</span>` : ""}</button></nav><div class="subMain">`;
-  if (prof.tab === "friends" && (__eocLoaded >= 54 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
+  if (prof.tab === "friends" && (__eocLoaded >= 55 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
   const ids = profAvatarIds(), cur = row ? row.avatar : prof.pendingAvatar;
   const shown = prof.showAll ? ids : ids.slice(0, 60);
   const typed = $("profNick") ? $("profNick").value : null;
@@ -23149,7 +23701,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.prof === "settings") showSettings(false);
   if (b.dataset.prof === "hidemoney") { state.profHideMoney = !state.profHideMoney; save(); renderProfile(); profPushStats(); }
   if (b.dataset.prof === "showcase") profShowcasePick();
-  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 54 && typeof frLoad === "function")) frLoad(); }
+  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 55 && typeof frLoad === "function")) frLoad(); }
   if (b.dataset.prof === "copy" && prof.row && prof.row.friend_code) {
     const c = prof.row.friend_code;
     (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => showNotice(`📋 Friend code ${c} copied.`), () => showNotice(`📋 Your friend code: ${c}`));
@@ -23176,7 +23728,7 @@ setInterval(() => { const m = $("profMoney"); if (m) { const t = fmt(state.money
 setInterval(() => { const src = profCoinImg(profCoin()).match(/src="([^"]+)"/)[1]; document.querySelectorAll(".coinSkinImg").forEach(i => { if (i.getAttribute("src") !== src) i.setAttribute("src", src); }); }, 1000);
 
 // ===== js/38-friends.js =====
-__eocLoaded = 54;
+__eocLoaded = 55;
 /* =====================================================================
    👥 FRIENDS (👤 Profile → 👥 Friends). Needs a profile (js/37-profile.js) and the tables from docs/supabase-friends.sql.
    · Find players by nickname (start of the name) or by their 8-letter friend code, and send a request.
@@ -23285,7 +23837,7 @@ function frCodeBox(row, big) {
 }
 // ⚔️ challenge a friend: opens 🎰 Casino → ⚔️ Online casino with this friend picked (choose a game and a bet there)
 function frChallengeBtn(p) {
-  return (__eocLoaded >= 56 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
+  return (__eocLoaded >= 57 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
 }
 function renderFriends(row) {
   const box = $("friendsBox"); if (!box) return;
@@ -23314,7 +23866,7 @@ function renderFriends(row) {
       ${none ? "" : frCodeBox(row, false)}</div>`;
   const sent = outgoing.length ? `<div class="card profWrap"><h3 style="margin-top:0">⏳ Requests you sent</h3><div class="frList">${outgoing.map(r => frPersonRow(P(r),
       `<button class="btn ghost small" data-fr="cancel" data-rid="${r.id}">Cancel</button>`)).join("")}</div></div>` : "";
-  box.innerHTML = reqs + ((__eocLoaded >= 55 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
+  box.innerHTML = reqs + ((__eocLoaded >= 56 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
 }
 
 /* ----- 👤 a friend's profile ----- */
@@ -23349,7 +23901,7 @@ document.addEventListener("click", (e) => {
   if (k === "duel") {   // ⚔️ to the Online casino lobby with this friend picked
     if (inModal) hideModal();
     if (typeof DU === "object") DU.pick = b.dataset.id;
-    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 56 && typeof duApplyPage === "function")) duApplyPage();
+    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 57 && typeof duApplyPage === "function")) duApplyPage();
     setTimeout(() => { const el = document.querySelector(".frRow.pick"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
   }
   if (k === "add") { if (inModal) hideModal(); frAdd(b.dataset.id); }
@@ -23381,7 +23933,7 @@ var frProfLoadOrig = profLoad;
 profLoad = async function () { await frProfLoadOrig(); if (prof.row && prof.friendsOn) frLoad(true); };
 
 // ===== js/38b-gifts.js =====
-__eocLoaded = 55;
+__eocLoaded = 56;
 /* =====================================================================
    🎁 GIFTS (👤 Profile → 👥 Friends → 🎁 Gifts) and 🐼 BAO the panda mail carrier.
    · 🎁 Gift Factory (⭐ special building, 50 scoin, unlocks with your first friend): send each friend 1 gift every 24 hours.
@@ -23441,7 +23993,7 @@ async function giftLoad() {
     }
   } catch (e) { if (/switched on/.test(giftErr(e))) GF.off = true; else console.warn("Gifts load failed:", e); }
   GF.loading = false;
-  if ((__eocLoaded >= 53 && typeof profUi === "function")) profUi();
+  if ((__eocLoaded >= 54 && typeof profUi === "function")) profUi();
 }
 async function giftSend(uid, byBao) {
   const p = (typeof fr === "object" && fr.people[uid]) || {};
@@ -23703,7 +24255,7 @@ var giftProfLoadOrig = profLoad;
 profLoad = async function () { await giftProfLoadOrig(); if (prof.row && prof.friendsOn) giftLoad(); };
 
 // ===== js/39-duels.js =====
-__eocLoaded = 56;
+__eocLoaded = 57;
 /* =====================================================================
    ⚔️ ONLINE CASINO: duels against friends (🎰 Casino → ⚔️ Online casino on the left).
    · ✊✋✌️ Rock Paper Scissors (best of 3) and 🎲 Dice Battle (each round both secretly pick 2–5 dice; any 1 scores 0; best of 3 or 5); a tie is played again.
@@ -23841,7 +24393,7 @@ function duChallenge(oppId) {
   const bet = Math.floor(Number(DU.bet));
   if (!(bet >= 1)) { DU.err = "Choose a bet of at least 1."; return renderDuels(); }
   if (bet > state.money) { DU.err = "You don't have enough money for this bet."; return renderDuels(); }
-  if ((__eocLoaded >= 53 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
+  if ((__eocLoaded >= 54 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
   const args = { p_opp: oppId, p_game: DU.game, p_bet: bet };
   if (DU.game === "race") args.p_goal = 42;
   if (DU.game === "dice") args.p_best = DU.best;
@@ -24298,7 +24850,7 @@ function ocApplyTab() {
   $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
   ocNav();
   if (state.casinoPage !== "online") return;
-  if (tog) { if ((__eocLoaded >= 57 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
+  if (tog) { if ((__eocLoaded >= 58 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
   else { renderDuels(); duPending(); }
 }
 (function duSetup() {
@@ -24339,7 +24891,7 @@ function duMoneyTick() { const m = $("duMoney"); if (m) { const t = fmt(state.mo
 setInterval(duMoneyTick, 500);
 
 // ===== js/39b-bj-table.js =====
-__eocLoaded = 57;
+__eocLoaded = 58;
 /* =====================================================================
    🃏 PLAY TOGETHER: a 7-seat blackjack table with your friends (Casino → Online casino → Play together)
    The database is the dealer (docs/supabase-bj.sql): it shuffles, deals, keeps the hole card secret,
@@ -24505,7 +25057,7 @@ function bjtAddChip(seat, amount) {
 async function bjtSendBet(seat) {
   const v = BJT.t; if (!v || !(seat in BJT.pend)) return;
   const amt = BJT.pend[seat];
-  if ((__eocLoaded >= 53 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
+  if ((__eocLoaded >= 54 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
   try { const r = await duRpc("bjt_bet", { p_tid: v.id, p_seat: seat, p_bet: amt }); if (BJT.pend[seat] === amt) delete BJT.pend[seat]; bjtUpdate(r); }
   catch (e) { delete BJT.pend[seat]; BJT.err = bjtErr(e); renderBjt(); }
 }
@@ -24771,7 +25323,7 @@ document.addEventListener("click", (e) => {
   if (k === "tier") { BJT.tier = b.dataset.k; state.bjtTier = BJT.tier; save(); renderBjt(); }
   if (k === "game") { state.ptGame = b.dataset.k; save(); renderBjt(); }
   if (k === "create") {
-    if ((__eocLoaded >= 53 && typeof profPushStats === "function")) profPushStats();
+    if ((__eocLoaded >= 54 && typeof profPushStats === "function")) profPushStats();
     if (state.ptGame === "uth") uthmDo("utht_create", { p_tier: BJT.tier }, (r) => uthmJoined(r));
     else bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
   }
@@ -24788,7 +25340,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") bjtDo("bjt_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}), 50));
   if (k === "uninvite") bjtDo("bjt_uninvite", { p_inv: id }, () => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 53 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 54 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
   if (k === "chip") bjtAddChip(seat, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me && (BJT.pend[s.seat] ?? s.bet) > 0).forEach(s => bjtAddChip(s.seat, 0));
   if (k === "repeat" && state.bjtLast) for (const [st, amt] of Object.entries(state.bjtLast.bets)) {
@@ -24815,7 +25367,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/39c-uth-table.js =====
-__eocLoaded = 58;
+__eocLoaded = 59;
 /* =====================================================================
    🤠 PLAY TOGETHER: Ultimate Texas Hold'em with friends (5 seats, up to 3 players, 1–2 seats each)
    The database is the dealer (docs/supabase-uth.sql); this page shows the table and sends your decisions.
@@ -24966,7 +25518,7 @@ function uthmAddChip(seat, spot, amount) {
 async function uthmSendBet(seat) {
   const v = UTHM.t; if (!v || !UTHM.pend[seat]) return;
   const b = UTHM.pend[seat];
-  if ((__eocLoaded >= 53 && typeof profPushStats === "function")) await profPushStats();
+  if ((__eocLoaded >= 54 && typeof profPushStats === "function")) await profPushStats();
   try { const r = await duRpc("utht_bet", { p_tid: v.id, p_seat: seat, p_ante: b.ante, p_trips: b.trips }); if (UTHM.pend[seat] === b) delete UTHM.pend[seat]; uthmUpdate(r); }
   catch (e) { delete UTHM.pend[seat]; UTHM.err = bjtErr(e); renderBjt(); }
 }
@@ -25134,7 +25686,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") uthmDo("utht_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}), 50));
   if (k === "uninvite") uthmDo("utht_uninvite", { p_inv: id }, () => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 53 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 54 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
   if (k === "chip") uthmAddChip(seat, b.dataset.k, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me).forEach(s => uthmAddChip(s.seat, "ante", 0));
   if (k === "repeat" && state.uthmLast) for (const [st, bb] of Object.entries(state.uthmLast.bets)) {
@@ -25161,7 +25713,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/40-coin-input.js =====
-__eocLoaded = 59;
+__eocLoaded = 60;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount

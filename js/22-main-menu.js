@@ -65,6 +65,9 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "3 December 2026", title: "Empire of Coins", items: [
+    "🌀 <b>The Rift</b>, the first part of the Space Logistics finale. Once you have met all 9 races and the First Ones trust you, they reveal a glowing tear in space (🌌 Space → 🌀 Rift). Scan its rings for anomalies (wrecks, Exotic Blooms, Gravity Wells, Wormholes, Voidspawn Nests and beacons), send courier ships to explore them, and watch out for Voidspawn ambushes. Bring home ⚛️ Exotic Matter, find 12 log pages, meet the <b>Nyxari</b>, the Wardens of the Rift, and unlock 3 new research lines and 🔋 Phase Cell crafting.",
+    "🏆 5 new 🪐 Space achievements for the Rift: open it, explore 25 anomalies, find all 12 log pages, meet the Nyxari and become their Allies.",
+    "🆘 Alien emergencies now also come from the Oracles of Vael, the Cogitarium and the First Ones (they used to show an empty message).",
     "📱 Full screen now works on phones too, in 🚀 Nebula Strike and 🚗 Rush Hour: tap the button under ⏸️ or tick <b>Play in full screen</b>. On Android the browser bars disappear and the phone turns the right way for the game. On iPhone the game covers the page, the menus are hidden and the page no longer slides up and down.",
   ] },
   { date: "2 December 2026", title: "Empire of Coins", items: [

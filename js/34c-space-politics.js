@@ -182,7 +182,7 @@ function spPoliticsHtml(k) {
 
 /* ----- 🔁 BARTER (🌌 Space → Market): swap 2 of your goods for 1 good of a race that is 😊 Friendly or better.
    Any alien good can be given or taken, except 🏺 Ancient Relics (the First Ones don't trade them away). ----- */
-const SP_BARTER_RATE = 2, SP_BARTER_NO = ["relic"];
+const SP_BARTER_RATE = 2, SP_BARTER_NO = ["relic", "exotic"];
 const spBarter = { give: null, get: null, n: 10 };
 const spBarterGive = () => Object.keys(SP_GOODS).filter(g => !SP_BARTER_NO.includes(g) && (SP.goods[g] || 0) >= SP_BARTER_RATE);
 const spBarterGet = () => Object.keys(SP_GOODS).filter(g => !SP_BARTER_NO.includes(g) && spLevel(SP_GOOD_RACE[g]) >= 3);

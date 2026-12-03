@@ -54,7 +54,8 @@ function spResearch(k) {
 
 /* ----- 🛠️ crafting ----- */
 const spCraftSec = () => SP_CRAFT_SEC[spRL("craft")];
-const spCraftCan = (c, n) => spRL("craft") > 0 && !SP.craft && SP_CRAFT[c].from.every(g => (SP.goods[g] || 0) >= n * SP_CRAFT_EACH);
+const spCraftOpen = (c) => !SP_CRAFT[c].need || SP_CRAFT[c].need();   // 🌀 the Rift recipe needs its research
+const spCraftCan = (c, n) => spRL("craft") > 0 && !SP.craft && spCraftOpen(c) && SP_CRAFT[c].from.every(g => (SP.goods[g] || 0) >= n * SP_CRAFT_EACH);
 function spCraftStart(c, n) {
   if (isPaused() || !spCraftSizes().includes(n) || !spCraftCan(c, n)) return;
   SP_CRAFT[c].from.forEach(g => { SP.goods[g] -= n * SP_CRAFT_EACH; });
@@ -115,7 +116,7 @@ function spResTick(now, msgs) {
 /* ----- 🖼️ the Research page ----- */
 function spResearchHtml() {
   const now = Date.now();
-  const rows = Object.entries(SP_RESEARCH).map(([k, D]) => {
+  const rows = Object.entries(SP_RESEARCH).filter(([k, D]) => !D.rift || (SP.rift && SP.rift.open)).map(([k, D]) => {
     const L = spRL(k), c = spResCost(k);
     const pips = [0, 1, 2].map(i => `<span class="spPip ${i < L ? "on" : ""}" title="${D.lv[i]}">${i + 1}</span>`).join("");
     const costHtml = c ? `<div class="spResCost">
@@ -135,7 +136,7 @@ function spResearchHtml() {
       <div class="xpBar"><div class="xpFill" id="spCraftFill" style="width:${pct}%"></div></div>
       <div class="spBtns"><button class="btn ghost small" data-spk="cancel">✖ Cancel (get your goods back)</button></div></div>`;
   } else craft = "";
-  const recipes = spRL("craft") ? Object.entries(SP_CRAFT).map(([c, C]) => `<div class="spRecipe">
+  const recipes = spRL("craft") ? Object.entries(SP_CRAFT).filter(([c, C]) => !C.need || (SP.rift && SP.rift.open)).map(([c, C]) => !spCraftOpen(c) ? `<div class="spRecipe locked"><div class="spRecipeMix">${spCI(c)} <b>${C.name}</b> <span class="muted">· ${C.needTxt}</span></div></div>` : `<div class="spRecipe">
       <div class="spRecipeMix">${C.from.map(g => `<span class="spNeed ${(SP.goods[g] || 0) >= SP_CRAFT_SIZES[0] * SP_CRAFT_EACH ? "ok" : ""}">${spGI(g)} <b>${SP_CRAFT_EACH}</b> ${SP_GOODS[g].name} <small>(${(SP.goods[g] || 0).toLocaleString()})</small></span>`).join(" + ")}
         <span class="spArrow">→</span><span class="spCraftOut">${spCI(c)} <b>1</b> ${C.name} <small>(${(SP.crafted[c] || 0).toLocaleString()})</small></span></div>
       <div class="spCraftBtns">${spCraftSizes().map(n => `<button class="btn small" data-spk="${c}" data-n="${n}" ${spCraftCan(c, n) ? "" : "disabled"} title="${spClock(n * spCraftSec() * 1000)}">×${n}</button>`).join("")}${spRL("craft") >= 3 ? "" : `<button class="btn small" disabled title="Space crafting level 3">🔒×${SP_CRAFT_BIG}</button>`}</div></div>`).join("") : "";

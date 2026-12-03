@@ -3195,3 +3195,52 @@ body.gf-rh .rhStage { position: fixed; inset: 0; margin: auto; z-index: 95; bord
   body.gf-rh .rhStage { width: min(100vw, calc(100dvh * 480 / 800)); height: min(100dvh, calc(100vw * 800 / 480)); }
 }
 body.gameFull #shStage, body.gameFull .rhStage { touch-action: none; }
+/* 🌀 the Rift (js/34g-space-rift.js) */
+.rfMap .spWorld { background: url(../assets/rift/rift-map-bg.webp) center / cover no-repeat; }
+.rfMap { background: #0a0618; }
+.rfMap .spWorld ellipse.rfRing { fill: none; vector-effect: non-scaling-stroke; stroke: rgba(160, 140, 220, 0.25); stroke-width: 1.2; stroke-dasharray: 3 7; }
+.rfMap .spWorld ellipse.rfRing.on { stroke: rgba(130, 255, 235, 0.45); stroke-width: 1.6; stroke-dasharray: 8 6; }
+.rfRingLbl { position: absolute; transform: translate(-50%, -50%) scale(var(--iz, 1)); font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+  color: rgba(220, 210, 255, 0.55); text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events: none; }
+.rfRingLbl.on { color: rgba(150, 255, 240, 0.9); }
+.rfSite { position: absolute; width: 7.5%; transform: translate(-50%, -50%); background: none; border: none; padding: 0; cursor: pointer; color: #fff; z-index: 2; }
+.rfSite .rfSiteImg { width: 100%; display: block; filter: drop-shadow(0 0 6px rgba(0,0,0,0.7)); transition: transform 0.2s; animation: rfBob 4s ease-in-out infinite; }
+.rfSite:hover .rfSiteImg { transform: scale(1.1); }
+.rfSite.sel .rfSiteImg { filter: drop-shadow(0 0 10px #ffd34d) drop-shadow(0 0 4px #ffd34d); }
+.rfSite.busy .rfSiteImg { filter: drop-shadow(0 0 10px #7ff6ff); }
+.rfSite.off { opacity: 0.5; }
+.rfSite .spLbl small { color: #7ff6ff; letter-spacing: 1px; }
+.rfEmo { display: flex !important; align-items: center; justify-content: center; aspect-ratio: 1; font-size: clamp(16px, 2.6vw, 34px); border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 120, 255, 0.45), rgba(40, 10, 70, 0.2) 65%, transparent 70%); }
+.rfSiteBig.rfEmo { width: 84px; font-size: 44px; }
+@keyframes rfBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4%; } }
+.rfSpot { position: absolute; transform: translate(-50%, -50%); width: 14%; aspect-ratio: 1; border-radius: 50%; background: none; border: 2px dashed transparent; cursor: pointer; color: #fff;
+  display: flex; align-items: flex-end; justify-content: center; padding: 0; }
+.rfSpot:hover, .rfSpot.sel { border-color: rgba(255, 211, 77, 0.8); box-shadow: 0 0 18px rgba(255, 211, 77, 0.35) inset; }
+.rfSpot .spLbl { margin-bottom: -10%; }
+.rfHeart { width: 11%; }
+.rfShip { z-index: 3; }
+.rfRingRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; margin: 6px 0; border-radius: 10px;
+  background: rgba(150, 120, 255, 0.08); border: 1px solid rgba(150, 120, 255, 0.25); }
+.rfRingRow.locked { opacity: 0.65; }
+.rfRingRow .btn { flex: none; }
+.rfWarp { padding: 8px 10px; border-radius: 10px; background: rgba(120, 220, 255, 0.1); border: 1px solid rgba(120, 220, 255, 0.3); gap: 8px; }
+.rfSiteHead { display: flex; align-items: center; gap: 12px; }
+.rfSiteHead h3 { margin: 0; }
+.rfSiteBig { width: 84px; height: 84px; object-fit: contain; flex: none; }
+.rfStory { display: flex; gap: 14px; align-items: flex-start; text-align: left; }
+.rfStory img { width: 120px; flex: none; }
+.rfStory h2 { margin-top: 0; }
+body.phone .rfStory { flex-direction: column; align-items: center; text-align: center; }
+.rfLogs { display: grid; gap: 8px; max-height: 60vh; overflow: auto; text-align: left; }
+.rfLog { padding: 8px 10px; border-radius: 10px; background: rgba(255, 220, 140, 0.08); border: 1px solid rgba(255, 220, 140, 0.25); font-style: italic; }
+.rfLog b { font-style: normal; color: #ffd34d; margin-right: 6px; }
+.rfLog.off { opacity: 0.4; }
+.spRecipe.locked { opacity: 0.6; }
+.rfSite .rfName { display: none; }
+.rfSite:hover .rfName, .rfSite.sel .rfName { display: block; }
+.rfSite:hover, .rfSite.sel { z-index: 4; }
+body.phone .spMap.rfMap { aspect-ratio: 16 / 9; }   /* (the Rift's places are painted on the picture: it must not be cropped) */
+.rfMap .spWorld { background-size: 100% 100%; }
+body.phone .rfSite { width: 9%; }
+body.phone .rfSite .spLbl small { font-size: 8px; }

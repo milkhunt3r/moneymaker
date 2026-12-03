@@ -37,11 +37,19 @@ Object.assign(SP_RACES, {
   ancient: { name: "First Ones", title: "Ancients", emoji: "👑", pos: [70, 82], min: 40, viaTrusted: 3, mix: true, wants: ["g:chart", "g:silk", "g:shard", "g:nano"], good: "relic",
              bio: "The oldest beings in the galaxy, sleeping in their golden ruins. Only the most trusted traders may visit them." },
 });
+// 🌀 the Nyxari live in the Rift (js/34g-space-rift.js). They have no node of their own on the star map: ships to them fly to the Rift.
+const RF_POS = [85, 79];
+Object.assign(SP_RACES, {
+  nyxari: { name: "Nyxari", title: "Rift Wardens", emoji: "🛡️", pos: RF_POS, min: 45, rift: true, wants: ["exotic", "g:relic"], good: "aegis",
+            bio: "A stern order of armoured, star-freckled warriors who have guarded the Rift for ages. They respect strength and courage more than gold." },
+});
 const SP_FAR = {};
 const SP_GOODS = {
   crystal: { name: "Star Crystals", emoji: "💠" }, vgold: { name: "Void Gold", emoji: "🪙" }, core: { name: "Nebula Cores", emoji: "🔮" },
   silk: { name: "Living Silk", emoji: "🧵" }, pearl: { name: "Echo Pearls", emoji: "🫧" }, chart: { name: "Pirate Charts", emoji: "🗺️" },
   shard: { name: "Time Shards", emoji: "⏳" }, nano: { name: "Nano Parts", emoji: "⚙️" }, relic: { name: "Ancient Relics", emoji: "🏺" },
+  aegis: { name: "Aegis Plating", emoji: "🛡️" },
+  exotic: { name: "Exotic Matter", emoji: "⚛️", noMarket: true },   // 🌀 found only in the Rift's anomalies: not sold at the market
 };
 // 🏅 alliance bonuses: [at 💛 Trusted, at 💖 Allies] (only while you keep that level). Used through alienBonus() in js/01-core.js.
 const SP_BONUS = {
@@ -54,6 +62,7 @@ const SP_BONUS = {
   mystic:   { key: "route",   val: [0.1, 0.2],   text: (v) => `Trade routes ${v * 100}% faster` },
   machine:  { key: "ship",    val: [0, 1],       text: (v, i) => i ? "+1 spaceship" : "Gift and exploring trips 15% faster" },
   ancient:  { key: "market",  val: [0.1, 0.25],  text: (v) => `+${v * 100}% on every 🏪 Market price` },
+  nyxari:   { key: "exotic",  val: [0.25, 0.5],  text: (v) => `+${v * 100}% Exotic Matter from the Rift's anomalies` },
 };
 function spAllyBonus(key) {
   let b = 0;
@@ -69,7 +78,7 @@ const SP_LEVELS = [
   { name: "Unknown", pts: 0, icon: "❔" }, { name: "Contacted", pts: 0, icon: "🤝" }, { name: "Acquainted", pts: 300, icon: "🙂" },
   { name: "Friendly", pts: 1000, icon: "😊" }, { name: "Trusted", pts: 2500, icon: "💛" }, { name: "Allies", pts: 5000, icon: "💖" },
 ];
-const SP_KINDS = { money: "💰 Money", ore: "⛏️ Ore", dna: "🧬 DNA samples", art: "🖼️ Paintings", dust: "✨ Stardust" };
+const SP_KINDS = { money: "💰 Money", ore: "⛏️ Ore", dna: "🧬 DNA samples", art: "🖼️ Paintings", dust: "✨ Stardust", exotic: "⚛️ Exotic Matter" };
 // 🎨 painted icons for the alien card (assets/space/sp-ico-*.webp, sp-kind-*.webp) and portraits (assets/space/aliens/)
 // friendship levels, gifts, routes and bonuses use the painted Logistics set (assets/icons/ico-lgx-*)
 const SP_LGX = { contacted: 1, acquainted: 1, friendly: 1, trusted: 1, allies: 1, gift: 1, route: 1, bonus: 1, unknown: 1 };
@@ -77,7 +86,7 @@ const spI = (n, cls = "spI") => `<img class="${cls}" src="${SP_LGX[n] ? `assets/
 const SP_LV_ICO = [null, "contacted", "acquainted", "friendly", "trusted", "allies"];
 const spLvI = (L, cls) => spI(L ? SP_LV_ICO[L] : "unknown", cls);
 const SP_KIND_ICO = { money: "money", ore: "ore", art: "art", dust: "dust" };
-const spKindI = (kind) => SP_KIND_ICO[kind] ? `<img class="spI" src="assets/space/sp-kind-${SP_KIND_ICO[kind]}.webp" alt="">` : SP_KINDS[kind].split(" ")[0];
+const spKindI = (kind) => kind === "exotic" ? `<img class="spI" src="assets/space/good-exotic.webp" alt="">` : SP_KIND_ICO[kind] ? `<img class="spI" src="assets/space/sp-kind-${SP_KIND_ICO[kind]}.webp" alt="">` : SP_KINDS[kind].split(" ")[0];
 const spPortrait = (k) => `assets/space/aliens/alien-${k}${spLevel(k) >= 4 ? "-happy" : ""}.webp`;
 const SP_FAV_PTS = 200, SP_PTS = 120, SP_REQ_LIFE = 24 * 3600e3, SP_REROLL = 4 * 3600e3;
 const SP_EXPLORE_SCI = 10;   // 🔬 scientists on board an exploring ship (they stay out there)
@@ -87,6 +96,8 @@ const SP_SOS = {
   rock: "A quake is splitting their home asteroid apart!", bank: "Their central vault computer crashed and nobody can count anything!",
   stardust: "A solar storm is blowing their starlight jars away!", bio: "A strange blight is spreading through their jungle world!",
   art: "Their colour crystals went grey and they can't paint anymore!", pirate: "Their flagship reactor is overheating!",
+  mystic: "Their great crystal cracked and the future went dark!", machine: "A virus is making their little helpers dance instead of work!",
+  ancient: "Their golden ruins are crumbling in a gravity storm!", nyxari: "Voidspawn broke through the wall of their station!",
 };
 // 🛣️ trade routes (from 😊 Friendly): a ship flies back and forth for good, bringing goods every trip (faster and fuller as friendship grows)
 const SP_ROUTE_LV = 3, SP_ROUTE_GOODS = { 3: 8, 4: 10, 5: 12 }, SP_ROUTE_SPEED = { 3: 1, 4: 0.85, 5: 0.7 };
@@ -111,17 +122,18 @@ const spSci = () => state.science || {};
 // 🚀 ship slots come from the space buildings
 const SP_SLOTS = [["space", 1, "🚀 Space Mission Center"], ["station", 1, "🛸 Orbital Space Station"], ["moon", 2, "🌕 Moon Base"], ["mars", 2, "🔴 Mars Base"]];
 const spShips = () => { const n = SP_SLOTS.reduce((a, [k, n]) => a + (spSci()[k] ? n : 0), 0); return n ? n + spAllyBonus("ship") + SP_R_SHIPS[spRL("ships")] : 0; };
-const spFree = () => Math.max(0, spShips() - SP.trips.length - (SP.drift && SP.drift.scout ? 1 : 0));   // 🚀 free courier ships
+const spFree = () => Math.max(0, spShips() - SP.trips.length - (SP.drift && SP.drift.scout ? 1 : 0) - (SP.rift && SP.rift.exp ? SP.rift.exp.length : 0));   // 🚀 free courier ships (🌀 Rift expeditions use them too)
 const spRouteOf = (k) => SP.trips.find(tr => tr.to === k && tr.k === "route");
 const spRouteMs = (k) => spMs(k) * SP_ROUTE_SPEED[Math.max(SP_ROUTE_LV, spLevel(k))] * (1 - spAllyBonus("route"));
 const spOpen = () => !!(SP.unlocked || spSci().space);
 const spLevel = (k) => { const r = SP.races[k]; if (!r.found) return 0; let L = 1; SP_LEVELS.forEach((l, i) => { if (i >= 2 && r.pts >= l.pts) L = i; }); return L; };
 const spTrustedCount = () => Object.keys(SP_RACES).filter(k => spLevel(k) >= 4).length;
 const spVisible = (k) => { const R = SP_RACES[k];
+  if (R.rift) return !!(SP.rift && SP.rift.open);
   if (R.viaTrusted) return spTrustedCount() >= R.viaTrusted;
   return !R.via || spLevel(R.via) >= (R.viaLv || 2); };
 const spTripTo = (k, kind) => SP.trips.find(tr => tr.to === k && (!kind || tr.k === kind));
-const spMs = (k) => SP_RACES[k].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]);   // one way (🔧 engine research makes it shorter)
+const spMs = (k) => SP_RACES[k].min * 60e3 * (1 - SP_R_ENGINE[spRL("engine")]) * (typeof rfWarp === "function" ? rfWarp() : 1);   // one way (🔧 engine research makes it shorter, a 🕳️ wormhole too)
 const spMin = (k) => Math.max(1, Math.round(spMs(k) / 60e3));   // one way, in minutes, for the texts
 const spRouteGoods = (L) => SP_ROUTE_GOODS[Math.max(SP_ROUTE_LV, L)] + SP_R_CARGO[spRL("cargo")];   // 📦 cargo research adds to every trip
 const spClock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
@@ -136,6 +148,7 @@ const spKindOpen = {
   dna: () => !!(state.genetics && state.genetics.unlocked),
   art: () => !!(state.art && state.art.unlocked),
   dust: () => !!(state.shooter && state.shooter.unlocked),
+  exotic: () => !!(SP.rift && SP.rift.open),
 };
 const spKindName = (kind) => kind.startsWith("g:") ? `${spGI(kind.slice(2))} ${SP_GOODS[kind.slice(2)].name}`
   : kind === "dna" && !spKindOpen.dna() ? "❓ Something you haven't discovered yet" : `${spKindI(kind)} ${SP_KINDS[kind].replace(/^\S+ /, "")}`;
@@ -157,6 +170,7 @@ function spMakeReq(k, skip) {
   const q = { kind, fav: kind === R.wants[0], until: Date.now() + SP_REQ_LIFE };
   if (kind === "money") q.amount = Math.max(1e6, spRound(mineBase() * 60 * (20 + 10 * L)));   // 30–70 minutes of business income
   if (kind === "dust") q.amount = 600 + 300 * L;
+  if (kind === "exotic") q.amount = 15 + 10 * L;
   if (kind === "dna") q.amount = 8 + Math.floor(Math.random() * 3);   // 8–10 samples, you choose which
   if (kind === "art") q.amount = 3 + Math.floor(Math.random() * 2);   // 3–4 paintings, you choose which
   if (kind === "ore") {
@@ -179,6 +193,7 @@ function spSpecial(k, q) {
 const spReqPts = (q) => Math.round((q.fav ? SP_FAV_PTS : SP_PTS) * (q.special ? SP_SPECIAL.pts : 1));
 const spReqText = (q) => q.kind === "money" ? `${spKindI("money")} <b>${fmt(q.amount)}</b>`
   : q.kind === "dust" ? `${spKindI("dust")} <b>${q.amount.toLocaleString()}</b> stardust`
+  : q.kind === "exotic" ? `${spKindI("exotic")} <b>${q.amount.toLocaleString()}</b> Exotic Matter`
   : q.kind === "dna" ? `🧬 <b>${q.amount}</b> DNA samples (you choose which)`
   : q.kind === "art" ? `${spKindI("art")} <b>${q.amount}</b> paintings (you choose which)`
   : q.kind === "goods" ? Object.entries(q.goods).map(([g, n]) => `${spGI(g)} <b>${n}</b> ${SP_GOODS[g].name}`).join(" + ")
@@ -186,6 +201,7 @@ const spReqText = (q) => q.kind === "money" ? `${spKindI("money")} <b>${fmt(q.am
 function spCanPay(q) {
   if (q.kind === "money") return state.money >= q.amount;
   if (q.kind === "dust") return ((state.shooter || {}).dust || 0) >= q.amount;
+  if (q.kind === "exotic") return (SP.goods.exotic || 0) >= q.amount;
   if (q.kind === "ore") return Object.entries(q.ore).every(([o, n]) => ((state.mine.vault || {})[o] || 0) >= n);
   if (q.kind === "dna") return Object.values(state.genetics.dna || {}).reduce((a, b) => a + b, 0) >= q.amount;
   if (q.kind === "art") return (state.art.items || []).length >= q.amount;
@@ -288,6 +304,7 @@ function spSendGift(k, pick) {
   let what = spReqText(q);
   if (q.kind === "money") state.money -= q.amount;
   if (q.kind === "dust") state.shooter.dust -= q.amount;
+  if (q.kind === "exotic") SP.goods.exotic -= q.amount;
   if (q.kind === "ore") Object.entries(q.ore).forEach(([o, n]) => { state.mine.vault[o] -= n; });
   if (q.kind === "goods") Object.entries(q.goods).forEach(([g, n]) => { SP.goods[g] -= n; });
   if (q.kind === "dna") {
@@ -378,6 +395,7 @@ function spProcess() {
   }
   if (typeof spResTick === "function" && spResTick(now, msgs)) changed = true;
   if (typeof spFleetTick === "function" && spFleetTick(now, msgs)) changed = true;
+  if (typeof rfTick === "function" && rfTick(now, msgs)) changed = true;
   if (typeof spConTick === "function") { const n0 = SP.con.offers.length + SP.con.active.length; spCoolTick(now, msgs); spConTick(now, msgs);
     if (n0 !== SP.con.offers.length + SP.con.active.length) changed = true; }
   if (msgs.length > 3) showNotice(`🌌 Space: ${msgs.length} updates while you were away. See 🚢 Logistics → 🌌 Space.`);
@@ -386,7 +404,7 @@ function spProcess() {
 }
 
 /* ----- 🖼️ page ----- */
-const spPageOn = () => ["space", "market", "contracts", "research"].includes(state.logiPage);
+const spPageOn = () => ["space", "rift", "market", "contracts", "research"].includes(state.logiPage);
 const spShown = () => state.view === "logistics" && spPageOn() && !$("logisticsView").hidden;
 // 🛰️ flight paths are gentle curves bending away from the middle; a ship flies from the edge of Home to the edge of the system
 const spAsp = () => { const m = document.querySelector(".spMap"); return m && m.clientHeight ? m.clientWidth / m.clientHeight : 16 / 9; };
@@ -410,10 +428,10 @@ const spEscLag = (tr) => Math.min(25e3, (tr.t1 - tr.t0) * 0.06);   // how far be
 const spShipCss = (s) => `left:${s.x}%;top:${s.y}%;opacity:${s.op};transform:translate(-50%,-50%) rotate(${s.ang}deg)${Math.abs(s.ang) > 90 ? " scaleY(-1)" : ""}`;
 function spMapHtml() {
   const now = Date.now(), V = (q) => `${(q[0] * 1.6).toFixed(2)} ${(q[1] * 0.9).toFixed(2)}`;
-  const lines = Object.entries(SP_RACES).filter(([k]) => spVisible(k)).map(([k]) => {
+  const lines = Object.entries(SP_RACES).filter(([k, R]) => spVisible(k) && (!R.rift || SP.races[k].found)).map(([k]) => {
     const C = spCurve(k), d = `M${V(C.a)} Q${V(C.c)} ${V(C.b)}`, cls = spRouteOf(k) ? "route" : spTripTo(k) ? "busy" : SP.races[k].found ? "known" : "";
     return (cls === "route" || cls === "busy" ? `<path d="${d}" class="glow ${cls}"/>` : "") + `<path d="${d}" class="${cls}"/>`; }).join("");
-  const nodes = Object.entries(SP_RACES).map(([k, R]) => {
+  const nodes = Object.entries(SP_RACES).filter(([k, R]) => !R.rift).map(([k, R]) => {
     const r = SP.races[k], vis = spVisible(k), L = spLevel(k);
     const img = r.found ? `sys-${k}` : "sys-unknown";
     const rt = r.found && spRouteOf(k), lbl = r.found ? `${R.name}<small>${SP_LEVELS[L].name}</small>${rt && !rt.stop ? `<small class="spRtLbl">${lgxI("route")}Active trade route</small>` : ""}` : vis ? `Unknown signal<small>❓ Explore</small>` : `<small>🔒 Uncharted</small>`;
@@ -425,7 +443,7 @@ function spMapHtml() {
     + (typeof spHarvShipsHtml === "function" ? spHarvShipsHtml(now) : "");
   return `<div class="spMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${lines}${typeof spDriftLine === "function" ? spDriftLine() : ""}</svg>
     <button class="spNode sol ${spSel === "sol" ? "sel" : ""}" data-sp="sol" style="left:50%;top:50%"><span class="spHalo"></span><img src="assets/space/sys-sol.webp" alt="" draggable="false"><span class="spLbl">Home<small>🌍 Solar System</small></span></button>
-    ${nodes}${typeof spDriftNode === "function" ? spDriftNode() : ""}${ships}</div>
+    ${nodes}${typeof spDriftNode === "function" ? spDriftNode() : ""}${typeof rfStarNode === "function" ? rfStarNode() : ""}${ships}</div>
     <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
 }
 /* ----- 🔍 zoom and pan: buttons, mouse wheel, drag, and two-finger pinch on phones ----- */
@@ -493,6 +511,7 @@ function spTripLine(tr) {
 }
 function spPanelHtml() {
   if (spSel === "drift") return typeof spDriftPanel === "function" ? spDriftPanel() : "";
+  if (spSel === "rift") return typeof rfStarPanel === "function" ? rfStarPanel() : "";
   if (spSel === "sol") {
     const ships = spShips(), slots = SP_SLOTS.map(([k, n, name]) => {
       const has = !!spSci()[k], secret = k !== "space" && !has;
@@ -500,7 +519,7 @@ function spPanelHtml() {
       + (spAllyBonus("ship") ? `<li>✅ 🤖 Cogitarium (💖 Allies): <b>+1</b> ship</li>` : "");
     return `<h3>🌍 Home: the Solar System</h3>
       <p>Your spaceport. Pick a system on the map to explore it or send gifts. Ships keep flying while the game is closed.</p>
-      <div class="spStats"><span>${lgxI("send")}Courier ships: <b>${ships - spFree()} / ${ships}</b> busy</span><span>👽 Races met: <b>${Object.values(SP.races).filter(r => r.found).length} / ${Object.keys(SP_RACES).length}</b></span><span>${lgxI("gift")}Gifts delivered: <b>${SP.stats.gifts}</b></span></div>
+      <div class="spStats"><span>${lgxI("send")}Courier ships: <b>${ships - spFree()} / ${ships}</b> busy</span><span>👽 Races met: <b>${Object.values(SP.races).filter(r => r.found).length} / ${Object.keys(SP_RACES).filter(k => !SP_RACES[k].rift || spVisible(k)).length}</b></span><span>${lgxI("gift")}Gifts delivered: <b>${SP.stats.gifts}</b></span></div>
       ${ships ? "" : `<p class="spWarn">⚠️ You have no ships right now. Build the 🚀 Space Mission Center (💰 Income → 🔬 Science) to get your first one back.</p>`}
       <ul class="spSlots">${slots}</ul>
       ${typeof spFleetHtml === "function" ? spFleetHtml() : ""}
@@ -628,11 +647,12 @@ function spSosHtml() {
 }
 // ❗ red warnings: on the 🚢 Logistics tab (see refreshUnlocks) and on the 🌌 Space page button
 // 🔔 "!" on the Space sub-tabs: red for an alien emergency, gold for things worth a look (js/34e-space-fleet.js: spTabAlerts)
-const SP_TAB_LBL = { space: ["ico-lg-space", "Space"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
+const SP_TAB_LBL = { space: ["ico-lg-space", "Space"], rift: ["../space/sys-rift", "Rift"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
 function spRefreshWarn() {
   const al = spOpen() && typeof spTabAlerts === "function" ? spTabAlerts() : {};
   for (const [k, [ico, name]] of Object.entries(SP_TAB_LBL)) {
     const b = document.querySelector(`[data-logipage="${k}"]`); if (!b) continue;
+    if (k === "rift") { const on = !!(SP.rift && SP.rift.open); if (b.hidden === on) b.hidden = !on; }   // 🌀 the Rift tab shows once it's open
     const why = al[k] || [];
     const html = (k === "space" && !spOpen() ? '<img class="ico lockS" src="assets/icons/ico-lock.webp" alt="">' : "") + `<img class="ico" src="assets/icons/${ico}.webp" alt="">${name}`
       + (k === "space" && SP.sos ? ' <span class="tabWarn" title="Alien emergency">!</span>' : why.length ? ` <span class="tabWarn gold" title="${why.join(" · ")}">!</span>` : "");
@@ -681,7 +701,7 @@ function spSpark(g) {
 }
 function spMarketHtml() {
   const next = (spSlot() + 1) * SP_SLOT;
-  const rows = Object.keys(SP_GOODS).map(g => {
+  const rows = Object.keys(SP_GOODS).filter(g => !SP_GOODS[g].noMarket && (!SP_RACES[SP_GOOD_RACE[g]].rift || spVisible(SP_GOOD_RACE[g]))).map(g => {
     const R = SP_RACES[SP_GOOD_RACE[g]], known = SP.races[SP_GOOD_RACE[g]].found, have = SP.goods[g] || 0;
     if (!known && !have) return `<tr class="spMkLocked"><td>❓ Unknown goods</td><td colspan="5" class="muted">Meet more alien races to trade their goods.</td></tr>`;
     const p = spPrice(g), prev = spPrice(g, spSlot() - 1, true), ch = (spPrice(g, spSlot(), true) - prev) / prev * 100;
@@ -712,6 +732,13 @@ function renderSpace() {
   if (state.logiPage === "market") { box.innerHTML = spSosHtml() + spMarketHtml() + (typeof spBarterHtml === "function" ? spBarterHtml() : ""); return; }
   if (state.logiPage === "research" && typeof spResearchHtml === "function") { box.innerHTML = spSosHtml() + spResearchHtml(); return; }
   if (state.logiPage === "contracts" && typeof spContractsHtml === "function") { box.innerHTML = spSosHtml() + spContractsHtml(); return; }
+  if (state.logiPage === "rift" && typeof rfPageHtml === "function") {   // 🌀 the Rift: its own map, the same layout as the star map
+    const oldP = box.querySelector(".spPanel"), keepR = oldP && oldP.dataset.sel === rfSel ? oldP.scrollTop : 0;
+    box.innerHTML = spSosHtml() + rfPageHtml();
+    const npR = box.querySelector(".spPanel"); if (npR && keepR) npR.scrollTop = keepR;
+    if (spSheetNew) { spSheetNew = false; const mc = box.querySelector(".spMapCard"); if (mc && (mc.getBoundingClientRect().top < 0 || mc.getBoundingClientRect().top > 120)) mc.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    spZoomApply(); return;
+  }
   // 🗺️ wide screens: the map on the left, the system panel beside it (sticky). Phones: the panel slides up as a bottom sheet.
   const oldPanel = box.querySelector(".spPanel"), keep = oldPanel && oldPanel.dataset.sel === spSel ? oldPanel.scrollTop : 0;
   box.innerHTML = `${spSosHtml()}<div class="card spResBar" id="spResBar">${spResHtml()}</div><div class="spMapLayout ${spSheet ? "sheetOpen" : ""}"><div class="card spMapCard"><div class="row"><h2 style="margin:0">🌌 Star map</h2><span class="spFreeBadge ${spFree() ? "" : "none"}" title="Free courier ships">🚀 <b>${spFree()}</b><small>/ ${spShips()}</small><span>${spFree() === 1 ? "courier free" : "couriers free"}</span></span></div>${spMapHtml()}</div>
@@ -829,7 +856,7 @@ let spSheet = false, spSheetNew = false;   // 📱 the system panel is open as a
 function spApplyPage() {
   const space = spPageOn();
   $("logisticsView").classList.toggle("spaceMode", space);
-  $("logisticsView").classList.toggle("spMapPage", space && state.logiPage === "space");   // the star map page gets a wider layout
+  $("logisticsView").classList.toggle("spMapPage", space && (state.logiPage === "space" || state.logiPage === "rift"));   // the star map page gets a wider layout
   if (state.logiPage !== "space") spSheet = false;
   $("spaceView").hidden = !space;
   document.querySelectorAll("[data-logipage]").forEach(b => b.classList.toggle("active", b.dataset.logipage === (space ? state.logiPage : "earth")));
@@ -838,9 +865,10 @@ function spApplyPage() {
 }
 (function spSetup() {
   const view = $("logisticsView");
+  if ($("logiTabs") && !document.querySelector('[data-logipage="rift"]')) document.querySelector('[data-logipage="space"]').insertAdjacentHTML("afterend", `<button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button>`);
   if (!$("logiTabs")) {   // left-side page menu (like Investing): everything after the lock card moves into the main column
     const layout = document.createElement("div"); layout.className = "subLayout"; layout.id = "logiLayout";
-    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
+    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
     const main = layout.querySelector("#logiMain");
     [...view.children].filter(el => !el.classList.contains("debtBanner") && el.id !== "logiLocked").forEach(el => main.appendChild(el));
     const sv = document.createElement("div"); sv.id = "spaceView"; sv.hidden = true; main.appendChild(sv);
