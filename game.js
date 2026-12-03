@@ -3931,6 +3931,97 @@ H("🏆 5 new 🪐 Space achievements for the Rift: open it, explore 25 anomalie
   "🏆 5 logros nuevos de 🪐 Espacio para la Grieta: ábrela, explora 25 anomalías, encuentra las 12 páginas de bitácora, conoce a los Nyxari y hazte su aliado.");
 H("🆘 Alien emergencies now also come from the Oracles of Vael, the Cogitarium and the First Ones (they used to show an empty message).",
   "🆘 Las emergencias alienígenas ahora también llegan de los Oráculos de Vael, el Cogitarium y los Primeros (antes mostraban un mensaje vacío).");
+/* ⚔️ Rift Command (js/34h-space-command.js) */
+var CM_ES_FOE = { "Voidspawn Swarm": "Enjambre del vacío", "Voidspawn Behemoth": "Behemot del vacío", "Rogue Warlords": "Señores de la guerra renegados" };
+var CM_ES_SHIP = { "Escort Frigate": "Fragata de escolta", "Lancer Cruiser": "Crucero Lancero", "Bastion Dreadnought": "Acorazado Bastión" };
+var CM_ES_TIER = { "Patrol": "Patrulla", "Strike": "Ataque", "Siege": "Asedio" };
+var CM_RX_FOE = Object.keys(CM_ES_FOE).join("|"), CM_RX_SHIP = Object.keys(CM_ES_SHIP).join("|"), CM_RX_TIER = Object.keys(CM_ES_TIER).join("|");
+var cmF = (x) => CM_ES_FOE[x] || x, cmS = (x) => CM_ES_SHIP[x] || x, cmT = (x) => CM_ES_TIER[x] || x;
+var cmFl = (x) => ({ "Voidspawn Swarm": "al Enjambre del vacío", "Voidspawn Behemoth": "al Behemot del vacío", "Rogue Warlords": "a los Señores de la guerra renegados" }[x] || x);
+Object.assign(ES, CM_ES_FOE, CM_ES_SHIP, CM_ES_TIER, {
+  "Command": "Mando", "Rift Command": "Mando de la Grieta", "Lancer Cruisers": "Cruceros Lanceros", "Bastion Dreadnoughts": "Acorazados Bastión", "Fleet Command": "Mando de flota",
+  "+1 Lancer Cruiser": "+1 Crucero Lancero", "+1 Lancer Cruiser (2 in total)": "+1 Crucero Lancero (2 en total)", "+1 Lancer Cruiser (3 in total)": "+1 Crucero Lancero (3 en total)",
+  "+1 Bastion Dreadnought": "+1 Acorazado Bastión", "+1 Bastion Dreadnought (2 in total)": "+1 Acorazado Bastión (2 en total)", "+20% Dreadnought hull": "+20 % de casco para los acorazados",
+  "Needs the Nyxari 😊 Friendly (their blueprint)": "Necesita a los Nyxari 😊 Amistosos (sus planos)",
+  "Fleets of 3 ships, +5% power, repairs 25% faster": "Flotas de 3 naves, +5 % de poder, reparaciones un 25 % más rápidas",
+  "Fleets of 5 ships, +10% power, repairs 50% faster": "Flotas de 5 naves, +10 % de poder, reparaciones un 50 % más rápidas",
+  "Fleets of 7 ships, +15% power, repairs 75% faster": "Flotas de 7 naves, +15 % de poder, reparaciones un 75 % más rápidas",
+  "Your fleet is ready for a mission": "Tu flota está lista para una misión", "A battle report is waiting": "Te espera un informe de batalla",
+  "The Nyxari need warships against what crawls out of the Rift. Pick a mission, choose your fleet and check the victory chance before you send it. Battles can cost ships!": "Los Nyxari necesitan naves de guerra contra lo que sale de la Grieta. Elige una misión, escoge tu flota y mira la probabilidad de victoria antes de enviarla. ¡Las batallas pueden costar naves!",
+  "Won": "Ganadas", "Lost": "Perdidas", "Ships destroyed": "Naves destruidas", "Mission board": "Tablón de misiones", "Missions": "Misiones", "Choose a fleet": "Elegir flota",
+  "Your fleet": "Tu flota", "Owned": "Tienes", "Repair Dock": "Dique de reparación", "Battle reports": "Informes de batalla", "Victory": "Victoria", "Defeat": "Derrota", "Victory!": "¡Victoria!",
+  "Best fleet": "Mejor flota", "Send the fleet": "Enviar la flota", "Nyxari friendship": "amistad con los Nyxari", "No ships lost": "No se ha perdido ninguna nave",
+  "Win a military mission": "Gana una misión militar", "First blood": "Primera sangre", "Veteran": "Veterano", "Win 50 military missions": "Gana 50 misiones militares",
+  "Siege breaker": "Rompeasedios", "Win a Siege mission": "Gana una misión de Asedio", "Armada": "Armada", "Own 5 Escort Frigates, 3 Lancer Cruisers and 2 Bastion Dreadnoughts at once": "Ten a la vez 5 fragatas de escolta, 3 cruceros lanceros y 2 acorazados bastión",
+  "Research 🏰 Bastion Dreadnoughts": "Investiga 🏰 Acorazados Bastión", "Research ⚔️ Lancer Cruisers": "Investiga ⚔️ Cruceros Lanceros", "Research 🛡️ Escort Frigates": "Investiga 🛡️ Fragatas de escolta",
+  "Nyxari 😊 Friendly, then research 🏰 Bastion Dreadnoughts": "Nyxari 😊 Amistosos, luego investiga 🏰 Acorazados Bastión",
+  "Nyxari: +10% power": "Nyxari: +10 % de poder", "A Nyxari wing joins you: +3 power": "Un escuadrón Nyxari se une a ti: +3 de poder",
+  "Hundreds of small winged Voidspawn. Dreadnought drones shred them.": "Cientos de pequeños engendros alados. Los drones de los acorazados los despedazan.",
+  "One huge armoured beast. Only a Lancer's spear cannon cracks its shell.": "Una enorme bestia acorazada. Solo el cañón lanza de un Lancero rompe su caparazón.",
+  "Raiders even the Void Corsairs threw out. Fast Escort Frigates catch them.": "Saqueadores que hasta los Corsarios del Vacío echaron. Las rápidas fragatas de escolta los atrapan.",
+  "You took every mission. New ones come with the next board.": "Has aceptado todas las misiones. Llegarán nuevas con el próximo tablón.",
+  "Pick at least one ship.": "Elige al menos una nave.", "Your Dreadnought shielded a ship from destruction!": "¡Tu acorazado protegió a una nave de la destrucción!",
+  "The survivors are in the Repair Dock.": "Los supervivientes están en el dique de reparación.",
+  "You have no warships yet. Research 🛡️ Escort Frigates or ⚔️ Lancer Cruisers (🌌 Space → Research).": "Aún no tienes naves de guerra. Investiga 🛡️ Fragatas de escolta o ⚔️ Cruceros Lanceros (🌌 Espacio → Investigación).",
+});
+var cmTail = (t) => t.replace(/ · ⚔️ (\d+) on a mission/, " · ⚔️ $1 en misión").replace(/ · 🔧 (\d+) in repair/, " · 🔧 $1 en reparación").replace(/ · 🛡️ (\d+) escorting/, " · 🛡️ $1 escoltando");
+hrx(String.raw`Owned <b>(\d+) \/ (\d+)<\/b> · (?:Free|Gratis) <b>(\d+)<\/b>(.*)`, (m, a, b, c, t) => `Tienes <b>${a} / ${b}</b> · Libres <b>${c}</b>${cmTail(t)}`);
+rx(String.raw`(\d+) on a mission`, "$1 en misión"); rx(String.raw`(\d+) in repair`, "$1 en reparación"); rx(String.raw`(\d+) escorting`, "$1 escoltando");
+rx(String.raw`Free: (\d+) \/ (\d+)`, "Libres: $1 / $2");
+rx(String.raw`(\d+(?:\.\d+)?) · 🛡️ (\d+(?:\.\d+)?) · ×2 vs (${CM_RX_FOE})( ✅)?`, (m, a, h, f, ok) => `${a} · 🛡️ ${h} · ×2 contra ${cmF(f)}${ok || ""}`);
+hrx(String.raw`\{i\}Your fleet <span>· up to (\d+) ships per mission<\/span>`, "{i}Tu flota <span>· hasta $1 naves por misión</span>");
+rx(String.raw`up to (\d+) ships per mission`, "hasta $1 naves por misión");
+hrx(String.raw`New missions in <b>([^<]+)<\/b>`, "Nuevas misiones en <b>$1</b>"); ES["New missions in"] = "Nuevas misiones en";
+hrx(String.raw`\{i\}<b>(${CM_RX_TIER})<\/b> · ⏱️ (\d+) min`, (m, t, n) => `{i}<b>${cmT(t)}</b> · ⏱️ ${n} min`);
+hrx(String.raw`Enemy power <b>([\d.]+)<\/b> · best fleet: <b>(\d+)%<\/b>`, "Poder enemigo <b>$1</b> · mejor flota: <b>$2 %</b>");
+ES["Enemy power"] = "Poder enemigo"; ES["best fleet"] = "mejor flota";
+rx(String.raw`Harder missions open with the deeper rings of the Rift: (.+)\.`, (m, l) => `Las misiones más duras se abren con los anillos profundos de la Grieta: ${l.replace(new RegExp(`(${CM_RX_TIER}) \\((${RF_RX_RING})\\)`, "g"), (x, t, r) => `${cmT(t)} (${rfR(r)})`)}.`);
+rx(String.raw`🎖️ Fleet Command (\d): \+(\d+)% power`, "🎖️ Mando de flota $1: +$2 % de poder"); rx(String.raw`Fleet Command (\d): \+(\d+)% power`, "Mando de flota $1: +$2 % de poder");
+rx(String.raw`(${CM_RX_TIER}): (${CM_RX_FOE})`, (m, t, f) => `${cmT(t)}: ${cmF(f)}`);
+rx(String.raw`(\d+) min · Enemy power`, "$1 min · Poder enemigo");
+hrx(String.raw`Your power: <b>([\d.,]+)<\/b> · (?:Fleet|Flota): <b>(\d+) \/ (\d+)<\/b>`, "Tu poder: <b>$1</b> · Flota: <b>$2 / $3</b>");
+hrx(String.raw`Victory chance: <b>(\d+)%<\/b>`, "Probabilidad de victoria: <b>$1 %</b>"); ES["Your power"] = "Tu poder"; ES["Victory chance"] = "Probabilidad de victoria";
+var cmRiskEs = (n, shield, time) => `💥 Riesgo: se pueden perder unas <b>${n}</b> naves${shield ? " (🏰 el acorazado protege a una)" : ""}. Las naves derrotadas que sobreviven van al 🔧 dique de reparación durante ${time}.`;
+hrx(String.raw`💥 Risk: about <b>([\d.,]+)<\/b> ships? may be lost( \(🏰 the Dreadnought shields one\))?\. Defeated ships that survive go to the 🔧 Repair Dock for ([^.]+)\.`, (m, n, s, t) => cmRiskEs(n, s, t));
+ES["Risk: about"] = "Riesgo: unas"; ES["If you win"] = "Si ganas";
+rx(String.raw`ships? may be lost( \(🏰 the Dreadnought shields one\))?\. Defeated ships that survive go to the 🔧 Repair Dock for ([^.]+)\.`, (m, s, t) => `naves se pueden perder${s ? " (🏰 el acorazado protege a una)" : ""}. Las naves derrotadas que sobreviven van al 🔧 dique de reparación durante ${t}.`);
+hrx(String.raw`🏆 <b>If you win:<\/b> 💰 ([^·]+) · \{i\} (\d+) Exotic Matter · 🛡️ \+(\d+) Nyxari friendship`, "🏆 <b>Si ganas:</b> 💰 $1 · {i} $2 de materia exótica · 🛡️ +$3 de amistad con los Nyxari");
+rx(String.raw`(\d+) Exotic Matter · 🛡️ \+(\d+) Nyxari friendship`, "$1 de materia exótica · 🛡️ +$2 de amistad con los Nyxari");
+rx(String.raw`(⚔️ )?Your fleet is on its way: (${CM_RX_TIER}) against the (${CM_RX_FOE})\.`, (m, e, t, f) => `${e || ""}Tu flota va de camino: ${cmT(t)} contra ${cmFl(f).replace(/^al /, "el ").replace(/^a los /, "los ")}.`);
+rx(String.raw`(⚔️ )?(\d+) missions are already running\. Wait for one to come back\.`, "$1Ya hay $2 misiones en marcha. Espera a que vuelva una.");
+rx(String.raw`Running \((\d+) \/ (\d+)\)`, "En marcha ($1 / $2)");
+hrx(String.raw`<b>(${CM_RX_TIER}): (${CM_RX_FOE})<\/b> · (\d+)% · back in <b>([^<]+)<\/b>`, (m, t, f, c, w) => `<b>${cmT(t)}: ${cmF(f)}</b> · ${c} % · vuelve en <b>${w}</b>`);
+rx(String.raw`(\d+)% · back in`, "$1 % · vuelve en");
+var cmLostEs = (n, one) => `💥 ${n} ${one ? "nave perdida" : "naves perdidas"}`;
+rx(String.raw`(🏆 )?Victory! Your fleet beat the (${CM_RX_FOE}): 💰 ([^,]+), ⚛️ (\d+) Exotic Matter, \+(\d+) Nyxari friendship\.(?: 💥 (\d+) (ship was|ships were) lost\.)?`,
+  (m, e, f, mo, x, p, n, w) => `${e || ""}¡Victoria! Tu flota ha vencido ${cmFl(f)}: 💰 ${mo}, ⚛️ ${x} de materia exótica, +${p} de amistad con los Nyxari.${n ? ` ${cmLostEs(n, n === "1")}.` : ""}`);
+rx(String.raw`(💔 )?Defeat against the (${CM_RX_FOE})\. (?:💥 (\d+) (?:ship was|ships were) lost; the|The) survivors are in the 🔧 Repair Dock\. The Nyxari respect your courage: \+(\d+) friendship\.`,
+  (m, e, f, n, p) => `${e || ""}Derrota contra ${cmFl(f).replace(/^al /, "el ").replace(/^a los /, "los ")}. ${n ? `${cmLostEs(n, n === "1")}; los` : "Los"} supervivientes están en el 🔧 dique de reparación. Los Nyxari respetan tu valor: +${p} de amistad.`);
+rx(String.raw`(🔧 )?(\d+) (ship is|ships are) repaired and ready\.`, (m, e, n, w) => `${e || ""}${n} ${w === "ship is" ? "nave reparada y lista" : "naves reparadas y listas"}.`);
+hrx(String.raw`<b>Repair Dock:<\/b> (\d+) (ships?), all ready in <b>([^<]+)<\/b>`, (m, n, s, t) => `<b>Dique de reparación:</b> ${n} ${s === "ship" ? "nave" : "naves"}, todo listo en <b>${t}</b>`);
+rx(String.raw`(\d+) (ships?), all ready in`, (m, n, s) => `${n} ${s === "ship" ? "nave" : "naves"}, todo listo en`);
+rx(String.raw`Repair now · 💰 (.+)`, "Reparar ya · 💰 $1"); rx(String.raw`Build · 💰 (.+)`, "Construir · 💰 $1");
+hrx(String.raw`<b>(Defeat|Victory)<\/b> · (${CM_RX_TIER}): (${CM_RX_FOE})( · 💥 (\d+) lost)?`, (m, w, t, f, l, n) => `<b>${w === "Victory" ? "Victoria" : "Derrota"}</b> · ${cmT(t)}: ${cmF(f)}${l ? ` · 💥 ${n} perdidas` : ""}`);
+rx(String.raw`(${CM_RX_TIER}): (${CM_RX_FOE}) · 💥 (\d+) lost`, (m, t, f, n) => `${cmT(t)}: ${cmF(f)} · 💥 ${n} perdidas`);
+rx(String.raw`(${CM_RX_TIER}) against the (${CM_RX_FOE}) \((\d+)% chance\)`, (m, t, f, c) => `${cmT(t)} contra ${cmFl(f).replace(/^al /, "el ").replace(/^a los /, "los ")} (${c} % de probabilidad)`);
+hrx(String.raw`🛡️ <b>\+(\d+)<\/b> Nyxari friendship`, "🛡️ <b>+$1</b> de amistad con los Nyxari");
+hrx(String.raw`\{i\} <b>(\d+)<\/b> Exotic Matter`, "{i} <b>$1</b> de materia exótica");
+rx(String.raw`(💥 )?Lost: (.+)`, (m, e, l) => `${e || ""}Perdidas: ${l.replace(new RegExp(`(\\d+) (${CM_RX_SHIP})`, "g"), (x, n, s) => `${n} ${cmS(s)}`)}`);
+rx(String.raw`(?:\S+ )?A new (${CM_RX_SHIP}) is ready\.`, (m, s) => `${m.startsWith("A ") ? "" : m.split(" ")[0] + " "}${{ "Escort Frigate": "Una nueva fragata de escolta está lista.", "Lancer Cruiser": "Un nuevo Crucero Lancero está listo.", "Bastion Dreadnought": "Un nuevo Acorazado Bastión está listo." }[s]}`);
+hrx(String.raw`\{i\}Command <span>!<\/span>`, "{i}Mando <span>!</span>");
+rx(String.raw`(🔬 )?Research done: (\S+) (Lancer Cruisers|Bastion Dreadnoughts|Fleet Command) (\d) · (.+)\.`, (m, e, i, nm, n, x) => `${e || ""}Investigación terminada: ${i} ${ES[nm]} ${n} · ${ES[x] || x}.`);
+H("⚔️ <b>Rift Command</b>, part 2 of the Space Logistics finale (🌌 Space → ⚔️ Command, after you meet the Nyxari). Take Patrol, Strike and Siege missions against Voidspawn Swarms, Behemoths and Rogue Warlords, pick your fleet and see the victory chance before you send it. Two new warships: the ⚔️ <b>Lancer Cruiser</b> and the 🏰 <b>Bastion Dreadnought</b>, each strong against one enemy. Battles can destroy ships, defeats send the survivors to the 🔧 Repair Dock, and wins bring money, Exotic Matter and lots of Nyxari friendship. 3 new research lines and 4 new achievements.",
+  "⚔️ <b>Mando de la Grieta</b>, la 2.ª parte del final de Logística espacial (🌌 Espacio → ⚔️ Mando, tras conocer a los Nyxari). Acepta misiones de Patrulla, Ataque y Asedio contra enjambres y behemots del vacío y señores de la guerra renegados, elige tu flota y mira la probabilidad de victoria antes de enviarla. Dos naves de guerra nuevas: el ⚔️ <b>Crucero Lancero</b> y el 🏰 <b>Acorazado Bastión</b>, cada uno fuerte contra un enemigo. Las batallas pueden destruir naves, las derrotas mandan a los supervivientes al 🔧 dique de reparación y las victorias dan dinero, materia exótica y mucha amistad con los Nyxari. 3 nuevas líneas de investigación y 4 logros nuevos.");
+Object.assign(ES, { "Attack": "Ataque", "Hull": "Casco", "Double power against": "Doble poder contra", "How to get it": "Cómo conseguirla", "Mission": "Misión", "Time": "Tiempo",
+  "Escort Frigates research (up to 5)": "Investigación 🛡️ Fragatas de escolta (hasta 5)", "Lancer Cruisers research (up to 3)": "Investigación ⚔️ Cruceros Lanceros (hasta 3)",
+  "Bastion Dreadnoughts research, after the Nyxari 😊 Friendly (up to 2)": "Investigación 🏰 Acorazados Bastión, con los Nyxari 😊 Amistosos (hasta 2)", "Losses": "Pérdidas" });
+rx(String.raw`(\d+) min of income, ⚛️ (\d+), 🛡️ \+(\d+)`, "$1 min de ingresos, ⚛️ $2, 🛡️ +$3");
+hrx(String.raw`⚔️ <b>Rift Command<\/b> \(🌌 Space → ⚔️ Command\): the Nyxari post (\d+) military missions, new ones every 2 hours; (\d+) can run at once\. Strike missions open with the Deep Rift, Sieges with the Rift Core\.`,
+  "⚔️ <b>Mando de la Grieta</b> (🌌 Espacio → ⚔️ Mando): los Nyxari publican $1 misiones militares, con nuevas cada 2 horas; puede haber $2 en marcha a la vez. Las misiones de Ataque se abren con la Grieta profunda y los Asedios con el Núcleo de la Grieta.");
+hrx(String.raw`🎯 <b>Victory chance<\/b> = 50% \+ \(your power ÷ enemy power − 1\) × 80%, between 5% and 95%\. Power = attack \+ hull of every ship, doubled against its favourite enemy\. 🎖️ Fleet Command research allows fleets of 3, 5 and 7 ships \(2 without it\) and adds 5 \/ 10 \/ 15% power; the Nyxari add 10% when 💛 Trusted and a \+3 wing when 💖 Allies\.`,
+  "🎯 <b>Probabilidad de victoria</b> = 50 % + (tu poder ÷ poder enemigo − 1) × 80 %, entre el 5 % y el 95 %. Poder = ataque + casco de cada nave, el doble contra su enemigo favorito. La investigación 🎖️ Mando de flota permite flotas de 3, 5 y 7 naves (2 sin ella) y añade un 5 / 10 / 15 % de poder; los Nyxari añaden un 10 % cuando son 💛 De confianza y un escuadrón de +3 cuando son 💖 Aliados.");
+hrx(String.raw`💥 <b>Losses:<\/b> after a win each ship has a (\d+)% chance to be destroyed, after a defeat (\d+)%\. A 🏰 Dreadnought shields the first ship that would be destroyed\. After a defeat the survivors spend 1 \/ 2 \/ 4 hours in the 🔧 Repair Dock \(shorter with Fleet Command, or pay gcoin to finish at once\), and the Nyxari still give a quarter of the friendship\. Rebuild lost ships on the ⚔️ Command page\.`,
+  "💥 <b>Pérdidas:</b> tras una victoria cada nave tiene un $1 % de probabilidad de ser destruida, tras una derrota un $2 %. Un 🏰 acorazado protege a la primera nave que iba a ser destruida. Tras una derrota, los supervivientes pasan 1 / 2 / 4 horas en el 🔧 dique de reparación (menos con Mando de flota, o paga gcoin para terminar al instante), y los Nyxari dan igualmente una cuarta parte de la amistad. Reconstruye las naves perdidas en la página ⚔️ Mando.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -5178,7 +5269,7 @@ $("shop").addEventListener("click", (event) => {
     state.special.gallery = { bought: true };
     showNotice(`🏛️ Art Gallery opened! +${fmt(GALLERY_PER_PAINTING)} / sec for each painting in your collection.`);
   }
-  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 56 && typeof giftBuy === "function")) giftBuy();
+  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 57 && typeof giftBuy === "function")) giftBuy();
   if (action === "buySpecial" && btn.dataset.special === "port") {
     if (state.special.port || tankersOwned() < 1 || state.money < PORT_PRICE) return;
     state.money -= PORT_PRICE;
@@ -5672,7 +5763,7 @@ function showView(view) {
   $("achievementsView").hidden = view !== "achievements";
   $("wikiView").hidden = view !== "wiki";
   if ($("profileView")) $("profileView").hidden = view !== "profile";
-  if (view === "profile" && (__eocLoaded >= 54 && typeof renderProfile === "function")) renderProfile();
+  if (view === "profile" && (__eocLoaded >= 55 && typeof renderProfile === "function")) renderProfile();
   if ($("profileBtn")) $("profileBtn").classList.toggle("on", view === "profile");
   // 🎮 Mini-games: the hub, or one game page (state.gamePage: null = hub, "art", "mine")
   const gp = view === "games" ? (state.gamePage || null) : undefined;
@@ -9763,7 +9854,7 @@ function renderSpecialBusinesses() {
     [PORT_PRICE, renderPort],              // 25M
     [GALLERY_PRICE, renderGalleryBiz],     // 50M
     [RECRUIT_PRICE, renderRecruit],        // 10 scoin
-    ...((__eocLoaded >= 56 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
+    ...((__eocLoaded >= 57 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
   ].sort((a, b) => a[0] - b[0]);
   return `<h2 class="specialHead">⭐ Special businesses</h2>` + list.map(([, fn]) => fn()).join("");
 }
@@ -11878,6 +11969,12 @@ var ACHIEVEMENTS = [
       { id: "rfLogs",    icon: "📜", name: "Archivist",              desc: "Find all 12 log pages in the Rift",             goal: 12, get: () => ((S().rift || {}).logs || []).length },
       { id: "rfNyx",     icon: "🛡️", name: "First Warden",           desc: "Meet the Nyxari",                               goal: 1,  get: () => ((S().races || {}).nyxari || {}).found ? 1 : 0 },
       { id: "rfNyxAlly", icon: "🤝", name: "Shield-sister",          desc: "Become Allies with the Nyxari",                 goal: 1,  get: () => (((S().races || {}).nyxari || {}).pts || 0) >= 5000 ? 1 : 0 },
+      // ⚔️ Rift Command (js/34h-space-command.js)
+      { id: "rfWin1",    icon: "⚔️", name: "First blood",            desc: "Win a military mission",                        goal: 1,  get: () => ((S().cmd || {}).stats || {}).won || 0 },
+      { id: "rfWin50",   icon: "🎖️", name: "Veteran",                desc: "Win 50 military missions",                      goal: 50, get: () => ((S().cmd || {}).stats || {}).won || 0 },
+      { id: "rfSiege",   icon: "🏰", name: "Siege breaker",          desc: "Win a Siege mission",                           goal: 1,  get: () => ((S().cmd || {}).stats || {}).siege || 0 },
+      { id: "rfArmada",  icon: "🚀", name: "Armada",                 desc: "Own 5 Escort Frigates, 3 Lancer Cruisers and 2 Bastion Dreadnoughts at once", goal: 10,
+        get: () => Math.min(5, ((S().fleet || {}).frigates || 0)) + Math.min(3, (((S().cmd || {}).ships || {}).lancer || 0)) + Math.min(2, (((S().cmd || {}).ships || {}).dread || 0)) },
     ].map(a => ({ ...a, cat: "space" }));
   })(),
   { id: "satellite", cat: "logistics", icon: "🛰️", name: "Eye in the sky", desc: "Launch a satellite", goal: 1, get: () => state.science && state.science.satellite ? 1 : 0 },
@@ -11938,7 +12035,7 @@ if (state.achievements.bigWin) { if (!state.achievements.royal) state.achievemen
 
 // 🏅 painted achievement badges (assets/ach/<id>.webp); achievements without one keep their emoji
 var petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned].filter(Boolean).length;
-var ACH_PICS = new Set(["rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
+var ACH_PICS = new Set(["rfWin1", "rfWin50", "rfSiege", "rfArmada", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
   "tax10", "tax100", "tax1000", "cosmetic1", "emperor", "fullSet",
   "click100", "click1k", "click10k", "click100k", "inc5k", "inc10k", "nobel1", "nobel5", "nobel10", "sciSpace", "spaceOk", "spaceFail",
   "glevel5", "bet1s", "glevel25", "bet100s", "glevel50", "glevel99", "bj500", "casinoUp", "vp500", "uth500", "plinko250", "rouNumber",
@@ -12766,6 +12863,11 @@ function wikiLogistics() {
     ${wt(["Anomaly", "What you find"], [["🛰️ Derelict Wreck", "Crafted resources, money, sometimes a 📜 log page"], ["🌀 Gravity Well", "Time Shards (the trip takes 1.5× longer)"], ["💎 Exotic Bloom", "⚛️ Exotic Matter"], ["📡 Signal Beacon", "The Nyxari (the first one), then log pages and Nyxari friendship"], ["🕳️ Wormhole", "Every space trip 30% faster for 24 hours"], ["👾 Voidspawn Nest", "Twice the Exotic Matter, but 60% ambushes (Deep Rift and Core only)"]])}
     <p>👾 <b>Voidspawn:</b> ambushes happen on ${Math.round(RF_RINGS[1].amb * 100)}% of trips in the Shallow Rift, ${Math.round(RF_RINGS[2].amb * 100)}% in the Deep Rift and ${Math.round(RF_RINGS[3].amb * 100)}% in the Core. Without an escort they take half the loot (everything at a nest). A 🛡️ frigate drives them off, but has a ${RF_EV.frigLose * 100}% chance to be destroyed (and then half the loot is lost). Sometimes an ⚡ Exotic Surge doubles the loot, or a ⏳ time slip sends your ship home at once.</p>
     <p>⚛️ <b>Exotic Matter</b> is found only in the Rift and can't be sold. It pays for the Rift research, the Nyxari love it as a gift, and with 🧪 Exotic Containment you craft 🔋 Phase Cells (2 Exotic Matter + 2 Ancient Relics). 📜 Find all ${RF_LOGS.length} log pages to learn the Rift's story.</p>` : ""}
+    ${typeof cmOpen === "function" && cmOpen() ? `<p>⚔️ <b>Rift Command</b> (🌌 Space → ⚔️ Command): the Nyxari post ${CM_BOARD} military missions, new ones every 2 hours; ${CM_RUN} can run at once. Strike missions open with the Deep Rift, Sieges with the Rift Core.</p>
+    ${wt(["Ship", "⚔️ Attack", "🛡️ Hull", "Double power against", "How to get it"], Object.entries(CM_SHIP).map(([t, D]) => [`${D.emoji} ${D.name}`, D.atk, D.hull, CM_FOE[D.vs].name, t === "frigate" ? "🛡️ Escort Frigates research (up to 5)" : t === "lancer" ? "⚔️ Lancer Cruisers research (up to 3)" : "🏰 Bastion Dreadnoughts research, after the Nyxari 😊 Friendly (up to 2)"]))}
+    ${wt(["Mission", "Time", "Enemy power", "If you win"], Object.entries(CM_TIER).map(([k, T]) => [T.name, `${T.min} min`, `~${T.pow}`, `${T.money} min of income, ⚛️ ${T.exo}, 🛡️ +${T.pts}`]))}
+    <p>🎯 <b>Victory chance</b> = 50% + (your power ÷ enemy power − 1) × 80%, between 5% and 95%. Power = attack + hull of every ship, doubled against its favourite enemy. 🎖️ Fleet Command research allows fleets of 3, 5 and 7 ships (2 without it) and adds 5 / 10 / 15% power; the Nyxari add 10% when 💛 Trusted and a +3 wing when 💖 Allies.</p>
+    <p>💥 <b>Losses:</b> after a win each ship has a ${CM_LOSE.win * 100}% chance to be destroyed, after a defeat ${CM_LOSE.lose * 100}%. A 🏰 Dreadnought shields the first ship that would be destroyed. After a defeat the survivors spend 1 / 2 / 4 hours in the 🔧 Repair Dock (shorter with Fleet Command, or pay gcoin to finish at once), and the Nyxari still give a quarter of the friendship. Rebuild lost ships on the ⚔️ Command page.</p>` : ""}
     <p>A prestige never resets the races, your friendship or your goods. Ships come from your buildings, so you get them back as you rebuild them (or keep them with Tycoon's Legacy).</p>` : ""}`;
 }
 
@@ -15058,6 +15160,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "3 December 2026", title: "Empire of Coins", items: [
+    "⚔️ <b>Rift Command</b>, part 2 of the Space Logistics finale (🌌 Space → ⚔️ Command, after you meet the Nyxari). Take Patrol, Strike and Siege missions against Voidspawn Swarms, Behemoths and Rogue Warlords, pick your fleet and see the victory chance before you send it. Two new warships: the ⚔️ <b>Lancer Cruiser</b> and the 🏰 <b>Bastion Dreadnought</b>, each strong against one enemy. Battles can destroy ships, defeats send the survivors to the 🔧 Repair Dock, and wins bring money, Exotic Matter and lots of Nyxari friendship. 3 new research lines and 4 new achievements.",
     "🌀 <b>The Rift</b>, the first part of the Space Logistics finale. Once you have met all 9 races and the First Ones trust you, they reveal a glowing tear in space (🌌 Space → 🌀 Rift). Scan its rings for anomalies (wrecks, Exotic Blooms, Gravity Wells, Wormholes, Voidspawn Nests and beacons), send courier ships to explore them, and watch out for Voidspawn ambushes. Bring home ⚛️ Exotic Matter, find 12 log pages, meet the <b>Nyxari</b>, the Wardens of the Rift, and unlock 3 new research lines and 🔋 Phase Cell crafting.",
     "🏆 5 new 🪐 Space achievements for the Rift: open it, explore 25 anomalies, find all 12 log pages, meet the Nyxari and become their Allies.",
     "🆘 Alien emergencies now also come from the Oracles of Vael, the Cogitarium and the First Ones (they used to show an empty message).",
@@ -16419,7 +16522,7 @@ function renderGames() {
         <p class="muted">Dig 250 m deep for coal, copper, silver, gold, diamonds, rubies and treasure chests before your lamp runs out.</p>
         ${mgWhy(rd.mine)}
         <div class="gameStatus">${mine ? `${energyIcons(e)}${M.run ? " · ⛏️ run in progress" : ""}` : "🔒 Buy your first ⛏️ gold mine (💰 Income → ⭐ Special)"}</div>
-        ${mine && (__eocLoaded >= 53 && typeof digyHubLine === "function") ? digyHubLine() : ""}
+        ${mine && (__eocLoaded >= 54 && typeof digyHubLine === "function") ? digyHubLine() : ""}
         ${mine ? vaultLine("small") : ""}
         <button class="btn" data-game="mine" ${mine ? "" : "disabled"}>${M.run ? "▶ Continue" : "▶ Play"}</button>
       </div>
@@ -21386,6 +21489,7 @@ function spProcess() {
   if ((__eocLoaded >= 48 && typeof spResTick === "function") && spResTick(now, msgs)) changed = true;
   if ((__eocLoaded >= 49 && typeof spFleetTick === "function") && spFleetTick(now, msgs)) changed = true;
   if ((__eocLoaded >= 50 && typeof rfTick === "function") && rfTick(now, msgs)) changed = true;
+  if ((__eocLoaded >= 51 && typeof cmTick === "function") && cmTick(now, msgs)) changed = true;
   if ((__eocLoaded >= 47 && typeof spConTick === "function")) { const n0 = SP.con.offers.length + SP.con.active.length; spCoolTick(now, msgs); spConTick(now, msgs);
     if (n0 !== SP.con.offers.length + SP.con.active.length) changed = true; }
   if (msgs.length > 3) showNotice(`🌌 Space: ${msgs.length} updates while you were away. See 🚢 Logistics → 🌌 Space.`);
@@ -21394,7 +21498,7 @@ function spProcess() {
 }
 
 /* ----- 🖼️ page ----- */
-var spPageOn = () => ["space", "rift", "market", "contracts", "research"].includes(state.logiPage);
+var spPageOn = () => ["space", "rift", "command", "market", "contracts", "research"].includes(state.logiPage);
 var spShown = () => state.view === "logistics" && spPageOn() && !$("logisticsView").hidden;
 // 🛰️ flight paths are gentle curves bending away from the middle; a ship flies from the edge of Home to the edge of the system
 var spAsp = () => { const m = document.querySelector(".spMap"); return m && m.clientHeight ? m.clientWidth / m.clientHeight : 16 / 9; };
@@ -21544,8 +21648,8 @@ function spPanelHtml() {
       <span class="spChip" title="They send back ${spReturnGoods(L)} per gift (more when you level up)">${spI("sendback")}${spGI(R.good)} ×${spReturnGoods(L)}</span>
       <span class="spChip" title="Distance: one way">${spI("distance")}${spMin(spSel)} min</span>
       ${(__eocLoaded >= 47 && typeof spPoliticsChips === "function") ? spPoliticsChips(spSel) : ""}</div>
-    ${(__eocLoaded >= 52 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
-    ${(__eocLoaded >= 53 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 53 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 54 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
     <div class="spTabs"><button class="spTab ${spPTab === "trade" ? "on" : ""}" data-sptab="trade">${spI("route")}Trade</button><button class="spTab ${spPTab === "bonus" ? "on" : ""}" data-sptab="bonus">${spI("bonus")}Relations & bonuses</button></div>
     ${spPTab === "trade" ? spRouteHtml(spSel) + ((__eocLoaded >= 48 && typeof spOutpostHtml === "function") ? spOutpostHtml(spSel) : "")
       : ((__eocLoaded >= 47 && typeof spPoliticsHtml === "function") ? spPoliticsHtml(spSel) : "") + spBonusHtml(spSel)}`;
@@ -21637,12 +21741,13 @@ function spSosHtml() {
 }
 // ❗ red warnings: on the 🚢 Logistics tab (see refreshUnlocks) and on the 🌌 Space page button
 // 🔔 "!" on the Space sub-tabs: red for an alien emergency, gold for things worth a look (js/34e-space-fleet.js: spTabAlerts)
-var SP_TAB_LBL = { space: ["ico-lg-space", "Space"], rift: ["../space/sys-rift", "Rift"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
+var SP_TAB_LBL = { space: ["ico-lg-space", "Space"], rift: ["../space/sys-rift", "Rift"], command: ["../rift/ms-power", "Command"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
 function spRefreshWarn() {
   const al = spOpen() && (__eocLoaded >= 49 && typeof spTabAlerts === "function") ? spTabAlerts() : {};
   for (const [k, [ico, name]] of Object.entries(SP_TAB_LBL)) {
     const b = document.querySelector(`[data-logipage="${k}"]`); if (!b) continue;
-    if (k === "rift") { const on = !!(SP.rift && SP.rift.open); if (b.hidden === on) b.hidden = !on; }   // 🌀 the Rift tab shows once it's open
+    if (k === "rift") { const on = !!(SP.rift && SP.rift.open); if (b.hidden === on) b.hidden = !on; }
+    if (k === "command") { const on = typeof cmOpen === "function" && cmOpen(); if (b.hidden === on) b.hidden = !on; }   // ⚔️ once you met the Nyxari   // 🌀 the Rift tab shows once it's open
     const why = al[k] || [];
     const html = (k === "space" && !spOpen() ? '<img class="ico lockS" src="assets/icons/ico-lock.webp" alt="">' : "") + `<img class="ico" src="assets/icons/${ico}.webp" alt="">${name}`
       + (k === "space" && SP.sos ? ' <span class="tabWarn" title="Alien emergency">!</span>' : why.length ? ` <span class="tabWarn gold" title="${why.join(" · ")}">!</span>` : "");
@@ -21722,6 +21827,7 @@ function renderSpace() {
   if (state.logiPage === "market") { box.innerHTML = spSosHtml() + spMarketHtml() + ((__eocLoaded >= 47 && typeof spBarterHtml === "function") ? spBarterHtml() : ""); return; }
   if (state.logiPage === "research" && (__eocLoaded >= 48 && typeof spResearchHtml === "function")) { box.innerHTML = spSosHtml() + spResearchHtml(); return; }
   if (state.logiPage === "contracts" && (__eocLoaded >= 47 && typeof spContractsHtml === "function")) { box.innerHTML = spSosHtml() + spContractsHtml(); return; }
+  if (state.logiPage === "command" && (__eocLoaded >= 51 && typeof cmPageHtml === "function")) { box.innerHTML = spSosHtml() + cmPageHtml(); return; }   // ⚔️ Rift Command
   if (state.logiPage === "rift" && (__eocLoaded >= 50 && typeof rfPageHtml === "function")) {   // 🌀 the Rift: its own map, the same layout as the star map
     const oldP = box.querySelector(".spPanel"), keepR = oldP && oldP.dataset.sel === rfSel ? oldP.scrollTop : 0;
     box.innerHTML = spSosHtml() + rfPageHtml();
@@ -21856,9 +21962,10 @@ function spApplyPage() {
 (function spSetup() {
   const view = $("logisticsView");
   if ($("logiTabs") && !document.querySelector('[data-logipage="rift"]')) document.querySelector('[data-logipage="space"]').insertAdjacentHTML("afterend", `<button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button>`);
+  if ($("logiTabs") && !document.querySelector('[data-logipage="command"]')) document.querySelector('[data-logipage="rift"]').insertAdjacentHTML("afterend", `<button class="subTab subSub" data-logipage="command" hidden><img class="ico" src="assets/rift/ms-power.webp" alt="">Command</button>`);
   if (!$("logiTabs")) {   // left-side page menu (like Investing): everything after the lock card moves into the main column
     const layout = document.createElement("div"); layout.className = "subLayout"; layout.id = "logiLayout";
-    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
+    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button><button class="subTab subSub" data-logipage="command" hidden><img class="ico" src="assets/rift/ms-power.webp" alt="">Command</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
     const main = layout.querySelector("#logiMain");
     [...view.children].filter(el => !el.classList.contains("debtBanner") && el.id !== "logiLocked").forEach(el => main.appendChild(el));
     const sv = document.createElement("div"); sv.id = "spaceView"; sv.hidden = true; main.appendChild(sv);
@@ -22170,11 +22277,12 @@ function spResCost(k) { const L = spRL(k), D = SP_RESEARCH[k]; if (L >= 3) retur
 var spResCan = (c) => c && spSci2() >= c.sci && state.money >= c.money && Object.entries(c.goods).every(([g, n]) => spHave(g) >= n);
 function spResearch(k) {
   const c = spResCost(k);
-  if (isPaused() || !spResCan(c)) return;
+  if (isPaused() || !spResCan(c) || (SP_RESEARCH[k].need && !SP_RESEARCH[k].need())) return;
   spendScientists(c.sci); state.money -= c.money;
   Object.entries(c.goods).forEach(([g, n]) => { if (g.startsWith("c_")) SP.crafted[g.slice(2)] -= n; else SP.goods[g] -= n; });
   SP.research[k] = spRL(k) + 1;
   SP.stats.research = (SP.stats.research || 0) + 1;
+  if ((__eocLoaded >= 51 && typeof cmSync === "function")) cmSync();   // (⚔️ new warships arrive ready)
   showNotice(`🔬 Research done: ${SP_RESEARCH[k].icon} ${SP_RESEARCH[k].name} ${spRL(k)} · ${SP_RESEARCH[k].lv[spRL(k) - 1]}.`);
   updateCounter(); save(); renderSpace();
 }
@@ -22253,7 +22361,7 @@ function spResearchHtml() {
     return `<div class="spResLine ${L >= 3 ? "maxed" : ""}"><div class="spResHead"><span class="spResIco">${spRI(k)}</span><div><b>${D.name}</b><div class="spPips">${pips}</div></div></div>
       <div class="spResBody">${L ? `<div class="muted">✅ Now: ${D.lv[L - 1]}</div>` : ""}
         ${c ? `<div><b>Level ${L + 1}:</b> ${D.lv[L]}</div>${costHtml}` : `<div><b>⭐ Fully researched</b></div>`}</div>
-      ${c ? `<button class="btn" data-spr="${k}" ${spResCan(c) ? "" : "disabled"}>🔬 Research level ${L + 1}</button>` : ""}</div>`;
+      ${c && D.need && !D.need() ? `<span class="muted spResNeed">🔒 ${D.needTxt}</span>` : c ? `<button class="btn" data-spr="${k}" ${spResCan(c) ? "" : "disabled"}>🔬 Research level ${L + 1}</button>` : ""}</div>`;
   }).join("");
   let craft;
   if (!spRL("craft")) craft = `<p class="muted">🔒 Research <b>${lgxI("crafting")}Space crafting</b> to unlock crafting.</p>`;
@@ -22333,7 +22441,8 @@ function spFrigSync() { const cap = SP_FRIG_N[spRL("frigate")]; if ((SP.fleet.go
 spFrigSync();
 var spHarvMax = () => SP_HARV_N[spRL("harvest")];
 var spHarvFree = () => Math.max(0, spHarvMax() - SP.harvest.length);
-var spFrigBusy = () => SP.trips.filter(t => t.escort).length + SP.harvest.filter(h => h.escort).length + (SP.rift && SP.rift.exp ? SP.rift.exp.filter(x => x.escort).length : 0);
+var spFrigBusy = () => SP.trips.filter(t => t.escort).length + SP.harvest.filter(h => h.escort).length + (SP.rift && SP.rift.exp ? SP.rift.exp.filter(x => x.escort).length : 0)
+  + (SP.cmd ? (SP.cmd.run || []).reduce((a, r) => a + (r.ships.frigate || 0), 0) + (SP.cmd.fix || []).filter(f => f.t === "frigate").length : 0);   // (⚔️ on a mission or in the 🔧 Repair Dock)
 var spFrigFree = () => Math.max(0, SP.fleet.frigates - spFrigBusy());
 var spFrigCap = () => SP_FRIG_N[spRL("frigate")];
 var spScouting = () => !!(SP.drift.scout);
@@ -22502,7 +22611,7 @@ document.addEventListener("change", (e) => {
 
 /* ----- 🔔 tab alerts: what is worth a look on each Space page ----- */
 function spTabAlerts() {
-  const A = SP.alert, out = { space: [], rift: [], contracts: [], research: [] };
+  const A = SP.alert, out = { space: [], rift: [], command: [], contracts: [], research: [] };
   // seen: opening the page (or the Drift) clears the one-time alerts
   if (spShown() && state.logiPage === "research") A.craft = false;
   if (spShown() && state.logiPage === "space" && spSel === "drift") A.harv = false;
@@ -22513,6 +22622,7 @@ function spTabAlerts() {
   if (A.craft) out.research.push("Crafting is done");
   if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
   if ((__eocLoaded >= 50 && typeof rfTabAlerts === "function")) out.rift = rfTabAlerts();
+  if ((__eocLoaded >= 51 && typeof cmTabAlerts === "function")) out.command = cmTabAlerts();
   return out;
 }
 spProcess();   // catch up on everything that happened while the game was closed (needs all the space files)
@@ -22915,8 +23025,298 @@ document.addEventListener("click", (e) => {
 // catch up on what happened in the Rift while the game was closed
 (() => { const msgs = []; if (rfTick(Date.now(), msgs)) save(); msgs.slice(0, 3).forEach(m => showNotice(m)); spRefreshWarn(); })();
 
-// ===== js/34f-earth-ui.js =====
+// ===== js/34h-space-command.js =====
 __eocLoaded = 51;
+/* =====================================================================
+   ⚔️ COMMAND (loaded after js/34g-space-rift.js) · 🚢 Logistics → 🌌 Space → ⚔️ Command
+   Update 2 of the Space finale: military missions for the Nyxari, two warships, losing ships.
+   · Opens with the Rift once you have met the Nyxari. They post 3 missions on a board, new ones every 2 hours; 2 can run at once.
+   · Ships: 🛡️ Escort Frigate (the same frigates that escort couriers) · ⚔️ Lancer Cruiser · 🏰 Bastion Dreadnought.
+     Power = attack + hull; each ship counts double against its favourite enemy (frigates vs Rogue Warlords, Lancers vs Behemoths,
+     Dreadnoughts vs Swarms). 🎖️ Fleet Command research: bigger fleets, more power, faster repairs. Nyxari 💛 Trusted: +10% power,
+     💖 Allies: a Nyxari wing joins every battle (+3 power).
+   · Victory chance = 50% + (your power ÷ enemy power − 1) × 80%, between 5% and 95%. You see it before you send.
+   · After a win each ship has a 3% chance to be destroyed; after a defeat 20%, and the survivors go to the 🔧 Repair Dock
+     (1 / 2 / 4 h by mission, less with Fleet Command; or pay gcoin to finish at once). A Dreadnought shields the first ship that
+     would be destroyed in each battle. Lost ships can be rebuilt.
+   · Win: money (minutes of income), ⚛️ Exotic Matter and lots of Nyxari friendship. Defeat: a quarter of the friendship (they respect courage).
+   ===================================================================== */
+var CM_SHIP = {
+  frigate: { name: "Escort Frigate",      img: "frigate",     emoji: "🛡️", atk: 1, hull: 1, vs: "warlord" },
+  lancer:  { name: "Lancer Cruiser",      img: "lancer",      emoji: "⚔️", atk: 4, hull: 2, vs: "behemoth" },
+  dread:   { name: "Bastion Dreadnought", img: "dreadnought", emoji: "🏰", atk: 3, hull: 6, vs: "swarm" },
+};
+var CM_FOE = {
+  swarm:    { name: "Voidspawn Swarm",    desc: "Hundreds of small winged Voidspawn. Dreadnought drones shred them." },
+  behemoth: { name: "Voidspawn Behemoth", desc: "One huge armoured beast. Only a Lancer's spear cannon cracks its shell." },
+  warlord:  { name: "Rogue Warlords",     desc: "Raiders even the Void Corsairs threw out. Fast Escort Frigates catch them." },
+};
+var CM_TIER = {
+  patrol: { name: "Patrol", min: 15,  pow: 6,  money: 20,  exo: 30,  pts: 100, repairH: 1, ring: 1 },
+  strike: { name: "Strike", min: 45,  pow: 22, money: 60,  exo: 90,  pts: 300, repairH: 2, ring: 2 },
+  siege:  { name: "Siege",  min: 120, pow: 60, money: 180, exo: 250, pts: 800, repairH: 4, ring: 3 },
+};
+var CM_N = { lancer: [0, 1, 2, 3], dread: [0, 1, 2, 2] };
+var CM_PRICE = { lancer: { money: 15 * GCOIN, c_phase: 20, aegis: 20 }, dread: { money: 30 * GCOIN, c_phase: 40, aegis: 60 } };
+var CM_FLEET = [2, 3, 5, 7], CM_POW = [0, 0.05, 0.1, 0.15], CM_REPAIR = [0, 0.25, 0.5, 0.75];
+var CM_LOSE = { win: 0.03, lose: 0.2 }, CM_BOARD = 3, CM_RUN = 2, CM_REFRESH = 2 * 3600e3, CM_FIX_GCOIN_MIN = 15;   // 1 gcoin per 15 min of repairs left
+Object.assign(SP_RESEARCH, {
+  lancer:  { name: "Lancer Cruisers", icon: "⚔️", rift: true, money: [5, 10, 20].map(n => n * GCOIN),
+             lv: ["+1 Lancer Cruiser", "+1 Lancer Cruiser (2 in total)", "+1 Lancer Cruiser (3 in total)"],
+             cost: [{ exotic: 80, c_alloy: 80 }, { c_phase: 60, nano: 150 }, { c_phase: 120, aegis: 80 }] },
+  dread:   { name: "Bastion Dreadnoughts", icon: "🏰", rift: true, money: [10, 20, 30].map(n => n * GCOIN),
+             need: () => spLevel("nyxari") >= 3, needTxt: "Needs the Nyxari 😊 Friendly (their blueprint)",
+             lv: ["+1 Bastion Dreadnought", "+1 Bastion Dreadnought (2 in total)", "+20% Dreadnought hull"],
+             cost: [{ c_phase: 80, aegis: 60 }, { c_phase: 150, aegis: 120 }, { c_phase: 200, aegis: 200 }] },
+  command: { name: "Fleet Command", icon: "🎖️", rift: true, money: [5, 10, 20].map(n => n * GCOIN),
+             lv: ["Fleets of 3 ships, +5% power, repairs 25% faster", "Fleets of 5 ships, +10% power, repairs 50% faster", "Fleets of 7 ships, +15% power, repairs 75% faster"],
+             cost: [{ exotic: 100, c_alloy: 100 }, { c_phase: 80, aegis: 60 }, { c_phase: 150, aegis: 150 }] },
+});
+
+SP.cmd = SP.cmd || {};
+var CM = SP.cmd;
+CM.ships = CM.ships || { lancer: 0, dread: 0 }; CM.got = CM.got || { lancer: 0, dread: 0 };
+CM.board = CM.board || []; CM.run = CM.run || []; CM.fix = CM.fix || []; CM.log = CM.log || []; CM.stats = CM.stats || {};
+var cmPick = null;   // the fleet being chosen in the send window
+// research gives warships: new ones arrive ready
+function cmSync() { for (const t of ["lancer", "dread"]) { const cap = CM_N[t][spRL(t)]; if ((CM.got[t] || 0) < cap) { CM.ships[t] += cap - (CM.got[t] || 0); CM.got[t] = cap; } } }
+cmSync();
+var cmOpen = () => !!(SP.rift && SP.rift.open && SP.races.nyxari && SP.races.nyxari.found);
+var cmOwned = (t) => t === "frigate" ? SP.fleet.frigates : CM.ships[t] || 0;
+var cmCap = (t) => t === "frigate" ? spFrigCap() : CM_N[t][spRL(t)];
+var cmBusy = (t) => CM.run.reduce((a, r) => a + (r.ships[t] || 0), 0) + CM.fix.filter(f => f.t === t).length;
+var cmFree = (t) => t === "frigate" ? spFrigFree() : Math.max(0, cmOwned(t) - cmBusy(t));
+var cmMax = () => CM_FLEET[spRL("command")];
+var cmSI = (t, cls = "cmShipI") => `<img class="${cls}" src="assets/space/ship-${CM_SHIP[t].img}.webp" alt="${CM_SHIP[t].emoji}" onerror="this.replaceWith(document.createTextNode(this.alt))">`;
+var cmFI = (f, cls = "cmFoeI") => `<img class="${cls}" src="assets/rift/foe-${f}.webp" alt="">`;
+var cmMI = (k, cls = "cmMI") => `<img class="${cls}" src="assets/rift/ms-${k}.webp" alt="">`;
+var cmHull = (t) => CM_SHIP[t].hull * (t === "dread" && spRL("dread") >= 3 ? 1.2 : 1);
+function cmPower(ships, foe) {
+  let p = 0;
+  for (const t of Object.keys(CM_SHIP)) p += (ships[t] || 0) * (CM_SHIP[t].atk + cmHull(t)) * (CM_SHIP[t].vs === foe ? 2 : 1);
+  if (!p) return 0;
+  p *= 1 + CM_POW[spRL("command")] + (spLevel("nyxari") >= 4 ? 0.1 : 0);
+  if (spLevel("nyxari") >= 5) p += 3;
+  return Math.round(p * 10) / 10;
+}
+var cmChance = (P, E) => P <= 0 ? 0 : Math.max(0.05, Math.min(0.95, 0.5 + (P / E - 1) * 0.8));
+var cmCount = (ships) => Object.values(ships).reduce((a, b) => a + b, 0);
+var cmTierOpen = (k) => typeof rfRingOpen === "function" && rfRingOpen(CM_TIER[k].ring);
+
+/* ----- 📋 the mission board ----- */
+function cmMake() {
+  const tiers = Object.keys(CM_TIER).filter(cmTierOpen), w = { patrol: 5, strike: 3, siege: 2 };
+  const sum = tiers.reduce((a, k) => a + w[k], 0); let r = Math.random() * sum, tier = tiers[0];
+  for (const k of tiers) if ((r -= w[k]) < 0) { tier = k; break; }
+  const foes = Object.keys(CM_FOE), foe = foes[Math.floor(Math.random() * foes.length)];
+  return { id: SP.nextId++, tier, foe, pow: Math.round(CM_TIER[tier].pow * (0.85 + Math.random() * 0.3) * 10) / 10 };
+}
+function cmRefresh(now) { CM.board = Array.from({ length: CM_BOARD }, cmMake); CM.next = now + CM_REFRESH; }
+
+/* ----- 🚀 sending a fleet ----- */
+// the strongest fleet you can send right now (greedy: the ships worth most against this enemy first)
+function cmBest(foe) {
+  const out = { frigate: 0, lancer: 0, dread: 0 }, val = (t) => (CM_SHIP[t].atk + cmHull(t)) * (CM_SHIP[t].vs === foe ? 2 : 1);
+  const order = Object.keys(CM_SHIP).sort((a, b) => val(b) - val(a));
+  let left = cmMax();
+  for (const t of order) { const n = Math.min(cmFree(t), left); out[t] = n; left -= n; }
+  return out;
+}
+function cmRisk(ships, ch) {
+  const n = cmCount(ships); let lost = n * (ch * CM_LOSE.win + (1 - ch) * CM_LOSE.lose);
+  if (ships.dread) lost = Math.max(0, lost - (ch * Math.min(1, n * CM_LOSE.win) + (1 - ch) * Math.min(1, n * CM_LOSE.lose)));
+  return lost;
+}
+function cmSendModal(id) {
+  const o = CM.board.find(b => b.id === id); if (!o) return;
+  if (CM.run.length >= CM_RUN) return showNotice(`⚔️ ${CM_RUN} missions are already running. Wait for one to come back.`);
+  cmPick = { id, ships: cmBest(o.foe) };
+  showModal(`<div class="cmSend" id="cmSend">${cmSendHtml()}</div>`);
+  $("modalBox").classList.add("wide");
+}
+function cmSendHtml() {
+  const o = CM.board.find(b => b.id === cmPick.id); if (!o) return "";
+  const T = CM_TIER[o.tier], S = cmPick.ships, n = cmCount(S), P = cmPower(S, o.foe), ch = cmChance(P, o.pow), risk = cmRisk(S, ch);
+  const rows = Object.keys(CM_SHIP).filter(t => cmCap(t) > 0 || cmOwned(t) > 0).map(t => { const D = CM_SHIP[t];
+    return `<div class="cmPickRow">${cmSI(t, "cmShipBig")}<div class="cmPickTxt"><b>${D.name}</b><div class="muted">⚔️ ${D.atk} · 🛡️ ${Math.round(cmHull(t) * 10) / 10} · ×2 vs ${CM_FOE[D.vs].name}${D.vs === o.foe ? " ✅" : ""}</div><div class="muted">Free: ${cmFree(t)} / ${cmOwned(t)}</div></div>
+      <div class="cmStep"><button class="btn small" data-cmp="${t}" data-d="-1" ${S[t] ? "" : "disabled"}>−</button><b>${S[t]}</b><button class="btn small" data-cmp="${t}" data-d="1" ${S[t] < cmFree(t) && n < cmMax() ? "" : "disabled"}>+</button></div></div>`; }).join("")
+    || `<p class="spWarn">You have no warships yet. Research 🛡️ Escort Frigates or ⚔️ Lancer Cruisers (🌌 Space → Research).</p>`;
+  const col = ch >= 0.7 ? "good" : ch >= 0.4 ? "mid" : "bad";
+  return `<div class="cmSendHead">${cmFI(o.foe, "cmFoeBig")}<div><h2>${cmMI(o.tier, "cmMI h")}${T.name}: ${CM_FOE[o.foe].name}</h2><div class="muted">${CM_FOE[o.foe].desc}</div>
+      <div class="muted">⏱️ ${T.min} min · Enemy power: <b>${o.pow}</b></div></div></div>
+    <div class="cmPick">${rows}</div>
+    <div class="cmChance ${col}">${cmMI("chance", "cmMI")}<div class="cmBarWrap"><div class="cmBarTxt"><span>Your power: <b>${P}</b> · Fleet: <b>${n} / ${cmMax()}</b></span><span>Victory chance: <b>${Math.round(ch * 100)}%</b></span></div>
+      <div class="cmBar"><div style="width:${ch * 100}%"></div></div>
+      <div class="muted">${n ? `💥 Risk: about <b>${risk.toFixed(1)}</b> ${risk >= 0.95 && risk < 1.05 ? "ship" : "ships"} may be lost${S.dread ? " (🏰 the Dreadnought shields one)" : ""}. Defeated ships that survive go to the 🔧 Repair Dock for ${cmFixH(o.tier)}.` : "Pick at least one ship."}</div></div></div>
+    <div class="cmReward">🏆 <b>If you win:</b> 💰 ${fmt(cmMoney(o.tier))} · <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${T.exo} Exotic Matter · 🛡️ +${T.pts} Nyxari friendship</div>
+    <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-cmbest="1">⚡ Best fleet</button><button class="btn big" data-cmgo="1" ${n ? "" : "disabled"}>${cmMI("power", "cmMI btnI")}Send the fleet</button><button class="btn ghost" data-modal="close">Cancel</button></div>`;
+}
+var cmMoney = (tier) => Math.max(1e6, spRound(mineBase() * 60 * CM_TIER[tier].money));
+var cmFixMs = (tier) => CM_TIER[tier].repairH * 3600e3 * (1 - CM_REPAIR[spRL("command")]);
+var cmFixH = (tier) => { const m = Math.round(cmFixMs(tier) / 60e3); return m >= 60 && m % 60 === 0 ? `${m / 60} h` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
+function cmGo() {
+  const o = CM.board.find(b => b.id === cmPick.id), S = cmPick.ships;
+  if (isPaused() || !o || CM.run.length >= CM_RUN || !cmCount(S) || cmCount(S) > cmMax() || Object.keys(S).some(t => S[t] > cmFree(t))) return;
+  const now = Date.now(), P = cmPower(S, o.foe);
+  CM.run.push({ ...o, ships: { ...S }, power: P, chance: cmChance(P, o.pow), t0: now, t1: now + CM_TIER[o.tier].min * 60e3 });
+  CM.board = CM.board.filter(b => b !== o);
+  hideModal(); cmPick = null;
+  showNotice(`⚔️ Your fleet is on its way: ${CM_TIER[o.tier].name} against the ${CM_FOE[o.foe].name}.`);
+  save(); renderSpace();
+}
+
+/* ----- 💥 the battle ----- */
+function cmResolve(r, now, msgs) {
+  const win = Math.random() < r.chance, p = win ? CM_LOSE.win : CM_LOSE.lose, T = CM_TIER[r.tier];
+  const lost = { frigate: 0, lancer: 0, dread: 0 }; let shield = !!r.ships.dread, saved = false;
+  for (const t of Object.keys(CM_SHIP)) for (let i = 0; i < (r.ships[t] || 0); i++) if (Math.random() < p) { if (shield) { shield = false; saved = true; } else lost[t]++; }
+  for (const t of Object.keys(lost)) if (lost[t]) {
+    if (t === "frigate") { SP.fleet.frigates = Math.max(0, SP.fleet.frigates - lost[t]); SP.fleet.lost = (SP.fleet.lost || 0) + lost[t]; }
+    else CM.ships[t] = Math.max(0, CM.ships[t] - lost[t]);
+    CM.stats.lost = (CM.stats.lost || 0) + lost[t];
+  }
+  if (!win) for (const t of Object.keys(CM_SHIP)) for (let i = 0; i < (r.ships[t] || 0) - lost[t]; i++) CM.fix.push({ t, until: now + cmFixMs(r.tier) });
+  const rep = { id: r.id, tier: r.tier, foe: r.foe, win, lost, saved, at: now, chance: r.chance, money: 0, exo: 0, pts: 0 };
+  if (win) {
+    rep.money = cmMoney(r.tier); rep.exo = T.exo; rep.pts = T.pts;
+    state.money += rep.money; clickedThisSecond += rep.money; SP.goods.exotic = (SP.goods.exotic || 0) + rep.exo;
+    CM.stats.won = (CM.stats.won || 0) + 1; if (r.tier === "siege") CM.stats.siege = (CM.stats.siege || 0) + 1;
+  } else { rep.pts = Math.round(T.pts / 4); CM.stats.lostBattles = (CM.stats.lostBattles || 0) + 1; }
+  const before = spLevel("nyxari"); SP.races.nyxari.pts += rep.pts; if ((__eocLoaded >= 47 && typeof spWarm === "function")) spWarm("nyxari");
+  CM.log.unshift(rep); CM.log = CM.log.slice(0, 8);
+  const nLost = cmCount(lost);
+  msgs.push(win ? `🏆 Victory! Your fleet beat the ${CM_FOE[r.foe].name}: 💰 ${fmt(rep.money)}, ⚛️ ${rep.exo} Exotic Matter, +${rep.pts} Nyxari friendship.${nLost ? ` 💥 ${nLost} ${nLost === 1 ? "ship was" : "ships were"} lost.` : ""}`
+    : `💔 Defeat against the ${CM_FOE[r.foe].name}. ${nLost ? `💥 ${nLost} ${nLost === 1 ? "ship was" : "ships were"} lost; the` : "The"} survivors are in the 🔧 Repair Dock. The Nyxari respect your courage: +${rep.pts} friendship.`);
+  if (spLevel("nyxari") > before) msgs.push(`${SP_LEVELS[spLevel("nyxari")].icon} The Nyxari are now ${SP_LEVELS[spLevel("nyxari")].name}!`);
+  SP.alert.command = true;
+  if (!document.hidden && spShown() && state.logiPage === "command") setTimeout(() => cmReport(rep), 300);
+}
+function cmReport(rep) {
+  if (!$("modal").hidden) return;
+  const T = CM_TIER[rep.tier], nLost = cmCount(rep.lost);
+  showModal(`<div class="cmRep ${rep.win ? "win" : "lose"}">${cmMI(rep.win ? "win" : "lose", "cmRepI")}<h2>${rep.win ? "Victory!" : "Defeat"}</h2>
+    <div class="muted">${T.name} against the ${CM_FOE[rep.foe].name} (${Math.round(rep.chance * 100)}% chance)</div>
+    <div class="cmRepList">${rep.win ? `<div>💰 <b>${fmt(rep.money)}</b></div><div><img class="spGi" src="assets/space/good-exotic.webp" alt=""> <b>${rep.exo}</b> Exotic Matter</div>` : ""}
+      <div>🛡️ <b>+${rep.pts}</b> Nyxari friendship</div>
+      ${nLost ? `<div class="bad">💥 Lost: ${Object.keys(rep.lost).filter(t => rep.lost[t]).map(t => `${rep.lost[t]} ${CM_SHIP[t].name}`).join(", ")}</div>` : `<div>✅ No ships lost</div>`}
+      ${rep.saved ? `<div>🏰 Your Dreadnought shielded a ship from destruction!</div>` : ""}
+      ${rep.win ? "" : `<div>🔧 The survivors are in the Repair Dock.</div>`}</div></div>
+    <div class="row" style="justify-content:center"><button class="btn big" data-modal="close">OK</button></div>`);
+}
+// every second (from spProcess). Returns true when the page should redraw.
+function cmTick(now, msgs) {
+  if (!cmOpen()) return false;
+  let changed = false;
+  cmSync();
+  if (!CM.next || now >= CM.next) { cmRefresh(now); changed = true; }
+  for (const r of CM.run) if (now >= r.t1) { r.done = true; cmResolve(r, now, msgs); changed = true; }
+  if (changed) CM.run = CM.run.filter(r => !r.done);
+  const fixed = CM.fix.filter(f => now >= f.until).length;
+  if (fixed) { CM.fix = CM.fix.filter(f => now < f.until); msgs.push(`🔧 ${fixed} ${fixed === 1 ? "ship is" : "ships are"} repaired and ready.`); changed = true; }
+  return changed;
+}
+function cmTabAlerts() {
+  if (spShown() && state.logiPage === "command") SP.alert.command = false;
+  const out = [];
+  if (!cmOpen()) return out;
+  if (SP.alert.command) out.push("A battle report is waiting");
+  if (CM.run.length < CM_RUN && CM.board.length && Object.keys(CM_SHIP).some(t => cmFree(t) > 0)) out.push("Your fleet is ready for a mission");
+  return out;
+}
+
+/* ----- 🔧 repairs and building ----- */
+var cmFixCost = () => Math.max(1, Math.ceil(CM.fix.reduce((a, f) => a + Math.max(0, f.until - Date.now()), 0) / 60e3 / CM_FIX_GCOIN_MIN)) * GCOIN;
+function cmFixNow() {
+  if (isPaused() || !CM.fix.length || state.money < cmFixCost()) return;
+  state.money -= cmFixCost(); const n = CM.fix.length; CM.fix = [];
+  showNotice(`🔧 ${n} ${n === 1 ? "ship is" : "ships are"} repaired and ready.`); save(); renderSpace();
+}
+var cmBuildCan = (t) => cmOwned(t) < cmCap(t) && Object.entries(CM_PRICE[t]).every(([k, n]) => k === "money" ? state.money >= n : spHave(k) >= n);
+function cmBuild(t) {
+  if (isPaused() || !cmBuildCan(t)) return;
+  for (const [k, n] of Object.entries(CM_PRICE[t])) { if (k === "money") state.money -= n; else if (k.startsWith("c_")) SP.crafted[k.slice(2)] -= n; else SP.goods[k] -= n; }
+  CM.ships[t]++; CM.stats.built = (CM.stats.built || 0) + 1;
+  showNotice(`${CM_SHIP[t].emoji} A new ${CM_SHIP[t].name} is ready.`); save(); renderSpace();
+}
+var cmPriceHtml = (t) => Object.entries(CM_PRICE[t]).map(([k, n]) => k === "money" ? `💰 ${fmt(n)}` : `${spCostIco(k)} ${n}`).join(" + ");
+
+/* ----- 🖥️ the Command page ----- */
+function cmClock(ms) { return spClock(Math.max(0, ms)); }
+function cmFleetHtml() {
+  const rows = Object.keys(CM_SHIP).map(t => { const D = CM_SHIP[t], cap = cmCap(t), own = cmOwned(t);
+    const run = CM.run.reduce((a, r) => a + (r.ships[t] || 0), 0), fix = CM.fix.filter(f => f.t === t).length;
+    const build = t === "frigate" ? (own < cap ? `<button class="btn small" data-spf="build" ${state.money >= SP_FRIG_PRICE ? "" : "disabled"}>🔨 Build · 💰 ${fmt(SP_FRIG_PRICE)}</button>` : "")
+      : own < cap ? `<button class="btn small" data-cmbuild="${t}" ${cmBuildCan(t) ? "" : "disabled"}>🔨 Build · ${cmPriceHtml(t)}</button>` : "";
+    const lock = !cap ? `<span class="muted">🔒 ${t === "frigate" ? "Research 🛡️ Escort Frigates" : t === "lancer" ? "Research ⚔️ Lancer Cruisers" : SP_RESEARCH.dread.need() ? "Research 🏰 Bastion Dreadnoughts" : "Nyxari 😊 Friendly, then research 🏰 Bastion Dreadnoughts"}</span>` : "";
+    return `<div class="cmShipRow ${cap ? "" : "locked"}">${cmSI(t, "cmShipBig")}<div class="cmShipTxt"><b>${D.name}</b>
+      <div class="muted">⚔️ ${D.atk} · 🛡️ ${Math.round(cmHull(t) * 10) / 10} · ×2 vs ${CM_FOE[D.vs].name}</div>
+      ${cap ? `<div>Owned <b>${own} / ${cap}</b> · Free <b>${cmFree(t)}</b>${run ? ` · ⚔️ ${run} on a mission` : ""}${fix ? ` · 🔧 ${fix} in repair` : ""}${t === "frigate" && spFrigBusy() - (cmBusy("frigate")) > 0 ? ` · 🛡️ ${spFrigBusy() - cmBusy("frigate")} escorting` : ""}</div>` : lock}</div>${build}</div>`; }).join("");
+  const fx = CM.fix.length ? (() => { const end = Math.max(...CM.fix.map(f => f.until));
+    return `<div class="cmFix">${cmMI("repair", "cmMI")}<span><b>Repair Dock:</b> ${CM.fix.length} ${CM.fix.length === 1 ? "ship" : "ships"}, all ready in <b data-spt="${end}">${cmClock(end - Date.now())}</b></span>
+      <button class="btn small" data-cmfix="1" ${state.money >= cmFixCost() ? "" : "disabled"}>⚡ Repair now · 💰 ${fmt(cmFixCost())}</button></div>`; })() : "";
+  const bonus = [spRL("command") ? `🎖️ Fleet Command ${spRL("command")}: +${CM_POW[spRL("command")] * 100}% power` : "", spLevel("nyxari") >= 4 ? "💛 Nyxari: +10% power" : "", spLevel("nyxari") >= 5 ? "💖 A Nyxari wing joins you: +3 power" : ""].filter(Boolean);
+  return `<div class="card"><h2 style="margin-top:0">${cmMI("power", "ico h")}Your fleet <span class="muted cmMax">· up to ${cmMax()} ships per mission</span></h2>
+    ${rows}${fx}${bonus.length ? `<div class="cmBonus">${bonus.map(b => `<span>${b}</span>`).join("")}</div>` : ""}</div>`;
+}
+function cmOfferHtml(o) {
+  const T = CM_TIER[o.tier], best = cmBest(o.foe), P = cmPower(best, o.foe), ch = cmChance(P, o.pow);
+  const can = CM.run.length < CM_RUN && cmCount(best) > 0;
+  return `<div class="cmCard t-${o.tier}">${cmFI(o.foe)}<div class="cmCardTxt"><div class="cmTier">${cmMI(o.tier)}<b>${T.name}</b> · ⏱️ ${T.min} min</div>
+      <div class="cmFoeName">${CM_FOE[o.foe].name}</div><div class="muted">Enemy power <b>${o.pow}</b> · best fleet: <b>${Math.round(ch * 100)}%</b></div>
+      <div class="cmCardRew">💰 ${fmt(cmMoney(o.tier))} · <img class="spGi" src="assets/space/good-exotic.webp" alt=""> ${T.exo} · 🛡️ +${T.pts}</div></div>
+    <button class="btn" data-cmsend="${o.id}" ${can ? "" : "disabled"}>⚔️ Choose a fleet</button></div>`;
+}
+function cmRunHtml(r) {
+  const now = Date.now(), T = CM_TIER[r.tier], pct = Math.min(100, (now - r.t0) / (r.t1 - r.t0) * 100);
+  const ships = Object.keys(CM_SHIP).filter(t => r.ships[t]).map(t => `${cmSI(t)}×${r.ships[t]}`).join(" ");
+  return `<div class="cmRun">${cmFI(r.foe, "cmFoeI sm")}<div class="cmRunTxt"><div><b>${T.name}: ${CM_FOE[r.foe].name}</b> · ${Math.round(r.chance * 100)}% · back in <b data-spt="${r.t1}">${cmClock(r.t1 - now)}</b></div>
+    <div class="cmRunShips">${ships}</div><div class="xpBar"><div class="xpFill" data-cmbar="${r.id}" style="width:${pct}%"></div></div></div></div>`;
+}
+function cmPageHtml() {
+  if (!cmOpen()) { state.logiPage = "space"; return ""; }
+  const now = Date.now(), tiersLocked = Object.keys(CM_TIER).filter(k => !cmTierOpen(k)).map(k => `${CM_TIER[k].name} (${RF_RINGS[CM_TIER[k].ring].name})`);
+  const log = CM.log.map(l => `<div class="cmLog ${l.win ? "win" : "lose"}">${cmMI(l.win ? "win" : "lose", "cmMI")}<span><b>${l.win ? "Victory" : "Defeat"}</b> · ${CM_TIER[l.tier].name}: ${CM_FOE[l.foe].name}${cmCount(l.lost) ? ` · 💥 ${cmCount(l.lost)} lost` : ""}</span></div>`).join("");
+  return `<div class="card spResBar" id="spResBar">${spResHtml()}</div>
+    <div class="cmLayout"><div class="cmMain">
+      <div class="card cmHero"><img class="cmHeroImg" src="assets/space/aliens/alien-nyxari${spLevel("nyxari") >= 4 ? "-happy" : ""}.webp" alt=""><div>
+        <h2 style="margin:0">⚔️ Rift Command</h2><p class="muted">The Nyxari need warships against what crawls out of the Rift. Pick a mission, choose your fleet and check the victory chance before you send it. Battles can cost ships!</p>
+        <div class="spStats"><span>🏆 Won: <b>${CM.stats.won || 0}</b></span><span>💔 Lost: <b>${CM.stats.lostBattles || 0}</b></span><span>💥 Ships destroyed: <b>${CM.stats.lost || 0}</b></span><span>🛡️ Nyxari: <b>${SP_LEVELS[spLevel("nyxari")].icon} ${SP_LEVELS[spLevel("nyxari")].name}</b></span></div></div></div>
+      <div class="card"><div class="row"><h2 style="margin:0">📋 Mission board</h2><span class="muted">New missions in <b data-spt="${CM.next}">${cmClock((CM.next || now) - now)}</b></span></div>
+        ${CM.run.length ? `<h4>⚔️ Running (${CM.run.length} / ${CM_RUN})</h4>${CM.run.map(cmRunHtml).join("")}` : ""}
+        <h4>Missions</h4>${CM.board.length ? CM.board.map(cmOfferHtml).join("") : `<p class="muted">You took every mission. New ones come with the next board.</p>`}
+        ${tiersLocked.length ? `<p class="muted">🔒 Harder missions open with the deeper rings of the Rift: ${tiersLocked.join(", ")}.</p>` : ""}</div>
+    </div><div class="cmSide">${cmFleetHtml()}
+      ${log ? `<div class="card"><h2 style="margin-top:0">📜 Battle reports</h2>${log}</div>` : ""}</div></div>`;
+}
+// every second: the mission bars
+setInterval(() => {
+  if (!spShown() || state.logiPage !== "command") return;
+  const now = Date.now();
+  for (const r of CM.run) { const b = document.querySelector(`[data-cmbar="${r.id}"]`); if (b) b.style.width = Math.min(100, (now - r.t0) / (r.t1 - r.t0) * 100) + "%"; }
+}, 1000);
+
+/* ----- 🔘 clicks ----- */
+document.addEventListener("click", (e) => {
+  if (e.target.closest("#cmSend")) {
+    if (!cmPick) return;
+    const st = e.target.closest("[data-cmp]");
+    if (st) { const t = st.dataset.cmp, d = Number(st.dataset.d), S = cmPick.ships;
+      if (d > 0 && S[t] < cmFree(t) && cmCount(S) < cmMax()) S[t]++; if (d < 0 && S[t] > 0) S[t]--; $("cmSend").innerHTML = cmSendHtml(); return; }
+    if (e.target.closest("[data-cmbest]")) { const o = CM.board.find(b => b.id === cmPick.id); if (o) cmPick.ships = cmBest(o.foe); $("cmSend").innerHTML = cmSendHtml(); return; }
+    if (e.target.closest("[data-cmgo]")) return cmGo();
+    return;
+  }
+  if (!e.target.closest("#spaceView")) return;
+  if (isPaused()) return;
+  const s = e.target.closest("[data-cmsend]"); if (s) return cmSendModal(Number(s.dataset.cmsend));
+  const b = e.target.closest("[data-cmbuild]"); if (b) return cmBuild(b.dataset.cmbuild);
+  if (e.target.closest("[data-cmfix]")) cmFixNow();
+});
+// catch up on battles that ended while the game was closed
+(() => { const msgs = []; if (cmTick(Date.now(), msgs)) save(); msgs.slice(0, 3).forEach(m => showNotice(m)); })();
+
+// ===== js/34f-earth-ui.js =====
+__eocLoaded = 52;
 /* =====================================================================
    🌍 EARTH LOGISTICS LAYOUT (loaded after the space files: the left menu is built by then)
    · One slim bar (level, money, vehicles on the road, contracts) instead of the level card and the wallet card.
@@ -22971,7 +23371,7 @@ lgApply(); lgRefresh();
 setInterval(lgRefresh, 1000);
 
 // ===== js/36-pip.js =====
-__eocLoaded = 52;
+__eocLoaded = 53;
 /* =====================================================================
    🐾🎨 PIP, the painter pet (an alien mouse from the Lumerians).
    - Adopt him in 🌌 Space Logistics → Lumerians, once you are 😊 Friendly, for 10 paintings from your collection.
@@ -23205,7 +23605,7 @@ if (pipOwned()) pipProcess(true);
 if (state.view === "games" && state.gamePage === "art") renderPipCorner();   // the page opened straight on the Art Gallery
 
 // ===== js/36b-digy.js =====
-__eocLoaded = 53;
+__eocLoaded = 54;
 /* =====================================================================
    🤖 DIGY, the mining robot pet (the digging logic is in js/23-minigames.js: digyAdvance).
    · Bought from the 🗿 Kragg (Space Logistics) once they are 😊 Friendly: 💎 50 diamonds + 🔴 10 rubies from your 🏦 vault.
@@ -23434,7 +23834,7 @@ renderMine = function () { digyRenderMineOrig(); renderDigyCorner(); };
 if (digyOwned()) { digyAdvance(Date.now()); setTimeout(digyAwayNotice, 1500); }
 
 // ===== js/37-profile.js =====
-__eocLoaded = 54;
+__eocLoaded = 55;
 /* =====================================================================
    👤 PLAYER PROFILE: nickname, avatar (the emblem of one of your 🎁 reward collections), achievements and prestige count.
    · Opened with the round 👤 button next to ⚙️ Settings.
@@ -23616,7 +24016,7 @@ function renderProfile() {
   // 👈 Profile / Friends on the left, like the other pages (.subLayout)
   const tabs = `<div class="subLayout"><nav class="subNav"><button class="subTab ${prof.tab !== "friends" ? "active" : ""}" data-prof="tab-me">👤 Profile</button>
     <button class="subTab ${prof.tab === "friends" ? "active" : ""}" data-prof="tab-friends">${acI("friends")}Friends${inc ? ` <span class="profBadge">${inc}</span>` : ""}</button></nav><div class="subMain">`;
-  if (prof.tab === "friends" && (__eocLoaded >= 55 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
+  if (prof.tab === "friends" && (__eocLoaded >= 56 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
   const ids = profAvatarIds(), cur = row ? row.avatar : prof.pendingAvatar;
   const shown = prof.showAll ? ids : ids.slice(0, 60);
   const typed = $("profNick") ? $("profNick").value : null;
@@ -23701,7 +24101,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.prof === "settings") showSettings(false);
   if (b.dataset.prof === "hidemoney") { state.profHideMoney = !state.profHideMoney; save(); renderProfile(); profPushStats(); }
   if (b.dataset.prof === "showcase") profShowcasePick();
-  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 55 && typeof frLoad === "function")) frLoad(); }
+  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 56 && typeof frLoad === "function")) frLoad(); }
   if (b.dataset.prof === "copy" && prof.row && prof.row.friend_code) {
     const c = prof.row.friend_code;
     (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => showNotice(`📋 Friend code ${c} copied.`), () => showNotice(`📋 Your friend code: ${c}`));
@@ -23728,7 +24128,7 @@ setInterval(() => { const m = $("profMoney"); if (m) { const t = fmt(state.money
 setInterval(() => { const src = profCoinImg(profCoin()).match(/src="([^"]+)"/)[1]; document.querySelectorAll(".coinSkinImg").forEach(i => { if (i.getAttribute("src") !== src) i.setAttribute("src", src); }); }, 1000);
 
 // ===== js/38-friends.js =====
-__eocLoaded = 55;
+__eocLoaded = 56;
 /* =====================================================================
    👥 FRIENDS (👤 Profile → 👥 Friends). Needs a profile (js/37-profile.js) and the tables from docs/supabase-friends.sql.
    · Find players by nickname (start of the name) or by their 8-letter friend code, and send a request.
@@ -23837,7 +24237,7 @@ function frCodeBox(row, big) {
 }
 // ⚔️ challenge a friend: opens 🎰 Casino → ⚔️ Online casino with this friend picked (choose a game and a bet there)
 function frChallengeBtn(p) {
-  return (__eocLoaded >= 57 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
+  return (__eocLoaded >= 58 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
 }
 function renderFriends(row) {
   const box = $("friendsBox"); if (!box) return;
@@ -23866,7 +24266,7 @@ function renderFriends(row) {
       ${none ? "" : frCodeBox(row, false)}</div>`;
   const sent = outgoing.length ? `<div class="card profWrap"><h3 style="margin-top:0">⏳ Requests you sent</h3><div class="frList">${outgoing.map(r => frPersonRow(P(r),
       `<button class="btn ghost small" data-fr="cancel" data-rid="${r.id}">Cancel</button>`)).join("")}</div></div>` : "";
-  box.innerHTML = reqs + ((__eocLoaded >= 56 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
+  box.innerHTML = reqs + ((__eocLoaded >= 57 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
 }
 
 /* ----- 👤 a friend's profile ----- */
@@ -23901,7 +24301,7 @@ document.addEventListener("click", (e) => {
   if (k === "duel") {   // ⚔️ to the Online casino lobby with this friend picked
     if (inModal) hideModal();
     if (typeof DU === "object") DU.pick = b.dataset.id;
-    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 57 && typeof duApplyPage === "function")) duApplyPage();
+    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 58 && typeof duApplyPage === "function")) duApplyPage();
     setTimeout(() => { const el = document.querySelector(".frRow.pick"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
   }
   if (k === "add") { if (inModal) hideModal(); frAdd(b.dataset.id); }
@@ -23933,7 +24333,7 @@ var frProfLoadOrig = profLoad;
 profLoad = async function () { await frProfLoadOrig(); if (prof.row && prof.friendsOn) frLoad(true); };
 
 // ===== js/38b-gifts.js =====
-__eocLoaded = 56;
+__eocLoaded = 57;
 /* =====================================================================
    🎁 GIFTS (👤 Profile → 👥 Friends → 🎁 Gifts) and 🐼 BAO the panda mail carrier.
    · 🎁 Gift Factory (⭐ special building, 50 scoin, unlocks with your first friend): send each friend 1 gift every 24 hours.
@@ -23993,7 +24393,7 @@ async function giftLoad() {
     }
   } catch (e) { if (/switched on/.test(giftErr(e))) GF.off = true; else console.warn("Gifts load failed:", e); }
   GF.loading = false;
-  if ((__eocLoaded >= 54 && typeof profUi === "function")) profUi();
+  if ((__eocLoaded >= 55 && typeof profUi === "function")) profUi();
 }
 async function giftSend(uid, byBao) {
   const p = (typeof fr === "object" && fr.people[uid]) || {};
@@ -24255,7 +24655,7 @@ var giftProfLoadOrig = profLoad;
 profLoad = async function () { await giftProfLoadOrig(); if (prof.row && prof.friendsOn) giftLoad(); };
 
 // ===== js/39-duels.js =====
-__eocLoaded = 57;
+__eocLoaded = 58;
 /* =====================================================================
    ⚔️ ONLINE CASINO: duels against friends (🎰 Casino → ⚔️ Online casino on the left).
    · ✊✋✌️ Rock Paper Scissors (best of 3) and 🎲 Dice Battle (each round both secretly pick 2–5 dice; any 1 scores 0; best of 3 or 5); a tie is played again.
@@ -24393,7 +24793,7 @@ function duChallenge(oppId) {
   const bet = Math.floor(Number(DU.bet));
   if (!(bet >= 1)) { DU.err = "Choose a bet of at least 1."; return renderDuels(); }
   if (bet > state.money) { DU.err = "You don't have enough money for this bet."; return renderDuels(); }
-  if ((__eocLoaded >= 54 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
+  if ((__eocLoaded >= 55 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
   const args = { p_opp: oppId, p_game: DU.game, p_bet: bet };
   if (DU.game === "race") args.p_goal = 42;
   if (DU.game === "dice") args.p_best = DU.best;
@@ -24850,7 +25250,7 @@ function ocApplyTab() {
   $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
   ocNav();
   if (state.casinoPage !== "online") return;
-  if (tog) { if ((__eocLoaded >= 58 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
+  if (tog) { if ((__eocLoaded >= 59 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
   else { renderDuels(); duPending(); }
 }
 (function duSetup() {
@@ -24891,7 +25291,7 @@ function duMoneyTick() { const m = $("duMoney"); if (m) { const t = fmt(state.mo
 setInterval(duMoneyTick, 500);
 
 // ===== js/39b-bj-table.js =====
-__eocLoaded = 58;
+__eocLoaded = 59;
 /* =====================================================================
    🃏 PLAY TOGETHER: a 7-seat blackjack table with your friends (Casino → Online casino → Play together)
    The database is the dealer (docs/supabase-bj.sql): it shuffles, deals, keeps the hole card secret,
@@ -25057,7 +25457,7 @@ function bjtAddChip(seat, amount) {
 async function bjtSendBet(seat) {
   const v = BJT.t; if (!v || !(seat in BJT.pend)) return;
   const amt = BJT.pend[seat];
-  if ((__eocLoaded >= 54 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
+  if ((__eocLoaded >= 55 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
   try { const r = await duRpc("bjt_bet", { p_tid: v.id, p_seat: seat, p_bet: amt }); if (BJT.pend[seat] === amt) delete BJT.pend[seat]; bjtUpdate(r); }
   catch (e) { delete BJT.pend[seat]; BJT.err = bjtErr(e); renderBjt(); }
 }
@@ -25323,7 +25723,7 @@ document.addEventListener("click", (e) => {
   if (k === "tier") { BJT.tier = b.dataset.k; state.bjtTier = BJT.tier; save(); renderBjt(); }
   if (k === "game") { state.ptGame = b.dataset.k; save(); renderBjt(); }
   if (k === "create") {
-    if ((__eocLoaded >= 54 && typeof profPushStats === "function")) profPushStats();
+    if ((__eocLoaded >= 55 && typeof profPushStats === "function")) profPushStats();
     if (state.ptGame === "uth") uthmDo("utht_create", { p_tier: BJT.tier }, (r) => uthmJoined(r));
     else bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
   }
@@ -25340,7 +25740,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") bjtDo("bjt_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}), 50));
   if (k === "uninvite") bjtDo("bjt_uninvite", { p_inv: id }, () => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 54 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 55 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
   if (k === "chip") bjtAddChip(seat, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me && (BJT.pend[s.seat] ?? s.bet) > 0).forEach(s => bjtAddChip(s.seat, 0));
   if (k === "repeat" && state.bjtLast) for (const [st, amt] of Object.entries(state.bjtLast.bets)) {
@@ -25367,7 +25767,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/39c-uth-table.js =====
-__eocLoaded = 59;
+__eocLoaded = 60;
 /* =====================================================================
    🤠 PLAY TOGETHER: Ultimate Texas Hold'em with friends (5 seats, up to 3 players, 1–2 seats each)
    The database is the dealer (docs/supabase-uth.sql); this page shows the table and sends your decisions.
@@ -25518,7 +25918,7 @@ function uthmAddChip(seat, spot, amount) {
 async function uthmSendBet(seat) {
   const v = UTHM.t; if (!v || !UTHM.pend[seat]) return;
   const b = UTHM.pend[seat];
-  if ((__eocLoaded >= 54 && typeof profPushStats === "function")) await profPushStats();
+  if ((__eocLoaded >= 55 && typeof profPushStats === "function")) await profPushStats();
   try { const r = await duRpc("utht_bet", { p_tid: v.id, p_seat: seat, p_ante: b.ante, p_trips: b.trips }); if (UTHM.pend[seat] === b) delete UTHM.pend[seat]; uthmUpdate(r); }
   catch (e) { delete UTHM.pend[seat]; UTHM.err = bjtErr(e); renderBjt(); }
 }
@@ -25686,7 +26086,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") uthmDo("utht_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}), 50));
   if (k === "uninvite") uthmDo("utht_uninvite", { p_inv: id }, () => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 54 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 55 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
   if (k === "chip") uthmAddChip(seat, b.dataset.k, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me).forEach(s => uthmAddChip(s.seat, "ante", 0));
   if (k === "repeat" && state.uthmLast) for (const [st, bb] of Object.entries(state.uthmLast.bets)) {
@@ -25713,7 +26113,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/40-coin-input.js =====
-__eocLoaded = 60;
+__eocLoaded = 61;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount

@@ -3244,3 +3244,70 @@ body.phone .spMap.rfMap { aspect-ratio: 16 / 9; }   /* (the Rift's places are pa
 .rfMap .spWorld { background-size: 100% 100%; }
 body.phone .rfSite { width: 9%; }
 body.phone .rfSite .spLbl small { font-size: 8px; }
+/* ⚔️ Rift Command (js/34h-space-command.js) */
+.cmLayout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+body.phone .cmLayout { grid-template-columns: 1fr; }
+.cmHero { display: flex; gap: 14px; align-items: center; }
+.cmHeroImg { width: 110px; flex: none; }
+body.phone .cmHeroImg { width: 80px; }
+.cmMI { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; margin-right: 4px; }
+.cmMI.h { width: 34px; height: 34px; }
+.ico.h.cmMI { width: 32px; height: 32px; }
+.cmMI.btnI { width: 24px; height: 24px; }
+.cmFoeI { width: 92px; height: 92px; object-fit: contain; flex: none; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+.cmFoeI.sm { width: 56px; height: 56px; }
+.cmFoeBig { width: 120px; height: 120px; object-fit: contain; flex: none; }
+.cmShipI { height: 22px; vertical-align: middle; margin-right: 2px; }
+.cmShipBig { width: 92px; height: 50px; object-fit: contain; flex: none; }
+.cmCard { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 8px 0; border-radius: 14px; border: 1px solid rgba(150, 120, 255, 0.3);
+  background: linear-gradient(90deg, rgba(120, 60, 200, 0.18), rgba(20, 16, 40, 0.3)); }
+.cmCard.t-strike { border-color: rgba(255, 120, 80, 0.45); background: linear-gradient(90deg, rgba(200, 70, 40, 0.18), rgba(20, 16, 40, 0.3)); }
+.cmCard.t-siege { border-color: rgba(255, 60, 140, 0.55); background: linear-gradient(90deg, rgba(200, 30, 110, 0.22), rgba(20, 16, 40, 0.3)); }
+.cmCardTxt { flex: 1; min-width: 0; }
+.cmTier { display: flex; align-items: center; gap: 2px; }
+.cmFoeName { font-size: 1.1em; font-weight: 800; }
+.cmCardRew { margin-top: 3px; font-size: 0.92em; }
+body.phone .cmCard { flex-wrap: wrap; }
+body.phone .cmCard .btn { width: 100%; }
+.cmRun { display: flex; gap: 10px; align-items: center; padding: 8px 10px; margin: 6px 0; border-radius: 12px; background: rgba(127, 246, 255, 0.08); border: 1px solid rgba(127, 246, 255, 0.3); }
+.cmRunTxt { flex: 1; min-width: 0; }
+.cmRunShips { margin: 2px 0 4px; }
+.cmShipRow { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); flex-wrap: wrap; }
+.cmShipRow.locked { opacity: 0.6; }
+.cmShipTxt { flex: 1; min-width: 160px; }
+.cmMax { font-size: 0.6em; font-weight: 600; }
+.cmFix { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 200, 80, 0.1); border: 1px solid rgba(255, 200, 80, 0.35); flex-wrap: wrap; }
+.cmFix span { flex: 1; min-width: 160px; }
+.cmBonus { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.cmBonus span { padding: 3px 8px; border-radius: 99px; background: rgba(127, 246, 255, 0.12); font-size: 0.9em; }
+.cmLog { display: flex; align-items: center; gap: 6px; padding: 4px 0; }
+.cmLog.lose { opacity: 0.85; }
+.cmSend { text-align: left; }
+.cmSendHead { display: flex; gap: 14px; align-items: center; }
+.cmSendHead h2 { margin: 0 0 4px; display: flex; align-items: center; }
+body.phone .cmSendHead { flex-direction: column; text-align: center; }
+.cmPick { margin: 10px 0; }
+.cmPickRow { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.cmPickTxt { flex: 1; min-width: 0; }
+.cmStep { display: flex; align-items: center; gap: 8px; }
+.cmStep b { min-width: 18px; text-align: center; font-size: 1.15em; }
+.cmChance { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; background: rgba(0, 0, 0, 0.25); }
+.cmBarWrap { flex: 1; min-width: 0; }
+.cmBarTxt { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cmBar { height: 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin: 4px 0; }
+.cmBar div { height: 100%; border-radius: 99px; transition: width 0.25s; }
+.cmChance.good .cmBar div { background: linear-gradient(90deg, #2ecc71, #7dff9b); }
+.cmChance.mid .cmBar div { background: linear-gradient(90deg, #f1c40f, #ffe27a); }
+.cmChance.bad .cmBar div { background: linear-gradient(90deg, #e74c3c, #ff8a7a); }
+.cmReward { margin: 10px 0; padding: 8px 10px; border-radius: 12px; background: rgba(255, 211, 77, 0.1); border: 1px solid rgba(255, 211, 77, 0.3); }
+.cmRep { text-align: center; }
+.cmRepI { width: 120px; height: 120px; object-fit: contain; }
+.cmRep h2 { margin: 4px 0; }
+.cmRep.win h2 { color: #ffd34d; }
+.cmRep.lose h2 { color: #ff7a6b; }
+.cmRepList { display: grid; gap: 6px; margin: 12px 0; }
+.cmRepList .bad { color: #ff9a8a; }
+.spResNeed { max-width: 220px; text-align: right; }
+#modalBox:has(.cmRep.win) { border-color: #ffd34d; box-shadow: 0 0 40px rgba(255, 211, 77, 0.35); }
+#modalBox:has(.cmRep.lose) { border-color: #ff7a6b; box-shadow: 0 0 40px rgba(255, 122, 107, 0.3); }
+#modalBox:has(.cmSend) { border-color: #b78cff; box-shadow: 0 0 40px rgba(183, 140, 255, 0.35); }

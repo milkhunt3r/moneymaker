@@ -2553,6 +2553,97 @@ H("🏆 5 new 🪐 Space achievements for the Rift: open it, explore 25 anomalie
   "🏆 5 logros nuevos de 🪐 Espacio para la Grieta: ábrela, explora 25 anomalías, encuentra las 12 páginas de bitácora, conoce a los Nyxari y hazte su aliado.");
 H("🆘 Alien emergencies now also come from the Oracles of Vael, the Cogitarium and the First Ones (they used to show an empty message).",
   "🆘 Las emergencias alienígenas ahora también llegan de los Oráculos de Vael, el Cogitarium y los Primeros (antes mostraban un mensaje vacío).");
+/* ⚔️ Rift Command (js/34h-space-command.js) */
+const CM_ES_FOE = { "Voidspawn Swarm": "Enjambre del vacío", "Voidspawn Behemoth": "Behemot del vacío", "Rogue Warlords": "Señores de la guerra renegados" };
+const CM_ES_SHIP = { "Escort Frigate": "Fragata de escolta", "Lancer Cruiser": "Crucero Lancero", "Bastion Dreadnought": "Acorazado Bastión" };
+const CM_ES_TIER = { "Patrol": "Patrulla", "Strike": "Ataque", "Siege": "Asedio" };
+const CM_RX_FOE = Object.keys(CM_ES_FOE).join("|"), CM_RX_SHIP = Object.keys(CM_ES_SHIP).join("|"), CM_RX_TIER = Object.keys(CM_ES_TIER).join("|");
+const cmF = (x) => CM_ES_FOE[x] || x, cmS = (x) => CM_ES_SHIP[x] || x, cmT = (x) => CM_ES_TIER[x] || x;
+const cmFl = (x) => ({ "Voidspawn Swarm": "al Enjambre del vacío", "Voidspawn Behemoth": "al Behemot del vacío", "Rogue Warlords": "a los Señores de la guerra renegados" }[x] || x);
+Object.assign(ES, CM_ES_FOE, CM_ES_SHIP, CM_ES_TIER, {
+  "Command": "Mando", "Rift Command": "Mando de la Grieta", "Lancer Cruisers": "Cruceros Lanceros", "Bastion Dreadnoughts": "Acorazados Bastión", "Fleet Command": "Mando de flota",
+  "+1 Lancer Cruiser": "+1 Crucero Lancero", "+1 Lancer Cruiser (2 in total)": "+1 Crucero Lancero (2 en total)", "+1 Lancer Cruiser (3 in total)": "+1 Crucero Lancero (3 en total)",
+  "+1 Bastion Dreadnought": "+1 Acorazado Bastión", "+1 Bastion Dreadnought (2 in total)": "+1 Acorazado Bastión (2 en total)", "+20% Dreadnought hull": "+20 % de casco para los acorazados",
+  "Needs the Nyxari 😊 Friendly (their blueprint)": "Necesita a los Nyxari 😊 Amistosos (sus planos)",
+  "Fleets of 3 ships, +5% power, repairs 25% faster": "Flotas de 3 naves, +5 % de poder, reparaciones un 25 % más rápidas",
+  "Fleets of 5 ships, +10% power, repairs 50% faster": "Flotas de 5 naves, +10 % de poder, reparaciones un 50 % más rápidas",
+  "Fleets of 7 ships, +15% power, repairs 75% faster": "Flotas de 7 naves, +15 % de poder, reparaciones un 75 % más rápidas",
+  "Your fleet is ready for a mission": "Tu flota está lista para una misión", "A battle report is waiting": "Te espera un informe de batalla",
+  "The Nyxari need warships against what crawls out of the Rift. Pick a mission, choose your fleet and check the victory chance before you send it. Battles can cost ships!": "Los Nyxari necesitan naves de guerra contra lo que sale de la Grieta. Elige una misión, escoge tu flota y mira la probabilidad de victoria antes de enviarla. ¡Las batallas pueden costar naves!",
+  "Won": "Ganadas", "Lost": "Perdidas", "Ships destroyed": "Naves destruidas", "Mission board": "Tablón de misiones", "Missions": "Misiones", "Choose a fleet": "Elegir flota",
+  "Your fleet": "Tu flota", "Owned": "Tienes", "Repair Dock": "Dique de reparación", "Battle reports": "Informes de batalla", "Victory": "Victoria", "Defeat": "Derrota", "Victory!": "¡Victoria!",
+  "Best fleet": "Mejor flota", "Send the fleet": "Enviar la flota", "Nyxari friendship": "amistad con los Nyxari", "No ships lost": "No se ha perdido ninguna nave",
+  "Win a military mission": "Gana una misión militar", "First blood": "Primera sangre", "Veteran": "Veterano", "Win 50 military missions": "Gana 50 misiones militares",
+  "Siege breaker": "Rompeasedios", "Win a Siege mission": "Gana una misión de Asedio", "Armada": "Armada", "Own 5 Escort Frigates, 3 Lancer Cruisers and 2 Bastion Dreadnoughts at once": "Ten a la vez 5 fragatas de escolta, 3 cruceros lanceros y 2 acorazados bastión",
+  "Research 🏰 Bastion Dreadnoughts": "Investiga 🏰 Acorazados Bastión", "Research ⚔️ Lancer Cruisers": "Investiga ⚔️ Cruceros Lanceros", "Research 🛡️ Escort Frigates": "Investiga 🛡️ Fragatas de escolta",
+  "Nyxari 😊 Friendly, then research 🏰 Bastion Dreadnoughts": "Nyxari 😊 Amistosos, luego investiga 🏰 Acorazados Bastión",
+  "Nyxari: +10% power": "Nyxari: +10 % de poder", "A Nyxari wing joins you: +3 power": "Un escuadrón Nyxari se une a ti: +3 de poder",
+  "Hundreds of small winged Voidspawn. Dreadnought drones shred them.": "Cientos de pequeños engendros alados. Los drones de los acorazados los despedazan.",
+  "One huge armoured beast. Only a Lancer's spear cannon cracks its shell.": "Una enorme bestia acorazada. Solo el cañón lanza de un Lancero rompe su caparazón.",
+  "Raiders even the Void Corsairs threw out. Fast Escort Frigates catch them.": "Saqueadores que hasta los Corsarios del Vacío echaron. Las rápidas fragatas de escolta los atrapan.",
+  "You took every mission. New ones come with the next board.": "Has aceptado todas las misiones. Llegarán nuevas con el próximo tablón.",
+  "Pick at least one ship.": "Elige al menos una nave.", "Your Dreadnought shielded a ship from destruction!": "¡Tu acorazado protegió a una nave de la destrucción!",
+  "The survivors are in the Repair Dock.": "Los supervivientes están en el dique de reparación.",
+  "You have no warships yet. Research 🛡️ Escort Frigates or ⚔️ Lancer Cruisers (🌌 Space → Research).": "Aún no tienes naves de guerra. Investiga 🛡️ Fragatas de escolta o ⚔️ Cruceros Lanceros (🌌 Espacio → Investigación).",
+});
+const cmTail = (t) => t.replace(/ · ⚔️ (\d+) on a mission/, " · ⚔️ $1 en misión").replace(/ · 🔧 (\d+) in repair/, " · 🔧 $1 en reparación").replace(/ · 🛡️ (\d+) escorting/, " · 🛡️ $1 escoltando");
+hrx(String.raw`Owned <b>(\d+) \/ (\d+)<\/b> · (?:Free|Gratis) <b>(\d+)<\/b>(.*)`, (m, a, b, c, t) => `Tienes <b>${a} / ${b}</b> · Libres <b>${c}</b>${cmTail(t)}`);
+rx(String.raw`(\d+) on a mission`, "$1 en misión"); rx(String.raw`(\d+) in repair`, "$1 en reparación"); rx(String.raw`(\d+) escorting`, "$1 escoltando");
+rx(String.raw`Free: (\d+) \/ (\d+)`, "Libres: $1 / $2");
+rx(String.raw`(\d+(?:\.\d+)?) · 🛡️ (\d+(?:\.\d+)?) · ×2 vs (${CM_RX_FOE})( ✅)?`, (m, a, h, f, ok) => `${a} · 🛡️ ${h} · ×2 contra ${cmF(f)}${ok || ""}`);
+hrx(String.raw`\{i\}Your fleet <span>· up to (\d+) ships per mission<\/span>`, "{i}Tu flota <span>· hasta $1 naves por misión</span>");
+rx(String.raw`up to (\d+) ships per mission`, "hasta $1 naves por misión");
+hrx(String.raw`New missions in <b>([^<]+)<\/b>`, "Nuevas misiones en <b>$1</b>"); ES["New missions in"] = "Nuevas misiones en";
+hrx(String.raw`\{i\}<b>(${CM_RX_TIER})<\/b> · ⏱️ (\d+) min`, (m, t, n) => `{i}<b>${cmT(t)}</b> · ⏱️ ${n} min`);
+hrx(String.raw`Enemy power <b>([\d.]+)<\/b> · best fleet: <b>(\d+)%<\/b>`, "Poder enemigo <b>$1</b> · mejor flota: <b>$2 %</b>");
+ES["Enemy power"] = "Poder enemigo"; ES["best fleet"] = "mejor flota";
+rx(String.raw`Harder missions open with the deeper rings of the Rift: (.+)\.`, (m, l) => `Las misiones más duras se abren con los anillos profundos de la Grieta: ${l.replace(new RegExp(`(${CM_RX_TIER}) \\((${RF_RX_RING})\\)`, "g"), (x, t, r) => `${cmT(t)} (${rfR(r)})`)}.`);
+rx(String.raw`🎖️ Fleet Command (\d): \+(\d+)% power`, "🎖️ Mando de flota $1: +$2 % de poder"); rx(String.raw`Fleet Command (\d): \+(\d+)% power`, "Mando de flota $1: +$2 % de poder");
+rx(String.raw`(${CM_RX_TIER}): (${CM_RX_FOE})`, (m, t, f) => `${cmT(t)}: ${cmF(f)}`);
+rx(String.raw`(\d+) min · Enemy power`, "$1 min · Poder enemigo");
+hrx(String.raw`Your power: <b>([\d.,]+)<\/b> · (?:Fleet|Flota): <b>(\d+) \/ (\d+)<\/b>`, "Tu poder: <b>$1</b> · Flota: <b>$2 / $3</b>");
+hrx(String.raw`Victory chance: <b>(\d+)%<\/b>`, "Probabilidad de victoria: <b>$1 %</b>"); ES["Your power"] = "Tu poder"; ES["Victory chance"] = "Probabilidad de victoria";
+const cmRiskEs = (n, shield, time) => `💥 Riesgo: se pueden perder unas <b>${n}</b> naves${shield ? " (🏰 el acorazado protege a una)" : ""}. Las naves derrotadas que sobreviven van al 🔧 dique de reparación durante ${time}.`;
+hrx(String.raw`💥 Risk: about <b>([\d.,]+)<\/b> ships? may be lost( \(🏰 the Dreadnought shields one\))?\. Defeated ships that survive go to the 🔧 Repair Dock for ([^.]+)\.`, (m, n, s, t) => cmRiskEs(n, s, t));
+ES["Risk: about"] = "Riesgo: unas"; ES["If you win"] = "Si ganas";
+rx(String.raw`ships? may be lost( \(🏰 the Dreadnought shields one\))?\. Defeated ships that survive go to the 🔧 Repair Dock for ([^.]+)\.`, (m, s, t) => `naves se pueden perder${s ? " (🏰 el acorazado protege a una)" : ""}. Las naves derrotadas que sobreviven van al 🔧 dique de reparación durante ${t}.`);
+hrx(String.raw`🏆 <b>If you win:<\/b> 💰 ([^·]+) · \{i\} (\d+) Exotic Matter · 🛡️ \+(\d+) Nyxari friendship`, "🏆 <b>Si ganas:</b> 💰 $1 · {i} $2 de materia exótica · 🛡️ +$3 de amistad con los Nyxari");
+rx(String.raw`(\d+) Exotic Matter · 🛡️ \+(\d+) Nyxari friendship`, "$1 de materia exótica · 🛡️ +$2 de amistad con los Nyxari");
+rx(String.raw`(⚔️ )?Your fleet is on its way: (${CM_RX_TIER}) against the (${CM_RX_FOE})\.`, (m, e, t, f) => `${e || ""}Tu flota va de camino: ${cmT(t)} contra ${cmFl(f).replace(/^al /, "el ").replace(/^a los /, "los ")}.`);
+rx(String.raw`(⚔️ )?(\d+) missions are already running\. Wait for one to come back\.`, "$1Ya hay $2 misiones en marcha. Espera a que vuelva una.");
+rx(String.raw`Running \((\d+) \/ (\d+)\)`, "En marcha ($1 / $2)");
+hrx(String.raw`<b>(${CM_RX_TIER}): (${CM_RX_FOE})<\/b> · (\d+)% · back in <b>([^<]+)<\/b>`, (m, t, f, c, w) => `<b>${cmT(t)}: ${cmF(f)}</b> · ${c} % · vuelve en <b>${w}</b>`);
+rx(String.raw`(\d+)% · back in`, "$1 % · vuelve en");
+const cmLostEs = (n, one) => `💥 ${n} ${one ? "nave perdida" : "naves perdidas"}`;
+rx(String.raw`(🏆 )?Victory! Your fleet beat the (${CM_RX_FOE}): 💰 ([^,]+), ⚛️ (\d+) Exotic Matter, \+(\d+) Nyxari friendship\.(?: 💥 (\d+) (ship was|ships were) lost\.)?`,
+  (m, e, f, mo, x, p, n, w) => `${e || ""}¡Victoria! Tu flota ha vencido ${cmFl(f)}: 💰 ${mo}, ⚛️ ${x} de materia exótica, +${p} de amistad con los Nyxari.${n ? ` ${cmLostEs(n, n === "1")}.` : ""}`);
+rx(String.raw`(💔 )?Defeat against the (${CM_RX_FOE})\. (?:💥 (\d+) (?:ship was|ships were) lost; the|The) survivors are in the 🔧 Repair Dock\. The Nyxari respect your courage: \+(\d+) friendship\.`,
+  (m, e, f, n, p) => `${e || ""}Derrota contra ${cmFl(f).replace(/^al /, "el ").replace(/^a los /, "los ")}. ${n ? `${cmLostEs(n, n === "1")}; los` : "Los"} supervivientes están en el 🔧 dique de reparación. Los Nyxari respetan tu valor: +${p} de amistad.`);
+rx(String.raw`(🔧 )?(\d+) (ship is|ships are) repaired and ready\.`, (m, e, n, w) => `${e || ""}${n} ${w === "ship is" ? "nave reparada y lista" : "naves reparadas y listas"}.`);
+hrx(String.raw`<b>Repair Dock:<\/b> (\d+) (ships?), all ready in <b>([^<]+)<\/b>`, (m, n, s, t) => `<b>Dique de reparación:</b> ${n} ${s === "ship" ? "nave" : "naves"}, todo listo en <b>${t}</b>`);
+rx(String.raw`(\d+) (ships?), all ready in`, (m, n, s) => `${n} ${s === "ship" ? "nave" : "naves"}, todo listo en`);
+rx(String.raw`Repair now · 💰 (.+)`, "Reparar ya · 💰 $1"); rx(String.raw`Build · 💰 (.+)`, "Construir · 💰 $1");
+hrx(String.raw`<b>(Defeat|Victory)<\/b> · (${CM_RX_TIER}): (${CM_RX_FOE})( · 💥 (\d+) lost)?`, (m, w, t, f, l, n) => `<b>${w === "Victory" ? "Victoria" : "Derrota"}</b> · ${cmT(t)}: ${cmF(f)}${l ? ` · 💥 ${n} perdidas` : ""}`);
+rx(String.raw`(${CM_RX_TIER}): (${CM_RX_FOE}) · 💥 (\d+) lost`, (m, t, f, n) => `${cmT(t)}: ${cmF(f)} · 💥 ${n} perdidas`);
+rx(String.raw`(${CM_RX_TIER}) against the (${CM_RX_FOE}) \((\d+)% chance\)`, (m, t, f, c) => `${cmT(t)} contra ${cmFl(f).replace(/^al /, "el ").replace(/^a los /, "los ")} (${c} % de probabilidad)`);
+hrx(String.raw`🛡️ <b>\+(\d+)<\/b> Nyxari friendship`, "🛡️ <b>+$1</b> de amistad con los Nyxari");
+hrx(String.raw`\{i\} <b>(\d+)<\/b> Exotic Matter`, "{i} <b>$1</b> de materia exótica");
+rx(String.raw`(💥 )?Lost: (.+)`, (m, e, l) => `${e || ""}Perdidas: ${l.replace(new RegExp(`(\\d+) (${CM_RX_SHIP})`, "g"), (x, n, s) => `${n} ${cmS(s)}`)}`);
+rx(String.raw`(?:\S+ )?A new (${CM_RX_SHIP}) is ready\.`, (m, s) => `${m.startsWith("A ") ? "" : m.split(" ")[0] + " "}${{ "Escort Frigate": "Una nueva fragata de escolta está lista.", "Lancer Cruiser": "Un nuevo Crucero Lancero está listo.", "Bastion Dreadnought": "Un nuevo Acorazado Bastión está listo." }[s]}`);
+hrx(String.raw`\{i\}Command <span>!<\/span>`, "{i}Mando <span>!</span>");
+rx(String.raw`(🔬 )?Research done: (\S+) (Lancer Cruisers|Bastion Dreadnoughts|Fleet Command) (\d) · (.+)\.`, (m, e, i, nm, n, x) => `${e || ""}Investigación terminada: ${i} ${ES[nm]} ${n} · ${ES[x] || x}.`);
+H("⚔️ <b>Rift Command</b>, part 2 of the Space Logistics finale (🌌 Space → ⚔️ Command, after you meet the Nyxari). Take Patrol, Strike and Siege missions against Voidspawn Swarms, Behemoths and Rogue Warlords, pick your fleet and see the victory chance before you send it. Two new warships: the ⚔️ <b>Lancer Cruiser</b> and the 🏰 <b>Bastion Dreadnought</b>, each strong against one enemy. Battles can destroy ships, defeats send the survivors to the 🔧 Repair Dock, and wins bring money, Exotic Matter and lots of Nyxari friendship. 3 new research lines and 4 new achievements.",
+  "⚔️ <b>Mando de la Grieta</b>, la 2.ª parte del final de Logística espacial (🌌 Espacio → ⚔️ Mando, tras conocer a los Nyxari). Acepta misiones de Patrulla, Ataque y Asedio contra enjambres y behemots del vacío y señores de la guerra renegados, elige tu flota y mira la probabilidad de victoria antes de enviarla. Dos naves de guerra nuevas: el ⚔️ <b>Crucero Lancero</b> y el 🏰 <b>Acorazado Bastión</b>, cada uno fuerte contra un enemigo. Las batallas pueden destruir naves, las derrotas mandan a los supervivientes al 🔧 dique de reparación y las victorias dan dinero, materia exótica y mucha amistad con los Nyxari. 3 nuevas líneas de investigación y 4 logros nuevos.");
+Object.assign(ES, { "Attack": "Ataque", "Hull": "Casco", "Double power against": "Doble poder contra", "How to get it": "Cómo conseguirla", "Mission": "Misión", "Time": "Tiempo",
+  "Escort Frigates research (up to 5)": "Investigación 🛡️ Fragatas de escolta (hasta 5)", "Lancer Cruisers research (up to 3)": "Investigación ⚔️ Cruceros Lanceros (hasta 3)",
+  "Bastion Dreadnoughts research, after the Nyxari 😊 Friendly (up to 2)": "Investigación 🏰 Acorazados Bastión, con los Nyxari 😊 Amistosos (hasta 2)", "Losses": "Pérdidas" });
+rx(String.raw`(\d+) min of income, ⚛️ (\d+), 🛡️ \+(\d+)`, "$1 min de ingresos, ⚛️ $2, 🛡️ +$3");
+hrx(String.raw`⚔️ <b>Rift Command<\/b> \(🌌 Space → ⚔️ Command\): the Nyxari post (\d+) military missions, new ones every 2 hours; (\d+) can run at once\. Strike missions open with the Deep Rift, Sieges with the Rift Core\.`,
+  "⚔️ <b>Mando de la Grieta</b> (🌌 Espacio → ⚔️ Mando): los Nyxari publican $1 misiones militares, con nuevas cada 2 horas; puede haber $2 en marcha a la vez. Las misiones de Ataque se abren con la Grieta profunda y los Asedios con el Núcleo de la Grieta.");
+hrx(String.raw`🎯 <b>Victory chance<\/b> = 50% \+ \(your power ÷ enemy power − 1\) × 80%, between 5% and 95%\. Power = attack \+ hull of every ship, doubled against its favourite enemy\. 🎖️ Fleet Command research allows fleets of 3, 5 and 7 ships \(2 without it\) and adds 5 \/ 10 \/ 15% power; the Nyxari add 10% when 💛 Trusted and a \+3 wing when 💖 Allies\.`,
+  "🎯 <b>Probabilidad de victoria</b> = 50 % + (tu poder ÷ poder enemigo − 1) × 80 %, entre el 5 % y el 95 %. Poder = ataque + casco de cada nave, el doble contra su enemigo favorito. La investigación 🎖️ Mando de flota permite flotas de 3, 5 y 7 naves (2 sin ella) y añade un 5 / 10 / 15 % de poder; los Nyxari añaden un 10 % cuando son 💛 De confianza y un escuadrón de +3 cuando son 💖 Aliados.");
+hrx(String.raw`💥 <b>Losses:<\/b> after a win each ship has a (\d+)% chance to be destroyed, after a defeat (\d+)%\. A 🏰 Dreadnought shields the first ship that would be destroyed\. After a defeat the survivors spend 1 \/ 2 \/ 4 hours in the 🔧 Repair Dock \(shorter with Fleet Command, or pay gcoin to finish at once\), and the Nyxari still give a quarter of the friendship\. Rebuild lost ships on the ⚔️ Command page\.`,
+  "💥 <b>Pérdidas:</b> tras una victoria cada nave tiene un $1 % de probabilidad de ser destruida, tras una derrota un $2 %. Un 🏰 acorazado protege a la primera nave que iba a ser destruida. Tras una derrota, los supervivientes pasan 1 / 2 / 4 horas en el 🔧 dique de reparación (menos con Mando de flota, o paga gcoin para terminar al instante), y los Nyxari dan igualmente una cuarta parte de la amistad. Reconstruye las naves perdidas en la página ⚔️ Mando.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

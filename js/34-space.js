@@ -396,6 +396,7 @@ function spProcess() {
   if (typeof spResTick === "function" && spResTick(now, msgs)) changed = true;
   if (typeof spFleetTick === "function" && spFleetTick(now, msgs)) changed = true;
   if (typeof rfTick === "function" && rfTick(now, msgs)) changed = true;
+  if (typeof cmTick === "function" && cmTick(now, msgs)) changed = true;
   if (typeof spConTick === "function") { const n0 = SP.con.offers.length + SP.con.active.length; spCoolTick(now, msgs); spConTick(now, msgs);
     if (n0 !== SP.con.offers.length + SP.con.active.length) changed = true; }
   if (msgs.length > 3) showNotice(`🌌 Space: ${msgs.length} updates while you were away. See 🚢 Logistics → 🌌 Space.`);
@@ -404,7 +405,7 @@ function spProcess() {
 }
 
 /* ----- 🖼️ page ----- */
-const spPageOn = () => ["space", "rift", "market", "contracts", "research"].includes(state.logiPage);
+const spPageOn = () => ["space", "rift", "command", "market", "contracts", "research"].includes(state.logiPage);
 const spShown = () => state.view === "logistics" && spPageOn() && !$("logisticsView").hidden;
 // 🛰️ flight paths are gentle curves bending away from the middle; a ship flies from the edge of Home to the edge of the system
 const spAsp = () => { const m = document.querySelector(".spMap"); return m && m.clientHeight ? m.clientWidth / m.clientHeight : 16 / 9; };
@@ -647,12 +648,13 @@ function spSosHtml() {
 }
 // ❗ red warnings: on the 🚢 Logistics tab (see refreshUnlocks) and on the 🌌 Space page button
 // 🔔 "!" on the Space sub-tabs: red for an alien emergency, gold for things worth a look (js/34e-space-fleet.js: spTabAlerts)
-const SP_TAB_LBL = { space: ["ico-lg-space", "Space"], rift: ["../space/sys-rift", "Rift"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
+const SP_TAB_LBL = { space: ["ico-lg-space", "Space"], rift: ["../space/sys-rift", "Rift"], command: ["../rift/ms-power", "Command"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
 function spRefreshWarn() {
   const al = spOpen() && typeof spTabAlerts === "function" ? spTabAlerts() : {};
   for (const [k, [ico, name]] of Object.entries(SP_TAB_LBL)) {
     const b = document.querySelector(`[data-logipage="${k}"]`); if (!b) continue;
-    if (k === "rift") { const on = !!(SP.rift && SP.rift.open); if (b.hidden === on) b.hidden = !on; }   // 🌀 the Rift tab shows once it's open
+    if (k === "rift") { const on = !!(SP.rift && SP.rift.open); if (b.hidden === on) b.hidden = !on; }
+    if (k === "command") { const on = typeof cmOpen === "function" && cmOpen(); if (b.hidden === on) b.hidden = !on; }   // ⚔️ once you met the Nyxari   // 🌀 the Rift tab shows once it's open
     const why = al[k] || [];
     const html = (k === "space" && !spOpen() ? '<img class="ico lockS" src="assets/icons/ico-lock.webp" alt="">' : "") + `<img class="ico" src="assets/icons/${ico}.webp" alt="">${name}`
       + (k === "space" && SP.sos ? ' <span class="tabWarn" title="Alien emergency">!</span>' : why.length ? ` <span class="tabWarn gold" title="${why.join(" · ")}">!</span>` : "");
@@ -732,6 +734,7 @@ function renderSpace() {
   if (state.logiPage === "market") { box.innerHTML = spSosHtml() + spMarketHtml() + (typeof spBarterHtml === "function" ? spBarterHtml() : ""); return; }
   if (state.logiPage === "research" && typeof spResearchHtml === "function") { box.innerHTML = spSosHtml() + spResearchHtml(); return; }
   if (state.logiPage === "contracts" && typeof spContractsHtml === "function") { box.innerHTML = spSosHtml() + spContractsHtml(); return; }
+  if (state.logiPage === "command" && typeof cmPageHtml === "function") { box.innerHTML = spSosHtml() + cmPageHtml(); return; }   // ⚔️ Rift Command
   if (state.logiPage === "rift" && typeof rfPageHtml === "function") {   // 🌀 the Rift: its own map, the same layout as the star map
     const oldP = box.querySelector(".spPanel"), keepR = oldP && oldP.dataset.sel === rfSel ? oldP.scrollTop : 0;
     box.innerHTML = spSosHtml() + rfPageHtml();
@@ -866,9 +869,10 @@ function spApplyPage() {
 (function spSetup() {
   const view = $("logisticsView");
   if ($("logiTabs") && !document.querySelector('[data-logipage="rift"]')) document.querySelector('[data-logipage="space"]').insertAdjacentHTML("afterend", `<button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button>`);
+  if ($("logiTabs") && !document.querySelector('[data-logipage="command"]')) document.querySelector('[data-logipage="rift"]').insertAdjacentHTML("afterend", `<button class="subTab subSub" data-logipage="command" hidden><img class="ico" src="assets/rift/ms-power.webp" alt="">Command</button>`);
   if (!$("logiTabs")) {   // left-side page menu (like Investing): everything after the lock card moves into the main column
     const layout = document.createElement("div"); layout.className = "subLayout"; layout.id = "logiLayout";
-    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
+    layout.innerHTML = `<nav class="subNav" id="logiTabs"><button class="subTab" data-logipage="earth"><img class="ico" src="assets/icons/ico-lg-earth.webp" alt="">Earth</button><button class="subTab" data-logipage="space"><img class="ico" src="assets/icons/ico-lg-space.webp" alt="">Space</button><button class="subTab subSub" data-logipage="rift" hidden><img class="ico" src="assets/space/sys-rift.webp" alt="">Rift</button><button class="subTab subSub" data-logipage="command" hidden><img class="ico" src="assets/rift/ms-power.webp" alt="">Command</button><button class="subTab subSub" data-logipage="market"><img class="ico" src="assets/icons/ico-lg-market.webp" alt="">Market</button><button class="subTab subSub" data-logipage="contracts"><img class="ico" src="assets/icons/ico-lg-contracts.webp" alt="">Contracts</button><button class="subTab subSub" data-logipage="research"><img class="ico" src="assets/icons/ico-lg-research.webp" alt="">Research</button></nav><div class="subMain" id="logiMain"></div>`;
     const main = layout.querySelector("#logiMain");
     [...view.children].filter(el => !el.classList.contains("debtBanner") && el.id !== "logiLocked").forEach(el => main.appendChild(el));
     const sv = document.createElement("div"); sv.id = "spaceView"; sv.hidden = true; main.appendChild(sv);

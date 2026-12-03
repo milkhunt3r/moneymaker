@@ -43,11 +43,12 @@ function spResCost(k) { const L = spRL(k), D = SP_RESEARCH[k]; if (L >= 3) retur
 const spResCan = (c) => c && spSci2() >= c.sci && state.money >= c.money && Object.entries(c.goods).every(([g, n]) => spHave(g) >= n);
 function spResearch(k) {
   const c = spResCost(k);
-  if (isPaused() || !spResCan(c)) return;
+  if (isPaused() || !spResCan(c) || (SP_RESEARCH[k].need && !SP_RESEARCH[k].need())) return;
   spendScientists(c.sci); state.money -= c.money;
   Object.entries(c.goods).forEach(([g, n]) => { if (g.startsWith("c_")) SP.crafted[g.slice(2)] -= n; else SP.goods[g] -= n; });
   SP.research[k] = spRL(k) + 1;
   SP.stats.research = (SP.stats.research || 0) + 1;
+  if (typeof cmSync === "function") cmSync();   // (⚔️ new warships arrive ready)
   showNotice(`🔬 Research done: ${SP_RESEARCH[k].icon} ${SP_RESEARCH[k].name} ${spRL(k)} · ${SP_RESEARCH[k].lv[spRL(k) - 1]}.`);
   updateCounter(); save(); renderSpace();
 }
@@ -126,7 +127,7 @@ function spResearchHtml() {
     return `<div class="spResLine ${L >= 3 ? "maxed" : ""}"><div class="spResHead"><span class="spResIco">${spRI(k)}</span><div><b>${D.name}</b><div class="spPips">${pips}</div></div></div>
       <div class="spResBody">${L ? `<div class="muted">✅ Now: ${D.lv[L - 1]}</div>` : ""}
         ${c ? `<div><b>Level ${L + 1}:</b> ${D.lv[L]}</div>${costHtml}` : `<div><b>⭐ Fully researched</b></div>`}</div>
-      ${c ? `<button class="btn" data-spr="${k}" ${spResCan(c) ? "" : "disabled"}>🔬 Research level ${L + 1}</button>` : ""}</div>`;
+      ${c && D.need && !D.need() ? `<span class="muted spResNeed">🔒 ${D.needTxt}</span>` : c ? `<button class="btn" data-spr="${k}" ${spResCan(c) ? "" : "disabled"}>🔬 Research level ${L + 1}</button>` : ""}</div>`;
   }).join("");
   let craft;
   if (!spRL("craft")) craft = `<p class="muted">🔒 Research <b>${lgxI("crafting")}Space crafting</b> to unlock crafting.</p>`;

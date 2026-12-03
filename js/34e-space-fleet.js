@@ -33,7 +33,8 @@ function spFrigSync() { const cap = SP_FRIG_N[spRL("frigate")]; if ((SP.fleet.go
 spFrigSync();
 const spHarvMax = () => SP_HARV_N[spRL("harvest")];
 const spHarvFree = () => Math.max(0, spHarvMax() - SP.harvest.length);
-const spFrigBusy = () => SP.trips.filter(t => t.escort).length + SP.harvest.filter(h => h.escort).length + (SP.rift && SP.rift.exp ? SP.rift.exp.filter(x => x.escort).length : 0);
+const spFrigBusy = () => SP.trips.filter(t => t.escort).length + SP.harvest.filter(h => h.escort).length + (SP.rift && SP.rift.exp ? SP.rift.exp.filter(x => x.escort).length : 0)
+  + (SP.cmd ? (SP.cmd.run || []).reduce((a, r) => a + (r.ships.frigate || 0), 0) + (SP.cmd.fix || []).filter(f => f.t === "frigate").length : 0);   // (⚔️ on a mission or in the 🔧 Repair Dock)
 const spFrigFree = () => Math.max(0, SP.fleet.frigates - spFrigBusy());
 const spFrigCap = () => SP_FRIG_N[spRL("frigate")];
 const spScouting = () => !!(SP.drift.scout);
@@ -202,7 +203,7 @@ document.addEventListener("change", (e) => {
 
 /* ----- 🔔 tab alerts: what is worth a look on each Space page ----- */
 function spTabAlerts() {
-  const A = SP.alert, out = { space: [], rift: [], contracts: [], research: [] };
+  const A = SP.alert, out = { space: [], rift: [], command: [], contracts: [], research: [] };
   // seen: opening the page (or the Drift) clears the one-time alerts
   if (spShown() && state.logiPage === "research") A.craft = false;
   if (spShown() && state.logiPage === "space" && spSel === "drift") A.harv = false;
@@ -213,6 +214,7 @@ function spTabAlerts() {
   if (A.craft) out.research.push("Crafting is done");
   if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
   if (typeof rfTabAlerts === "function") out.rift = rfTabAlerts();
+  if (typeof cmTabAlerts === "function") out.command = cmTabAlerts();
   return out;
 }
 spProcess();   // catch up on everything that happened while the game was closed (needs all the space files)
