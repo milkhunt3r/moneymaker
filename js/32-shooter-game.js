@@ -1248,7 +1248,7 @@ function shRenderPlay() {
 function shSizeCanvas(force) {
   if (!shCanvas || !shCanvas.isConnected) return;
   const dpr = window.devicePixelRatio || 1;
-  const k = gfOn === "sh" ? Math.min(2560 / SHW, Math.max(1, shCanvas.clientWidth * dpr / SHW)) : Math.min(2, Math.max(1, dpr));
+  const k = gfOn === "sh" ? Math.min(gfTouch() ? 2 : 2560 / SHW, Math.max(1, shCanvas.clientWidth * dpr / SHW)) : Math.min(2, Math.max(1, dpr));
   if (!force && Math.abs(shCanvas.width - Math.round(SHW * k)) < 2) return;
   shCanvas.width = Math.round(SHW * k); shCanvas.height = Math.round(SHH * k);
   shCtx = shCanvas.getContext("2d"); shCtx.setTransform(shCanvas.width / SHW, 0, 0, shCanvas.height / SHH, 0, 0);

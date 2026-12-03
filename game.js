@@ -3794,6 +3794,8 @@ H("⛶ Full screen for 🚀 Nebula Strike and 🚗 Rush Hour on PC: press the bu
   "⛶ Pantalla completa para 🚀 Nebula Strike y 🚗 Rush Hour en PC: pulsa el botón de la esquina del juego o <b>F</b>. Esc la cierra y pausa la partida. La imagen se ve más nítida en pantalla completa. Marca <b>Jugar en pantalla completa</b> junto al botón de empezar para entrar en pantalla completa cada vez que juegues.");
 H("🃏 Play together tables are bigger: the table uses more of the screen on PC, and the Hold'em cards are larger. Each player's hand name and result now sit under their name tag on the rail, so nothing covers the cards.",
   "🃏 Las mesas de jugar juntos son más grandes: en PC la mesa ocupa más pantalla y las cartas de Hold'em son más grandes. El nombre de la mano y el resultado de cada jugador aparecen ahora bajo su nombre en el borde de la mesa, así nada tapa las cartas.");
+H("📱 Full screen now works on phones too, in 🚀 Nebula Strike and 🚗 Rush Hour: tap the button under ⏸️ or tick <b>Play in full screen</b>. On Android the browser bars disappear and the phone turns the right way for the game. On iPhone the game covers the page, the menus are hidden and the page no longer slides up and down.",
+  "📱 La pantalla completa ya funciona también en el móvil, en 🚀 Nebula Strike y 🚗 Rush Hour: toca el botón bajo ⏸️ o marca <b>Jugar en pantalla completa</b>. En Android desaparecen las barras del navegador y el móvil gira hacia el lado del juego. En iPhone el juego cubre la página, los menús se ocultan y la página ya no se desliza arriba y abajo.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -14909,6 +14911,9 @@ addEventListener("resize", fitBrand); fitBrand();
 
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
+  { date: "3 December 2026", title: "Empire of Coins", items: [
+    "📱 Full screen now works on phones too, in 🚀 Nebula Strike and 🚗 Rush Hour: tap the button under ⏸️ or tick <b>Play in full screen</b>. On Android the browser bars disappear and the phone turns the right way for the game. On iPhone the game covers the page, the menus are hidden and the page no longer slides up and down.",
+  ] },
   { date: "2 December 2026", title: "Empire of Coins", items: [
     "🃏 Play together tables are bigger: the table uses more of the screen on PC, and the Hold'em cards are larger. Each player's hand name and result now sit under their name tag on the rail, so nothing covers the cards.",
     "⛶ Full screen for 🚀 Nebula Strike and 🚗 Rush Hour on PC: press the button in the corner of the game or <b>F</b>. Esc leaves it and pauses the run. The picture is drawn sharper in full screen. Tick <b>Play in full screen</b> next to the Start button to go full screen every time you play.",
@@ -18365,15 +18370,18 @@ function shPlanet(lv, r) {
 // ===== js/31b-fullscreen.js =====
 __eocLoaded = 41;
 // =====================================================================
-// ⛶ Full screen for the arcade mini-games (🚀 Nebula Strike, 🚗 Rush Hour), PC / browser only
+// ⛶ Full screen for the arcade mini-games (🚀 Nebula Strike, 🚗 Rush Hour), PC and phones
+//   - phones: real full screen where the browser allows it (Android), turned to landscape / portrait for the game;
+//     where it doesn't (iPhone) the game still covers the page, the menus are hidden and the page can't scroll
 //   - the whole page goes full screen and everything but the game is hidden (so pop-ups still show on top)
 //   - the canvas is drawn sharper while full screen (up to 1440p)
 //   - leaving full screen (Esc or the button) pauses a run; leaving the game exits full screen
 //   - "Play in full screen" (state.gameFull) enters it by itself when you press Play / Start
 // =====================================================================
-var gfOn = null, gfExitAt = 0;   // "sh" | "rh" while full screen; when we last left it
-var gfCan = () => !!(document.fullscreenEnabled && document.documentElement.requestFullscreen)
-  && !(typeof isPhone === "function" && isPhone()) && !matchMedia("(pointer: coarse)").matches;
+var gfOn = null, gfExitAt = 0, gfReal = false, gfScrollY = 0;   // "sh" | "rh" while full screen; when we last left it; is it the browser's full screen
+var gfApi = () => !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+var gfTouch = () => matchMedia("(pointer: coarse)").matches || (typeof isPhone === "function" && isPhone());
+var gfCan = () => gfApi() || gfTouch();
 var GF_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
   d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>`;
 var GF_SVG_OUT = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
@@ -18382,14 +18390,24 @@ var gfBtnHtml = (g, cls) => gfCan() ? `<button class="${cls} gfBtn" data-gfbtn="
 var gfRememberHtml = () => gfCan() ? `<label class="gfRemember"><input type="checkbox" data-gf="remember" ${state.gameFull ? "checked" : ""}> ${GF_SVG} Play in full screen</label>` : "";
 function gfEnter(g) {
   if (!gfCan() || gfOn) return;
-  gfOn = g; document.body.classList.add("gameFull", "gf-" + g); gfRefresh();
+  gfOn = g; gfScrollY = window.scrollY; document.body.classList.add("gameFull", "gf-" + g); window.scrollTo(0, 0); gfRefresh();
+  if (!gfApi()) return;   // (iPhone: the page-cover version only)
   const p = document.fullscreenElement ? Promise.resolve() : document.documentElement.requestFullscreen({ navigationUI: "hide" });
-  p.catch(() => gfClear());   // the browser said no (e.g. no click): stay in the window
+  p.then(() => {
+    gfReal = true;
+    // 📱 turn the phone the way the game is played (Nebula Strike sideways, Rush Hour upright); not every phone allows it
+    if (gfTouch() && screen.orientation && screen.orientation.lock) screen.orientation.lock(g === "sh" ? "landscape" : "portrait").catch(() => {});
+  }).catch(() => { if (!gfTouch()) gfClear(); });   // the browser said no (e.g. no click): PC stays in the window, phones keep the page-cover version
 }
-function gfExit() { const was = gfOn; gfClear(); if (was && document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function gfExit() {
+  const was = gfOn; gfClear();
+  try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+  if (was && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
 function gfClear() {
   if (!gfOn) return;
-  document.body.classList.remove("gameFull", "gf-sh", "gf-rh"); gfOn = null; gfExitAt = Date.now(); gfRefresh();
+  document.body.classList.remove("gameFull", "gf-sh", "gf-rh"); gfOn = null; gfReal = false; gfExitAt = Date.now(); gfRefresh();
+  requestAnimationFrame(() => window.scrollTo(0, gfScrollY));   // (back where you were on the page)
 }
 function gfRefresh() {
   document.querySelectorAll("[data-gfbtn]").forEach(b => b.innerHTML = gfOn ? GF_SVG_OUT : GF_SVG);
@@ -18401,7 +18419,7 @@ function gfPauseRun(g) {
   if (g === "rh" && typeof rhR !== "undefined" && rhR && !rhR.end && !rhR.paused) { rhR.paused = true; renderRush(); }
 }
 document.addEventListener("fullscreenchange", () => {
-  if (!document.fullscreenElement && gfOn) { const g = gfOn; gfClear(); gfPauseRun(g); }
+  if (!document.fullscreenElement && gfOn && gfReal) { const g = gfOn; gfClear(); gfPauseRun(g); }   // (Esc, or the phone's back gesture)
 });
 window.addEventListener("resize", () => { if (gfOn) gfRefresh(); });
 document.addEventListener("click", (e) => {
@@ -19678,7 +19696,7 @@ function shRenderPlay() {
 function shSizeCanvas(force) {
   if (!shCanvas || !shCanvas.isConnected) return;
   const dpr = window.devicePixelRatio || 1;
-  const k = gfOn === "sh" ? Math.min(2560 / SHW, Math.max(1, shCanvas.clientWidth * dpr / SHW)) : Math.min(2, Math.max(1, dpr));
+  const k = gfOn === "sh" ? Math.min(gfTouch() ? 2 : 2560 / SHW, Math.max(1, shCanvas.clientWidth * dpr / SHW)) : Math.min(2, Math.max(1, dpr));
   if (!force && Math.abs(shCanvas.width - Math.round(SHW * k)) < 2) return;
   shCanvas.width = Math.round(SHW * k); shCanvas.height = Math.round(SHH * k);
   shCtx = shCanvas.getContext("2d"); shCtx.setTransform(shCanvas.width / SHW, 0, 0, shCanvas.height / SHH, 0, 0);

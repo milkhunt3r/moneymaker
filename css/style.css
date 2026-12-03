@@ -3176,12 +3176,12 @@ body.phone .baoScene { height: 170px; } body.phone .baoHome { height: 150px; lef
 .gfBtn { position: absolute; top: 4px; width: 34px; height: 32px; border: 0; border-radius: 8px; cursor: pointer; z-index: 2;
   background: rgba(255, 255, 255, 0.12); color: #fff; display: flex; align-items: center; justify-content: center; padding: 0; }
 .gfBtn:hover { background: rgba(255, 255, 255, 0.24); }
-.shFsBtn { right: 46px; }
+.shFsBtn { right: 6px; top: 42px; }   /* (under the pause button: the HUD is full to its left) */
 .rhFsBtn { right: 8px; top: 66px; background: rgba(10, 12, 24, 0.55); }
 .gfRemember { display: flex; align-items: center; gap: 6px; margin: 8px 0 2px; font-size: 14px; cursor: pointer; color: var(--muted, #b9b3d6); }
 .gfRemember svg { flex: none; }
 .shPauseKeys svg { vertical-align: -4px; }
-body.gameFull { overflow: hidden; }
+body.gameFull { overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; }   /* (phones: the page can't be dragged up and down) */
 body.gameFull::before { content: ""; position: fixed; inset: 0; background: #000; z-index: 90; }
 body.gf-sh #shStage { position: fixed; inset: 0; margin: auto; z-index: 95; max-width: none; border: 0; border-radius: 0; box-shadow: none;
   width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); }
@@ -3190,3 +3190,8 @@ body.gf-rh .rhStage { position: fixed; inset: 0; margin: auto; z-index: 95; bord
   width: min(100vw, calc(100vh * 480 / 800)); height: min(100vh, calc(100vw * 800 / 480)); }
 /* 🃏 play-together tables: a wider table (as wide as fits with the buttons below it still on screen) */
 #casinoView:has(.bjtStage) { max-width: max(1100px, min(1500px, calc((100vh - 250px) * 1.777 + 276px))); }
+@supports (height: 100dvh) {   /* phones: the real visible height, without the browser bars */
+  body.gf-sh #shStage { width: min(100vw, calc(100dvh * 16 / 9)); height: min(100dvh, calc(100vw * 9 / 16)); }
+  body.gf-rh .rhStage { width: min(100vw, calc(100dvh * 480 / 800)); height: min(100dvh, calc(100vw * 800 / 480)); }
+}
+body.gameFull #shStage, body.gameFull .rhStage { touch-action: none; }
