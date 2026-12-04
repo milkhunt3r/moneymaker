@@ -4194,6 +4194,27 @@ H("📋 <b>Crafting automation</b> (research, 3 levels, after 🛠️ Space craf
   "📋 <b>Automatización de la artesanía</b> (investigación, 3 niveles, tras 🛠️ Artesanía espacial): cada nivel te deja poner 1 lote más en la cola de artesanía (hasta 3). Los bienes se pagan al poner el lote en la cola y ✖ te los devuelve. Cuando termina un lote, el siguiente empieza al momento, incluso con el juego cerrado.");
 H("📋 New research in 🤖 Automation: <b>Crafting automation</b> (3 levels). Queue up to 3 more crafting batches, and each one starts the moment the last one ends, even while the game is closed. The first two levels cost alien goods, the last one crafted resources.",
   "📋 Nueva investigación en 🤖 Automatización: <b>Automatización de la artesanía</b> (3 niveles). Pon hasta 3 lotes más en la cola de artesanía y cada uno empieza en cuanto acaba el anterior, incluso con el juego cerrado. Los dos primeros niveles cuestan mercancías alienígenas y el último, recursos fabricados.");
+/* 🚀 Nebula Strike: 🔥 combo and ⚡ overdrive */
+Object.assign(ES, { "⚡ OVERDRIVE READY!": "⚡ ¡SOBRECARGA LISTA!", "⚡ OVERDRIVE!": "⚡ ¡SOBRECARGA!", "COMBO": "COMBO", "Streak lost": "Racha perdida",
+  "Overdrive": "Sobrecarga", "⚡ Overdrive": "⚡ Sobrecarga", "no overdrive": "sin sobrecarga", "Overdrive button": "Botón de sobrecarga", "⚡ Overdrive button": "⚡ Botón de sobrecarga",
+  "A bar that fills as you destroy enemies. When it is full: 3, 4 or 5 seconds of super-fire.": "Una barra que se llena al destruir enemigos. Cuando está llena: 3, 4 o 5 segundos de superdisparo.",
+  "⌨️ That key is already used for overdrive. Pick another one.": "⌨️ Esa tecla ya se usa para la sobrecarga. Elige otra.", "new record!": "¡nuevo récord!" });
+rx(String.raw`(\d) sec of super-fire when the bar is full`, "$1 s de superdisparo cuando la barra está llena");
+rx(String.raw`(\d) sec of super-fire when the bar is full at max`, "$1 s de superdisparo cuando la barra está llena al máximo");
+hrx(String.raw`🔥 Streak: <b>(\d+)<\/b> · ×(\d) score`, "🔥 Racha: <b>$1</b> · puntuación ×$2");
+hrx(String.raw`🔥 Best streak: <b>(\d+)<\/b>( · 🏅 new record!)?`, (m, n, r) => `🔥 Mejor racha: <b>${n}</b>${r ? " · 🏅 ¡nuevo récord!" : ""}`);
+hrx(String.raw`🔥 <b>Combo:<\/b> every enemy you destroy without losing a life adds to your streak\. The streak multiplies your score: ×2 from 10 kills, ×3 from 25, ×4 from 50 and ×5 from 100\. Losing a life resets it \(a shield block doesn't\)\.\s*(⚡ <b>Overdrive<\/b> \(upgrade\): its bar fills as you destroy enemies and hit bosses\. When it is full, press the key or button for a few seconds of super-fire\.)?`,
+  (m, o) => `🔥 <b>Combo:</b> cada enemigo que destruyes sin perder una vida suma a tu racha. La racha multiplica tu puntuación: ×2 desde 10 enemigos, ×3 desde 25, ×4 desde 50 y ×5 desde 100. Perder una vida la reinicia (un bloqueo del escudo no).${o ? " ⚡ <b>Sobrecarga</b> (mejora): su barra se llena al destruir enemigos y golpear a los jefes. Cuando está llena, pulsa la tecla o el botón para tener unos segundos de superdisparo." : ""}`);
+rx(String.raw`( · )?🔥 Best streak: (\d+)`, (m, a, n) => `${a || ""}🔥 Mejor racha: ${n}`); ES["Best streak"] = "Mejor racha"; rx(String.raw`Best streak: (\d+)`, "Mejor racha: $1");
+H("🔥 <b>Combo:</b> every enemy you destroy without losing a life adds to your streak (shown under your score). The streak multiplies the points of every kill, bosses included: ×2 from 10 kills, ×3 from 25, ×4 from 50 and ×5 from 100. Losing a life resets it; a shield block doesn't. Your best streak ever is shown in the hangar.",
+  "🔥 <b>Combo:</b> cada enemigo que destruyes sin perder una vida suma a tu racha (se ve bajo tu puntuación). La racha multiplica los puntos de cada enemigo, jefes incluidos: ×2 desde 10, ×3 desde 25, ×4 desde 50 y ×5 desde 100. Perder una vida la reinicia; un bloqueo del escudo no. Tu mejor racha se ve en el hangar.");
+H("⚡ <b>Overdrive</b> (upgrade, opens after you beat level 4): a bar under your lives fills as you destroy enemies (bigger enemies fill it more) and damage bosses. When it is full, press C / U or the ⚡ button for 3, 4 or 5 seconds of super-fire: your gun fires 2.5 times faster, shoots two extra angled bolts and keeps firing even with auto-fire off. The bar doesn't fill while overdrive is running.",
+  "⚡ <b>Sobrecarga</b> (mejora, se abre al superar el nivel 4): una barra bajo tus vidas se llena al destruir enemigos (los más grandes la llenan más) y al dañar a los jefes. Cuando está llena, pulsa C / U o el botón ⚡ para tener 3, 4 o 5 segundos de superdisparo: tu arma dispara 2,5 veces más rápido, lanza dos rayos extra en diagonal y sigue disparando aunque el disparo automático esté apagado. La barra no se llena mientras dura la sobrecarga.");
+H("🚀 <b>Nebula Strike: combos and Overdrive.</b> Destroy enemies without losing a life to build a 🔥 streak that multiplies your score up to ×5. After beating level 4, unlock the new ⚡ <b>Overdrive</b> upgrade: fill the bar by destroying enemies, then unleash 3–5 seconds of super-fire.",
+  "🚀 <b>Nebula Strike: combos y Sobrecarga.</b> Destruye enemigos sin perder una vida para hacer una 🔥 racha que multiplica tu puntuación hasta ×5. Tras superar el nivel 4, desbloquea la nueva mejora ⚡ <b>Sobrecarga</b>: llena la barra destruyendo enemigos y desata de 3 a 5 segundos de superdisparo.");
+ES["C / U"] = "C / U";
+hrx(String.raw`<b>([^<]+)<\/b> ⚡ (?:Overdrive|Sobrecarga)`, "<b>$1</b> ⚡ Sobrecarga");
+rx(String.raw`(💀 )?Very hard · (about 5 min|5 min)( · Boss)?`, (m, e, t, b) => `${e || ""}Muy difícil · ${t === "5 min" ? "5 min" : "unos 5 min"}${b ? " · Jefe" : ""}`);
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -12106,7 +12127,7 @@ var ACHIEVEMENTS = [
   // 🚀 Nebula Strike (🎮 Mini-games). state.shooter is set up by js/30-shooter.js, so every check is guarded.
   ...(() => {
     const N = () => state.shooter || {}, shipUps = (id) => ((N().up || {})[id] || {});
-    const maxed = (id) => typeof SH_UPS === "object" && Object.keys(SH_UPS).every(k => (shipUps(id)[k] || 0) >= SH_UPS[k].max);
+    const maxed = (id) => typeof SH_UPS === "object" && Object.keys(SH_UPS).every(k => SH_UPS[k].needs || (shipUps(id)[k] || 0) >= SH_UPS[k].max);
     return [
       { id: "shLv1",     icon: "🦀", name: "Scrap metal",         desc: "Beat the Scrap Crab in level 1 of Nebula Strike",     goal: 1, get: () => (N().done || 0) >= 1 ? 1 : 0 },
       { id: "shLv2",     icon: "🐝", name: "Hive buster",         desc: "Beat the Hive Queen in level 2 of Nebula Strike",     goal: 1, get: () => (N().done || 0) >= 2 ? 1 : 0 },
@@ -13148,6 +13169,8 @@ function wikiArt() {
     <p>📦 <b>Supply ships</b> (glowing capsules) fly by every 20–28 sec. Shoot them for a special weapon or an extra life:
       🚀 homing missiles (8 shots), ⚡ laser beam (3 shots, hits everything in a line and erases enemy shots) and 💠 nova spread (6 shots of 9 bullets that go through enemies).
       Picking up the same weapon adds ammo; a different one replaces it.</p>
+    <p>🔥 <b>Combo:</b> every enemy you destroy without losing a life adds to your streak (shown under your score). The streak multiplies the points of every kill, bosses included: ×2 from 10 kills, ×3 from 25, ×4 from 50 and ×5 from 100. Losing a life resets it; a shield block doesn't. Your best streak ever is shown in the hangar.</p>
+    <p>⚡ <b>Overdrive</b> (upgrade, opens after you beat level 4): a bar under your lives fills as you destroy enemies (bigger enemies fill it more) and damage bosses. When it is full, press C / U or the ⚡ button for 3, 4 or 5 seconds of super-fire: your gun fires 2.5 times faster, shoots two extra angled bolts and keeps firing even with auto-fire off. The bar doesn't fill while overdrive is running.</p>
     <p>✨ <b>Stardust</b> drops from enemies and bosses and is paid for clearing a level (you keep what you collected even if you lose).
       It buys ships and upgrades in the 🛸 hangar. Every ship has its own upgrades.</p>
     ${wt(["Ship", "Price", "Speed", "Lives", "Gun"], SH_SHIP_IDS.map(id => { const s = SH_SHIPS[id];
@@ -15343,6 +15366,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "4 December 2026", title: "Empire of Coins", items: [
+    "🚀 <b>Nebula Strike: combos and Overdrive.</b> Destroy enemies without losing a life to build a 🔥 streak that multiplies your score up to ×5. After beating level 4, unlock the new ⚡ <b>Overdrive</b> upgrade: fill the bar by destroying enemies, then unleash 3–5 seconds of super-fire.",
     "📋 New research in 🤖 Automation: <b>Crafting automation</b> (3 levels). Queue up to 3 more crafting batches, and each one starts the moment the last one ends, even while the game is closed. The first two levels cost alien goods, the last one crafted resources.",
     "🏛️ <b>Warden Legacy</b>, the new Space endgame (🌌 Space → 🏛️ Legacy, after you beat the Rift Titan): endless <b>Warden Ranks</b>, a <b>Rift Surge</b> every Friday to Sunday with double Nest loot and the ever-stronger <b>Surge Titan</b>, and 🏅 Warden Sigils to spend in the <b>Sigil Armory</b> on ship skins, a Titan Trophy profile frame your friends can see, more mission slots, Smart sell and handy tokens.",
     "🤖 <b>Space Automation</b>: a new research line (🌌 Space → Research) with 3 levels: <b>Auto-gifts</b> (requests you can pay go out on their own), <b>Auto-sell</b> at the Market when the price is good, and <b>Auto-explore</b> in the Rift plus <b>Fleet auto-send</b> in Command, which keep going while the game is closed. Every switch starts off.",
@@ -18338,6 +18362,8 @@ __eocLoaded = 39;
    - 💰 Money: the first clear of a level pays SH_LEVELS[].first minutes of income, every later clear
      .again minutes (income = the Gold Mine Dig base: business income over the last minute).
    - 🛡️ Shield: usable every 15 s; it stays up 1.5 s and blocks the next hit, then breaks.
+   - 🔥 Combo: kills in a row without losing a life raise the score multiplier (×1 → ×5). SH.bestStreak = best streak ever.
+   - ⚡ Overdrive (upgrade, opens after level 4): a bar that fills as you kill; when full, 3 / 4 / 5 s of super-fire.
    This file: save data, ships, upgrades, levels and the 🛸 hangar page.
    js/31-shooter-art.js draws the pictures, js/32-shooter-game.js runs the game.
    ===================================================================== */
@@ -18356,7 +18382,10 @@ for (const k of ["runs", "wins", "kills", "blocks", "earned", "perfect", "bossKi
 if (typeof SH.auto !== "boolean") SH.auto = true;   // 🔫 auto-fire (otherwise hold Space)
 // ⌨️ key bindings for the shield and the special weapon: null = the default keys, otherwise { code, label } picked in the hangar
 SH.bind = SH.bind || { shield: null, special: null };
-var SH_BIND_DEF = { shield: { codes: ["ShiftLeft", "ShiftRight", "KeyK"], label: "Shift / K" }, special: { codes: ["KeyX", "KeyL"], label: "X / L" } };
+if (SH.bind.overdrive === undefined) SH.bind.overdrive = null;
+var SH_BIND_DEF = { shield: { codes: ["ShiftLeft", "ShiftRight", "KeyK"], label: "Shift / K" }, special: { codes: ["KeyX", "KeyL"], label: "X / L" }, overdrive: { codes: ["KeyC", "KeyU"], label: "C / U" } };
+var SH_BIND_NAME = { shield: "🛡️ Shield", special: "🚀 Special weapon", overdrive: "⚡ Overdrive" };
+var shBindKeys = () => ["shield", "special", ...(SH.done >= 4 ? ["overdrive"] : [])];
 // keys that can't be used: moving, pausing and menu keys
 var SH_BIND_BLOCK = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "KeyP", "Escape", "Space", "KeyJ", "Tab", "MetaLeft", "MetaRight", "ContextMenu"]);
 var shBindCodes = (a) => (SH.bind[a] ? [SH.bind[a].code] : SH_BIND_DEF[a].codes);
@@ -18397,6 +18426,8 @@ var SH_UPS = {
   shieldTime: { icon: "⏱️", name: "Shield time",     max: 5, costs: [50, 110, 190, 300, 450], eff: (l) => `shield stays up ${(1.5 + l * 0.1).toFixed(1)} sec` },
   ammo:       { icon: "🚀", name: "Special ammo",    max: 3, costs: [80, 180, 320],          eff: (l) => l ? `+${l * 25}% special weapon ammo` : "normal special weapon ammo" },
   magnet:     { icon: "🧲", name: "Stardust magnet", max: 3, costs: [60, 150, 300],          eff: (l) => ["no magnet", "small pull range", "medium pull range", "large pull range"][l] },
+  overdrive:  { icon: "⚡", name: "Overdrive",       max: 3, costs: [500, 900, 1400],        needs: 4,
+                eff: (l) => l ? `${l + 2} sec of super-fire when the bar is full` : "no overdrive" },
 };
 var SH_UP_IDS = Object.keys(SH_UPS);
 var shUp = (ship, k) => ((SH.up[ship] || {})[k] || 0);
@@ -18409,12 +18440,14 @@ var SH_UP_ORE = {
   shieldCd:   { 5: { ruby: 2 } },
   shieldTime: { 5: { diamond: 6 } },
   ammo:       { 3: { ruby: 1 } },
+  overdrive:  { 2: { diamond: 8 }, 3: { ruby: 3 } },
 };
 var shVault = () => (state.mine && state.mine.vault) || {};
 var shUpOre = (ship, k) => { const l = shUp(ship, k); return l >= SH_UPS[k].max ? null : (SH_UP_ORE[k] || {})[l + 1] || null; };
 var shHasOre = (ore) => !ore || Object.keys(ore).every(o => (shVault()[o] || 0) >= ore[o]);
 var shOreTag = (o, n) => (typeof oreIcon === "function" ? oreIcon(o) : o === "ruby" ? "🔴" : "💎") + " " + n;
-var shUpCost = (ship, k) => { const l = shUp(ship, k), U = SH_UPS[k]; return l >= U.max ? 0 : Math.round(U.costs[l] * SH_SHIPS[ship].cost / 5) * 5; };
+var shUpLocked = (k) => SH_UPS[k].needs && SH.done < SH_UPS[k].needs;
+var shUpCost = (ship, k) => { const l = shUp(ship, k), U = SH_UPS[k]; return l >= U.max || shUpLocked(k) ? 0 : Math.round(U.costs[l] * SH_SHIPS[ship].cost / 5) * 5; };
 
 /* ----- 🗺️ LEVELS (len = seconds of waves before the boss; first / again = minutes of income) ----- */
 var SH_LEVELS = [
@@ -18471,11 +18504,13 @@ function renderShooter() {
         📦 Shoot the glowing supply ships for special weapons: 🚀 homing missiles, ⚡ laser beam and 💠 nova spread.</p>
       <div class="shKeys muted">⌨️ Move: arrows or WASD · ⏸️ Pause: P or Esc<br>
         📱 Phone: drag anywhere on the screen to fly, and tap the buttons for the shield and special weapon.</div>
-      <div class="shBinds">${["shield", "special"].map(k => `<div class="shBind">
-          <span>${k === "shield" ? "🛡️ Shield" : "🚀 Special weapon"}</span>
+      <p class="muted">🔥 <b>Combo:</b> every enemy you destroy without losing a life adds to your streak. The streak multiplies your score: ×2 from 10 kills, ×3 from 25, ×4 from 50 and ×5 from 100. Losing a life resets it (a shield block doesn't).
+        ${SH.done >= 4 ? "⚡ <b>Overdrive</b> (upgrade): its bar fills as you destroy enemies and hit bosses. When it is full, press the key or button for a few seconds of super-fire." : ""}</p>
+      <div class="shBinds">${shBindKeys().map(k => `<div class="shBind">
+          <span>${SH_BIND_NAME[k]}</span>
           <button class="btn small ${shBinding === k ? "waiting" : ""}" data-sh-bind="${k}">${shBinding === k ? "Press a key…" : `⌨️ ${shBindLabel(k)}`}</button>
         </div>`).join("")}
-        ${SH.bind.shield || SH.bind.special ? `<button class="btn ghost small" data-sh-bind="reset">↺ Default keys</button>` : ""}
+        ${SH.bind.shield || SH.bind.special || SH.bind.overdrive ? `<button class="btn ghost small" data-sh-bind="reset">↺ Default keys</button>` : ""}
       </div>
       <label class="shAuto"><input type="checkbox" data-sh="auto" ${SH.auto ? "checked" : ""}> ${ico("sh-auto", "shAutoIco")} Auto-fire (turn it off to shoot by holding Space)</label>`, !SH.runs)}
     <div class="subLayout">${mgNav("sh", [["levels", "🚀 Levels"], ["hangar", "🛸 Hangar", shShipBuyable()], ["ups", "⬆️ Upgrades", shUpBuyable()]], shTabNow)}<div class="subMain">
@@ -18526,8 +18561,13 @@ function renderShooter() {
         You have ${shOreTag("diamond", `<b>${shVault().diamond || 0}</b>`)} · ${shOreTag("ruby", `<b>${shVault().ruby || 0}</b>`)}</p>
       <div class="mineUpGrid">${SH_UP_IDS.map(k => {
         const U = SH_UPS[k], l = shUp(ship, k), c = shUpCost(ship, k), ore = shUpOre(ship, k);
+        const pic = `<img class="ico mnUp" src="assets/icons/ico-sh-${k}.webp" alt="" data-fb="${U.icon}">`;
+        if (shUpLocked(k)) return `<div class="mineUp locked">
+          <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">🔒</span></div>
+          <div class="mineUpEff">A bar that fills as you destroy enemies. When it is full: 3, 4 or 5 seconds of super-fire.</div>
+          <button class="btn small" disabled>🔒 Beat level ${U.needs} first</button></div>`;
         return `<div class="mineUp ${c ? "" : "maxed"}">
-          <div class="mineUpHead"><span class="mineUpIcon">${ico("sh-" + k, "mnUp")}</span><b>${U.name}</b><span class="mineUpLv">Lv ${l}/${U.max}</span></div>
+          <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">Lv ${l}/${U.max}</span></div>
           <div class="mineUpEff">Now: ${U.eff(l)}</div>
           ${c ? `<div class="mineUpEff next">Next: ${U.eff(l + 1)}</div>
             ${ore ? `<div class="mineUpCost">${Object.keys(ore).map(o => `<span class="${(shVault()[o] || 0) >= ore[o] ? "" : "short"}">${shOreTag(o, `${shVault()[o] || 0}/${ore[o]}`)}</span>`).join("")}</div>` : ""}
@@ -18536,7 +18576,7 @@ function renderShooter() {
         </div>`;
       }).join("")}</div>
     </div></div></div></div>
-    <p class="muted shStatsLine">Runs: ${SH.runs} · Levels won: ${SH.wins} · Enemies destroyed: ${SH.kills.toLocaleString()} · Hits blocked: ${SH.blocks} · Stardust earned: ${SH.dustAll.toLocaleString()} · Money earned: ${fmt(SH.earned)}</p>`;
+    <p class="muted shStatsLine">Runs: ${SH.runs} · Levels won: ${SH.wins} · Enemies destroyed: ${SH.kills.toLocaleString()} · Hits blocked: ${SH.blocks} · Stardust earned: ${SH.dustAll.toLocaleString()} · Money earned: ${fmt(SH.earned)}${SH.bestStreak ? `<span class="shStreakRec"> · 🔥 Best streak: ${SH.bestStreak}</span>` : ""}</p>`;
 }
 
 function shBuyShip(id) {
@@ -18565,7 +18605,7 @@ $("shooterView").addEventListener("click", (e) => {
 // ⌨️ change a key: click the button, then press the new key (Esc cancels)
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-sh-bind]"); if (!b) return;
-  if (b.dataset.shBind === "reset") { SH.bind = { shield: null, special: null }; shBinding = null; save(); return renderShooter(); }
+  if (b.dataset.shBind === "reset") { SH.bind = { shield: null, special: null, overdrive: null }; shBinding = null; save(); return renderShooter(); }
   shBinding = shBinding === b.dataset.shBind ? null : b.dataset.shBind; renderShooter();
 });
 document.addEventListener("keydown", (e) => {
@@ -18573,10 +18613,10 @@ document.addEventListener("keydown", (e) => {
   if (state.view !== "games" || state.gamePage !== "shooter" || !$("modal").hidden) { shBinding = null; return; }
   e.preventDefault(); e.stopPropagation();
   if (e.repeat) return;
-  const a = shBinding, other = a === "shield" ? "special" : "shield";
+  const a = shBinding, other = Object.keys(SH_BIND_DEF).find(o => o !== a && shBindCodes(o).includes(e.code));
   if (e.code === "Escape") { shBinding = null; return renderShooter(); }
   if (SH_BIND_BLOCK.has(e.code)) return showNotice("⌨️ That key is used to move, shoot or pause. Pick another one.");
-  if (shBindCodes(other).includes(e.code)) return showNotice(other === "shield" ? "⌨️ That key is already used for the shield. Pick another one." : "⌨️ That key is already used for the special weapon. Pick another one.");
+  if (other) return showNotice(other === "shield" ? "⌨️ That key is already used for the shield. Pick another one." : other === "special" ? "⌨️ That key is already used for the special weapon. Pick another one." : "⌨️ That key is already used for overdrive. Pick another one.");
   SH.bind[a] = { code: e.code, label: shKeyLabel(e) };
   shBinding = null; save(); renderShooter();
 }, true);
@@ -18945,12 +18985,32 @@ var SH_SPECIAL = {
   spread:  { ammo: 6, icon: "💠", name: "Nova spread", cd: 0.35 },
 };
 
+/* 🔥 COMBO: enemies destroyed in a row without losing a life (a shield block keeps it).
+   The streak sets the score multiplier: ×2 from 10 kills, ×3 from 25, ×4 from 50, ×5 from 100 (boss points too). */
+var SH_COMBO = [0, 10, 25, 50, 100];
+var shMult = (n) => SH_COMBO.filter(k => n >= k).length;
+var SH_COMBO_COL = ["#ffffff", "#7ad7ff", "#8dff8a", "#ffd34d", "#ff7a3b"];
+/* ⚡ OVERDRIVE (upgrade, after level 4): the bar fills as you kill (each kill adds its stardust value, 1–5;
+   boss damage adds 1 per 2% of its health). Full at SH_OD_FULL: press the key / button for 3, 4 or 5 s of super-fire
+   (fire rate × SH_OD_RATE plus two extra angled bolts every volley). The bar doesn't fill while overdrive runs. */
+var SH_OD_FULL = 40, SH_OD_RATE = 2.5;
+function shOdCharge(R, v) {
+  if (!R.st.od || R.odT > 0 || R.od >= SH_OD_FULL) return;
+  R.od = Math.min(SH_OD_FULL, R.od + v);
+  if (R.od >= SH_OD_FULL) shText(R.p.x, R.p.y - 70, t("⚡ OVERDRIVE READY!"), "#ffb13b");
+}
+function shUseOverdrive(R) {
+  if (!R || !R.st.od || R.od < SH_OD_FULL || R.odT > 0 || R.phase === "dead" || R.phase === "intro" || R.end) return;
+  R.od = 0; R.odT = R.st.od; R.odUsed++;
+  shRing(R.p.x, R.p.y, 90, "rgba(255,170,60,0.95)"); shFx(R.p.x, R.p.y, 22, "#ffb13b", 240, 3);
+  shText(R.p.x, R.p.y - 46, t("⚡ OVERDRIVE!"), "#ffb13b");
+}
 var shBossList = (R) => R.cfg.bosses || (R.cfg.boss ? [R.cfg.boss] : []);
 function shStats() {
   const id = SH.ship, s = SH_SHIPS[id], u = (k) => shUp(id, k);
   return { id, speed: s.speed, hearts: s.hearts + u("hull"), dmg: s.dmg * (1 + 0.15 * u("dmg")), dmgMul: 1 + 0.15 * u("dmg"),
     rate: s.rate * (1 + 0.1 * u("rate")), shieldCd: 15 - u("shieldCd"), shieldTime: 1.5 + 0.1 * u("shieldTime"),
-    ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], gun: s.gun, w: s.w, hit: s.hit, img: "ship-" + id };
+    ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: "ship-" + id };
 }
 
 /* ---------------------------------------------------------------------
@@ -18963,7 +19023,7 @@ function shStart(lv) {
   shR = { lv, L, cfg, st, t: 0, phase: "intro", bgX: 0,
     p: { x: 150, y: SHH / 2, hearts: st.hearts, inv: 2, cool: 0, shield: 0, shieldCd: 0, special: null, ammo: 0, spCool: 0, tdx: 0, tdy: 0 },
     en: [], pb: [], eb: [], fx: [], pk: [], beams: [], laser: 0, boss: null,
-    nextWave: 3, nextCarrier: 16, segStart: 0, bossIdx: 0, kills: 0, dust: 0, score: 0, hits: 0, blocks: 0, shake: 0, banner: null, paused: false, end: null,
+    nextWave: 3, nextCarrier: 16, segStart: 0, bossIdx: 0, kills: 0, streak: 0, bestStreak: 0, mult: 1, od: 0, odT: 0, odUsed: 0, dust: 0, score: 0, hits: 0, blocks: 0, shake: 0, banner: null, paused: false, end: null,
     stars: Array.from({ length: 90 }, (_, i) => ({ x: Math.random() * SHW, y: Math.random() * SHH, z: i % 3 })),
     planet: { x: SHW + 200, y: shRand(120, 420), r: Math.round(shRand(50, 90)), next: 40 } };
   shR.banner = cfg.survive ? { big: t(`Level ${lv}`), small: t("Survive for 5 minutes!"), life: 3 } : { big: t(`Level ${lv}`), small: t(L.name), life: 3 };
@@ -18977,6 +19037,8 @@ function shRecordScore(R) {
   if (!R || R.scored) return; R.scored = true;
   SH.bestScore = SH.bestScore || {};
   R.newBest = R.score > 0 && R.score > (SH.bestScore[R.lv] || 0);
+  R.newStreak = R.bestStreak >= 10 && R.bestStreak > (SH.bestStreak || 0);
+  if (R.bestStreak > (SH.bestStreak || 0)) SH.bestStreak = R.bestStreak;
   if (R.newBest) SH.bestScore[R.lv] = R.score;
 }
 function shQuit() {
@@ -19100,6 +19162,8 @@ function shGun(R) {
     shPlayerShot(nx + 4, P.y + 1, 820, 0, st.dmg, "royal", 6);
     [-0.14, 0.14].forEach(a => shPlayerShot(nx - 20, P.y, Math.cos(a) * 760, Math.sin(a) * 760, st.dmg * 0.32, "side", 4));
   }
+  // ⚡ overdrive: two extra angled bolts every volley
+  if (R.odT > 0) [-0.2, 0.2].forEach(a => shPlayerShot(nx - 10, P.y, Math.cos(a) * 820, Math.sin(a) * 820, st.dmg * 0.6, "side", 5));
 }
 function shUseSpecial(R) {
   const P = R.p; if (!P.special || P.ammo <= 0 || P.spCool > 0 || R.phase === "dead") return;
@@ -19137,7 +19201,12 @@ function shDrop(k, x, y, v = 0) { shR.pk.push({ k, x, y, v, t: 0, vx: k === "dus
 function shKill(e) {
   const R = shR;
   e.dead = true; R.kills++; SH.kills++;
-  const pts = shPoints(e); R.score += pts;
+  // 🔥 streak and multiplier
+  R.streak++; if (R.streak > R.bestStreak) R.bestStreak = R.streak;
+  const m = shMult(R.streak);
+  if (m > R.mult) { R.mult = m; R.multPop = 1; shText(R.p.x, R.p.y - 46, `🔥 ${t("COMBO")} ×${m}!`, SH_COMBO_COL[m - 1]); }
+  shOdCharge(R, shClamp(e.dust, 1, 5));
+  const pts = shPoints(e) * R.mult; R.score += pts;
   if (pts >= 250) shText(e.x, e.y - e.r - 6, `+${pts}`, "#ffd34d");
   shBoom(e.x, e.y, e.r);
   if (e.type === "carrier") {
@@ -19173,6 +19242,8 @@ function shHurt(R) {
     return "blocked";
   }
   P.hearts--; R.hits++; P.inv = 1.6; R.shake = 0.35;
+  if (R.streak >= 10) shText(P.x, P.y + 46, t("Streak lost"), "#ff8a8a");
+  R.streak = 0; R.mult = 1;
   shBoom(P.x, P.y, 22);
   if (P.hearts <= 0) {
     R.phase = "dead"; R.deadT = 0; shBoom(P.x, P.y, 60); shFx(P.x, P.y, 40, "#ffffff", 260, 3); R.shake = 0.7;
@@ -19445,7 +19516,8 @@ function shBossKilled(R, b) {
   R.en.forEach(e => { if (!e.dead) { e.dead = true; shBoom(e.x, e.y, e.r); } });
   const d = Math.round(b.def.dust);
   R.dust += d; SH.dust += d; SH.dustAll += d;
-  R.score += SH_BOSS_POINTS[b.k]; shText(b.x, b.y - 90, `+${SH_BOSS_POINTS[b.k].toLocaleString()} ⭐`, "#ffd34d");
+  const bp = SH_BOSS_POINTS[b.k] * R.mult;
+  R.score += bp; shText(b.x, b.y - 90, `+${bp.toLocaleString()} ⭐${R.mult > 1 ? ` (×${R.mult})` : ""}`, "#ffd34d");
   shText(b.x, b.y - 60, `+${d} ✨`, "#ffe66b");
 }
 
@@ -19484,8 +19556,10 @@ function shUpdate(dt) {
     P.cool -= dt; P.spCool -= dt; P.inv -= dt;
     if (P.shield > 0) P.shield -= dt;
     if (P.shieldCd > 0) P.shieldCd -= dt;
-    const firing = (SH.auto || shKeys.Space || shKeys.KeyJ || R.touching) && R.phase !== "intro" && R.phase !== "won";
-    if (firing && P.cool <= 0) { shGun(R); P.cool = 1 / st.rate; }
+    if (R.odT > 0) R.odT = Math.max(0, R.odT - dt);
+    if (R.multPop > 0) R.multPop = Math.max(0, R.multPop - dt * 2);
+    const firing = (SH.auto || shKeys.Space || shKeys.KeyJ || R.touching || R.odT > 0) && R.phase !== "intro" && R.phase !== "won";
+    if (firing && P.cool <= 0) { shGun(R); P.cool = 1 / (st.rate * (R.odT > 0 ? SH_OD_RATE : 1)); }
   } else if ((R.deadT += dt) > 1.8 && !R.end) shLose();
 
   // 🗺️ director
@@ -19576,7 +19650,7 @@ function shUpdate(dt) {
     if (!s.dead && b) for (const [cx, cy, cr] of bc) {
       if (shDist2(cx, cy, s.x, s.y) > (cr + s.r) ** 2) continue;
       s.dead = true; shFx(s.x, s.y, 3, "#fff2a8", 90, 2);
-      if (b.inv <= 0) { b.hp -= s.dmg; b.flash = 0.06; if (b.hp <= 0) shBossKilled(R, b); }
+      if (b.inv <= 0) { b.hp -= s.dmg; b.flash = 0.06; shOdCharge(R, s.dmg / b.max * 50); if (b.hp <= 0) shBossKilled(R, b); }
       break;
     }
   }
@@ -19585,7 +19659,7 @@ function shUpdate(dt) {
     R.laser -= dt;
     const dps = 60 * st.dmgMul;
     for (const e of R.en) if (!e.dead && e.x > P.x && Math.abs(e.y - P.y) < e.r + 14) shHitEnemy(e, dps * dt);
-    if (b && b.inv <= 0 && bc.some(([cx, cy, cr]) => cx > P.x && Math.abs(cy - P.y) < cr + 14)) { b.hp -= dps * dt; b.flash = 0.05; if (b.hp <= 0) shBossKilled(R, b); }
+    if (b && b.inv <= 0 && bc.some(([cx, cy, cr]) => cx > P.x && Math.abs(cy - P.y) < cr + 14)) { b.hp -= dps * dt; b.flash = 0.05; shOdCharge(R, dps * dt / b.max * 50); if (b.hp <= 0) shBossKilled(R, b); }
     for (const s of R.eb) if (s.x > P.x && Math.abs(s.y - P.y) < 18) s.dead = true;
   }
   if (b && R.phase === "boss" && !b.dead && b.hp > 0) {
@@ -19920,6 +19994,12 @@ function shDraw() {
       g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.5 + Math.random() * 0.3;
       g.fillStyle = shRad(g, P.x - st.w * 0.5, P.y, 1, 16, ["rgba(255,200,120,0.9)", "rgba(255,100,40,0)"]);
       g.fillRect(P.x - st.w * 0.5 - 18, P.y - 16, 36, 32); g.restore();
+      if (R.odT > 0) {   // ⚡ overdrive glow
+        const r = st.w * (0.62 + 0.05 * Math.sin(R.t * 20));
+        g.save(); g.globalCompositeOperation = "lighter";
+        g.fillStyle = shRad(g, P.x, P.y, r * 0.2, r, ["rgba(255,190,80,0.45)", "rgba(255,110,30,0.2)", "rgba(255,80,20,0)"]);
+        g.beginPath(); g.ellipse(P.x, P.y, r, r * 0.7, 0, 0, Math.PI * 2); g.fill(); g.restore();
+      }
       shDrawImg(g, st.img, P.x, P.y, st.w);
     }
     if (P.shield > 0) {
@@ -19965,6 +20045,28 @@ function shDrawHud(g, R) {
   { g.font = "800 17px system-ui, sans-serif"; const w = g.measureText(String(R.dust)).width, pic = shIcon("dust");
     if (pic) g.drawImage(pic, SHW - 70 - w - 24, 10, 20, 20); else shTextOut(g, "✨", SHW - 70 - w - 4, 21, 17, "#ffe66b", "right"); }
   shTextOut(g, `⭐ ${R.score.toLocaleString()}`, SHW - 150, 21, 17, "#fff", "right");
+  // 🔥 streak and multiplier (under the score)
+  if (R.streak > 0 || R.mult > 1) {
+    const m = R.mult, col = SH_COMBO_COL[m - 1], nx = SH_COMBO[m], sz = 15 + 6 * (R.multPop || 0);
+    const cx = 510;   // centred under the progress / boss bar
+    shTextOut(g, `🔥 ${R.streak}`, cx - 6, 52, 15, "#ffd9a8", "right");
+    shTextOut(g, `×${m}`, cx + 6, 52, sz, col, "left");
+    if (nx) {   // progress to the next multiplier
+      const k = (R.streak - SH_COMBO[m - 1]) / (nx - SH_COMBO[m - 1]);
+      g.fillStyle = "rgba(255,255,255,0.15)"; g.fillRect(cx - 60, 64, 120, 4);
+      g.fillStyle = SH_COMBO_COL[m]; g.fillRect(cx - 60, 64, 120 * k, 4);
+    }
+  }
+  // ⚡ overdrive bar (under the hearts)
+  if (st.od) {
+    const full = R.od >= SH_OD_FULL, on = R.odT > 0, k = on ? R.odT / st.od : R.od / SH_OD_FULL, ox = 14, ow = 140;
+    g.fillStyle = "rgba(8,4,24,0.55)"; g.fillRect(ox - 4, 44, ow + 8, 16);
+    g.fillStyle = "rgba(255,255,255,0.12)"; g.fillRect(ox + 18, 48, ow - 18, 8);
+    g.fillStyle = on ? (Math.floor(R.t * 10) % 2 ? "#ffd34d" : "#ff8a2b") : full ? (Math.floor(R.t * 4) % 2 ? "#ffb13b" : "#ffe08a") : "#ff9a3b";
+    g.fillRect(ox + 18, 48, (ow - 18) * k, 8);
+    shTextOut(g, "⚡", ox + 7, 52, 13, "#ffd34d");
+    if (full && !on && !shTouchUI) shTextOut(g, shBindLabel("overdrive"), ox + ow + 10, 52, 12, "#ffe08a", "left");
+  }
   // progress (waves) or boss health
   const bx = 360, bw = 300;
   if (R.boss && !R.boss.dead && !R.boss.entering) {
@@ -20029,11 +20131,12 @@ function shPause(on) {
     if (on) o.innerHTML = `<div class="shPanel"><h2>⏸️ Paused</h2>
       <p class="muted">Level ${R.lv}: ${R.L.name} · ${shClock(R.t)}</p>
       <div class="shScore">⭐ Score: <b>${R.score.toLocaleString()}</b></div>
+      <p class="muted">🔥 Streak: <b>${R.streak}</b> · ×${R.mult} score</p>
       <div class="moneyRow" style="justify-content:center"><button class="btn big" data-shp="resume">▶ Resume</button>
       <button class="btn ghost" data-shp="quit">${sxI("quit")}<span>Quit level</span></button></div>
       <div class="shPauseKeys">${shTouchUI
-        ? `<span>👆 Drag anywhere to fly</span><span>🛡️ Shield button</span><span>🚀 Special weapon button</span><span>⏸️ Pause button</span>`
-        : `<span><b>⬆️⬇️⬅️➡️ / WASD</b> Move</span><span><b>${shBindLabel("shield")}</b> 🛡️ Shield</span><span><b>${shBindLabel("special")}</b> 🚀 Special weapon</span>
+        ? `<span>👆 Drag anywhere to fly</span><span>🛡️ Shield button</span><span>🚀 Special weapon button</span>${R.st.od ? "<span>⚡ Overdrive button</span>" : ""}<span>⏸️ Pause button</span>`
+        : `<span><b>⬆️⬇️⬅️➡️ / WASD</b> Move</span><span><b>${shBindLabel("shield")}</b> 🛡️ Shield</span><span><b>${shBindLabel("special")}</b> 🚀 Special weapon</span>${R.st.od ? `<span><b>${shBindLabel("overdrive")}</b> ⚡ Overdrive</span>` : ""}
            <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>${gfCan() ? `<span><b>F</b> ${GF_SVG} Full screen</span>` : ""}`}</div>
       <p class="muted">If you quit, you keep the stardust you collected.</p></div>`;
   }
@@ -20046,7 +20149,7 @@ function shShowEnd() {
     ? `<div class="shPanel win"><h2>🏆 Level ${R.lv} cleared!</h2>
         ${R.cfg.survive ? `<p>You survived <b>${shClock(R.cfg.survive)}</b> in the pirates' graveyard!</p>` : `<p><b>${R.L.boss}</b> was defeated in ${shClock(R.t)}.</p>`}
         <div class="shScore">⭐ Score: <b>${R.score.toLocaleString()}</b>${R.newBest ? ` <span class="shNewBest">${sxI("newbest")}New best score!</span>` : ""}</div>
-        <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>${sxI("lives")}Lives lost: <b>${R.hits}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span></div>
+        <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>${sxI("lives")}Lives lost: <b>${R.hits}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span><span>🔥 Best streak: <b>${R.bestStreak}</b>${R.newStreak ? " · 🏅 new record!" : ""}</span></div>
         ${E.loot ? shLootHtml(E) : `<div class="shEndReward"><span>💰 <b>+${fmt(E.money)}</b></span><span>${shDustIco} <b>+${R.dust.toLocaleString()}</b> stardust</span></div>`}
         ${E.first ? `<p class="shFirst">⭐ First clear!${R.lv < SH_LEVELS.length ? ` Level ${R.lv + 1} is now open.` : " You beat every level!"}</p>` : ""}
         <div class="moneyRow" style="justify-content:center" ${E.loot && !E.opened ? "hidden" : ""}>
@@ -20055,7 +20158,7 @@ function shShowEnd() {
     : `<div class="shPanel lose"><h2>${sxI("destroyed")}Your ship was destroyed</h2>
         <p>You made it ${E.pct}% of the way through level ${R.lv}. The level starts over from the beginning.</p>
         <div class="shScore">⭐ Score: <b>${R.score.toLocaleString()}</b>${R.newBest ? ` <span class="shNewBest">${sxI("newbest")}New best score!</span>` : ""}</div>
-        <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span></div>
+        <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span><span>🔥 Best streak: <b>${R.bestStreak}</b>${R.newStreak ? " · 🏅 new record!" : ""}</span></div>
         <p>${shDustIco} You keep the <b>${R.dust.toLocaleString()}</b> stardust you collected. Spend it on upgrades in the hangar.</p>
         <div class="moneyRow" style="justify-content:center"><button class="btn big" data-shp="again">${sxI("again")}<span>Try again</span></button>
           <button class="btn ghost" data-shp="hangar">🛸 Hangar</button></div></div>`;
@@ -20124,6 +20227,7 @@ function shRenderPlay() {
         <div class="shTouch ${shTouchUI ? "" : "off"}">
           <button class="shTBtn sp" data-shp="special" aria-label="Special weapon">${ico("sh-btn-special")}</button>
           <button class="shTBtn sh" data-shp="shield" aria-label="Shield">${ico("sh-btn-shield")}</button>
+          ${shR.st.od ? `<button class="shTBtn od" data-shp="overdrive" aria-label="Overdrive"><img class="ico" src="assets/icons/ico-sh-btn-overdrive.webp" alt="" data-fb="⚡"></button>` : ""}
         </div>
         <div class="shOverlay" id="shOverlay" hidden></div>
       </div>
@@ -20169,6 +20273,7 @@ $("shooterView").addEventListener("pointerdown", (e) => {
   const a = b.dataset.shp;
   if (a === "shield") { e.preventDefault(); shUseShield(shR); }
   if (a === "special") { e.preventDefault(); shUseSpecial(shR); }
+  if (a === "overdrive") { e.preventDefault(); shUseOverdrive(shR); }
 });
 $("shooterView").addEventListener("click", (e) => {
   const b = e.target.closest("[data-shp]"); if (!b || !shR) return;
@@ -20183,8 +20288,8 @@ $("shooterView").addEventListener("click", (e) => {
 });
 var SH_GAME_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "Space", "KeyJ", "KeyP", "Escape"]);
 document.addEventListener("keydown", (e) => {
-  const isShield = shBindCodes("shield").includes(e.code), isSpecial = shBindCodes("special").includes(e.code);
-  if (!shR || !shVisible() || !(SH_GAME_KEYS.has(e.code) || isShield || isSpecial) || e.target.closest("input, textarea, select")) return;
+  const isShield = shBindCodes("shield").includes(e.code), isSpecial = shBindCodes("special").includes(e.code), isOd = shBindCodes("overdrive").includes(e.code);
+  if (!shR || !shVisible() || !(SH_GAME_KEYS.has(e.code) || isShield || isSpecial || isOd) || e.target.closest("input, textarea, select")) return;
   e.preventDefault();
   if (e.code === "KeyP" || e.code === "Escape") { if (!e.repeat && !shR.end && !gfEscEaten(e)) shPause(!shR.paused); return; }
   if (shR.paused || shR.end) return;
@@ -20192,6 +20297,7 @@ document.addEventListener("keydown", (e) => {
   if (e.repeat) return;
   if (isShield) shUseShield(shR);
   if (isSpecial) shUseSpecial(shR);
+  if (isOd) shUseOverdrive(shR);
 });
 document.addEventListener("keyup", (e) => { shKeys[e.code] = false; });
 document.addEventListener("visibilitychange", () => { if (document.hidden && shR && !shR.end) shPause(true); });

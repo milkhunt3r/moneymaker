@@ -65,6 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "4 December 2026", title: "Empire of Coins", items: [
+    "🚀 <b>Nebula Strike: combos and Overdrive.</b> Destroy enemies without losing a life to build a 🔥 streak that multiplies your score up to ×5. After beating level 4, unlock the new ⚡ <b>Overdrive</b> upgrade: fill the bar by destroying enemies, then unleash 3–5 seconds of super-fire.",
     "📋 New research in 🤖 Automation: <b>Crafting automation</b> (3 levels). Queue up to 3 more crafting batches, and each one starts the moment the last one ends, even while the game is closed. The first two levels cost alien goods, the last one crafted resources.",
     "🏛️ <b>Warden Legacy</b>, the new Space endgame (🌌 Space → 🏛️ Legacy, after you beat the Rift Titan): endless <b>Warden Ranks</b>, a <b>Rift Surge</b> every Friday to Sunday with double Nest loot and the ever-stronger <b>Surge Titan</b>, and 🏅 Warden Sigils to spend in the <b>Sigil Armory</b> on ship skins, a Titan Trophy profile frame your friends can see, more mission slots, Smart sell and handy tokens.",
     "🤖 <b>Space Automation</b>: a new research line (🌌 Space → Research) with 3 levels: <b>Auto-gifts</b> (requests you can pay go out on their own), <b>Auto-sell</b> at the Market when the price is good, and <b>Auto-explore</b> in the Rift plus <b>Fleet auto-send</b> in Command, which keep going while the game is closed. Every switch starts off.",

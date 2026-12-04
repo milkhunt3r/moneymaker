@@ -9,6 +9,8 @@
    - 💰 Money: the first clear of a level pays SH_LEVELS[].first minutes of income, every later clear
      .again minutes (income = the Gold Mine Dig base: business income over the last minute).
    - 🛡️ Shield: usable every 15 s; it stays up 1.5 s and blocks the next hit, then breaks.
+   - 🔥 Combo: kills in a row without losing a life raise the score multiplier (×1 → ×5). SH.bestStreak = best streak ever.
+   - ⚡ Overdrive (upgrade, opens after level 4): a bar that fills as you kill; when full, 3 / 4 / 5 s of super-fire.
    This file: save data, ships, upgrades, levels and the 🛸 hangar page.
    js/31-shooter-art.js draws the pictures, js/32-shooter-game.js runs the game.
    ===================================================================== */
@@ -27,7 +29,10 @@ for (const k of ["runs", "wins", "kills", "blocks", "earned", "perfect", "bossKi
 if (typeof SH.auto !== "boolean") SH.auto = true;   // 🔫 auto-fire (otherwise hold Space)
 // ⌨️ key bindings for the shield and the special weapon: null = the default keys, otherwise { code, label } picked in the hangar
 SH.bind = SH.bind || { shield: null, special: null };
-const SH_BIND_DEF = { shield: { codes: ["ShiftLeft", "ShiftRight", "KeyK"], label: "Shift / K" }, special: { codes: ["KeyX", "KeyL"], label: "X / L" } };
+if (SH.bind.overdrive === undefined) SH.bind.overdrive = null;
+const SH_BIND_DEF = { shield: { codes: ["ShiftLeft", "ShiftRight", "KeyK"], label: "Shift / K" }, special: { codes: ["KeyX", "KeyL"], label: "X / L" }, overdrive: { codes: ["KeyC", "KeyU"], label: "C / U" } };
+const SH_BIND_NAME = { shield: "🛡️ Shield", special: "🚀 Special weapon", overdrive: "⚡ Overdrive" };
+const shBindKeys = () => ["shield", "special", ...(SH.done >= 4 ? ["overdrive"] : [])];
 // keys that can't be used: moving, pausing and menu keys
 const SH_BIND_BLOCK = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "KeyP", "Escape", "Space", "KeyJ", "Tab", "MetaLeft", "MetaRight", "ContextMenu"]);
 const shBindCodes = (a) => (SH.bind[a] ? [SH.bind[a].code] : SH_BIND_DEF[a].codes);
@@ -68,6 +73,8 @@ const SH_UPS = {
   shieldTime: { icon: "⏱️", name: "Shield time",     max: 5, costs: [50, 110, 190, 300, 450], eff: (l) => `shield stays up ${(1.5 + l * 0.1).toFixed(1)} sec` },
   ammo:       { icon: "🚀", name: "Special ammo",    max: 3, costs: [80, 180, 320],          eff: (l) => l ? `+${l * 25}% special weapon ammo` : "normal special weapon ammo" },
   magnet:     { icon: "🧲", name: "Stardust magnet", max: 3, costs: [60, 150, 300],          eff: (l) => ["no magnet", "small pull range", "medium pull range", "large pull range"][l] },
+  overdrive:  { icon: "⚡", name: "Overdrive",       max: 3, costs: [500, 900, 1400],        needs: 4,
+                eff: (l) => l ? `${l + 2} sec of super-fire when the bar is full` : "no overdrive" },
 };
 const SH_UP_IDS = Object.keys(SH_UPS);
 const shUp = (ship, k) => ((SH.up[ship] || {})[k] || 0);
@@ -80,12 +87,14 @@ const SH_UP_ORE = {
   shieldCd:   { 5: { ruby: 2 } },
   shieldTime: { 5: { diamond: 6 } },
   ammo:       { 3: { ruby: 1 } },
+  overdrive:  { 2: { diamond: 8 }, 3: { ruby: 3 } },
 };
 const shVault = () => (state.mine && state.mine.vault) || {};
 const shUpOre = (ship, k) => { const l = shUp(ship, k); return l >= SH_UPS[k].max ? null : (SH_UP_ORE[k] || {})[l + 1] || null; };
 const shHasOre = (ore) => !ore || Object.keys(ore).every(o => (shVault()[o] || 0) >= ore[o]);
 const shOreTag = (o, n) => (typeof oreIcon === "function" ? oreIcon(o) : o === "ruby" ? "🔴" : "💎") + " " + n;
-const shUpCost = (ship, k) => { const l = shUp(ship, k), U = SH_UPS[k]; return l >= U.max ? 0 : Math.round(U.costs[l] * SH_SHIPS[ship].cost / 5) * 5; };
+const shUpLocked = (k) => SH_UPS[k].needs && SH.done < SH_UPS[k].needs;
+const shUpCost = (ship, k) => { const l = shUp(ship, k), U = SH_UPS[k]; return l >= U.max || shUpLocked(k) ? 0 : Math.round(U.costs[l] * SH_SHIPS[ship].cost / 5) * 5; };
 
 /* ----- 🗺️ LEVELS (len = seconds of waves before the boss; first / again = minutes of income) ----- */
 const SH_LEVELS = [
@@ -142,11 +151,13 @@ function renderShooter() {
         📦 Shoot the glowing supply ships for special weapons: 🚀 homing missiles, ⚡ laser beam and 💠 nova spread.</p>
       <div class="shKeys muted">⌨️ Move: arrows or WASD · ⏸️ Pause: P or Esc<br>
         📱 Phone: drag anywhere on the screen to fly, and tap the buttons for the shield and special weapon.</div>
-      <div class="shBinds">${["shield", "special"].map(k => `<div class="shBind">
-          <span>${k === "shield" ? "🛡️ Shield" : "🚀 Special weapon"}</span>
+      <p class="muted">🔥 <b>Combo:</b> every enemy you destroy without losing a life adds to your streak. The streak multiplies your score: ×2 from 10 kills, ×3 from 25, ×4 from 50 and ×5 from 100. Losing a life resets it (a shield block doesn't).
+        ${SH.done >= 4 ? "⚡ <b>Overdrive</b> (upgrade): its bar fills as you destroy enemies and hit bosses. When it is full, press the key or button for a few seconds of super-fire." : ""}</p>
+      <div class="shBinds">${shBindKeys().map(k => `<div class="shBind">
+          <span>${SH_BIND_NAME[k]}</span>
           <button class="btn small ${shBinding === k ? "waiting" : ""}" data-sh-bind="${k}">${shBinding === k ? "Press a key…" : `⌨️ ${shBindLabel(k)}`}</button>
         </div>`).join("")}
-        ${SH.bind.shield || SH.bind.special ? `<button class="btn ghost small" data-sh-bind="reset">↺ Default keys</button>` : ""}
+        ${SH.bind.shield || SH.bind.special || SH.bind.overdrive ? `<button class="btn ghost small" data-sh-bind="reset">↺ Default keys</button>` : ""}
       </div>
       <label class="shAuto"><input type="checkbox" data-sh="auto" ${SH.auto ? "checked" : ""}> ${ico("sh-auto", "shAutoIco")} Auto-fire (turn it off to shoot by holding Space)</label>`, !SH.runs)}
     <div class="subLayout">${mgNav("sh", [["levels", "🚀 Levels"], ["hangar", "🛸 Hangar", shShipBuyable()], ["ups", "⬆️ Upgrades", shUpBuyable()]], shTabNow)}<div class="subMain">
@@ -197,8 +208,13 @@ function renderShooter() {
         You have ${shOreTag("diamond", `<b>${shVault().diamond || 0}</b>`)} · ${shOreTag("ruby", `<b>${shVault().ruby || 0}</b>`)}</p>
       <div class="mineUpGrid">${SH_UP_IDS.map(k => {
         const U = SH_UPS[k], l = shUp(ship, k), c = shUpCost(ship, k), ore = shUpOre(ship, k);
+        const pic = `<img class="ico mnUp" src="assets/icons/ico-sh-${k}.webp" alt="" data-fb="${U.icon}">`;
+        if (shUpLocked(k)) return `<div class="mineUp locked">
+          <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">🔒</span></div>
+          <div class="mineUpEff">A bar that fills as you destroy enemies. When it is full: 3, 4 or 5 seconds of super-fire.</div>
+          <button class="btn small" disabled>🔒 Beat level ${U.needs} first</button></div>`;
         return `<div class="mineUp ${c ? "" : "maxed"}">
-          <div class="mineUpHead"><span class="mineUpIcon">${ico("sh-" + k, "mnUp")}</span><b>${U.name}</b><span class="mineUpLv">Lv ${l}/${U.max}</span></div>
+          <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">Lv ${l}/${U.max}</span></div>
           <div class="mineUpEff">Now: ${U.eff(l)}</div>
           ${c ? `<div class="mineUpEff next">Next: ${U.eff(l + 1)}</div>
             ${ore ? `<div class="mineUpCost">${Object.keys(ore).map(o => `<span class="${(shVault()[o] || 0) >= ore[o] ? "" : "short"}">${shOreTag(o, `${shVault()[o] || 0}/${ore[o]}`)}</span>`).join("")}</div>` : ""}
@@ -207,7 +223,7 @@ function renderShooter() {
         </div>`;
       }).join("")}</div>
     </div></div></div></div>
-    <p class="muted shStatsLine">Runs: ${SH.runs} · Levels won: ${SH.wins} · Enemies destroyed: ${SH.kills.toLocaleString()} · Hits blocked: ${SH.blocks} · Stardust earned: ${SH.dustAll.toLocaleString()} · Money earned: ${fmt(SH.earned)}</p>`;
+    <p class="muted shStatsLine">Runs: ${SH.runs} · Levels won: ${SH.wins} · Enemies destroyed: ${SH.kills.toLocaleString()} · Hits blocked: ${SH.blocks} · Stardust earned: ${SH.dustAll.toLocaleString()} · Money earned: ${fmt(SH.earned)}${SH.bestStreak ? `<span class="shStreakRec"> · 🔥 Best streak: ${SH.bestStreak}</span>` : ""}</p>`;
 }
 
 function shBuyShip(id) {
@@ -236,7 +252,7 @@ $("shooterView").addEventListener("click", (e) => {
 // ⌨️ change a key: click the button, then press the new key (Esc cancels)
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-sh-bind]"); if (!b) return;
-  if (b.dataset.shBind === "reset") { SH.bind = { shield: null, special: null }; shBinding = null; save(); return renderShooter(); }
+  if (b.dataset.shBind === "reset") { SH.bind = { shield: null, special: null, overdrive: null }; shBinding = null; save(); return renderShooter(); }
   shBinding = shBinding === b.dataset.shBind ? null : b.dataset.shBind; renderShooter();
 });
 document.addEventListener("keydown", (e) => {
@@ -244,10 +260,10 @@ document.addEventListener("keydown", (e) => {
   if (state.view !== "games" || state.gamePage !== "shooter" || !$("modal").hidden) { shBinding = null; return; }
   e.preventDefault(); e.stopPropagation();
   if (e.repeat) return;
-  const a = shBinding, other = a === "shield" ? "special" : "shield";
+  const a = shBinding, other = Object.keys(SH_BIND_DEF).find(o => o !== a && shBindCodes(o).includes(e.code));
   if (e.code === "Escape") { shBinding = null; return renderShooter(); }
   if (SH_BIND_BLOCK.has(e.code)) return showNotice("⌨️ That key is used to move, shoot or pause. Pick another one.");
-  if (shBindCodes(other).includes(e.code)) return showNotice(other === "shield" ? "⌨️ That key is already used for the shield. Pick another one." : "⌨️ That key is already used for the special weapon. Pick another one.");
+  if (other) return showNotice(other === "shield" ? "⌨️ That key is already used for the shield. Pick another one." : other === "special" ? "⌨️ That key is already used for the special weapon. Pick another one." : "⌨️ That key is already used for overdrive. Pick another one.");
   SH.bind[a] = { code: e.code, label: shKeyLabel(e) };
   shBinding = null; save(); renderShooter();
 }, true);

@@ -251,7 +251,7 @@ const ACHIEVEMENTS = [
   // 🚀 Nebula Strike (🎮 Mini-games). state.shooter is set up by js/30-shooter.js, so every check is guarded.
   ...(() => {
     const N = () => state.shooter || {}, shipUps = (id) => ((N().up || {})[id] || {});
-    const maxed = (id) => typeof SH_UPS === "object" && Object.keys(SH_UPS).every(k => (shipUps(id)[k] || 0) >= SH_UPS[k].max);
+    const maxed = (id) => typeof SH_UPS === "object" && Object.keys(SH_UPS).every(k => SH_UPS[k].needs || (shipUps(id)[k] || 0) >= SH_UPS[k].max);
     return [
       { id: "shLv1",     icon: "🦀", name: "Scrap metal",         desc: "Beat the Scrap Crab in level 1 of Nebula Strike",     goal: 1, get: () => (N().done || 0) >= 1 ? 1 : 0 },
       { id: "shLv2",     icon: "🐝", name: "Hive buster",         desc: "Beat the Hive Queen in level 2 of Nebula Strike",     goal: 1, get: () => (N().done || 0) >= 2 ? 1 : 0 },

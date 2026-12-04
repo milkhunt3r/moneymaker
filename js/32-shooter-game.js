@@ -54,12 +54,32 @@ const SH_SPECIAL = {
   spread:  { ammo: 6, icon: "💠", name: "Nova spread", cd: 0.35 },
 };
 
+/* 🔥 COMBO: enemies destroyed in a row without losing a life (a shield block keeps it).
+   The streak sets the score multiplier: ×2 from 10 kills, ×3 from 25, ×4 from 50, ×5 from 100 (boss points too). */
+const SH_COMBO = [0, 10, 25, 50, 100];
+const shMult = (n) => SH_COMBO.filter(k => n >= k).length;
+const SH_COMBO_COL = ["#ffffff", "#7ad7ff", "#8dff8a", "#ffd34d", "#ff7a3b"];
+/* ⚡ OVERDRIVE (upgrade, after level 4): the bar fills as you kill (each kill adds its stardust value, 1–5;
+   boss damage adds 1 per 2% of its health). Full at SH_OD_FULL: press the key / button for 3, 4 or 5 s of super-fire
+   (fire rate × SH_OD_RATE plus two extra angled bolts every volley). The bar doesn't fill while overdrive runs. */
+const SH_OD_FULL = 40, SH_OD_RATE = 2.5;
+function shOdCharge(R, v) {
+  if (!R.st.od || R.odT > 0 || R.od >= SH_OD_FULL) return;
+  R.od = Math.min(SH_OD_FULL, R.od + v);
+  if (R.od >= SH_OD_FULL) shText(R.p.x, R.p.y - 70, t("⚡ OVERDRIVE READY!"), "#ffb13b");
+}
+function shUseOverdrive(R) {
+  if (!R || !R.st.od || R.od < SH_OD_FULL || R.odT > 0 || R.phase === "dead" || R.phase === "intro" || R.end) return;
+  R.od = 0; R.odT = R.st.od; R.odUsed++;
+  shRing(R.p.x, R.p.y, 90, "rgba(255,170,60,0.95)"); shFx(R.p.x, R.p.y, 22, "#ffb13b", 240, 3);
+  shText(R.p.x, R.p.y - 46, t("⚡ OVERDRIVE!"), "#ffb13b");
+}
 const shBossList = (R) => R.cfg.bosses || (R.cfg.boss ? [R.cfg.boss] : []);
 function shStats() {
   const id = SH.ship, s = SH_SHIPS[id], u = (k) => shUp(id, k);
   return { id, speed: s.speed, hearts: s.hearts + u("hull"), dmg: s.dmg * (1 + 0.15 * u("dmg")), dmgMul: 1 + 0.15 * u("dmg"),
     rate: s.rate * (1 + 0.1 * u("rate")), shieldCd: 15 - u("shieldCd"), shieldTime: 1.5 + 0.1 * u("shieldTime"),
-    ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], gun: s.gun, w: s.w, hit: s.hit, img: "ship-" + id };
+    ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: "ship-" + id };
 }
 
 /* ---------------------------------------------------------------------
@@ -72,7 +92,7 @@ function shStart(lv) {
   shR = { lv, L, cfg, st, t: 0, phase: "intro", bgX: 0,
     p: { x: 150, y: SHH / 2, hearts: st.hearts, inv: 2, cool: 0, shield: 0, shieldCd: 0, special: null, ammo: 0, spCool: 0, tdx: 0, tdy: 0 },
     en: [], pb: [], eb: [], fx: [], pk: [], beams: [], laser: 0, boss: null,
-    nextWave: 3, nextCarrier: 16, segStart: 0, bossIdx: 0, kills: 0, dust: 0, score: 0, hits: 0, blocks: 0, shake: 0, banner: null, paused: false, end: null,
+    nextWave: 3, nextCarrier: 16, segStart: 0, bossIdx: 0, kills: 0, streak: 0, bestStreak: 0, mult: 1, od: 0, odT: 0, odUsed: 0, dust: 0, score: 0, hits: 0, blocks: 0, shake: 0, banner: null, paused: false, end: null,
     stars: Array.from({ length: 90 }, (_, i) => ({ x: Math.random() * SHW, y: Math.random() * SHH, z: i % 3 })),
     planet: { x: SHW + 200, y: shRand(120, 420), r: Math.round(shRand(50, 90)), next: 40 } };
   shR.banner = cfg.survive ? { big: t(`Level ${lv}`), small: t("Survive for 5 minutes!"), life: 3 } : { big: t(`Level ${lv}`), small: t(L.name), life: 3 };
@@ -86,6 +106,8 @@ function shRecordScore(R) {
   if (!R || R.scored) return; R.scored = true;
   SH.bestScore = SH.bestScore || {};
   R.newBest = R.score > 0 && R.score > (SH.bestScore[R.lv] || 0);
+  R.newStreak = R.bestStreak >= 10 && R.bestStreak > (SH.bestStreak || 0);
+  if (R.bestStreak > (SH.bestStreak || 0)) SH.bestStreak = R.bestStreak;
   if (R.newBest) SH.bestScore[R.lv] = R.score;
 }
 function shQuit() {
@@ -209,6 +231,8 @@ function shGun(R) {
     shPlayerShot(nx + 4, P.y + 1, 820, 0, st.dmg, "royal", 6);
     [-0.14, 0.14].forEach(a => shPlayerShot(nx - 20, P.y, Math.cos(a) * 760, Math.sin(a) * 760, st.dmg * 0.32, "side", 4));
   }
+  // ⚡ overdrive: two extra angled bolts every volley
+  if (R.odT > 0) [-0.2, 0.2].forEach(a => shPlayerShot(nx - 10, P.y, Math.cos(a) * 820, Math.sin(a) * 820, st.dmg * 0.6, "side", 5));
 }
 function shUseSpecial(R) {
   const P = R.p; if (!P.special || P.ammo <= 0 || P.spCool > 0 || R.phase === "dead") return;
@@ -246,7 +270,12 @@ function shDrop(k, x, y, v = 0) { shR.pk.push({ k, x, y, v, t: 0, vx: k === "dus
 function shKill(e) {
   const R = shR;
   e.dead = true; R.kills++; SH.kills++;
-  const pts = shPoints(e); R.score += pts;
+  // 🔥 streak and multiplier
+  R.streak++; if (R.streak > R.bestStreak) R.bestStreak = R.streak;
+  const m = shMult(R.streak);
+  if (m > R.mult) { R.mult = m; R.multPop = 1; shText(R.p.x, R.p.y - 46, `🔥 ${t("COMBO")} ×${m}!`, SH_COMBO_COL[m - 1]); }
+  shOdCharge(R, shClamp(e.dust, 1, 5));
+  const pts = shPoints(e) * R.mult; R.score += pts;
   if (pts >= 250) shText(e.x, e.y - e.r - 6, `+${pts}`, "#ffd34d");
   shBoom(e.x, e.y, e.r);
   if (e.type === "carrier") {
@@ -282,6 +311,8 @@ function shHurt(R) {
     return "blocked";
   }
   P.hearts--; R.hits++; P.inv = 1.6; R.shake = 0.35;
+  if (R.streak >= 10) shText(P.x, P.y + 46, t("Streak lost"), "#ff8a8a");
+  R.streak = 0; R.mult = 1;
   shBoom(P.x, P.y, 22);
   if (P.hearts <= 0) {
     R.phase = "dead"; R.deadT = 0; shBoom(P.x, P.y, 60); shFx(P.x, P.y, 40, "#ffffff", 260, 3); R.shake = 0.7;
@@ -554,7 +585,8 @@ function shBossKilled(R, b) {
   R.en.forEach(e => { if (!e.dead) { e.dead = true; shBoom(e.x, e.y, e.r); } });
   const d = Math.round(b.def.dust);
   R.dust += d; SH.dust += d; SH.dustAll += d;
-  R.score += SH_BOSS_POINTS[b.k]; shText(b.x, b.y - 90, `+${SH_BOSS_POINTS[b.k].toLocaleString()} ⭐`, "#ffd34d");
+  const bp = SH_BOSS_POINTS[b.k] * R.mult;
+  R.score += bp; shText(b.x, b.y - 90, `+${bp.toLocaleString()} ⭐${R.mult > 1 ? ` (×${R.mult})` : ""}`, "#ffd34d");
   shText(b.x, b.y - 60, `+${d} ✨`, "#ffe66b");
 }
 
@@ -593,8 +625,10 @@ function shUpdate(dt) {
     P.cool -= dt; P.spCool -= dt; P.inv -= dt;
     if (P.shield > 0) P.shield -= dt;
     if (P.shieldCd > 0) P.shieldCd -= dt;
-    const firing = (SH.auto || shKeys.Space || shKeys.KeyJ || R.touching) && R.phase !== "intro" && R.phase !== "won";
-    if (firing && P.cool <= 0) { shGun(R); P.cool = 1 / st.rate; }
+    if (R.odT > 0) R.odT = Math.max(0, R.odT - dt);
+    if (R.multPop > 0) R.multPop = Math.max(0, R.multPop - dt * 2);
+    const firing = (SH.auto || shKeys.Space || shKeys.KeyJ || R.touching || R.odT > 0) && R.phase !== "intro" && R.phase !== "won";
+    if (firing && P.cool <= 0) { shGun(R); P.cool = 1 / (st.rate * (R.odT > 0 ? SH_OD_RATE : 1)); }
   } else if ((R.deadT += dt) > 1.8 && !R.end) shLose();
 
   // 🗺️ director
@@ -685,7 +719,7 @@ function shUpdate(dt) {
     if (!s.dead && b) for (const [cx, cy, cr] of bc) {
       if (shDist2(cx, cy, s.x, s.y) > (cr + s.r) ** 2) continue;
       s.dead = true; shFx(s.x, s.y, 3, "#fff2a8", 90, 2);
-      if (b.inv <= 0) { b.hp -= s.dmg; b.flash = 0.06; if (b.hp <= 0) shBossKilled(R, b); }
+      if (b.inv <= 0) { b.hp -= s.dmg; b.flash = 0.06; shOdCharge(R, s.dmg / b.max * 50); if (b.hp <= 0) shBossKilled(R, b); }
       break;
     }
   }
@@ -694,7 +728,7 @@ function shUpdate(dt) {
     R.laser -= dt;
     const dps = 60 * st.dmgMul;
     for (const e of R.en) if (!e.dead && e.x > P.x && Math.abs(e.y - P.y) < e.r + 14) shHitEnemy(e, dps * dt);
-    if (b && b.inv <= 0 && bc.some(([cx, cy, cr]) => cx > P.x && Math.abs(cy - P.y) < cr + 14)) { b.hp -= dps * dt; b.flash = 0.05; if (b.hp <= 0) shBossKilled(R, b); }
+    if (b && b.inv <= 0 && bc.some(([cx, cy, cr]) => cx > P.x && Math.abs(cy - P.y) < cr + 14)) { b.hp -= dps * dt; b.flash = 0.05; shOdCharge(R, dps * dt / b.max * 50); if (b.hp <= 0) shBossKilled(R, b); }
     for (const s of R.eb) if (s.x > P.x && Math.abs(s.y - P.y) < 18) s.dead = true;
   }
   if (b && R.phase === "boss" && !b.dead && b.hp > 0) {
@@ -1029,6 +1063,12 @@ function shDraw() {
       g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.5 + Math.random() * 0.3;
       g.fillStyle = shRad(g, P.x - st.w * 0.5, P.y, 1, 16, ["rgba(255,200,120,0.9)", "rgba(255,100,40,0)"]);
       g.fillRect(P.x - st.w * 0.5 - 18, P.y - 16, 36, 32); g.restore();
+      if (R.odT > 0) {   // ⚡ overdrive glow
+        const r = st.w * (0.62 + 0.05 * Math.sin(R.t * 20));
+        g.save(); g.globalCompositeOperation = "lighter";
+        g.fillStyle = shRad(g, P.x, P.y, r * 0.2, r, ["rgba(255,190,80,0.45)", "rgba(255,110,30,0.2)", "rgba(255,80,20,0)"]);
+        g.beginPath(); g.ellipse(P.x, P.y, r, r * 0.7, 0, 0, Math.PI * 2); g.fill(); g.restore();
+      }
       shDrawImg(g, st.img, P.x, P.y, st.w);
     }
     if (P.shield > 0) {
@@ -1074,6 +1114,28 @@ function shDrawHud(g, R) {
   { g.font = "800 17px system-ui, sans-serif"; const w = g.measureText(String(R.dust)).width, pic = shIcon("dust");
     if (pic) g.drawImage(pic, SHW - 70 - w - 24, 10, 20, 20); else shTextOut(g, "✨", SHW - 70 - w - 4, 21, 17, "#ffe66b", "right"); }
   shTextOut(g, `⭐ ${R.score.toLocaleString()}`, SHW - 150, 21, 17, "#fff", "right");
+  // 🔥 streak and multiplier (under the score)
+  if (R.streak > 0 || R.mult > 1) {
+    const m = R.mult, col = SH_COMBO_COL[m - 1], nx = SH_COMBO[m], sz = 15 + 6 * (R.multPop || 0);
+    const cx = 510;   // centred under the progress / boss bar
+    shTextOut(g, `🔥 ${R.streak}`, cx - 6, 52, 15, "#ffd9a8", "right");
+    shTextOut(g, `×${m}`, cx + 6, 52, sz, col, "left");
+    if (nx) {   // progress to the next multiplier
+      const k = (R.streak - SH_COMBO[m - 1]) / (nx - SH_COMBO[m - 1]);
+      g.fillStyle = "rgba(255,255,255,0.15)"; g.fillRect(cx - 60, 64, 120, 4);
+      g.fillStyle = SH_COMBO_COL[m]; g.fillRect(cx - 60, 64, 120 * k, 4);
+    }
+  }
+  // ⚡ overdrive bar (under the hearts)
+  if (st.od) {
+    const full = R.od >= SH_OD_FULL, on = R.odT > 0, k = on ? R.odT / st.od : R.od / SH_OD_FULL, ox = 14, ow = 140;
+    g.fillStyle = "rgba(8,4,24,0.55)"; g.fillRect(ox - 4, 44, ow + 8, 16);
+    g.fillStyle = "rgba(255,255,255,0.12)"; g.fillRect(ox + 18, 48, ow - 18, 8);
+    g.fillStyle = on ? (Math.floor(R.t * 10) % 2 ? "#ffd34d" : "#ff8a2b") : full ? (Math.floor(R.t * 4) % 2 ? "#ffb13b" : "#ffe08a") : "#ff9a3b";
+    g.fillRect(ox + 18, 48, (ow - 18) * k, 8);
+    shTextOut(g, "⚡", ox + 7, 52, 13, "#ffd34d");
+    if (full && !on && !shTouchUI) shTextOut(g, shBindLabel("overdrive"), ox + ow + 10, 52, 12, "#ffe08a", "left");
+  }
   // progress (waves) or boss health
   const bx = 360, bw = 300;
   if (R.boss && !R.boss.dead && !R.boss.entering) {
@@ -1138,11 +1200,12 @@ function shPause(on) {
     if (on) o.innerHTML = `<div class="shPanel"><h2>⏸️ Paused</h2>
       <p class="muted">Level ${R.lv}: ${R.L.name} · ${shClock(R.t)}</p>
       <div class="shScore">⭐ Score: <b>${R.score.toLocaleString()}</b></div>
+      <p class="muted">🔥 Streak: <b>${R.streak}</b> · ×${R.mult} score</p>
       <div class="moneyRow" style="justify-content:center"><button class="btn big" data-shp="resume">▶ Resume</button>
       <button class="btn ghost" data-shp="quit">${sxI("quit")}<span>Quit level</span></button></div>
       <div class="shPauseKeys">${shTouchUI
-        ? `<span>👆 Drag anywhere to fly</span><span>🛡️ Shield button</span><span>🚀 Special weapon button</span><span>⏸️ Pause button</span>`
-        : `<span><b>⬆️⬇️⬅️➡️ / WASD</b> Move</span><span><b>${shBindLabel("shield")}</b> 🛡️ Shield</span><span><b>${shBindLabel("special")}</b> 🚀 Special weapon</span>
+        ? `<span>👆 Drag anywhere to fly</span><span>🛡️ Shield button</span><span>🚀 Special weapon button</span>${R.st.od ? "<span>⚡ Overdrive button</span>" : ""}<span>⏸️ Pause button</span>`
+        : `<span><b>⬆️⬇️⬅️➡️ / WASD</b> Move</span><span><b>${shBindLabel("shield")}</b> 🛡️ Shield</span><span><b>${shBindLabel("special")}</b> 🚀 Special weapon</span>${R.st.od ? `<span><b>${shBindLabel("overdrive")}</b> ⚡ Overdrive</span>` : ""}
            <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>${gfCan() ? `<span><b>F</b> ${GF_SVG} Full screen</span>` : ""}`}</div>
       <p class="muted">If you quit, you keep the stardust you collected.</p></div>`;
   }
@@ -1155,7 +1218,7 @@ function shShowEnd() {
     ? `<div class="shPanel win"><h2>🏆 Level ${R.lv} cleared!</h2>
         ${R.cfg.survive ? `<p>You survived <b>${shClock(R.cfg.survive)}</b> in the pirates' graveyard!</p>` : `<p><b>${R.L.boss}</b> was defeated in ${shClock(R.t)}.</p>`}
         <div class="shScore">⭐ Score: <b>${R.score.toLocaleString()}</b>${R.newBest ? ` <span class="shNewBest">${sxI("newbest")}New best score!</span>` : ""}</div>
-        <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>${sxI("lives")}Lives lost: <b>${R.hits}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span></div>
+        <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>${sxI("lives")}Lives lost: <b>${R.hits}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span><span>🔥 Best streak: <b>${R.bestStreak}</b>${R.newStreak ? " · 🏅 new record!" : ""}</span></div>
         ${E.loot ? shLootHtml(E) : `<div class="shEndReward"><span>💰 <b>+${fmt(E.money)}</b></span><span>${shDustIco} <b>+${R.dust.toLocaleString()}</b> stardust</span></div>`}
         ${E.first ? `<p class="shFirst">⭐ First clear!${R.lv < SH_LEVELS.length ? ` Level ${R.lv + 1} is now open.` : " You beat every level!"}</p>` : ""}
         <div class="moneyRow" style="justify-content:center" ${E.loot && !E.opened ? "hidden" : ""}>
@@ -1164,7 +1227,7 @@ function shShowEnd() {
     : `<div class="shPanel lose"><h2>${sxI("destroyed")}Your ship was destroyed</h2>
         <p>You made it ${E.pct}% of the way through level ${R.lv}. The level starts over from the beginning.</p>
         <div class="shScore">⭐ Score: <b>${R.score.toLocaleString()}</b>${R.newBest ? ` <span class="shNewBest">${sxI("newbest")}New best score!</span>` : ""}</div>
-        <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span></div>
+        <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span><span>🔥 Best streak: <b>${R.bestStreak}</b>${R.newStreak ? " · 🏅 new record!" : ""}</span></div>
         <p>${shDustIco} You keep the <b>${R.dust.toLocaleString()}</b> stardust you collected. Spend it on upgrades in the hangar.</p>
         <div class="moneyRow" style="justify-content:center"><button class="btn big" data-shp="again">${sxI("again")}<span>Try again</span></button>
           <button class="btn ghost" data-shp="hangar">🛸 Hangar</button></div></div>`;
@@ -1233,6 +1296,7 @@ function shRenderPlay() {
         <div class="shTouch ${shTouchUI ? "" : "off"}">
           <button class="shTBtn sp" data-shp="special" aria-label="Special weapon">${ico("sh-btn-special")}</button>
           <button class="shTBtn sh" data-shp="shield" aria-label="Shield">${ico("sh-btn-shield")}</button>
+          ${shR.st.od ? `<button class="shTBtn od" data-shp="overdrive" aria-label="Overdrive"><img class="ico" src="assets/icons/ico-sh-btn-overdrive.webp" alt="" data-fb="⚡"></button>` : ""}
         </div>
         <div class="shOverlay" id="shOverlay" hidden></div>
       </div>
@@ -1278,6 +1342,7 @@ $("shooterView").addEventListener("pointerdown", (e) => {
   const a = b.dataset.shp;
   if (a === "shield") { e.preventDefault(); shUseShield(shR); }
   if (a === "special") { e.preventDefault(); shUseSpecial(shR); }
+  if (a === "overdrive") { e.preventDefault(); shUseOverdrive(shR); }
 });
 $("shooterView").addEventListener("click", (e) => {
   const b = e.target.closest("[data-shp]"); if (!b || !shR) return;
@@ -1292,8 +1357,8 @@ $("shooterView").addEventListener("click", (e) => {
 });
 const SH_GAME_KEYS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "Space", "KeyJ", "KeyP", "Escape"]);
 document.addEventListener("keydown", (e) => {
-  const isShield = shBindCodes("shield").includes(e.code), isSpecial = shBindCodes("special").includes(e.code);
-  if (!shR || !shVisible() || !(SH_GAME_KEYS.has(e.code) || isShield || isSpecial) || e.target.closest("input, textarea, select")) return;
+  const isShield = shBindCodes("shield").includes(e.code), isSpecial = shBindCodes("special").includes(e.code), isOd = shBindCodes("overdrive").includes(e.code);
+  if (!shR || !shVisible() || !(SH_GAME_KEYS.has(e.code) || isShield || isSpecial || isOd) || e.target.closest("input, textarea, select")) return;
   e.preventDefault();
   if (e.code === "KeyP" || e.code === "Escape") { if (!e.repeat && !shR.end && !gfEscEaten(e)) shPause(!shR.paused); return; }
   if (shR.paused || shR.end) return;
@@ -1301,6 +1366,7 @@ document.addEventListener("keydown", (e) => {
   if (e.repeat) return;
   if (isShield) shUseShield(shR);
   if (isSpecial) shUseSpecial(shR);
+  if (isOd) shUseOverdrive(shR);
 });
 document.addEventListener("keyup", (e) => { shKeys[e.code] = false; });
 document.addEventListener("visibilitychange", () => { if (document.hidden && shR && !shR.end) shPause(true); });

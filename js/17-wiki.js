@@ -401,6 +401,8 @@ function wikiArt() {
     <p>📦 <b>Supply ships</b> (glowing capsules) fly by every 20–28 sec. Shoot them for a special weapon or an extra life:
       🚀 homing missiles (8 shots), ⚡ laser beam (3 shots, hits everything in a line and erases enemy shots) and 💠 nova spread (6 shots of 9 bullets that go through enemies).
       Picking up the same weapon adds ammo; a different one replaces it.</p>
+    <p>🔥 <b>Combo:</b> every enemy you destroy without losing a life adds to your streak (shown under your score). The streak multiplies the points of every kill, bosses included: ×2 from 10 kills, ×3 from 25, ×4 from 50 and ×5 from 100. Losing a life resets it; a shield block doesn't. Your best streak ever is shown in the hangar.</p>
+    <p>⚡ <b>Overdrive</b> (upgrade, opens after you beat level 4): a bar under your lives fills as you destroy enemies (bigger enemies fill it more) and damage bosses. When it is full, press C / U or the ⚡ button for 3, 4 or 5 seconds of super-fire: your gun fires 2.5 times faster, shoots two extra angled bolts and keeps firing even with auto-fire off. The bar doesn't fill while overdrive is running.</p>
     <p>✨ <b>Stardust</b> drops from enemies and bosses and is paid for clearing a level (you keep what you collected even if you lose).
       It buys ships and upgrades in the 🛸 hangar. Every ship has its own upgrades.</p>
     ${wt(["Ship", "Price", "Speed", "Lives", "Gun"], SH_SHIP_IDS.map(id => { const s = SH_SHIPS[id];
