@@ -319,8 +319,9 @@ casinoRecord = function (w, r) {
 Object.assign(SND, {
   laser:     { gap: 80,   play: () => { sndTone(sndJit(1400, 0.05), 0, 0.07, { type: "square", gain: 0.035, to: 600 }); } },
   hit:       { gap: 50,   play: () => { sndNoise(0.02, { gain: 0.05, hp: 2000 }); sndTone(300, 0, 0.03, { type: "square", gain: 0.03 }); } },
-  boom:      { gap: 60,   play: () => { sndNoise(0.25, { gain: 0.14, hp: 200 }); sndTone(sndJit(120, 0.1), 0, 0.25, { gain: 0.14, to: 50 }); } },
-  bigboom:   { gap: 200,  play: () => { sndNoise(0.7, { gain: 0.2, hp: 90 }); sndTone(90, 0, 0.8, { gain: 0.2, to: 30 }); sndNoise(0.3, { gain: 0.08, hp: 1500, delay: 0.25 }); } },
+  // 💥 explosions: soft, short "poofs" (they happen a lot, so they stay in the background)
+  boom:      { gap: 90,   play: () => { sndNoise(0.16, { gain: 0.05, hp: 500 }); sndTone(sndJit(140, 0.1), 0, 0.16, { gain: 0.05, to: 70, attack: 0.01 }); } },
+  bigboom:   { gap: 250,  play: () => { sndNoise(0.45, { gain: 0.08, hp: 300 }); sndTone(100, 0, 0.5, { gain: 0.08, to: 45, attack: 0.02 }); sndNoise(0.2, { gain: 0.03, hp: 2000, delay: 0.15 }); } },
   hurt:      { gap: 300,  play: () => { sndTone(300, 0, 0.3, { type: "square", gain: 0.07, to: 80 }); sndNoise(0.15, { gain: 0.08, hp: 600 }); } },
   shieldUp:  { gap: 300,  play: () => { sndTone(400, 0, 0.25, { gain: 0.1, to: 1200 }); sndTone(1800, 0, 0.2, { gain: 0.03, delay: 0.15 }); } },
   shieldBreak: { gap: 300, play: () => { sndNoise(0.25, { gain: 0.12, hp: 4000 }); [2000, 2600, 1700].forEach((f, i) => sndTone(f, 0, 0.12, { type: "triangle", gain: 0.06, delay: i * 0.04 })); } },
