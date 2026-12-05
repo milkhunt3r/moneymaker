@@ -67,14 +67,20 @@ const SND = {
     sndTone(165, 0, 0.45, { type: "triangle", gain: 0.12, delay: 0.2 }); } },
 };
 const sndLast = {};
-function sfx(name) {
+let sndAny = -1e9;   // when the last sound played (a plain button click stays silent if something else just played)
+function sfx(name, arg) {
   const s = SND[name];
   if (!s || !sndReady || !sndOn() || document.hidden || sndCtx.state !== "running") return;
+  if (s.cas && state.view !== "casino") return;   // 🎰 casino sounds only while you're in the Casino (not auto-play on other tabs)
   const now = performance.now();
   if (sndLast[name] != null && now - sndLast[name] < s.gap) return;
-  sndLast[name] = now;
-  try { s.play(); } catch (e) {}
+  sndLast[name] = now; sndAny = now;
+  try { s.play(arg); } catch (e) {}
 }
+// a sound for a moment that happened before the first click (e.g. the "welcome back" pop-up): plays at the first click
+let sndQueued = null;
+function sfxSoon(name) { if (sndReady) sfx(name); else sndQueued = { name, at: Date.now() }; }
+document.addEventListener("pointerdown", () => { if (sndQueued && Date.now() - sndQueued.at < 20000) { const n = sndQueued.name; setTimeout(() => sfx(n), 60); } sndQueued = null; }, true);
 
 /* ----- ⤵️ where the sounds happen ----- */
 // 🪙 the coin (only real clicks that count: the "too fast" shake stays silent)
@@ -146,3 +152,162 @@ function sndToggleMute() {
   state.sndMute = !state.sndMute; sndLevel(); save();
   const t = $("orSndMute"); if (t) t.classList.toggle("on", !!state.sndMute);
 }
+
+/* =====================================================================
+   🔊 MORE SOUNDS: UI, alerts, chimes, money (stage 1) and the 🎰 casino (stage 2)
+   ===================================================================== */
+Object.assign(SND, {
+  // 🖱️ UI
+  ui:        { gap: 40,   play: () => { sndTone(sndJit(950, 0.03), 0, 0.03, { type: "triangle", gain: 0.06 }); sndNoise(0.015, { gain: 0.03, hp: 5000 }); } },
+  tab:       { gap: 60,   play: () => { sndTone(480, 0, 0.08, { gain: 0.08, to: 820 }); } },
+  toggleOn:  { gap: 60,   play: () => { sndTone(660, 0, 0.06, { type: "triangle", gain: 0.09 }); sndTone(990, 0, 0.08, { type: "triangle", gain: 0.09, delay: 0.05 }); } },
+  toggleOff: { gap: 60,   play: () => { sndTone(990, 0, 0.06, { type: "triangle", gain: 0.08 }); sndTone(560, 0, 0.08, { type: "triangle", gain: 0.08, delay: 0.05 }); } },
+  open:      { gap: 90,   play: () => { sndTone(380, 0, 0.1, { gain: 0.07, to: 720 }); sndTone(1440, 0, 0.06, { gain: 0.02, delay: 0.05 }); } },
+  close:     { gap: 90,   play: () => { sndTone(700, 0, 0.09, { gain: 0.06, to: 380 }); } },
+  error:     { gap: 300,  play: () => { sndTone(150, 0, 0.12, { type: "sawtooth", gain: 0.05 }); sndTone(120, 0, 0.14, { type: "sawtooth", gain: 0.05, delay: 0.1 }); } },
+  // 🔔 alerts
+  warn:      { gap: 1500, play: () => { [880, 660, 880, 660].forEach((f, i) => sndTone(f, 0, 0.11, { type: "triangle", gain: 0.1, delay: i * 0.12 })); } },
+  notify:    { gap: 800,  play: () => { sndTone(1175, 0, 0.18, { gain: 0.1 }); sndTone(1568, 0, 0.25, { gain: 0.08, delay: 0.08 }); } },
+  countdown: { gap: 700,  play: () => { sndTone(880, 0, 0.09, { gain: 0.1 }); } },
+  timeup:    { gap: 2000, play: () => { [988, 988, 740].forEach((f, i) => sndTone(f, 0, i === 2 ? 0.35 : 0.12, { type: "square", gain: 0.05, delay: i * 0.16 })); } },
+  // 🎵 chimes
+  reward:    { gap: 800,  play: () => { [784, 988, 1319, 1568].forEach((f, i) => sndTone(f, 0, 0.3, { gain: 0.11, delay: i * 0.06 })); } },
+  levelup:   { gap: 1500, play: () => { [523, 659, 784].forEach((f, i) => sndTone(f, 0, 0.12, { type: "triangle", gain: 0.14, delay: i * 0.08 }));
+    sndTone(1047, 0, 0.5, { type: "triangle", gain: 0.16, delay: 0.26 }); sndTone(2093, 0, 0.3, { gain: 0.04, delay: 0.26 }); } },
+  // 💰 money
+  coinrain:  { gap: 1500, play: () => { for (let i = 0; i < 16; i++) sndTone(sndJit(2200, 0.3), 0, 0.07, { type: "triangle", gain: 0.07, delay: i * 0.045 + Math.random() * 0.03 }); } },
+  tick:      { gap: 1800, play: () => { sndTone(2600, 0, 0.02, { gain: 0.025 }); } },
+  // 🎰 casino (only while the Casino is on screen)
+  chip:      { gap: 45, cas: true, play: () => { sndNoise(0.03, { gain: 0.12, hp: 2500 }); sndTone(sndJit(2200, 0.06), 0, 0.03, { gain: 0.05 }); } },
+  card:      { gap: 55, cas: true, play: () => { sndNoise(0.06, { gain: 0.1, hp: 1800 }); sndTone(260, 0, 0.04, { gain: 0.05 }); } },
+  flip:      { gap: 80, cas: true, play: () => { sndNoise(0.04, { gain: 0.09, hp: 3000 }); sndTone(1200, 0, 0.02, { gain: 0.04 }); } },
+  peg:       { gap: 18, cas: true, play: (row = 0) => { sndTone(sndJit(1300 + row * 85, 0.03), 0, 0.04, { gain: 0.06 }); } },
+  plinkLow:  { gap: 60, cas: true, play: () => { sndTone(220, 0, 0.12, { gain: 0.08, to: 130 }); } },
+  plinkOk:   { gap: 60, cas: true, play: () => { sndTone(1047, 0, 0.12, { gain: 0.08 }); sndTone(1319, 0, 0.16, { gain: 0.08, delay: 0.05 }); } },
+  reel:      { gap: 40, cas: true, play: () => { sndNoise(0.02, { gain: 0.08, hp: 5000 }); sndTone(sndJit(1700, 0.05), 0, 0.015, { gain: 0.05 }); } },
+  ball:      { gap: 25, cas: true, play: () => { sndTone(sndJit(2600, 0.08), 0, 0.012, { gain: 0.06 }); sndNoise(0.012, { gain: 0.05, hp: 4000 }); } },
+  ballDrop:  { gap: 500, cas: true, play: () => { sndTone(3000, 0, 0.02, { gain: 0.08 }); sndTone(1800, 0, 0.03, { gain: 0.08, delay: 0.06 }); sndTone(140, 0, 0.12, { gain: 0.08, delay: 0.06 }); } },
+  climb:     { gap: 100, cas: true, play: (step = 0) => { sndTone(400 + step * 60, 0, 0.1, { type: "triangle", gain: 0.1 }); } },
+  win:       { gap: 600, cas: true, play: () => { [659, 784, 1047].forEach((f, i) => sndTone(f, 0, 0.16, { type: "triangle", gain: 0.12, delay: i * 0.08 })); } },
+  lose:      { gap: 600, cas: true, play: () => { sndTone(392, 0, 0.16, { type: "triangle", gain: 0.08 }); sndTone(311, 0, 0.26, { type: "triangle", gain: 0.08, delay: 0.14 }); } },
+  jackpot:   { gap: 2000, cas: true, play: () => { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => sndTone(f, 0, 0.3, { type: "triangle", gain: 0.12, delay: i * 0.07 }));
+    sndTone(2093, 0, 0.8, { type: "triangle", gain: 0.1, delay: 0.45 }); SND.coinrain.play(); } },
+});
+
+/* ----- 🖱️ UI ----- */
+const SND_QUIET = "#coin, .shTBtn, .rhTBtn, canvas, [data-nestauto], .nestBtn";   // these have their own sounds (or none)
+document.addEventListener("click", (e) => {
+  if (!e.isTrusted) return;
+  const el = e.target.closest("button, .btn, [role='button'], [role='switch'], .orSwitch, .orRow[data-or]");
+  if (!el || el.disabled || el.closest(SND_QUIET)) return;
+  const t = performance.now();
+  const sw = el.matches(".orSwitch, [role='switch']") ? el : el.querySelector(".orSwitch, [role='switch']");
+  if (el.closest("#tabs .tab")) return sfx("tab");
+  setTimeout(() => {
+    if (sndAny > t) return;                              // something louder already played for this click
+    if (sw) { const s2 = sw.isConnected ? sw : document.querySelector(".orSwitch.on, .orSwitch"); return sfx(s2 && s2.classList.contains("on") ? "toggleOn" : "toggleOff"); }
+    sfx("ui");
+  }, 25);
+}, true);
+// 🪟 pop-ups
+const showModal0 = showModal, hideModal0 = hideModal;
+showModal = function () { const was = $("modal").hidden; const r = showModal0.apply(this, arguments); if (was) sfx("open"); return r; };
+hideModal = function () { const was = !$("modal").hidden; const r = hideModal0.apply(this, arguments); if (was) sfx("close"); return r; };
+// ❌ errors in the bottom notice
+const showNotice0 = showNotice;
+showNotice = function (text) {
+  const r = showNotice0.apply(this, arguments);
+  if (/^\s*(❌|⛔|🚫)|not enough|you need |can't |cannot /i.test(String(text || ""))) sfx("error");
+  return r;
+};
+// 🔔 corner pop-ups: good news = chime, problems = warning, the rest = a soft ding (achievements and levels have their own)
+const showAlert0 = showAlert;
+showAlert = function (title, text, kind) {
+  const r = showAlert0.apply(this, arguments), tt = String(title || "");
+  if (/achievement|level/i.test(tt)) return r;
+  if (kind === "good" || /^\s*🎁/.test(tt)) sfx("reward");
+  else if (/fail|broke|liquidat|help|too late|crash/i.test(tt)) sfx("warn");
+  else sfx("notify");
+  return r;
+};
+// ⬆️ level-ups: 🦊 Gambler, 🦉 Investor, 🚚 Logistics
+const addXpRaw0 = addXpRaw, addInvestXp0 = addInvestXp, addLogiXp0 = addLogiXp;
+addXpRaw = function () { const b = levelInfo(state.casinoXp).level, r = addXpRaw0.apply(this, arguments); if (levelInfo(state.casinoXp).level > b) sfx("levelup"); return r; };
+addInvestXp = function () { const b = investLevel(), r = addInvestXp0.apply(this, arguments); if (investLevel() > b) sfx("levelup"); return r; };
+addLogiXp = function () { const b = logiLevel(), r = addLogiXp0.apply(this, arguments); if (logiLevel() > b) sfx("levelup"); return r; };
+// 💰 the "welcome back" money (plays at the first click, since browsers stay silent until then)
+const applyOffline0 = applyOffline;
+applyOffline = function () { const r = applyOffline0.apply(this, arguments); sfxSoon("coinrain"); return r; };
+// 🪙 a soft tick while money comes in on the Income page
+let sndMoneyWas = state.money;
+setInterval(() => { if (state.view === "income" && state.money > sndMoneyWas && !isPaused()) sfx("tick"); sndMoneyWas = state.money; }, 2000);
+// ⏳ the last 10 seconds of a tax bill, and the moment time runs out
+const taxTick0s = taxTick;
+taxTick = function () {
+  const wasPending = state.pendingTaxId;
+  const r = taxTick0s.apply(this, arguments);
+  if (wasPending == null && state.pendingTaxId != null) sfx("timeup");
+  else if (state.taxDebts.some(d => d.timeLeft > 0 && d.timeLeft <= 10) && !isPaused()) sfx("countdown");
+  return r;
+};
+
+/* ----- 🎰 casino ----- */
+// 🪙 chips and bet spots
+const SND_CHIP = ".chip, [data-seat], [data-bacspot], [data-bet], [data-chip], [data-freechip], [data-gcbet], [data-plinkobet], .spot";
+$("casinoView").addEventListener("click", (e) => { if (e.isTrusted && e.target.closest(SND_CHIP)) sfx("chip"); }, true);
+// 🃏 cards: one watcher for every card game (a new card = deal, a face-down card turned over = flip)
+let sndCards = { n: 0, back: 0 };
+new MutationObserver(() => {
+  const g = $("casinoGame"); if (!g) return;
+  const n = g.querySelectorAll(".pcard").length, back = g.querySelectorAll(".pcard.back").length;
+  if (n > sndCards.n) { const k = Math.min(6, n - sndCards.n); for (let i = 0; i < k; i++) setTimeout(() => sfx("card"), i * 110); }
+  else if (n === sndCards.n && back < sndCards.back) sfx("flip");
+  sndCards = { n, back };
+}).observe($("casinoGame"), { childList: true, subtree: true });
+// 🔻 Plinko: a "plink" at every peg (higher as the ball falls), then a sound for the slot it lands in
+const plinkoDrop0 = plinkoDrop;
+plinkoDrop = function () {
+  const before = new Set(plinko.balls);
+  const r = plinkoDrop0.apply(this, arguments);
+  plinko.balls.filter(b => !before.has(b)).forEach((b, j) => {
+    for (let row = 0; row < PLINKO_ROWS; row++) setTimeout(() => sfx("peg", row), (row + 1) * SEG_MS + j * 7);
+  });
+  return r;
+};
+const plinkoLand0 = plinkoLand;
+plinkoLand = function (ball) {
+  const r = plinkoLand0.apply(this, arguments), m = PLINKO_MULTS[ball.slot];
+  sfx(m >= 10 ? "jackpot" : m >= 2 ? "win" : m >= 1 ? "plinkOk" : "plinkLow");
+  return r;
+};
+// 🧬 Gene Cascade: reel ticks when a spin starts
+const gcSpin0 = gcSpin;
+gcSpin = function () { for (let i = 0; i < 7; i++) setTimeout(() => sfx("reel"), i * 55); return gcSpin0.apply(this, arguments); };
+// 🎡 Roulette: the ball's clicks slow down with the wheel, then it drops into its pocket
+const animateSpin0 = animateSpin;
+animateSpin = function (table) {
+  let t = 0, dt = 45;
+  while (t < SPIN_MS - 700) { setTimeout(() => sfx("ball"), t); t += dt; dt = Math.min(420, dt * 1.07); }
+  setTimeout(() => sfx("ballDrop"), SPIN_MS - 250);
+  return animateSpin0.apply(this, arguments);
+};
+// 🪜 Sky Climb: a rising note for every step, a crash, and the cash-out
+const climbDraw0 = climbDraw;
+climbDraw = async function () {
+  const r = await climbDraw0.apply(this, arguments);
+  if (climb.crashed || !climb.active) { if (climb.crashed) sfx("lose"); } else sfx("climb", climb.step || 0);
+  return r;
+};
+const climbCashOut0 = climbCashOut;
+climbCashOut = function () { const was = climb.active, r = climbCashOut0.apply(this, arguments); if (was && !climb.active) sfx("win"); return r; };
+// 🏆 every other game's result (roulette, blackjack, video poker, Hold'em, baccarat, Gene Cascade)
+const casinoRecord0s = casinoRecord;
+casinoRecord = function (w, r) {
+  const res = casinoRecord0s.apply(this, arguments);
+  if (w > 0 && !PLINKO_TABLES[currentGame] && !/^climb/.test(String(currentGame || ""))) {
+    if (r >= w * 10) sfx("jackpot");
+    else if (r > w * 1.01) sfx("win");
+    else if (r < w * 0.99) sfx("lose");
+  }
+  return res;
+};

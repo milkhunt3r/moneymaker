@@ -4614,7 +4614,7 @@ var STAFF_PICS = ["numbers", "criminal", "embezzler", "gambler", "motivator", "f
 var staffIco = (key, o, cls = "staffI") => STAFF_PICS.includes(key) ? ico("st-" + key, cls) : (o ? o.emoji + " " : "");
 // 🧬 Gene Splicer species bonuses: +1% per discovered species of a category (geneCatCount lives in js/24-genetics.js)
 // 👽 alliance bonuses from 🌌 Space (js/34-space.js loads later)
-var alienBonus = (key) => ((__eocLoaded >= 47 && typeof spAllyBonus === "function") ? spAllyBonus(key) : 0);
+var alienBonus = (key) => ((__eocLoaded >= 46 && typeof spAllyBonus === "function") ? spAllyBonus(key) : 0);
 var geneBonus = (cat) => (typeof geneCatCount === "function" ? geneCatCount(cat) * 0.01 : 0);
 var PREF_KEYS = ["sndVol", "sndMute", "view", "coinUnit", "casinoPage", "logiPage", "rewardType", "rewardState", "gamePage", "incomePage", "achPage", "achHideDone", "achCat", "bgBright", "mapShow", "mapHidden", "cryptoChart", "cryptoTf", "cryptoMA", "investPage", "cryptoSel", "ivCard", "logiFleet", "mapBig", "mapHelp",
                    "vpPayHidden", "uthPayHidden", "groupCollapsed", "wikiPage", "numFmt", "lowFx", "popups", "mgTabs", "orDispOpen", "mgSnooze"];
@@ -5536,7 +5536,7 @@ $("shop").addEventListener("click", (event) => {
     state.special.gallery = { bought: true };
     showNotice(`🏛️ Art Gallery opened! +${fmt(GALLERY_PER_PAINTING)} / sec for each painting in your collection.`);
   }
-  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 61 && typeof giftBuy === "function")) giftBuy();
+  if (action === "buySpecial" && btn.dataset.special === "giftfactory" && (__eocLoaded >= 60 && typeof giftBuy === "function")) giftBuy();
   if (action === "buySpecial" && btn.dataset.special === "port") {
     if (state.special.port || tankersOwned() < 1 || state.money < PORT_PRICE) return;
     state.money -= PORT_PRICE;
@@ -6025,12 +6025,12 @@ function showView(view) {
   $("investView").hidden = view !== "invest";
   if (view === "shop") view = state.view = "pet";   // the old Shop page became the 🐾 Pet page
   $("petView").hidden = view !== "pet";
-  if (view === "pet" && (__eocLoaded >= 46 && typeof renderPetPage === "function")) renderPetPage();
+  if (view === "pet" && (__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
   $("logisticsView").hidden = view !== "logistics";
   $("achievementsView").hidden = view !== "achievements";
   $("wikiView").hidden = view !== "wiki";
   if ($("profileView")) $("profileView").hidden = view !== "profile";
-  if (view === "profile" && (__eocLoaded >= 59 && typeof renderProfile === "function")) renderProfile();
+  if (view === "profile" && (__eocLoaded >= 58 && typeof renderProfile === "function")) renderProfile();
   if ($("profileBtn")) $("profileBtn").classList.toggle("on", view === "profile");
   // 🎮 Mini-games: the hub, or one game page (state.gamePage: null = hub, "art", "mine")
   const gp = view === "games" ? (state.gamePage || null) : undefined;
@@ -6038,7 +6038,7 @@ function showView(view) {
   $("artView").hidden = gp !== "art";
   if (view === "logistics" && (__eocLoaded >= 26 && typeof renderSatellite === "function")) renderSatellite();
   if (gp === "art" && (__eocLoaded >= 25 && typeof renderArt === "function")) renderArt();
-  if (view === "games" && gp !== "art" && (__eocLoaded >= 32 && typeof renderGames === "function")) renderGames();
+  if (view === "games" && gp !== "art" && (__eocLoaded >= 31 && typeof renderGames === "function")) renderGames();
   if (view === "wiki" && (__eocLoaded >= 23 && typeof renderWiki === "function")) renderWiki();
   if (view === "achievements" && (__eocLoaded >= 21 && typeof renderAchievements === "function")) renderAchievements();
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
@@ -7388,7 +7388,7 @@ function investTick() {
     }
   }
 
-  if ((__eocLoaded >= 37 && typeof gfcTick === "function")) gfcTick();   // 🚚 Global Freight Co. shares
+  if ((__eocLoaded >= 36 && typeof gfcTick === "function")) gfcTick();   // 🚚 Global Freight Co. shares
   if (changed) renderProperties();
   updateInvestLive();
   return rent;
@@ -7709,7 +7709,7 @@ function showSettings(fromMenu) {
         <button class="orMini" data-or="save">Save now</button></div>
       <button class="orRow" data-or="backup">${orIcon("download")}<span class="grow">Back up or restore your game</span><span class="orArrow">›</span></button>
       <div class="orSec">Account</div>
-      <div id="orCloud">${(__eocLoaded >= 39 && typeof cloudRowsHtml === "function") ? cloudRowsHtml(true) : ""}</div>
+      <div id="orCloud">${(__eocLoaded >= 38 && typeof cloudRowsHtml === "function") ? cloudRowsHtml(true) : ""}</div>
       <button class="orSec orFold" data-or="foldDisplay" aria-expanded="${!!state.orDispOpen}"><span>Display</span><span class="orFoldHint" id="orDispHint" data-noi18n>${state.orDispOpen ? (LANG === "es" ? "▴ Ocultar" : "▴ Hide") : `${orDispSummary()} ▾`}</span></button>
       <div id="orDisplay" ${state.orDispOpen ? "" : "hidden"}>
       <div class="orRow slider">${orIcon("bright")}<span class="grow">Background brightness</span><span class="orVal" id="orBrightVal">${bgBright()}%</span>
@@ -7724,7 +7724,7 @@ function showSettings(fromMenu) {
         <span class="orLang" data-noi18n>${[["all", "All"], ["important", "Important"], ["off", "Off"]].map(([k, t]) => `<button data-popups="${k}" class="${(state.popups || "all") === k ? "on" : ""}">${LANG === "es" ? { All: "Todos", Important: "Importantes", Off: "Ninguno" }[t] : t}</button>`).join("")}</span>
         <small class="orHint">${popupHint()}</small></div>
       </div>
-      ${(__eocLoaded >= 31 && typeof sndSettingsHtml === "function") ? sndSettingsHtml(orIcon) : ""}
+      ${(__eocLoaded >= 66 && typeof sndSettingsHtml === "function") ? sndSettingsHtml(orIcon) : ""}
       <div class="orSec">Help</div>
       ${row("tips", "Show tips", `<span class="orSwitch ${state.tips.on ? "on" : ""}" id="orTips"></span>`)}
       ${row("tipsReset", "Show all tips again")}
@@ -7777,7 +7777,7 @@ $("settingsMenu").addEventListener("click", (e) => {
     save(); flushSave();
     settingsNote(saveFailedAt ? "❌ Could not save: browser storage is full." : "✅ Game saved!");
     // ☁️ signed in: also upload to the cloud now (js/29-cloud.js)
-    if (typeof cloud === "object" && cloud.user && (__eocLoaded >= 39 && typeof cloudUpload === "function")) {
+    if (typeof cloud === "object" && cloud.user && (__eocLoaded >= 38 && typeof cloudUpload === "function")) {
       if (cloud.conflict) { cloudSync(); return; }
       cloud.dirty = true;
       cloudUpload().then(ok => { if (!cloud.conflict) settingsNote(ok ? "✅ Game saved, also in the ☁️ cloud!" : "✅ Saved on this device. ❌ The cloud save failed."); });
@@ -10125,7 +10125,7 @@ function renderSpecialBusinesses() {
     [PORT_PRICE, renderPort],              // 25M
     [GALLERY_PRICE, renderGalleryBiz],     // 50M
     [RECRUIT_PRICE, renderRecruit],        // 10 scoin
-    ...((__eocLoaded >= 61 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
+    ...((__eocLoaded >= 60 && typeof renderGiftFactory === "function") ? [[GIFT_PRICE + 1, renderGiftFactory]] : []),   // 50 scoin (🎁 js/38b-gifts.js)
   ].sort((a, b) => a[0] - b[0]);
   return `<h2 class="specialHead">⭐ Special businesses</h2>` + list.map(([, fn]) => fn()).join("");
 }
@@ -14389,8 +14389,8 @@ function showArtPage(p) {
 }
 function updateArtTab() {   // the 🎮 Mini-games tab shows 🔒 until at least one mini-game is open
   const tab = document.querySelector('.tab[data-view="games"]');
-  const any = state.art.unlocked || (typeof mineUnlocked === "function" && mineUnlocked()) || ((__eocLoaded >= 44 && typeof rhUnlocked === "function") && rhUnlocked());
-  const ready = any && (__eocLoaded >= 32 && typeof mgReady === "function") && Object.keys(mgReady()).length;   // ❗ a game wants your attention
+  const any = state.art.unlocked || (typeof mineUnlocked === "function" && mineUnlocked()) || ((__eocLoaded >= 43 && typeof rhUnlocked === "function") && rhUnlocked());
+  const ready = any && (__eocLoaded >= 31 && typeof mgReady === "function") && Object.keys(mgReady()).length;   // ❗ a game wants your attention
   const html = (any ? "" : ico("lock", "lockS")) + '<img class="tabIco" src="assets/icons/tab-games.webp" alt="">Mini-games' + (ready ? ' <span class="tabWarn gold">!</span>' : "");
   if (tab && tab.innerHTML !== html) tab.innerHTML = html;
 }
@@ -15050,7 +15050,7 @@ function refreshUnlocks(first) {
   const broken = open && (logi.trucks || []).some(v => v.broken);
   const sos = open && state.space && state.space.sos;   // 🆘 an alien race needs scientists (🌌 Space)
   const html = (open ? "" : ico("lock", "lockS")) + '<img class="tabIco" src="assets/icons/tab-logistics.webp" alt="">Logistics' + (broken ? ' <span class="tabWarn" title="A truck is broken down: repair it in 🚢 Logistics">!</span>' : sos ? ' <span class="tabWarn" title="An alien race needs help: see 🚢 Logistics → 🌌 Space">!</span>'
-    : open && (__eocLoaded >= 50 && typeof spTabAlerts === "function") && spOpen() && Object.values(spTabAlerts()).some(a => a.length) ? ' <span class="tabWarn gold" title="Something is ready in 🌌 Space">!</span>' : "");
+    : open && (__eocLoaded >= 49 && typeof spTabAlerts === "function") && spOpen() && Object.values(spTabAlerts()).some(a => a.length) ? ' <span class="tabWarn gold" title="Something is ready in 🌌 Space">!</span>' : "");
   if (tab && tab.innerHTML !== html) tab.innerHTML = html;
   $("logisticsView").classList.toggle("locked", !open);
   $("logiLocked").hidden = open;
@@ -15868,158 +15868,8 @@ $("mainMenu").addEventListener("click", (e) => {
   };
 }, true);
 
-// ===== js/22c-audio.js =====
-__eocLoaded = 31;
-/* =====================================================================
-   🔊 SOUND: small sound effects made in code with the browser's Web Audio (no sound files).
-   · ⚙️ Settings → Sound: "Sound effects" volume (0–100, default 50) and "Mute all sound" (per device: state.sndVol,
-     state.sndMute are screen preferences, see PREF_KEYS in js/01-core.js).
-   · Browsers only allow sound after the player's first click / key press: the audio starts then.
-   · Silent while the tab is hidden, and each sound has a minimum gap, so offline catch-up, fast clicking or many
-     achievements at once never make a wall of noise.
-   · Sounds (sfx(name)): click (the coin), buy, upgrade (Income page purchases), milestone (money reaches a new
-     ×1,000 for the first time this run: 1K, 1M, 1B…), prestige, ach (achievement unlocked), tax (a tax bill arrives).
-   ===================================================================== */
-var sndVol = () => (typeof state.sndVol === "number" ? Math.max(0, Math.min(100, state.sndVol)) : 50);
-var sndOn = () => !state.sndMute && sndVol() > 0;
-var sndCtx = null, sndOut = null, sndReady = false;
-function sndStart() {   // after the first click / key press
-  if (sndCtx) { if (sndCtx.state === "suspended" && !document.hidden) sndCtx.resume().catch(() => {}); return; }
-  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  try {
-    sndCtx = new AC();
-    const comp = sndCtx.createDynamicsCompressor();   // keeps loud moments (many sounds together) from clipping
-    comp.threshold.value = -14; comp.ratio.value = 6;
-    sndOut = sndCtx.createGain(); sndOut.connect(comp); comp.connect(sndCtx.destination);
-    sndLevel(); sndReady = true;
-  } catch (e) { sndCtx = null; }
-}
-var sndLevel = () => { if (sndOut) sndOut.gain.value = sndOn() ? Math.pow(sndVol() / 100, 1.6) * 0.9 : 0; };
-["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, sndStart, { capture: true, passive: true }));
-document.addEventListener("visibilitychange", () => {
-  if (!sndCtx) return;
-  if (document.hidden) sndCtx.suspend().catch(() => {}); else sndCtx.resume().catch(() => {});
-});
-
-// 🎛️ building blocks
-function sndTone(f, t, dur, { type = "sine", gain = 0.2, attack = 0.005, to = null, delay = 0 } = {}) {
-  const c = sndCtx, t0 = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
-  o.type = type; o.frequency.setValueAtTime(f, t0);
-  if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
-  g.gain.setValueAtTime(0.0001, t0);
-  g.gain.exponentialRampToValueAtTime(gain, t0 + attack);
-  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  o.connect(g); g.connect(sndOut); o.start(t0); o.stop(t0 + dur + 0.05);
-}
-function sndNoise(dur, { gain = 0.15, hp = 3000, delay = 0 } = {}) {
-  const c = sndCtx, t0 = c.currentTime + delay, n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-  s.buffer = buf; f.type = "highpass"; f.frequency.value = hp; g.gain.value = gain;
-  s.connect(f); f.connect(g); g.connect(sndOut); s.start(t0);
-}
-var sndJit = (f, p = 0.04) => f * (1 + (Math.random() * 2 - 1) * p);   // a little variety, so repeats don't sound robotic
-
-// 🎵 the sounds
-var SND = {
-  click:   { gap: 35,   play: () => { const b = sndJit(1500, 0.05); sndTone(b, 0, 0.09, { type: "triangle", gain: 0.22 }); sndTone(b * 1.5, 0, 0.07, { gain: 0.08 }); } },
-  buy:     { gap: 70,   play: () => { sndNoise(0.05, { gain: 0.1, hp: 4000 }); sndTone(1318, 0, 0.12, { gain: 0.16 }); sndTone(1760, 0, 0.28, { gain: 0.18, delay: 0.07 }); sndTone(2637, 0, 0.2, { gain: 0.05, delay: 0.07 }); } },
-  upgrade: { gap: 70,   play: () => { [523, 659, 784].forEach((f, i) => sndTone(f, 0, 0.14, { type: "triangle", gain: 0.16, delay: i * 0.06 })); } },
-  milestone: { gap: 1500, play: () => {
-    [523, 659, 784, 1047].forEach((f, i) => sndTone(f, 0, 0.55, { type: "triangle", gain: 0.16, delay: i * 0.09 }));
-    [2093, 2637, 3136].forEach((f, i) => sndTone(f, 0, 0.25, { gain: 0.05, delay: 0.4 + i * 0.07 })); } },
-  prestige: { gap: 3000, play: () => {
-    sndTone(180, 0, 1.0, { gain: 0.14, to: 1100, attack: 0.3 });
-    [523, 659, 784, 1047, 1319].forEach((f, i) => sndTone(f, 0, 1.4, { type: "triangle", gain: 0.12, delay: 0.85 + i * 0.03, attack: 0.02 }));
-    for (let i = 0; i < 8; i++) sndTone(sndJit(2400 + i * 260, 0.08), 0, 0.18, { gain: 0.04, delay: 0.9 + i * 0.06 }); } },
-  ach:     { gap: 900,  play: () => { sndTone(988, 0, 0.35, { gain: 0.16 }); sndTone(1976, 0, 0.25, { gain: 0.04 });
-    sndTone(1319, 0, 0.5, { gain: 0.18, delay: 0.12 }); sndTone(2637, 0, 0.35, { gain: 0.05, delay: 0.12 }); } },
-  tax:     { gap: 1500, play: () => { sndTone(330, 0, 0.2, { type: "square", gain: 0.06 }); sndTone(262, 0, 0.32, { type: "square", gain: 0.06, delay: 0.2 });
-    sndTone(165, 0, 0.45, { type: "triangle", gain: 0.12, delay: 0.2 }); } },
-};
-var sndLast = {};
-function sfx(name) {
-  const s = SND[name];
-  if (!s || !sndReady || !sndOn() || document.hidden || sndCtx.state !== "running") return;
-  const now = performance.now();
-  if (sndLast[name] != null && now - sndLast[name] < s.gap) return;
-  sndLast[name] = now;
-  try { s.play(); } catch (e) {}
-}
-
-/* ----- ⤵️ where the sounds happen ----- */
-// 🪙 the coin (only real clicks that count: the "too fast" shake stays silent)
-$("coin").addEventListener("click", (e) => {
-  if (!e.isTrusted || isPaused()) return;
-  const before = state.stats.clicks;
-  setTimeout(() => { if (state.stats.clicks > before) sfx("click"); }, 0);
-}, true);
-// 🛒 Income page purchases: buying businesses = "buy", hiring and upgrades = "upgrade" (only if money was really spent)
-var SND_BUY = new Set(["buy", "buyMax", "buySpecial", "centerBuy", "lawSlot"]);
-$("incomeView").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-action]"); if (!b || !e.isTrusted) return;
-  const before = state.money, kind = SND_BUY.has(b.dataset.action) ? "buy" : "upgrade";
-  setTimeout(() => { if (state.money < before) sfx(kind); }, 0);
-}, true);
-// 💰 a new ×1,000 of money this run (1K, 1M, 1B…): never on load, so old saves don't celebrate everything at once
-var sndExp = () => (state.money >= 1000 ? Math.floor(Math.log10(state.money) / 3) : 0);
-setTimeout(() => {
-  if (typeof state.sndMile !== "number") state.sndMile = sndExp();
-  setInterval(() => {
-    const x = sndExp();
-    if (x > state.sndMile) { state.sndMile = x; sfx("milestone"); }
-  }, 1000);
-}, 2000);
-// 🏆 achievements (not the batch an old save unlocks at load)
-var sndLoadedAt = Date.now();
-var checkAchievements0 = checkAchievements;
-checkAchievements = function () {
-  const before = Object.keys(state.achievements).length;
-  const r = checkAchievements0.apply(this, arguments);
-  if (Date.now() - sndLoadedAt > 4000 && Object.keys(state.achievements).length > before) sfx("ach");
-  return r;
-};
-// 🧾 a tax bill arrives
-var startTaxInspection0 = startTaxInspection;
-startTaxInspection = function () {
-  const before = state.taxDebts.length;
-  const r = startTaxInspection0.apply(this, arguments);
-  if (state.taxDebts.length > before) sfx("tax");
-  return r;
-};
-// ⭐ prestige: the page reloads right after, so the sound gets a moment to play first
-var doPrestige0 = doPrestige;
-var sndPrestiging = false;
-doPrestige = function () {
-  if (sndPrestiging) return;
-  if (!sndReady || !sndOn() || !canPrestige()) return doPrestige0.apply(this, arguments);
-  sndPrestiging = true; sfx("prestige");
-  const args = arguments;
-  setTimeout(() => { sndPrestiging = false; doPrestige0.apply(this, args); }, 1300);
-};
-
-/* ----- ⚙️ the Settings rows (js/05-settings.js shows them) ----- */
-function sndSettingsHtml(icon) {
-  return `<div class="orSec">Sound</div>
-    <div class="orRow slider">${icon("sound")}<span class="grow">Sound effects</span><span class="orVal" id="orSndVal">${sndVol()}%</span>
-      <input type="range" class="orRange" id="orSnd" min="0" max="100" step="5" value="${sndVol()}" style="--p:${sndVol()}%" aria-label="Sound effects volume"></div>
-    <button class="orRow" data-or="sndMute">${icon("mute")}<span class="grow">Mute all sound</span><span class="orSwitch ${state.sndMute ? "on" : ""}" id="orSndMute"></span></button>`;
-}
-$("modalBox").addEventListener("input", (e) => {
-  if (e.target.id !== "orSnd") return;
-  state.sndVol = Number(e.target.value);
-  e.target.style.setProperty("--p", state.sndVol + "%");
-  $("orSndVal").textContent = state.sndVol + "%";
-  sndLevel(); save();
-});
-$("modalBox").addEventListener("change", (e) => { if (e.target.id === "orSnd") { sndStart(); setTimeout(() => sfx("buy"), 30); } });   // a sample at the new volume
-function sndToggleMute() {
-  state.sndMute = !state.sndMute; sndLevel(); save();
-  const t = $("orSndMute"); if (t) t.classList.toggle("on", !!state.sndMute);
-}
-
 // ===== js/23-minigames.js =====
-__eocLoaded = 32;
+__eocLoaded = 31;
 /* =====================================================================
    🎮 MINI-GAMES: a hub tab with one card per game.
    - 🖼️ Art Gallery (js/18-art.js) opens from here (state.gamePage = "art").
@@ -16950,10 +16800,10 @@ function renderGames() {
   const gv = $("geneView"); if (gv) gv.hidden = page !== "gene";
   const sv = $("shooterView"); if (sv) sv.hidden = page !== "shooter";
   const rv = $("rushView"); if (rv) rv.hidden = page !== "rush";
-  if (page === "rush" && (__eocLoaded >= 44 && typeof renderRush === "function")) return renderRush();
+  if (page === "rush" && (__eocLoaded >= 43 && typeof renderRush === "function")) return renderRush();
   if (page === "mine") return renderMine();
-  if (page === "shooter" && (__eocLoaded >= 40 && typeof renderShooter === "function")) return renderShooter();
-  if (page === "gene" && (__eocLoaded >= 33 && typeof renderGene === "function")) return renderGene();
+  if (page === "shooter" && (__eocLoaded >= 39 && typeof renderShooter === "function")) return renderShooter();
+  if (page === "gene" && (__eocLoaded >= 32 && typeof renderGene === "function")) return renderGene();
   const art = state.art.unlocked, mine = mineUnlocked(), e = mineEnergy(), rd = mgReady();
   $("gamesHub").innerHTML = `<h2 class="gamesTitle">🎮 Mini-games</h2>
     <p class="muted">Unlock mini-games with your buildings and achievements, then play them to earn extra money.</p>
@@ -16977,7 +16827,7 @@ function renderGames() {
         <p class="muted">Dig 250 m deep for coal, copper, silver, gold, diamonds, rubies and treasure chests before your lamp runs out.</p>
         ${mgWhy(rd.mine)}
         <div class="gameStatus">${mine ? `${energyIcons(e)}${M.run ? " · ⛏️ run in progress" : ""}` : "🔒 Buy your first ⛏️ gold mine (💰 Income → ⭐ Special)"}</div>
-        ${mine && (__eocLoaded >= 58 && typeof digyHubLine === "function") ? digyHubLine() : ""}
+        ${mine && (__eocLoaded >= 57 && typeof digyHubLine === "function") ? digyHubLine() : ""}
         ${mine ? vaultLine("small") : ""}
         <button class="btn" data-game="mine" ${mine ? "" : "disabled"}>${M.run ? "▶ Continue" : "▶ Play"}</button>
       </div>
@@ -17034,7 +16884,7 @@ updateArtTab();
 if (state.view === "art" || state.view === "games") showView("games");   // old saves: the Art Gallery tab became 🎮 Mini-games
 
 // ===== js/24-genetics.js =====
-__eocLoaded = 33;
+__eocLoaded = 32;
 /* =====================================================================
    🧬 GENE SPLICER (🎮 Mini-games, secret: opens once the 🧬 Genetics Laboratory is bought, after the 2nd prestige).
    Start with 5 DNA samples (Human, Fish, Lizard, Spider, Plant). Put two in the splicer: if they make a species,
@@ -17491,7 +17341,7 @@ if (!G.unlocked && state.science && state.science.gene) geneUnlock();
 if (state.view === "games" && state.gamePage === "gene") renderGames();
 
 // ===== js/25-baccarat.js =====
-__eocLoaded = 34;
+__eocLoaded = 33;
 /* =====================================================================
    🎴 BACCARAT (Punto Banco, standard casino rules, 8-deck shoe). Unlocks at Gambler level 20.
    Bet on which hand ends closer to 9: Player or Banker (or a Tie). Cards: A = 1, 2–9 face value, 10/J/Q/K = 0,
@@ -17723,7 +17573,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ===== js/26-slot-engine.js =====
-__eocLoaded = 35;
+__eocLoaded = 34;
 /* =====================================================================
    🧬 GENE CASCADE: the maths (no screen code, so it can also be simulated outside the game)
    Our own cluster slot: 7×7 grid, clusters of 5+ touching specimens (up/down/left/right) pay,
@@ -17855,7 +17705,7 @@ function slBuyRound(rand) {
 if (typeof module !== "undefined") module.exports = { slBuyRound, SL_BUY, slBuildPay, slRound, slSpin, SL_TUNE, SL_PAY, SL_SYMBOLS, SL_CAP };
 
 // ===== js/27-gene-cascade.js =====
-__eocLoaded = 36;
+__eocLoaded = 35;
 /* =====================================================================
    🧬 GENE CASCADE: the slot screen (the maths is in js/26-slot-engine.js)
    Two tables (High rollers and Super high rollers limits). 🔒 Unlocks after the 1st prestige at Gambler level 40. A whole paid spin, free spins included, is decided at once and its
@@ -18075,7 +17925,7 @@ $("casinoGame").addEventListener("change", (e) => {
 document.addEventListener("DOMContentLoaded", () => { for (const id in GC_TABLES) if (state.gc[id].pending) gcSettle(id, true); });
 
 // ===== js/28-freight-shares.js =====
-__eocLoaded = 37;
+__eocLoaded = 36;
 /* =====================================================================
    🚚 GLOBAL FREIGHT CO. SHARES (📈 Investing): a share price that follows your logistics deliveries.
    Every 10 game seconds: deliveries in the last 20 seconds (n) vs the 20 seconds before (m).
@@ -18177,7 +18027,7 @@ applyInfo();
 updateInvestLive();
 
 // ===== js/28b-invest-ui.js =====
-__eocLoaded = 38;
+__eocLoaded = 37;
 /* =====================================================================
    📈 INVESTING LAYOUT (loaded after js/28-freight-shares.js)
    · One slim bar (level, money, holdings) instead of the level card and the wallet card, on both Investing pages.
@@ -18297,7 +18147,7 @@ ivApply(); ivRefresh();
 setInterval(() => { ivRefresh(); ivPreview(); }, 1000);
 
 // ===== js/29-cloud.js =====
-__eocLoaded = 39;
+__eocLoaded = 38;
 /* =====================================================================
    ☁️ CLOUD SAVE (Supabase): optional Google login; your progress is copied to your account.
    · Playing without an account works exactly as before (the save stays in this browser).
@@ -18591,7 +18441,7 @@ setInterval(() => { if (cloudAuto()) cloudUpload(); }, CLOUD_EVERY);
 document.addEventListener("visibilitychange", () => { if (document.hidden && cloudAuto()) cloudUpload(); });
 
 // ===== js/30-shooter.js =====
-__eocLoaded = 40;
+__eocLoaded = 39;
 /* =====================================================================
    🚀 NEBULA STRIKE (🎮 Mini-games): a side-scrolling space shooter.
    - Unlock: build the 🚀 Space Mission Center once. It stays unlocked for good (also after a prestige).
@@ -18865,7 +18715,7 @@ $("shooterView").addEventListener("change", (e) => {
 });
 
 // ===== js/31-shooter-art.js =====
-__eocLoaded = 41;
+__eocLoaded = 40;
 /* =====================================================================
    🚀 NEBULA STRIKE: pictures.
    Ships and bosses are painted (assets/shooter/*.webp). Enemies, shots, pick-ups and the space
@@ -19091,7 +18941,7 @@ function shPlanet(lv, r) {
 }
 
 // ===== js/31b-fullscreen.js =====
-__eocLoaded = 42;
+__eocLoaded = 41;
 // =====================================================================
 // ⛶ Full screen for the arcade mini-games (🚀 Nebula Strike, 🚗 Rush Hour), PC and phones
 //   - phones: real full screen where the browser allows it (Android), turned to landscape / portrait for the game;
@@ -19134,7 +18984,7 @@ function gfClear() {
 }
 function gfRefresh() {
   document.querySelectorAll("[data-gfbtn]").forEach(b => b.innerHTML = gfOn ? GF_SVG_OUT : GF_SVG);
-  requestAnimationFrame(() => { if ((__eocLoaded >= 43 && typeof shSizeCanvas === "function")) shSizeCanvas(); if ((__eocLoaded >= 44 && typeof rhSizeCanvas === "function")) rhSizeCanvas(); });
+  requestAnimationFrame(() => { if ((__eocLoaded >= 42 && typeof shSizeCanvas === "function")) shSizeCanvas(); if ((__eocLoaded >= 43 && typeof rhSizeCanvas === "function")) rhSizeCanvas(); });
 }
 // a run that's still going is paused when you leave full screen (Esc, the button, or switching windows)
 function gfPauseRun(g) {
@@ -19169,7 +19019,7 @@ document.addEventListener("keydown", (e) => {
 var gfEscEaten = (e) => e.code === "Escape" && (!!gfOn || Date.now() - gfExitAt < 500);
 
 // ===== js/32-shooter-game.js =====
-__eocLoaded = 43;
+__eocLoaded = 42;
 /* =====================================================================
    🚀 NEBULA STRIKE: the game (canvas 960 × 540, fixed 60 steps per second).
    - A level is a stream of enemy waves (picked at random from the level's list, closer together as it goes on),
@@ -20455,7 +20305,7 @@ function shSpinReel(E) {
 function shReelDone(E) {
   if (!E || E.opened) return;
   if (E.anim) { E.anim.onfinish = null; E.anim.cancel(); }
-  E.reel = null; E.opened = true; if ((__eocLoaded >= 45 && typeof petReveal === "function")) petReveal();
+  E.reel = null; E.opened = true; if ((__eocLoaded >= 44 && typeof petReveal === "function")) petReveal();
   if (shR && shR.end === E) shShowEnd();
 }
 function shRenderPlay() {
@@ -20475,7 +20325,7 @@ function shRenderPlay() {
     </div>`;
   shCanvas = $("shCanvas"); shSizeCanvas(true);
   shBindTouch();
-  if (shR.end) { shDraw(); if (shR.end.reel) { shR.end.reel = null; shR.end.opened = true; if ((__eocLoaded >= 45 && typeof petReveal === "function")) petReveal(); } shShowEnd(); }
+  if (shR.end) { shDraw(); if (shR.end.reel) { shR.end.reel = null; shR.end.opened = true; if ((__eocLoaded >= 44 && typeof petReveal === "function")) petReveal(); } shShowEnd(); }
   else if (shR.paused) { shR.paused = false; shPause(true); }
   else shKick();
 }
@@ -20603,7 +20453,7 @@ function shChestSpin() {
 function shChestDone() {
   const C = shChest; if (!C || C.stage === "done") return;
   if (C.anim) { C.anim.onfinish = null; C.anim.cancel(); }
-  clearTimeout(C.doneT); C.stage = "done"; if ((__eocLoaded >= 45 && typeof petReveal === "function")) petReveal(); shChestShow();
+  clearTimeout(C.doneT); C.stage = "done"; if ((__eocLoaded >= 44 && typeof petReveal === "function")) petReveal(); shChestShow();
 }
 $("modalBox").addEventListener("click", (e) => {
   const b = e.target.closest("[data-shc]"); if (!b || !shChest) return;
@@ -20623,7 +20473,7 @@ document.addEventListener("click", (e) => { if (e.target.closest("[data-sh-chest
 if (state.view === "games" && state.gamePage === "shooter") renderGames();
 
 // ===== js/32b-rush.js =====
-__eocLoaded = 44;
+__eocLoaded = 43;
 /* =====================================================================
    🏎️ RUSH HOUR (🎮 Mini-games): a vertical car race. Dodge the traffic, grab coins and fuel, go as far as you can.
    - Unlock: buy your first 🔧 Car Repair Shop. It stays unlocked for good (also after a prestige).
@@ -21215,7 +21065,7 @@ document.addEventListener("click", (e) => {
 if (state.view === "games" && state.gamePage === "rush") renderRush();
 
 // ===== js/33-pet.js =====
-__eocLoaded = 45;
+__eocLoaded = 44;
 // 🖼️ painted icons for the pets' texts (🐾 Pets page, Pip's and Digy's corners). pi(key, emoji): the painted icon
 // when its file exists (assets/icons/ico-<file>.webp), the emoji until then (PT_NEW lists the new pet set once its art is in).
 var PT_OLD = { money: "money", income: "ui-income", art: "ui-art", pick: "mn-pick", energy: "mn-energy" };
@@ -21438,7 +21288,7 @@ function petSettingsHtml() {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-pet=show]"); if (!b || !petOwned()) return;
   state.pet.hidden = !state.pet.hidden; b.classList.toggle("on", !state.pet.hidden); save(); petSync();   // (🐾 Pets page)
-  if (b.closest("#petPage") && (__eocLoaded >= 46 && typeof renderPetPage === "function")) renderPetPage();
+  if (b.closest("#petPage") && (__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
 });
 document.addEventListener("change", (e) => {
   if (e.target.id !== "petName" || !petOwned()) return;
@@ -21447,7 +21297,7 @@ document.addEventListener("change", (e) => {
 });
 
 // ===== js/35-pets.js =====
-__eocLoaded = 46;
+__eocLoaded = 45;
 /* =====================================================================
    🐾 PETS PAGE (top tab). Room for more pets later.
    - Top: your pet collection (owned pets in colour, unknown ones as "?"), and a reminder that pets stay through prestiges.
@@ -21632,7 +21482,7 @@ $("petPage").addEventListener("focusout", (e) => {
 });
 
 // ===== js/34-space.js =====
-__eocLoaded = 47;
+__eocLoaded = 46;
 // 🖼️ Missing-picture fallbacks. The live site's security policy blocks inline onerror="…", so one listener does it:
 //   data-fbsrc = try this picture instead (data-fbcls is added to the <img>);
 //   data-fb = show this emoji instead (in a <span> with data-fbcls as its class, or as plain text).
@@ -21924,7 +21774,7 @@ $("modal").addEventListener("click", (e) => {
 function spLaunch(k, kind, cargo) {
   const now = Date.now(), ms = spMs(k) * (1 - spAllyBonus("giftSpeed"));
   const tr = { id: SP.nextId++, k: kind, to: k, t0: now, t1: now + ms, t2: now + 2 * ms, cargo };
-  if ((__eocLoaded >= 50 && typeof spEscortFor === "function")) spEscortFor(tr);   // 🛡️ a free frigate flies along
+  if ((__eocLoaded >= 49 && typeof spEscortFor === "function")) spEscortFor(tr);   // 🛡️ a free frigate flies along
   tr.ev = spRollEvent(tr);
   SP.trips.push(tr);
   save(); renderSpace();
@@ -21939,7 +21789,7 @@ function spRouteStart(k) {
   if (isPaused() || !spFree() || spLevel(k) < SP_ROUTE_LV || spRouteOf(k)) return;
   const now = Date.now(), ms = spRouteMs(k);
   const tr = { id: SP.nextId++, k: "route", to: k, t0: now, t1: now + ms, t2: now + 2 * ms, got: 0, loops: 0 };
-  if ((__eocLoaded >= 50 && typeof spEscortFor === "function")) spEscortFor(tr);
+  if ((__eocLoaded >= 49 && typeof spEscortFor === "function")) spEscortFor(tr);
   tr.ev = spRollEvent(tr); SP.trips.push(tr);
   SP.stats.routes = (SP.stats.routes || 0) + 1;
   showNotice(`🛣️ Trade route to the ${SP_RACES[k].name} is open! One ship now flies there and back for good.`);
@@ -22023,14 +21873,14 @@ function spProcess() {
         r.found = true; r.foundAt = now; r.warmAt = now; SP.stats.explored++;
         tr.goods = 3; spMakeReq(tr.to);
         msgs.push(`👽 First contact! Your ship met the <b>${R.name}</b> (${R.title}). See 🚢 Logistics → 🌌 Space.`);
-      } else if (tr.k === "contract") { if ((__eocLoaded >= 48 && typeof spConArrive === "function")) spConArrive(tr, msgs);
+      } else if (tr.k === "contract") { if ((__eocLoaded >= 47 && typeof spConArrive === "function")) spConArrive(tr, msgs);
       } else if (tr.k === "gift" && tr.lost) {   // 🏴‍☠️ robbed on the way
         spMakeReq(tr.to);
         msgs.push(`🏴‍☠️ Pirates stole your gift for the ${R.name}. They will ask for something new.`);
       } else if (tr.k === "gift") {
         const before = spLevel(tr.to), pts = tr.cargo.pts || (tr.cargo.fav ? SP_FAV_PTS : SP_PTS);
         r.pts += pts; r.gifts = (r.gifts || 0) + 1; SP.stats.gifts++;
-        if ((__eocLoaded >= 48 && typeof spWarm === "function")) { spWarm(tr.to); spRivalHit(tr.to, pts, msgs); }
+        if ((__eocLoaded >= 47 && typeof spWarm === "function")) { spWarm(tr.to); spRivalHit(tr.to, pts, msgs); }
         if (tr.cargo.special) SP.stats.specials = (SP.stats.specials || 0) + 1;
         const after = spLevel(tr.to);
         tr.goods = spReturnGoods(after) + (after > before ? 5 * after : 0) + (tr.cargo.special ? 5 * after : 0);
@@ -22059,13 +21909,13 @@ function spProcess() {
       spMakeReq(k, r.req && r.req.kind); changed = true;
     }
   }
-  if ((__eocLoaded >= 49 && typeof spResTick === "function") && spResTick(now, msgs)) changed = true;
-  if ((__eocLoaded >= 50 && typeof spFleetTick === "function") && spFleetTick(now, msgs)) changed = true;
-  if ((__eocLoaded >= 51 && typeof rfTick === "function") && rfTick(now, msgs)) changed = true;
-  if ((__eocLoaded >= 52 && typeof cmTick === "function") && cmTick(now, msgs)) changed = true;
-  if ((__eocLoaded >= 48 && typeof spConTick === "function")) { const n0 = SP.con.offers.length + SP.con.active.length; spCoolTick(now, msgs); spConTick(now, msgs);
+  if ((__eocLoaded >= 48 && typeof spResTick === "function") && spResTick(now, msgs)) changed = true;
+  if ((__eocLoaded >= 49 && typeof spFleetTick === "function") && spFleetTick(now, msgs)) changed = true;
+  if ((__eocLoaded >= 50 && typeof rfTick === "function") && rfTick(now, msgs)) changed = true;
+  if ((__eocLoaded >= 51 && typeof cmTick === "function") && cmTick(now, msgs)) changed = true;
+  if ((__eocLoaded >= 47 && typeof spConTick === "function")) { const n0 = SP.con.offers.length + SP.con.active.length; spCoolTick(now, msgs); spConTick(now, msgs);
     if (n0 !== SP.con.offers.length + SP.con.active.length) changed = true; }
-  if ((__eocLoaded >= 54 && typeof auTick === "function") && auTick(now, msgs)) changed = true;   // 🤖 automation (js/34j-space-auto.js)
+  if ((__eocLoaded >= 53 && typeof auTick === "function") && auTick(now, msgs)) changed = true;   // 🤖 automation (js/34j-space-auto.js)
   spLogAdd(msgs);
   if (msgs.length > 3) showNotice(`🌌 Space: ${msgs.length} updates while you were away. Read them in the 📜 Space log.`);
   else msgs.forEach(m => showNotice(m));
@@ -22110,9 +21960,9 @@ function spMapHtml() {
   const ships = SP.trips.map(tr => `<img class="spShip ${tr.k} ${tr.k === "explore" ? "" : "courier"}" data-trip="${tr.id}" src="assets/space/${tr.k === "explore" ? "ship-explorer" : "ship-courier"}.webp" alt="" draggable="false" style="${spShipCss(spShipPos(tr, now))}">`
     + (tr.escort ? `<img class="spShip frigate" data-esc="${tr.id}" src="assets/space/ship-frigate.webp" alt="" draggable="false" style="${spShipCss(spShipPos(tr, now - spEscLag(tr)))}">` : "")).join("")
     + (typeof spHarvShipsHtml === "function" ? spHarvShipsHtml(now) : "");
-  return `<div class="spMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${lines}${(__eocLoaded >= 50 && typeof spDriftLine === "function") ? spDriftLine() : ""}</svg>
+  return `<div class="spMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${lines}${(__eocLoaded >= 49 && typeof spDriftLine === "function") ? spDriftLine() : ""}</svg>
     <button class="spNode sol ${spSel === "sol" ? "sel" : ""}" data-sp="sol" style="left:50%;top:50%"><span class="spHalo"></span><img src="assets/space/sys-sol.webp" alt="" draggable="false"><span class="spLbl">Home<small>🌍 Solar System</small></span></button>
-    ${nodes}${(__eocLoaded >= 50 && typeof spDriftNode === "function") ? spDriftNode() : ""}${(__eocLoaded >= 51 && typeof rfStarNode === "function") ? rfStarNode() : ""}${ships}</div>
+    ${nodes}${(__eocLoaded >= 49 && typeof spDriftNode === "function") ? spDriftNode() : ""}${(__eocLoaded >= 50 && typeof rfStarNode === "function") ? rfStarNode() : ""}${ships}</div>
     <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
 }
 // 📱 phones: the map labels are tiny, so a row of big buttons under the map lists every place (tap = the same as on the map)
@@ -22125,7 +21975,7 @@ function spChipsHtml() {
     out.push(chip(k, `assets/space/${r.found ? `sys-${k}` : "sys-unknown"}.webp`, r.found ? R.name : "Unknown signal", r.found ? `${SP_LEVELS[spLevel(k)].icon} ${SP_LEVELS[spLevel(k)].name}${rt ? " · 🛣️" : ""}` : "❓ Explore",
       SP.sos && SP.sos.k === k ? `<i class="spChipPin sos">🆘</i>` : ready ? `<i class="spChipPin">🎁</i>` : ""));
   }
-  if ((__eocLoaded >= 50 && typeof spDriftNode === "function") && spDriftNode()) out.push(chip("drift", "assets/space/sys-drift.webp", SP.drift.found ? "Stardust Drift" : "Unknown signal", SP.drift.found ? "✨ Harvesting" : "❓ Explore"));
+  if ((__eocLoaded >= 49 && typeof spDriftNode === "function") && spDriftNode()) out.push(chip("drift", "assets/space/sys-drift.webp", SP.drift.found ? "Stardust Drift" : "Unknown signal", SP.drift.found ? "✨ Harvesting" : "❓ Explore"));
   if (typeof rfNine === "function" && rfNine()) out.push(chip("rift", "assets/space/sys-rift.webp", "The Rift", rfOpen() ? "🌀 Anomalies" : "🔒 Sealed"));
   return `<div class="spChips2">${out.join("")}</div>`;
 }
@@ -22193,8 +22043,8 @@ function spTripLine(tr) {
   return `<div class="spTrip">${lgxI("send")}${what} · ${st}${tr.lost ? ` · ${lgxI("pirates")}cargo stolen` : ""}</div>`;
 }
 function spPanelHtml() {
-  if (spSel === "drift") return (__eocLoaded >= 50 && typeof spDriftPanel === "function") ? spDriftPanel() : "";
-  if (spSel === "rift") return (__eocLoaded >= 51 && typeof rfStarPanel === "function") ? rfStarPanel() : "";
+  if (spSel === "drift") return (__eocLoaded >= 49 && typeof spDriftPanel === "function") ? spDriftPanel() : "";
+  if (spSel === "rift") return (__eocLoaded >= 50 && typeof rfStarPanel === "function") ? rfStarPanel() : "";
   if (spSel === "sol") {
     const ships = spShips(), slots = SP_SLOTS.map(([k, n, name]) => {
       const has = !!spSci()[k], secret = k !== "space" && !has;
@@ -22205,8 +22055,8 @@ function spPanelHtml() {
       <div class="spStats"><span>${lgxI("send")}Courier ships: <b>${ships - spFree()} / ${ships}</b> busy</span><span>👽 Races met: <b>${Object.values(SP.races).filter(r => r.found).length} / ${Object.keys(SP_RACES).filter(k => !SP_RACES[k].rift || spVisible(k)).length}</b></span><span>${lgxI("gift")}Gifts delivered: <b>${SP.stats.gifts}</b></span></div>
       ${ships ? "" : `<p class="spWarn">⚠️ You have no ships right now. Build the 🚀 Space Mission Center (💰 Income → 🔬 Science) to get your first one back.</p>`}
       <ul class="spSlots">${slots}</ul>
-      ${(__eocLoaded >= 50 && typeof spFleetHtml === "function") ? spFleetHtml() : ""}
-      ${(__eocLoaded >= 54 && typeof auGiftHtml === "function") ? auGiftHtml() : ""}
+      ${(__eocLoaded >= 49 && typeof spFleetHtml === "function") ? spFleetHtml() : ""}
+      ${(__eocLoaded >= 53 && typeof auGiftHtml === "function") ? auGiftHtml() : ""}
       ${spBonusList() ? `<h4>${lgxI("bonus")}Your alliance bonuses</h4><ul class="spSlots">${spBonusList()}</ul>` : ""}
       ${SP.trips.length ? `<h4>Ships in flight</h4>${SP.trips.map(spTripLine).join("")}` : ""}`;
   }
@@ -22237,12 +22087,12 @@ function spPanelHtml() {
       <span class="spChip" title="Also likes: +${SP_PTS} friendship">${spI("likes")}${spKindName(R.wants[1])}</span>`}
       <span class="spChip" title="They send back ${spReturnGoods(L)} per gift (more when you level up)">${spI("sendback")}${spGI(R.good)} ×${spReturnGoods(L)}</span>
       <span class="spChip" title="Distance: one way">${spI("distance")}${spMin(spSel)} min</span>
-      ${(__eocLoaded >= 48 && typeof spPoliticsChips === "function") ? spPoliticsChips(spSel) : ""}</div>
-    ${(__eocLoaded >= 57 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
-    ${(__eocLoaded >= 58 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
+      ${(__eocLoaded >= 47 && typeof spPoliticsChips === "function") ? spPoliticsChips(spSel) : ""}</div>
+    ${(__eocLoaded >= 56 && typeof pipOfferHtml === "function") ? pipOfferHtml(spSel) : ""}
+    ${(__eocLoaded >= 57 && typeof digyOfferHtml === "function") ? digyOfferHtml(spSel) : ""}
     <div class="spTabs"><button class="spTab ${spPTab === "trade" ? "on" : ""}" data-sptab="trade">${spI("route")}Trade</button><button class="spTab ${spPTab === "bonus" ? "on" : ""}" data-sptab="bonus">${spI("bonus")}Relations & bonuses</button></div>
-    ${spPTab === "trade" ? spRouteHtml(spSel) + ((__eocLoaded >= 49 && typeof spOutpostHtml === "function") ? spOutpostHtml(spSel) : "")
-      : ((__eocLoaded >= 48 && typeof spPoliticsHtml === "function") ? spPoliticsHtml(spSel) : "") + spBonusHtml(spSel)}`;
+    ${spPTab === "trade" ? spRouteHtml(spSel) + ((__eocLoaded >= 48 && typeof spOutpostHtml === "function") ? spOutpostHtml(spSel) : "")
+      : ((__eocLoaded >= 47 && typeof spPoliticsHtml === "function") ? spPoliticsHtml(spSel) : "") + spBonusHtml(spSel)}`;
 }
 var spPTab = "trade";   // race panel tab: 🛣️ trade (route, outpost) or 🏅 relations & bonuses
 function spBonusHtml(k) {
@@ -22296,7 +22146,7 @@ function spSosHelp() {
   if (!e || isPaused() || spSci2() < SP_SOS_SCI) return;
   spendScientists(SP_SOS_SCI);
   const r = SP.races[e.k], before = spLevel(e.k);
-  r.pts += SP_SOS_WIN; if ((__eocLoaded >= 48 && typeof spWarm === "function")) spWarm(e.k); SP.sos = null; SP.stats.sosWon = (SP.stats.sosWon || 0) + 1;
+  r.pts += SP_SOS_WIN; if ((__eocLoaded >= 47 && typeof spWarm === "function")) spWarm(e.k); SP.sos = null; SP.stats.sosWon = (SP.stats.sosWon || 0) + 1;
   SP.nextSos = Date.now() + spSosGap();
   const after = spLevel(e.k);
   showNotice(`🆘 Your scientists saved the day! The ${SP_RACES[e.k].name} are grateful: +${SP_SOS_WIN} friendship.`);
@@ -22334,7 +22184,7 @@ function spSosHtml() {
 // 🔔 "!" on the Space sub-tabs: red for an alien emergency, gold for things worth a look (js/34e-space-fleet.js: spTabAlerts)
 var SP_TAB_LBL = { space: ["ico-lg-space", "Space"], rift: ["../space/sys-rift", "Rift"], command: ["../rift/ms-power", "Command"], legacy: ["../col/rift", "Legacy"], market: ["ico-lg-market", "Market"], contracts: ["ico-lg-contracts", "Contracts"], research: ["ico-lg-research", "Research"] };
 function spRefreshWarn() {
-  const al = spOpen() && (__eocLoaded >= 50 && typeof spTabAlerts === "function") ? spTabAlerts() : {};
+  const al = spOpen() && (__eocLoaded >= 49 && typeof spTabAlerts === "function") ? spTabAlerts() : {};
   for (const [k, [ico, name]] of Object.entries(SP_TAB_LBL)) {
     const b = document.querySelector(`[data-logipage="${k}"]`); if (!b) continue;
     if (k === "rift") { const on = !!(SP.rift && SP.rift.open); if (b.hidden === on) b.hidden = !on; }
@@ -22357,7 +22207,7 @@ function spMult(g, slot) {
 var spBase = (g) => mineBase() * 60 * SP_PRICE_MIN * SP_RACES[SP_GOOD_RACE[g]].min;
 // 📉 raw = without the supply & demand drop (js/34c-space-politics.js)
 var spPrice = (g, slot = spSlot(), raw) => Math.max(1, Math.round(spBase(g) * spMult(g, slot) * (1 + spAllyBonus("market")) * (raw || typeof spSatMult !== "function" ? 1 : spSatMult(g))));
-var spSellPay = (g, n) => (__eocLoaded >= 48 && typeof spSellValue === "function") ? Math.max(n, spSellValue(g, n)) : n * spPrice(g);
+var spSellPay = (g, n) => (__eocLoaded >= 47 && typeof spSellValue === "function") ? Math.max(n, spSellValue(g, n)) : n * spPrice(g);
 // 💖 at Allies you can also BUY that race's good. The buy price moves with the market but always stays above the best selling price, so buying to sell back never pays.
 var spBuyPrice = (g, slot = spSlot()) => Math.max(2, Math.round(spBase(g) * (1.75 + 0.5 * spMult(g, slot)) * (1 + spAllyBonus("market"))));
 var spCanBuy = (g) => SP.races[SP_GOOD_RACE[g]].found && spLevel(SP_GOOD_RACE[g]) >= 5;
@@ -22375,7 +22225,7 @@ function spSell(g, all) {
   const have = SP.goods[g] || 0, n = all ? have : Math.min(have, Math.max(1, Math.floor(spQty[g] || 1)));
   if (isPaused() || !n) return;
   const pay = spSellPay(g, n);
-  if ((__eocLoaded >= 48 && typeof spFlood === "function")) spFlood(g, n);
+  if ((__eocLoaded >= 47 && typeof spFlood === "function")) spFlood(g, n);
   SP.goods[g] -= n; state.money += pay; clickedThisSecond += pay;   // counts as income (taxes)
   SP.stats.sold = (SP.stats.sold || 0) + n; SP.stats.soldMoney = (SP.stats.soldMoney || 0) + pay;
   showNotice(`🏪 Sold ${SP_GOODS[g].emoji} ${n} ${SP_GOODS[g].name} for ${fmt(pay)}.`);
@@ -22406,7 +22256,7 @@ function spMarketHtml() {
   return `<div class="card spResBar" id="spResBar">${spResHtml()}</div>
     <div class="card"><div class="row"><h2 style="margin:0"><img class="ico h" src="assets/icons/ico-lg-market.webp" alt="">Alien market</h2><span class="muted">⏱️ Prices change in <b data-spt="${next}">${spClock(next - Date.now())}</b></span></div>
     <p class="muted">Sell the goods your ships bring home. Prices move every 30 minutes: sell when they are high. Selling a lot at once floods the market: every unit pays a little less, and the price recovers over a few hours. The further away a race lives, the more its goods are worth. Once you are 💖 Allies with a race, you can buy its goods here too.</p>
-    ${(__eocLoaded >= 54 && typeof auSellHtml === "function") ? auSellHtml() : ""}
+    ${(__eocLoaded >= 53 && typeof auSellHtml === "function") ? auSellHtml() : ""}
     <div class="spMkWrap"><table class="spMarket"><thead><tr><th>Good</th><th>You have</th><th>Price each</th><th>Last 6 hours</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="spStats"><span>📦 Sold: <b>${(SP.stats.sold || 0).toLocaleString()}</b></span><span>💰 Earned: <b>${fmt(SP.stats.soldMoney || 0)}</b></span>${SP.stats.bought ? `<span>🛒 Bought: <b>${SP.stats.bought.toLocaleString()}</b></span><span>💸 Spent: <b>${fmt(SP.stats.boughtMoney || 0)}</b></span>` : ""}</div></div>`;
 }
@@ -22417,12 +22267,12 @@ function renderSpace() {
   if (!box || !spShown()) return;
   if (!spOpen()) { box.innerHTML = `<div class="card" style="text-align:center"><h2>🔒 🌌 Space</h2><p>Explore the galaxy, meet alien races and trade with them.</p>
     <p><b>Opens when you build the 🚀 Space Mission Center</b> (💰 Income → 🔬 Science).</p></div>`; return; }
-  if (state.logiPage === "market") { box.innerHTML = spSosHtml() + spMarketHtml() + ((__eocLoaded >= 48 && typeof spBarterHtml === "function") ? spBarterHtml() : ""); return; }
-  if (state.logiPage === "research" && (__eocLoaded >= 49 && typeof spResearchHtml === "function")) { box.innerHTML = spSosHtml() + spResearchHtml(); return; }
-  if (state.logiPage === "contracts" && (__eocLoaded >= 48 && typeof spContractsHtml === "function")) { box.innerHTML = spSosHtml() + spContractsHtml(); return; }
-  if (state.logiPage === "command" && (__eocLoaded >= 52 && typeof cmPageHtml === "function")) { box.innerHTML = spSosHtml() + cmPageHtml(); return; }   // ⚔️ Rift Command
-  if (state.logiPage === "legacy" && (__eocLoaded >= 55 && typeof lgPageHtml === "function")) { box.innerHTML = spSosHtml() + lgPageHtml(); return; }   // 🏛️ Warden Legacy
-  if (state.logiPage === "rift" && (__eocLoaded >= 51 && typeof rfPageHtml === "function")) {   // 🌀 the Rift: its own map, the same layout as the star map
+  if (state.logiPage === "market") { box.innerHTML = spSosHtml() + spMarketHtml() + ((__eocLoaded >= 47 && typeof spBarterHtml === "function") ? spBarterHtml() : ""); return; }
+  if (state.logiPage === "research" && (__eocLoaded >= 48 && typeof spResearchHtml === "function")) { box.innerHTML = spSosHtml() + spResearchHtml(); return; }
+  if (state.logiPage === "contracts" && (__eocLoaded >= 47 && typeof spContractsHtml === "function")) { box.innerHTML = spSosHtml() + spContractsHtml(); return; }
+  if (state.logiPage === "command" && (__eocLoaded >= 51 && typeof cmPageHtml === "function")) { box.innerHTML = spSosHtml() + cmPageHtml(); return; }   // ⚔️ Rift Command
+  if (state.logiPage === "legacy" && (__eocLoaded >= 54 && typeof lgPageHtml === "function")) { box.innerHTML = spSosHtml() + lgPageHtml(); return; }   // 🏛️ Warden Legacy
+  if (state.logiPage === "rift" && (__eocLoaded >= 50 && typeof rfPageHtml === "function")) {   // 🌀 the Rift: its own map, the same layout as the star map
     const oldP = box.querySelector(".spPanel"), keepR = oldP && oldP.dataset.sel === rfSel ? oldP.scrollTop : 0;
     box.innerHTML = spSosHtml() + rfPageHtml();
     const npR = box.querySelector(".spPanel"); if (npR && keepR) npR.scrollTop = keepR;
@@ -22449,7 +22299,7 @@ function spAnimate() {
     el.style.cssText = spShipCss(spShipPos(tr, now));
     const es = document.querySelector(`.spShip[data-esc="${tr.id}"]`); if (es) es.style.cssText = spShipCss(spShipPos(tr, now - spEscLag(tr)));
   }
-  if ((__eocLoaded >= 50 && typeof spHarvAnimate === "function")) spHarvAnimate(now);
+  if ((__eocLoaded >= 49 && typeof spHarvAnimate === "function")) spHarvAnimate(now);
   document.querySelectorAll("#spaceView [data-spt]").forEach(el => { el.textContent = spClock(Number(el.dataset.spt) - now); });
 }
 
@@ -22474,7 +22324,7 @@ function spRenderPick() {
   if (P.kind === "dna") {
     const G2 = state.genetics, list = G2.known.filter(n => (G2.dna[n] || 0) > 0);
     body = `<button class="btn ghost small" data-spauto="1" style="margin-bottom:8px">✨ Pick for me</button><div class="spPickList">${list.map(n => { const c = P.sel[n] || 0;
-      return `<div class="spPickRow"><span>${(__eocLoaded >= 33 && typeof gEm === "function") ? gEm(n, "sm") : ""} ${n} <span class="muted">(${G2.dna[n]})</span></span>
+      return `<div class="spPickRow"><span>${(__eocLoaded >= 32 && typeof gEm === "function") ? gEm(n, "sm") : ""} ${n} <span class="muted">(${G2.dna[n]})</span></span>
         <span><button class="btn ghost small" data-spd="${n}" data-d="-1" ${c ? "" : "disabled"}>−</button> <b>${c}</b>
         <button class="btn ghost small" data-spd="${n}" data-d="1" ${c < G2.dna[n] && got < P.need ? "" : "disabled"}>+</button></span></div>`; }).join("")}</div>`;
   } else {
@@ -22579,7 +22429,7 @@ setInterval(() => {
 // once the contracts and research code is loaded too
 
 // ===== js/34c-space-politics.js =====
-__eocLoaded = 48;
+__eocLoaded = 47;
 /* =====================================================================
    🌌 SPACE POLITICS & ECONOMY (loaded right after js/34-space.js)
    · ⚔️ RIVALRIES: 4 pairs of races dislike each other. Friendship you earn with one costs 30% of it with its rival.
@@ -22827,7 +22677,7 @@ function spPoliticsChips(k) {
 }
 
 // ===== js/34d-space-research.js =====
-__eocLoaded = 49;
+__eocLoaded = 48;
 /* =====================================================================
    🔬 SPACE RESEARCH & CRAFTING (loaded after js/34c-space-politics.js) · 🚢 Logistics → 🌌 Space → 🔬 Research
    · 5 research lines with 3 levels each. A level costs 🔬 scientists, money and space resources
@@ -22884,7 +22734,7 @@ function spResearch(k) {
   Object.entries(c.goods).forEach(([g, n]) => { if (g.startsWith("c_")) SP.crafted[g.slice(2)] -= n; else SP.goods[g] -= n; });
   SP.research[k] = spRL(k) + 1;
   SP.stats.research = (SP.stats.research || 0) + 1;
-  if ((__eocLoaded >= 52 && typeof cmSync === "function")) cmSync();   // (⚔️ new warships arrive ready)
+  if ((__eocLoaded >= 51 && typeof cmSync === "function")) cmSync();   // (⚔️ new warships arrive ready)
   showNotice(`🔬 Research done: ${SP_RESEARCH[k].icon} ${SP_RESEARCH[k].name} ${spRL(k)} · ${SP_RESEARCH[k].lv[spRL(k) - 1]}.`);
   updateCounter(); save(); renderSpace();
 }
@@ -23058,7 +22908,7 @@ document.addEventListener("click", (e) => {
 });
 
 // ===== js/34e-space-fleet.js =====
-__eocLoaded = 50;
+__eocLoaded = 49;
 /* =====================================================================
    🛸 SPACE FLEET (loaded after js/34d-space-research.js)
    Three kinds of spaceships:
@@ -23273,9 +23123,9 @@ function spTabAlerts() {
   else if (C.active.length < SP_CON.maxActive && C.offers.some(spConHave)) out.contracts.push("You already have the goods for a contract offer");
   if (A.craft) out.research.push("Crafting is done");
   if (Object.keys(SP_RESEARCH).some(k => (!SP_RESEARCH[k].rift || (SP.rift && SP.rift.open)) && !(SP_RESEARCH[k].need && !SP_RESEARCH[k].need()) && spResCan(spResCost(k)))) out.research.push("You can afford a research level");
-  if ((__eocLoaded >= 51 && typeof rfTabAlerts === "function")) out.rift = rfTabAlerts();
-  if ((__eocLoaded >= 52 && typeof cmTabAlerts === "function")) out.command = cmTabAlerts();
-  if ((__eocLoaded >= 55 && typeof lgTabAlerts === "function")) out.legacy = lgTabAlerts();
+  if ((__eocLoaded >= 50 && typeof rfTabAlerts === "function")) out.rift = rfTabAlerts();
+  if ((__eocLoaded >= 51 && typeof cmTabAlerts === "function")) out.command = cmTabAlerts();
+  if ((__eocLoaded >= 54 && typeof lgTabAlerts === "function")) out.legacy = lgTabAlerts();
   return out;
 }
 spProcess();   // catch up on everything that happened while the game was closed (needs all the space files)
@@ -23306,7 +23156,7 @@ function spHarvAnimate(now) {
 }
 
 // ===== js/34g-space-rift.js =====
-__eocLoaded = 51;
+__eocLoaded = 50;
 /* =====================================================================
    🌀 THE RIFT (loaded after js/34e-space-fleet.js) · 🚢 Logistics → 🌌 Space → 🌀 Rift
    Update 1 of the Space finale: the Rift, its anomalies, Exotic Matter and the Nyxari.
@@ -23518,7 +23368,7 @@ function rfHome(x, now, msgs) {
     msgs.push(`🛡️ First contact! The beacon led your courier to the <b>Nyxari</b>, the Wardens of the Rift.`);
     if (!document.hidden) setTimeout(() => rfStory("nyxari"), 400);
   } else if (L.pts && SP.races.nyxari.found) {
-    const before = spLevel("nyxari"); SP.races.nyxari.pts += L.pts; if ((__eocLoaded >= 48 && typeof spWarm === "function")) spWarm("nyxari");
+    const before = spLevel("nyxari"); SP.races.nyxari.pts += L.pts; if ((__eocLoaded >= 47 && typeof spWarm === "function")) spWarm("nyxari");
     msgs.push(`📡 The Nyxari picked up your beacon report: +${L.pts} friendship.`);
     if (spLevel("nyxari") > before) msgs.push(`${SP_LEVELS[spLevel("nyxari")].icon} The Nyxari are now ${SP_LEVELS[spLevel("nyxari")].name}!`);
   }
@@ -23536,9 +23386,9 @@ function rfTick(now, msgs) {
     changed = true;
     if (!due.arrived) { rfArrive(due, now, msgs); continue; }
     RF.exp = RF.exp.filter(x => x !== due); rfHome(due, now, msgs);
-    if ((__eocLoaded >= 54 && typeof auRift === "function")) auRift(due.t2, msgs);
+    if ((__eocLoaded >= 53 && typeof auRift === "function")) auRift(due.t2, msgs);
   }
-  if ((__eocLoaded >= 54 && typeof auRift === "function") && auRift(now, msgs)) changed = true;
+  if ((__eocLoaded >= 53 && typeof auRift === "function") && auRift(now, msgs)) changed = true;
   return changed;
 }
 function rfTabAlerts() {
@@ -23587,7 +23437,7 @@ function rfMapHtml() {
     + (x.escort ? `<img class="spShip frigate rfShip" data-rfe="${x.id}" src="assets/space/ship-frigate.webp" alt="" draggable="false" style="${spShipCss(rfShipPos(x, now - 12e3))}">` : "")).join("");
   return `<div class="spMap rfMap" id="spMap"><div class="spWorld" id="spWorld"><svg viewBox="0 0 160 90" preserveAspectRatio="none">${rings}</svg>${ringLbl}
     <button class="rfSpot rfNyx ${rfSel === "nyxari" ? "sel" : ""}" data-rf="nyxari" style="left:${RF_NYX[0]}%;top:${RF_NYX[1]}%"><span class="spLbl">${nyx ? `Nyxari<small>${SP_LEVELS[spLevel("nyxari")].name}</small>` : `Unknown station<small>❓</small>`}</span></button>
-    <button class="rfSpot rfHeart ${rfSel === "heart" ? "sel" : ""}" data-rf="heart" style="left:${RF_C[0]}%;top:${RF_C[1]}%"><span class="spLbl">${(__eocLoaded >= 53 && typeof htMapLbl === "function") ? htMapLbl() : "Heart of the Rift"}</span></button>
+    <button class="rfSpot rfHeart ${rfSel === "heart" ? "sel" : ""}" data-rf="heart" style="left:${RF_C[0]}%;top:${RF_C[1]}%"><span class="spLbl">${(__eocLoaded >= 52 && typeof htMapLbl === "function") ? htMapLbl() : "Heart of the Rift"}</span></button>
     ${sites}${ships}</div>
     <div class="spZoom"><button data-spz="in" title="Zoom in">+</button><button data-spz="out" title="Zoom out">−</button><button data-spz="reset" title="Whole map">⤢</button></div></div>`;
 }
@@ -23597,7 +23447,7 @@ function rfChipsHtml() {
   const out = [chip("home", "assets/space/sys-rift.webp", "The Rift", `📡 ${RF.sites.length} anomalies`),
     chip("nyxari", "assets/space/sys-nyxari.webp", SP.races.nyxari.found ? "Nyxari" : "Unknown station", SP.races.nyxari.found ? `${SP_LEVELS[spLevel("nyxari")].icon} ${SP_LEVELS[spLevel("nyxari")].name}` : "❓")];
   for (const s of RF.sites.slice().sort((a, b) => a.ring - b.ring)) out.push(chip("site:" + s.id, `assets/rift/site-${s.type}.webp`, RF_SITES[s.type].name, `${RF_RINGS[s.ring].name}${rfExpTo(s.id) ? " · 🚀" : ""}`));
-  out.push(chip("heart", "assets/space/sys-heart.webp", "Heart of the Rift", (__eocLoaded >= 53 && typeof htMapLbl === "function") ? htMapLbl().replace(/^.*<small>|<\/small>$/g, "") : "🔒"));
+  out.push(chip("heart", "assets/space/sys-heart.webp", "Heart of the Rift", (__eocLoaded >= 52 && typeof htMapLbl === "function") ? htMapLbl().replace(/^.*<small>|<\/small>$/g, "") : "🔒"));
   return `<div class="spChips2">${out.join("")}</div>`;
 }
 function rfExpLine(x) {
@@ -23623,7 +23473,7 @@ function rfHomePanel() {
     <div class="spStats"><span><img class="spGi" src="assets/space/good-exotic.webp" alt=""> Exotic Matter: <b>${(SP.goods.exotic || 0).toLocaleString()}</b></span><span>${lgxI("send")}Couriers free: <b>${spFree()} / ${spShips()}</b></span>${spRL("frigate") ? `<span>${spSI("frigate")} Frigates free: <b>${spFrigFree()} / ${SP.fleet.frigates}</b></span>` : ""}</div>
     ${warp > 0 ? `<div class="spRow rfWarp">🕳️ <span><b>Wormhole shortcut:</b> every space trip is 30% faster for <b data-spt="${RF.warpUntil}">${spClock(warp)}</b>.</span></div>` : ""}
     ${!spRL("riftnav") ? `<p class="spWarn">🔬 Research <b>🌀 Rift Navigation</b> (🌌 Space → Research) to fly into the Rift.</p>` : ""}
-    ${(__eocLoaded >= 54 && typeof auRiftHtml === "function") ? auRiftHtml() : ""}
+    ${(__eocLoaded >= 53 && typeof auRiftHtml === "function") ? auRiftHtml() : ""}
     <h4>📡 Rings</h4>${[1, 2, 3].map(rfRingHtml).join("")}
     ${RF.exp.length ? `<h4>Expeditions</h4>${RF.exp.map(rfExpLine).join("")}` : ""}
     <div class="spBtns"><button class="btn ghost" data-rflogs="1">📜 Log pages (${RF.logs.length} / ${RF_LOGS.length})</button></div>
@@ -23654,7 +23504,7 @@ function rfPanelHtml() {
     if (!SP.races.nyxari.found) return `<h3 class="spH"><img class="spI big" src="assets/space/sys-nyxari.webp" alt="">Unknown station</h3><p>A dark fortress at the edge of the Rift, ringed by turrets. It doesn't answer your hails. Maybe a beacon in the Shallow Rift will tell you more.</p><div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
     spSel = "nyxari"; return spPanelHtml() + `<div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
   }
-  if (rfSel === "heart" && (__eocLoaded >= 53 && typeof htPanel === "function")) return htPanel();
+  if (rfSel === "heart" && (__eocLoaded >= 52 && typeof htPanel === "function")) return htPanel();
   if (rfSel === "heart") return `<h3 class="spH"><img class="spI big" src="assets/space/sys-heart.webp" alt="">Heart of the Rift</h3>
     <p class="spBio">A crystal as big as a moon, beating like a living thing inside the First Ones' cracked lock. Something with many eyes is waking up in there.</p>
     <p>🔒 Only a war fleet could reach the Heart. The Nyxari are building one: <b>coming in a future update</b>.</p><div class="spBtns"><button class="btn ghost small" data-rf="home">← The Rift</button></div>`;
@@ -23700,7 +23550,7 @@ document.addEventListener("click", (e) => {
 (() => { const msgs = []; if (rfTick(Date.now(), msgs)) save(); spLogAdd(msgs); msgs.slice(0, 3).forEach(m => showNotice(m)); spRefreshWarn(); })();
 
 // ===== js/34h-space-command.js =====
-__eocLoaded = 52;
+__eocLoaded = 51;
 /* =====================================================================
    ⚔️ COMMAND (loaded after js/34g-space-rift.js) · 🚢 Logistics → 🌌 Space → ⚔️ Command
    Update 2 of the Space finale: military missions for the Nyxari, two warships, losing ships.
@@ -23832,7 +23682,7 @@ function cmRisk(ships, ch) {
   if (ships.dread) lost = Math.max(0, lost - (ch * (1 - (1 - pw) ** n) + (1 - ch) * (1 - (1 - pl) ** n)));   // (the shield saves one ship when any would be lost)
   return lost;
 }
-var cmFind = (id) => id === -1 ? ((__eocLoaded >= 53 && typeof htOffer === "function") ? htOffer() : null) : id === -2 ? ((__eocLoaded >= 55 && typeof lgSurgeOffer === "function") ? lgSurgeOffer() : null) : CM.board.find(b => b.id === id);   // (−2: the 🌀 Rift Surge)   // (−1: the Heart of the Rift)
+var cmFind = (id) => id === -1 ? ((__eocLoaded >= 52 && typeof htOffer === "function") ? htOffer() : null) : id === -2 ? ((__eocLoaded >= 54 && typeof lgSurgeOffer === "function") ? lgSurgeOffer() : null) : CM.board.find(b => b.id === id);   // (−2: the 🌀 Rift Surge)   // (−1: the Heart of the Rift)
 function cmSendModal(id) {
   const o = cmFind(id); if (!o) return;
   if (CM.run.length >= CM_RUN) return showNotice(`⚔️ ${CM_RUN} missions are already running. Wait for one to come back.`);
@@ -23864,7 +23714,7 @@ var cmFixH = (tier) => { const m = Math.round(cmFixMs(tier) / 60e3); return m >=
 // send a fleet (the send window, or 🤖 automation; t0 is earlier when it catches up on time the game was closed)
 function cmLaunch(o, S, t0 = Date.now(), auto = false) {
   if (!o || CM.run.length >= CM_RUN || !cmCount(S) || cmCount(S) > cmMax() || Object.keys(S).some(t => S[t] > cmFree(t))) return false;
-  if (CM_TIER[o.tier].surge && ((__eocLoaded < 55 || typeof lgSurgePay !== "function") || !lgSurgePay())) return false;   // (🌀 a Surge battle costs its entry)
+  if (CM_TIER[o.tier].surge && ((__eocLoaded < 54 || typeof lgSurgePay !== "function") || !lgSurgePay())) return false;   // (🌀 a Surge battle costs its entry)
   const P = cmPower(S, o.foe, o.tier);
   CM.run.push({ ...o, ships: { ...S }, power: P, chance: cmChance(P, o.pow), t0, t1: t0 + CM_TIER[o.tier].min * 60e3, auto });
   CM.board = CM.board.filter(b => b.id !== o.id);
@@ -23894,10 +23744,10 @@ function cmResolve(r, now, msgs) {
     rep.money = cmMoney(r.tier); rep.exo = T.exo; rep.pts = T.pts;
     state.money += rep.money; clickedThisSecond += rep.money; SP.goods.exotic = (SP.goods.exotic || 0) + rep.exo;
     CM.stats.won = (CM.stats.won || 0) + 1; if (r.tier === "siege") CM.stats.siege = (CM.stats.siege || 0) + 1;
-    if (T.story && (__eocLoaded >= 53 && typeof htWin === "function")) htWin(T.story, now, msgs);
-    if ((__eocLoaded >= 55 && typeof lgOnWin === "function")) lgOnWin(r, msgs);   // (🏅 Sigils: Surge battles, and every win during a Surge)
+    if (T.story && (__eocLoaded >= 52 && typeof htWin === "function")) htWin(T.story, now, msgs);
+    if ((__eocLoaded >= 54 && typeof lgOnWin === "function")) lgOnWin(r, msgs);   // (🏅 Sigils: Surge battles, and every win during a Surge)
   } else { rep.pts = Math.round(T.pts / 4); CM.stats.lostBattles = (CM.stats.lostBattles || 0) + 1; }
-  const before = spLevel("nyxari"); SP.races.nyxari.pts += rep.pts; if ((__eocLoaded >= 48 && typeof spWarm === "function")) spWarm("nyxari");
+  const before = spLevel("nyxari"); SP.races.nyxari.pts += rep.pts; if ((__eocLoaded >= 47 && typeof spWarm === "function")) spWarm("nyxari");
   CM.log.unshift(rep); CM.log = CM.log.slice(0, 8);
   const nLost = cmCount(lost);
   msgs.push(win ? `🏆 Victory! Your fleet beat the ${CM_FOE[r.foe].name}: 💰 ${fmt(rep.money)}, ⚛️ ${rep.exo} Exotic Matter, +${rep.pts} Nyxari friendship.${nLost ? ` 💥 ${nLost} ${nLost === 1 ? "ship was" : "ships were"} lost.` : ""}`
@@ -23932,11 +23782,11 @@ function cmTick(now, msgs) {
     CM.run = CM.run.filter(x => x !== r); cmResolve(r, now, msgs); changed = true;
     const fixed = CM.fix.filter(f => r.t1 >= f.until).length;
     if (fixed) CM.fix = CM.fix.filter(f => r.t1 < f.until);
-    if ((__eocLoaded >= 54 && typeof auCmd === "function")) auCmd(r.t1, msgs);
+    if ((__eocLoaded >= 53 && typeof auCmd === "function")) auCmd(r.t1, msgs);
   }
   const fixed = CM.fix.filter(f => now >= f.until).length;
   if (fixed) { CM.fix = CM.fix.filter(f => now < f.until); msgs.push(`🔧 ${fixed} ${fixed === 1 ? "ship is" : "ships are"} repaired and ready.`); changed = true; }
-  if ((__eocLoaded >= 54 && typeof auCmd === "function") && auCmd(now, msgs)) changed = true;
+  if ((__eocLoaded >= 53 && typeof auCmd === "function") && auCmd(now, msgs)) changed = true;
   return changed;
 }
 function cmTabAlerts() {
@@ -24014,9 +23864,9 @@ function cmPageHtml() {
         <h2 style="margin:0">⚔️ Rift Command</h2>${cmStripHtml()}<p class="muted cmIntro">The Nyxari need warships against what crawls out of the Rift. Pick a mission, choose your fleet and check the victory chance before you send it. Battles can cost ships!</p>
         <div class="spStats"><span>🏆 Won: <b>${CM.stats.won || 0}</b></span><span>💔 Lost: <b>${CM.stats.lostBattles || 0}</b></span><span>💥 Ships destroyed: <b>${CM.stats.lost || 0}</b></span><span>🛡️ Nyxari: <b>${SP_LEVELS[spLevel("nyxari")].icon} ${SP_LEVELS[spLevel("nyxari")].name}</b></span></div></div></div>
       <div class="card"><div class="row"><h2 style="margin:0">📋 Mission board</h2><span class="muted">${CM.board.length >= CM_BOARD_MAX ? `Board full (${CM_BOARD_MAX} / ${CM_BOARD_MAX})` : `${CM.board.length} / ${CM_BOARD_MAX} · next mission in <b data-spt="${CM.next}">${cmClock((CM.next || now) - now)}</b>`}</span></div>
-        ${(__eocLoaded >= 54 && typeof auCmdHtml === "function") ? auCmdHtml() : ""}
+        ${(__eocLoaded >= 53 && typeof auCmdHtml === "function") ? auCmdHtml() : ""}
         ${CM.run.length ? `<h4>⚔️ Running (${CM.run.length} / ${CM_RUN})</h4>${CM.run.map(cmRunHtml).join("")}` : ""}
-        ${(__eocLoaded >= 53 && typeof htCardHtml === "function") ? htCardHtml() : ""}<h4>Missions</h4>${CM.board.length ? CM.board.map(cmOfferHtml).join("") : `<p class="muted">You took every mission. A new one comes every hour.</p>`}
+        ${(__eocLoaded >= 52 && typeof htCardHtml === "function") ? htCardHtml() : ""}<h4>Missions</h4>${CM.board.length ? CM.board.map(cmOfferHtml).join("") : `<p class="muted">You took every mission. A new one comes every hour.</p>`}
         ${tiersLocked.length ? `<p class="muted">🔒 Harder missions open with the deeper rings of the Rift: ${tiersLocked.join(", ")}.</p>` : ""}</div>
     </div><div class="cmSide">${cmFleetHtml()}
       ${log ? `<div class="card"><h2 style="margin-top:0">📜 Battle reports</h2>${log}</div>` : ""}</div></div>`;
@@ -24049,7 +23899,7 @@ document.addEventListener("click", (e) => {
 (() => { const msgs = []; if (cmTick(Date.now(), msgs)) save(); spLogAdd(msgs); msgs.slice(0, 3).forEach(m => showNotice(m)); })();
 
 // ===== js/34i-space-heart.js =====
-__eocLoaded = 53;
+__eocLoaded = 52;
 /* =====================================================================
    ❤️‍🔥 THE HEART OF THE RIFT (loaded after js/34h-space-command.js): the finale of Space Logistics.
    · Opens with the Rift Core (🌀 Rift Navigation 3 and the Nyxari 💛 Trusted). On the ⚔️ Command page a story card shows
@@ -24132,7 +23982,7 @@ document.addEventListener("click", (e) => {
 });
 
 // ===== js/34j-space-auto.js =====
-__eocLoaded = 54;
+__eocLoaded = 53;
 /* =====================================================================
    🤖 SPACE AUTOMATION (loaded after js/34i-space-heart.js) · research: 🤖 Automation (3 levels)
    1 · 🎁 Auto-gifts: a race's request is sent on its own when you can pay it and a courier is free (special requests first,
@@ -24284,7 +24134,7 @@ document.addEventListener("change", (e) => {
 });
 
 // ===== js/34k-space-legacy.js =====
-__eocLoaded = 55;
+__eocLoaded = 54;
 /* =====================================================================
    🏛️ WARDEN LEGACY (loaded after js/34j-space-auto.js) · 🚢 Logistics → 🌌 Space → 🏛️ Legacy
    The endgame of Space, open once the Rift is sealed. It keeps every space resource useful forever.
@@ -24410,7 +24260,7 @@ function lgBuy(k) {
   save(); renderSpace();
 }
 // 🖼️ the frame travels with your profile picture's name (friends' games draw it around your picture)
-function lgFrameSave() { if ((__eocLoaded >= 59 && typeof profSetAvatar === "function") && typeof prof !== "undefined" && prof.row && prof.row.avatar) profSetAvatar(avBase(prof.row.avatar)); }
+function lgFrameSave() { if ((__eocLoaded >= 58 && typeof profSetAvatar === "function") && typeof prof !== "undefined" && prof.row && prof.row.avatar) profSetAvatar(avBase(prof.row.avatar)); }
 function lgUseRepair() {
   if (isPaused() || !lgArmN("repair") || !CM.fix.length) return;
   LG.arm.repair--; const n = CM.fix.length; CM.fix = [];
@@ -24484,7 +24334,7 @@ document.addEventListener("click", (e) => {
 });
 
 // ===== js/34f-earth-ui.js =====
-__eocLoaded = 56;
+__eocLoaded = 55;
 /* =====================================================================
    🌍 EARTH LOGISTICS LAYOUT (loaded after the space files: the left menu is built by then)
    · One slim bar (level, money, vehicles on the road, contracts) instead of the level card and the wallet card.
@@ -24539,7 +24389,7 @@ lgApply(); lgRefresh();
 setInterval(lgRefresh, 1000);
 
 // ===== js/36-pip.js =====
-__eocLoaded = 57;
+__eocLoaded = 56;
 /* =====================================================================
    🐾🎨 PIP, the painter pet (an alien mouse from the Lumerians).
    - Adopt him in 🌌 Space Logistics → Lumerians, once you are 😊 Friendly, for 10 paintings from your collection.
@@ -24647,7 +24497,7 @@ function pipAdopt(ids) {
     <h2>🐾 Pip joined you!</h2>
     <p>He set up his easel at the top of the 🖼️ Art Gallery page. Every 15 minutes he paints a 🟡 Normal painting for your collection (he naps in between).</p>
     <div class="row" style="justify-content:center;gap:10px"><button class="btn big" data-pip="visit">🎮 Go and see him</button><button class="btn ghost" data-modal="close">Later</button></div></div>`);
-  if ((__eocLoaded >= 47 && typeof renderSpace === "function") && state.view === "logistics") renderSpace();
+  if ((__eocLoaded >= 46 && typeof renderSpace === "function") && state.view === "logistics") renderSpace();
   return true;
 }
 
@@ -24746,7 +24596,7 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#pipSprite")) return pipPoke();
   const b = e.target.closest("[data-pip]"); if (!b) return;
   if (b.dataset.pip === "adopt") {
-    if (pipOwned() || spLevel("art") < PIP_LV || state.art.items.length < PIP_COST || (__eocLoaded < 47 || typeof spRenderPick !== "function")) return;
+    if (pipOwned() || spLevel("art") < PIP_LV || state.art.items.length < PIP_COST || (__eocLoaded < 46 || typeof spRenderPick !== "function")) return;
     spPick = { k: "art", kind: "art", need: PIP_COST, sel: [], pip: true }; spRenderPick();
   }
   if (b.dataset.pip === "visit") { hideModal(); openGame("art"); }
@@ -24754,9 +24604,9 @@ document.addEventListener("click", (e) => {
   if (b.dataset.pip === "toggle" && pipOwned()) {
     const p = state.pip;
     if (p.off) { p.start += Math.max(0, Date.now() - p.off); delete p.off; } else p.off = Date.now();
-    pipUI.pos = null; save(); renderPipCorner(); if ((__eocLoaded >= 46 && typeof renderPetPage === "function")) renderPetPage();
+    pipUI.pos = null; save(); renderPipCorner(); if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
   }
-  if (b.dataset.pip === "sell" && pipOwned()) { state.pip.sellAll = !state.pip.sellAll; save(); if ((__eocLoaded >= 46 && typeof renderPetPage === "function")) renderPetPage(); }
+  if (b.dataset.pip === "sell" && pipOwned()) { state.pip.sellAll = !state.pip.sellAll; save(); if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage(); }
 });
 document.addEventListener("change", (e) => {
   if (e.target.id !== "pipName" || !pipOwned()) return;
@@ -24773,7 +24623,7 @@ if (pipOwned()) pipProcess(true);
 if (state.view === "games" && state.gamePage === "art") renderPipCorner();   // the page opened straight on the Art Gallery
 
 // ===== js/36b-digy.js =====
-__eocLoaded = 58;
+__eocLoaded = 57;
 /* =====================================================================
    🤖 DIGY, the mining robot pet (the digging logic is in js/23-minigames.js: digyAdvance).
    · Bought from the 🗿 Kragg (Space Logistics) once they are 😊 Friendly: 💎 50 diamonds + 🔴 10 rubies from your 🏦 vault.
@@ -24825,7 +24675,7 @@ function digyBuy() {
     <div class="digyHaulBox">${digyHaulHtml()}</div>
     <p class="muted">He never digs while you're in a run, and he keeps working while the game is closed (up to 24 hours).</p>
     <div class="row" style="justify-content:center;gap:10px"><button class="btn big" data-digy="visit">⛏️ Go and see him</button><button class="btn ghost" data-modal="close">Later</button></div></div>`);
-  if ((__eocLoaded >= 47 && typeof renderSpace === "function") && state.view === "logistics") renderSpace();
+  if ((__eocLoaded >= 46 && typeof renderSpace === "function") && state.view === "logistics") renderSpace();
 }
 
 /* ----- 🔋 status (his battery is your mine energy) ----- */
@@ -24988,7 +24838,7 @@ document.addEventListener("click", (e) => {
     const D = state.digy; D.off = !D.off; D.seen = Date.now(); D.fullAt = null;
     if (D.off && D.dig) { D.dig = null; digyHaul(Date.now()); }   // switched off mid-dig: he finishes the haul at once (the energy is already spent)
     save(); if (state.view === "games") renderGames();
-    if ((__eocLoaded >= 46 && typeof renderPetPage === "function")) renderPetPage();
+    if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
   }
 });
 document.addEventListener("change", (e) => {
@@ -25002,7 +24852,7 @@ renderMine = function () { digyRenderMineOrig(); renderDigyCorner(); };
 if (digyOwned()) { digyAdvance(Date.now()); setTimeout(digyAwayNotice, 1500); }
 
 // ===== js/37-profile.js =====
-__eocLoaded = 59;
+__eocLoaded = 58;
 /* =====================================================================
    👤 PLAYER PROFILE: nickname, avatar (the emblem of one of your 🎁 reward collections), achievements and prestige count.
    · Opened with the round 👤 button next to ⚙️ Settings.
@@ -25192,7 +25042,7 @@ function renderProfile() {
   // 👈 Profile / Friends on the left, like the other pages (.subLayout)
   const tabs = `<div class="subLayout"><nav class="subNav"><button class="subTab ${prof.tab !== "friends" ? "active" : ""}" data-prof="tab-me">👤 Profile</button>
     <button class="subTab ${prof.tab === "friends" ? "active" : ""}" data-prof="tab-friends">${acI("friends")}Friends${inc ? ` <span class="profBadge">${inc}</span>` : ""}</button></nav><div class="subMain">`;
-  if (prof.tab === "friends" && (__eocLoaded >= 60 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
+  if (prof.tab === "friends" && (__eocLoaded >= 59 && typeof renderFriends === "function")) { box.innerHTML = tabs + `<div id="friendsBox"></div></div></div>`; renderFriends(row); return; }
   const ids = profAvatarIds(), cur = avBase(row ? row.avatar : prof.pendingAvatar);
   const shown = prof.showAll ? ids : ids.slice(0, 60);
   const typed = $("profNick") ? $("profNick").value : null;
@@ -25269,7 +25119,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   const b = e.target.closest("[data-prof]"); if (!b) return;
-  if (b.dataset.prof === "signin" && (__eocLoaded >= 39 && typeof cloudSignIn === "function")) cloudSignIn();
+  if (b.dataset.prof === "signin" && (__eocLoaded >= 38 && typeof cloudSignIn === "function")) cloudSignIn();
   if (b.dataset.prof === "nick") profSaveNick($("profNick").value);
   if (b.dataset.prof === "all") { prof.showAll = true; renderProfile(); }
   if (b.dataset.prof === "avatar") { prof.pickAv = !prof.pickAv; renderProfile(); if (prof.pickAv) { const g = document.querySelector(".profAvGrid"); if (g) g.scrollIntoView({ behavior: "smooth", block: "center" }); } }
@@ -25277,7 +25127,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.prof === "settings") showSettings(false);
   if (b.dataset.prof === "hidemoney") { state.profHideMoney = !state.profHideMoney; save(); renderProfile(); profPushStats(); }
   if (b.dataset.prof === "showcase") profShowcasePick();
-  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 60 && typeof frLoad === "function")) frLoad(); }
+  if (b.dataset.prof === "tab-me" || b.dataset.prof === "tab-friends") { prof.tab = b.dataset.prof === "tab-friends" ? "friends" : "me"; prof.err = ""; prof.msg = ""; renderProfile(); if (prof.tab === "friends" && (__eocLoaded >= 59 && typeof frLoad === "function")) frLoad(); }
   if (b.dataset.prof === "copy" && prof.row && prof.row.friend_code) {
     const c = prof.row.friend_code;
     (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => showNotice(`📋 Friend code ${c} copied.`), () => showNotice(`📋 Your friend code: ${c}`));
@@ -25304,7 +25154,7 @@ setInterval(() => { const m = $("profMoney"); if (m) { const t = fmt(state.money
 setInterval(() => { const src = profCoinImg(profCoin()).match(/src="([^"]+)"/)[1]; document.querySelectorAll(".coinSkinImg").forEach(i => { if (i.getAttribute("src") !== src) i.setAttribute("src", src); }); }, 1000);
 
 // ===== js/38-friends.js =====
-__eocLoaded = 60;
+__eocLoaded = 59;
 /* =====================================================================
    👥 FRIENDS (👤 Profile → 👥 Friends). Needs a profile (js/37-profile.js) and the tables from docs/supabase-friends.sql.
    · Find players by nickname (start of the name) or by their 8-letter friend code, and send a request.
@@ -25413,7 +25263,7 @@ function frCodeBox(row, big) {
 }
 // ⚔️ challenge a friend: opens 🎰 Casino → ⚔️ Online casino with this friend picked (choose a game and a bet there)
 function frChallengeBtn(p) {
-  return (__eocLoaded >= 63 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
+  return (__eocLoaded >= 62 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
 }
 function renderFriends(row) {
   const box = $("friendsBox"); if (!box) return;
@@ -25442,7 +25292,7 @@ function renderFriends(row) {
       ${none ? "" : frCodeBox(row, false)}</div>`;
   const sent = outgoing.length ? `<div class="card profWrap"><h3 style="margin-top:0">⏳ Requests you sent</h3><div class="frList">${outgoing.map(r => frPersonRow(P(r),
       `<button class="btn ghost small" data-fr="cancel" data-rid="${r.id}">Cancel</button>`)).join("")}</div></div>` : "";
-  box.innerHTML = reqs + ((__eocLoaded >= 61 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
+  box.innerHTML = reqs + ((__eocLoaded >= 60 && typeof giftCardHtml === "function") ? giftCardHtml(friends) : "") + list + add + sent;   // 🎁 js/38b-gifts.js
 }
 
 /* ----- 👤 a friend's profile ----- */
@@ -25477,7 +25327,7 @@ document.addEventListener("click", (e) => {
   if (k === "duel") {   // ⚔️ to the Online casino lobby with this friend picked
     if (inModal) hideModal();
     if (typeof DU === "object") DU.pick = b.dataset.id;
-    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 63 && typeof duApplyPage === "function")) duApplyPage();
+    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 62 && typeof duApplyPage === "function")) duApplyPage();
     setTimeout(() => { const el = document.querySelector(".frRow.pick"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
   }
   if (k === "add") { if (inModal) hideModal(); frAdd(b.dataset.id); }
@@ -25509,7 +25359,7 @@ var frProfLoadOrig = profLoad;
 profLoad = async function () { await frProfLoadOrig(); if (prof.row && prof.friendsOn) frLoad(true); };
 
 // ===== js/38b-gifts.js =====
-__eocLoaded = 61;
+__eocLoaded = 60;
 /* =====================================================================
    🎁 GIFTS (👤 Profile → 👥 Friends → 🎁 Gifts) and 🐼 BAO the panda mail carrier.
    · 🎁 Gift Factory (⭐ special building, 50 scoin, unlocks with your first friend): send each friend 1 gift every 24 hours.
@@ -25569,7 +25419,7 @@ async function giftLoad() {
     }
   } catch (e) { if (/switched on/.test(giftErr(e))) GF.off = true; else console.warn("Gifts load failed:", e); }
   GF.loading = false;
-  if ((__eocLoaded >= 59 && typeof profUi === "function")) profUi();
+  if ((__eocLoaded >= 58 && typeof profUi === "function")) profUi();
 }
 async function giftSend(uid, byBao) {
   const p = (typeof fr === "object" && fr.people[uid]) || {};
@@ -25814,7 +25664,7 @@ setInterval(() => {
 }, 20e3);
 document.addEventListener("click", (e) => {   // 🐾 Pets page: Active / Resting
   const b = e.target.closest('[data-bao="toggle"]'); if (!b || !baoOwned()) return;
-  state.bao.off = !state.bao.off; save(); if ((__eocLoaded >= 46 && typeof renderPetPage === "function")) renderPetPage();
+  state.bao.off = !state.bao.off; save(); if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
 });
 document.addEventListener("change", (e) => {
   if (e.target.id !== "baoName" || !baoOwned()) return;
@@ -25831,7 +25681,7 @@ var giftProfLoadOrig = profLoad;
 profLoad = async function () { await giftProfLoadOrig(); if (prof.row && prof.friendsOn) giftLoad(); };
 
 // ===== js/38c-nest.js =====
-__eocLoaded = 62;
+__eocLoaded = 61;
 /* =====================================================================
    🕷️ THE NANO SPIDER NEST (the 5th pet), in the 🎰 Casino lobby.
    · Appears once the 🌀 Rift is open and you are Gambler level 50 (once seen, it stays).
@@ -26213,7 +26063,7 @@ document.addEventListener("change", (e) => {
 document.addEventListener("click", (e) => {
   const b = e.target.closest('[data-nest="toggle"]'); if (!b || !nestOwned()) return;
   NS.off = !NS.off; save(); nestShow(nestRestFrame());
-  if ((__eocLoaded >= 46 && typeof renderPetPage === "function")) renderPetPage();
+  if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
 });
 function nestStatus() {
   if (NS.off) return `💤 <b>Resting.</b> It doesn't pay taxes, accept prizes or auto-play.`;
@@ -26249,7 +26099,7 @@ function nestCardHtml() {
 }
 
 // ===== js/39-duels.js =====
-__eocLoaded = 63;
+__eocLoaded = 62;
 /* =====================================================================
    ⚔️ ONLINE CASINO: duels against friends (🎰 Casino → ⚔️ Online casino on the left).
    · ✊✋✌️ Rock Paper Scissors (best of 3) and 🎲 Dice Battle (each round both secretly pick 2–5 dice; any 1 scores 0; best of 3 or 5); a tie is played again.
@@ -26387,7 +26237,7 @@ function duChallenge(oppId) {
   const bet = Math.floor(Number(DU.bet));
   if (!(bet >= 1)) { DU.err = "Choose a bet of at least 1."; return renderDuels(); }
   if (bet > state.money) { DU.err = "You don't have enough money for this bet."; return renderDuels(); }
-  if ((__eocLoaded >= 59 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
+  if ((__eocLoaded >= 58 && typeof profPushStats === "function")) profPushStats();   // the referee checks the money on your profile
   const args = { p_opp: oppId, p_game: DU.game, p_bet: bet };
   if (DU.game === "race") args.p_goal = 42;
   if (DU.game === "dice") args.p_best = DU.best;
@@ -26790,7 +26640,7 @@ document.addEventListener("click", (e) => {
   const inPage = $("onlineCasino") && $("onlineCasino").contains(b), inModal = $("modalBox").contains(b);
   if (!inPage && !inModal) return;
   const k = b.dataset.du, id = Number(b.dataset.id);
-  if (k === "signin" && (__eocLoaded >= 39 && typeof cloudSignIn === "function")) cloudSignIn();
+  if (k === "signin" && (__eocLoaded >= 38 && typeof cloudSignIn === "function")) cloudSignIn();
   if (k === "profile") showView("profile");
   if (k === "game") { DU.game = b.dataset.g; renderDuels(); }
   if (k === "pct") { DU.bet = String(Math.max(1, Math.floor(state.money * Number(b.dataset.p)))); DU.err = ""; renderDuels(); }
@@ -26844,7 +26694,7 @@ function ocApplyTab() {
   $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
   ocNav();
   if (state.casinoPage !== "online") return;
-  if (tog) { if ((__eocLoaded >= 64 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
+  if (tog) { if ((__eocLoaded >= 63 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
   else { renderDuels(); duPending(); }
 }
 (function duSetup() {
@@ -26885,7 +26735,7 @@ function duMoneyTick() { const m = $("duMoney"); if (m) { const t = fmt(state.mo
 setInterval(duMoneyTick, 500);
 
 // ===== js/39b-bj-table.js =====
-__eocLoaded = 64;
+__eocLoaded = 63;
 /* =====================================================================
    🃏 PLAY TOGETHER: a 7-seat blackjack table with your friends (Casino → Online casino → Play together)
    The database is the dealer (docs/supabase-bj.sql): it shuffles, deals, keeps the hole card secret,
@@ -27051,7 +26901,7 @@ function bjtAddChip(seat, amount) {
 async function bjtSendBet(seat) {
   const v = BJT.t; if (!v || !(seat in BJT.pend)) return;
   const amt = BJT.pend[seat];
-  if ((__eocLoaded >= 59 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
+  if ((__eocLoaded >= 58 && typeof profPushStats === "function")) await profPushStats();   // the dealer checks the money on your profile
   try { const r = await duRpc("bjt_bet", { p_tid: v.id, p_seat: seat, p_bet: amt }); if (BJT.pend[seat] === amt) delete BJT.pend[seat]; bjtUpdate(r); }
   catch (e) { delete BJT.pend[seat]; BJT.err = bjtErr(e); renderBjt(); }
 }
@@ -27317,7 +27167,7 @@ document.addEventListener("click", (e) => {
   if (k === "tier") { BJT.tier = b.dataset.k; state.bjtTier = BJT.tier; save(); renderBjt(); }
   if (k === "game") { state.ptGame = b.dataset.k; save(); renderBjt(); }
   if (k === "create") {
-    if ((__eocLoaded >= 59 && typeof profPushStats === "function")) profPushStats();
+    if ((__eocLoaded >= 58 && typeof profPushStats === "function")) profPushStats();
     if (state.ptGame === "uth") uthmDo("utht_create", { p_tier: BJT.tier }, (r) => uthmJoined(r));
     else bjtDo("bjt_create", { p_tier: BJT.tier }, (r) => bjtJoined(r));
   }
@@ -27334,7 +27184,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") bjtDo("bjt_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}), 50));
   if (k === "uninvite") bjtDo("bjt_uninvite", { p_inv: id }, () => duRpc("bjt_tick", { p_tid: v.id }).then(bjtUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 59 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 58 && typeof profPushStats === "function")) profPushStats(); bjtDo("bjt_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, bjtUpdate); }
   if (k === "chip") bjtAddChip(seat, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me && (BJT.pend[s.seat] ?? s.bet) > 0).forEach(s => bjtAddChip(s.seat, 0));
   if (k === "repeat" && state.bjtLast) for (const [st, amt] of Object.entries(state.bjtLast.bets)) {
@@ -27361,7 +27211,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/39c-uth-table.js =====
-__eocLoaded = 65;
+__eocLoaded = 64;
 /* =====================================================================
    🤠 PLAY TOGETHER: Ultimate Texas Hold'em with friends (5 seats, up to 3 players, 1–2 seats each)
    The database is the dealer (docs/supabase-uth.sql); this page shows the table and sends your decisions.
@@ -27512,7 +27362,7 @@ function uthmAddChip(seat, spot, amount) {
 async function uthmSendBet(seat) {
   const v = UTHM.t; if (!v || !UTHM.pend[seat]) return;
   const b = UTHM.pend[seat];
-  if ((__eocLoaded >= 59 && typeof profPushStats === "function")) await profPushStats();
+  if ((__eocLoaded >= 58 && typeof profPushStats === "function")) await profPushStats();
   try { const r = await duRpc("utht_bet", { p_tid: v.id, p_seat: seat, p_ante: b.ante, p_trips: b.trips }); if (UTHM.pend[seat] === b) delete UTHM.pend[seat]; uthmUpdate(r); }
   catch (e) { delete UTHM.pend[seat]; UTHM.err = bjtErr(e); renderBjt(); }
 }
@@ -27680,7 +27530,7 @@ document.addEventListener("click", (e) => {
   if (!v) return;
   if (k === "invite") uthmDo("utht_invite", { p_tid: v.id, p_to: b.dataset.id }, () => setTimeout(() => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}), 50));
   if (k === "uninvite") uthmDo("utht_uninvite", { p_inv: id }, () => duRpc("utht_tick", { p_tid: v.id }).then(uthmUpdate).catch(() => {}));
-  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 59 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
+  if (k === "sit" || k === "unsit") { if ((__eocLoaded >= 58 && typeof profPushStats === "function")) profPushStats(); uthmDo("utht_sit", { p_tid: v.id, p_seat: seat, p_sit: k === "sit" }, uthmUpdate); }
   if (k === "chip") uthmAddChip(seat, b.dataset.k, BJT.chip[v.tier] || BJT_TIERS[v.tier].t.chips[0]);
   if (k === "clear") v.seats.filter(s => s.user === v.me).forEach(s => uthmAddChip(s.seat, "ante", 0));
   if (k === "repeat" && state.uthmLast) for (const [st, bb] of Object.entries(state.uthmLast.bets)) {
@@ -27707,7 +27557,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/40-coin-input.js =====
-__eocLoaded = 66;
+__eocLoaded = 65;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount
@@ -27753,5 +27603,320 @@ new MutationObserver(() => { document.querySelectorAll(COIN_BOXES).forEach(el =>
 // "auto" follows your money: keep the switches showing the unit in use
 setInterval(() => { if (state.coinUnit) return; const u = coinUnit();
   document.querySelectorAll(".coinUnitSel").forEach(s => { if (s.value !== u) { const b = s.previousElementSibling, keep = b && b.value; s.value = u; if (b && b.coinFit) { b.coinFit(); b.value = keep; } } }); }, 2000);
+
+// ===== js/22c-audio.js =====
+__eocLoaded = 66;
+/* =====================================================================
+   🔊 SOUND: small sound effects made in code with the browser's Web Audio (no sound files).
+   · ⚙️ Settings → Sound: "Sound effects" volume (0–100, default 50) and "Mute all sound" (per device: state.sndVol,
+     state.sndMute are screen preferences, see PREF_KEYS in js/01-core.js).
+   · Browsers only allow sound after the player's first click / key press: the audio starts then.
+   · Silent while the tab is hidden, and each sound has a minimum gap, so offline catch-up, fast clicking or many
+     achievements at once never make a wall of noise.
+   · Sounds (sfx(name)): click (the coin), buy, upgrade (Income page purchases), milestone (money reaches a new
+     ×1,000 for the first time this run: 1K, 1M, 1B…), prestige, ach (achievement unlocked), tax (a tax bill arrives).
+   ===================================================================== */
+var sndVol = () => (typeof state.sndVol === "number" ? Math.max(0, Math.min(100, state.sndVol)) : 50);
+var sndOn = () => !state.sndMute && sndVol() > 0;
+var sndCtx = null, sndOut = null, sndReady = false;
+function sndStart() {   // after the first click / key press
+  if (sndCtx) { if (sndCtx.state === "suspended" && !document.hidden) sndCtx.resume().catch(() => {}); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try {
+    sndCtx = new AC();
+    const comp = sndCtx.createDynamicsCompressor();   // keeps loud moments (many sounds together) from clipping
+    comp.threshold.value = -14; comp.ratio.value = 6;
+    sndOut = sndCtx.createGain(); sndOut.connect(comp); comp.connect(sndCtx.destination);
+    sndLevel(); sndReady = true;
+  } catch (e) { sndCtx = null; }
+}
+var sndLevel = () => { if (sndOut) sndOut.gain.value = sndOn() ? Math.pow(sndVol() / 100, 1.6) * 0.9 : 0; };
+["pointerdown", "keydown", "touchstart"].forEach(ev => document.addEventListener(ev, sndStart, { capture: true, passive: true }));
+document.addEventListener("visibilitychange", () => {
+  if (!sndCtx) return;
+  if (document.hidden) sndCtx.suspend().catch(() => {}); else sndCtx.resume().catch(() => {});
+});
+
+// 🎛️ building blocks
+function sndTone(f, t, dur, { type = "sine", gain = 0.2, attack = 0.005, to = null, delay = 0 } = {}) {
+  const c = sndCtx, t0 = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t0);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(gain, t0 + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(sndOut); o.start(t0); o.stop(t0 + dur + 0.05);
+}
+function sndNoise(dur, { gain = 0.15, hp = 3000, delay = 0 } = {}) {
+  const c = sndCtx, t0 = c.currentTime + delay, n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = buf; f.type = "highpass"; f.frequency.value = hp; g.gain.value = gain;
+  s.connect(f); f.connect(g); g.connect(sndOut); s.start(t0);
+}
+var sndJit = (f, p = 0.04) => f * (1 + (Math.random() * 2 - 1) * p);   // a little variety, so repeats don't sound robotic
+
+// 🎵 the sounds
+var SND = {
+  click:   { gap: 35,   play: () => { const b = sndJit(1500, 0.05); sndTone(b, 0, 0.09, { type: "triangle", gain: 0.22 }); sndTone(b * 1.5, 0, 0.07, { gain: 0.08 }); } },
+  buy:     { gap: 70,   play: () => { sndNoise(0.05, { gain: 0.1, hp: 4000 }); sndTone(1318, 0, 0.12, { gain: 0.16 }); sndTone(1760, 0, 0.28, { gain: 0.18, delay: 0.07 }); sndTone(2637, 0, 0.2, { gain: 0.05, delay: 0.07 }); } },
+  upgrade: { gap: 70,   play: () => { [523, 659, 784].forEach((f, i) => sndTone(f, 0, 0.14, { type: "triangle", gain: 0.16, delay: i * 0.06 })); } },
+  milestone: { gap: 1500, play: () => {
+    [523, 659, 784, 1047].forEach((f, i) => sndTone(f, 0, 0.55, { type: "triangle", gain: 0.16, delay: i * 0.09 }));
+    [2093, 2637, 3136].forEach((f, i) => sndTone(f, 0, 0.25, { gain: 0.05, delay: 0.4 + i * 0.07 })); } },
+  prestige: { gap: 3000, play: () => {
+    sndTone(180, 0, 1.0, { gain: 0.14, to: 1100, attack: 0.3 });
+    [523, 659, 784, 1047, 1319].forEach((f, i) => sndTone(f, 0, 1.4, { type: "triangle", gain: 0.12, delay: 0.85 + i * 0.03, attack: 0.02 }));
+    for (let i = 0; i < 8; i++) sndTone(sndJit(2400 + i * 260, 0.08), 0, 0.18, { gain: 0.04, delay: 0.9 + i * 0.06 }); } },
+  ach:     { gap: 900,  play: () => { sndTone(988, 0, 0.35, { gain: 0.16 }); sndTone(1976, 0, 0.25, { gain: 0.04 });
+    sndTone(1319, 0, 0.5, { gain: 0.18, delay: 0.12 }); sndTone(2637, 0, 0.35, { gain: 0.05, delay: 0.12 }); } },
+  tax:     { gap: 1500, play: () => { sndTone(330, 0, 0.2, { type: "square", gain: 0.06 }); sndTone(262, 0, 0.32, { type: "square", gain: 0.06, delay: 0.2 });
+    sndTone(165, 0, 0.45, { type: "triangle", gain: 0.12, delay: 0.2 }); } },
+};
+var sndLast = {};
+var sndAny = -1e9;   // when the last sound played (a plain button click stays silent if something else just played)
+function sfx(name, arg) {
+  const s = SND[name];
+  if (!s || !sndReady || !sndOn() || document.hidden || sndCtx.state !== "running") return;
+  if (s.cas && state.view !== "casino") return;   // 🎰 casino sounds only while you're in the Casino (not auto-play on other tabs)
+  const now = performance.now();
+  if (sndLast[name] != null && now - sndLast[name] < s.gap) return;
+  sndLast[name] = now; sndAny = now;
+  try { s.play(arg); } catch (e) {}
+}
+// a sound for a moment that happened before the first click (e.g. the "welcome back" pop-up): plays at the first click
+var sndQueued = null;
+function sfxSoon(name) { if (sndReady) sfx(name); else sndQueued = { name, at: Date.now() }; }
+document.addEventListener("pointerdown", () => { if (sndQueued && Date.now() - sndQueued.at < 20000) { const n = sndQueued.name; setTimeout(() => sfx(n), 60); } sndQueued = null; }, true);
+
+/* ----- ⤵️ where the sounds happen ----- */
+// 🪙 the coin (only real clicks that count: the "too fast" shake stays silent)
+$("coin").addEventListener("click", (e) => {
+  if (!e.isTrusted || isPaused()) return;
+  const before = state.stats.clicks;
+  setTimeout(() => { if (state.stats.clicks > before) sfx("click"); }, 0);
+}, true);
+// 🛒 Income page purchases: buying businesses = "buy", hiring and upgrades = "upgrade" (only if money was really spent)
+var SND_BUY = new Set(["buy", "buyMax", "buySpecial", "centerBuy", "lawSlot"]);
+$("incomeView").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-action]"); if (!b || !e.isTrusted) return;
+  const before = state.money, kind = SND_BUY.has(b.dataset.action) ? "buy" : "upgrade";
+  setTimeout(() => { if (state.money < before) sfx(kind); }, 0);
+}, true);
+// 💰 a new ×1,000 of money this run (1K, 1M, 1B…): never on load, so old saves don't celebrate everything at once
+var sndExp = () => (state.money >= 1000 ? Math.floor(Math.log10(state.money) / 3) : 0);
+setTimeout(() => {
+  if (typeof state.sndMile !== "number") state.sndMile = sndExp();
+  setInterval(() => {
+    const x = sndExp();
+    if (x > state.sndMile) { state.sndMile = x; sfx("milestone"); }
+  }, 1000);
+}, 2000);
+// 🏆 achievements (not the batch an old save unlocks at load)
+var sndLoadedAt = Date.now();
+var checkAchievements0 = checkAchievements;
+checkAchievements = function () {
+  const before = Object.keys(state.achievements).length;
+  const r = checkAchievements0.apply(this, arguments);
+  if (Date.now() - sndLoadedAt > 4000 && Object.keys(state.achievements).length > before) sfx("ach");
+  return r;
+};
+// 🧾 a tax bill arrives
+var startTaxInspection0 = startTaxInspection;
+startTaxInspection = function () {
+  const before = state.taxDebts.length;
+  const r = startTaxInspection0.apply(this, arguments);
+  if (state.taxDebts.length > before) sfx("tax");
+  return r;
+};
+// ⭐ prestige: the page reloads right after, so the sound gets a moment to play first
+var doPrestige0 = doPrestige;
+var sndPrestiging = false;
+doPrestige = function () {
+  if (sndPrestiging) return;
+  if (!sndReady || !sndOn() || !canPrestige()) return doPrestige0.apply(this, arguments);
+  sndPrestiging = true; sfx("prestige");
+  const args = arguments;
+  setTimeout(() => { sndPrestiging = false; doPrestige0.apply(this, args); }, 1300);
+};
+
+/* ----- ⚙️ the Settings rows (js/05-settings.js shows them) ----- */
+function sndSettingsHtml(icon) {
+  return `<div class="orSec">Sound</div>
+    <div class="orRow slider">${icon("sound")}<span class="grow">Sound effects</span><span class="orVal" id="orSndVal">${sndVol()}%</span>
+      <input type="range" class="orRange" id="orSnd" min="0" max="100" step="5" value="${sndVol()}" style="--p:${sndVol()}%" aria-label="Sound effects volume"></div>
+    <button class="orRow" data-or="sndMute">${icon("mute")}<span class="grow">Mute all sound</span><span class="orSwitch ${state.sndMute ? "on" : ""}" id="orSndMute"></span></button>`;
+}
+$("modalBox").addEventListener("input", (e) => {
+  if (e.target.id !== "orSnd") return;
+  state.sndVol = Number(e.target.value);
+  e.target.style.setProperty("--p", state.sndVol + "%");
+  $("orSndVal").textContent = state.sndVol + "%";
+  sndLevel(); save();
+});
+$("modalBox").addEventListener("change", (e) => { if (e.target.id === "orSnd") { sndStart(); setTimeout(() => sfx("buy"), 30); } });   // a sample at the new volume
+function sndToggleMute() {
+  state.sndMute = !state.sndMute; sndLevel(); save();
+  const t = $("orSndMute"); if (t) t.classList.toggle("on", !!state.sndMute);
+}
+
+/* =====================================================================
+   🔊 MORE SOUNDS: UI, alerts, chimes, money (stage 1) and the 🎰 casino (stage 2)
+   ===================================================================== */
+Object.assign(SND, {
+  // 🖱️ UI
+  ui:        { gap: 40,   play: () => { sndTone(sndJit(950, 0.03), 0, 0.03, { type: "triangle", gain: 0.06 }); sndNoise(0.015, { gain: 0.03, hp: 5000 }); } },
+  tab:       { gap: 60,   play: () => { sndTone(480, 0, 0.08, { gain: 0.08, to: 820 }); } },
+  toggleOn:  { gap: 60,   play: () => { sndTone(660, 0, 0.06, { type: "triangle", gain: 0.09 }); sndTone(990, 0, 0.08, { type: "triangle", gain: 0.09, delay: 0.05 }); } },
+  toggleOff: { gap: 60,   play: () => { sndTone(990, 0, 0.06, { type: "triangle", gain: 0.08 }); sndTone(560, 0, 0.08, { type: "triangle", gain: 0.08, delay: 0.05 }); } },
+  open:      { gap: 90,   play: () => { sndTone(380, 0, 0.1, { gain: 0.07, to: 720 }); sndTone(1440, 0, 0.06, { gain: 0.02, delay: 0.05 }); } },
+  close:     { gap: 90,   play: () => { sndTone(700, 0, 0.09, { gain: 0.06, to: 380 }); } },
+  error:     { gap: 300,  play: () => { sndTone(150, 0, 0.12, { type: "sawtooth", gain: 0.05 }); sndTone(120, 0, 0.14, { type: "sawtooth", gain: 0.05, delay: 0.1 }); } },
+  // 🔔 alerts
+  warn:      { gap: 1500, play: () => { [880, 660, 880, 660].forEach((f, i) => sndTone(f, 0, 0.11, { type: "triangle", gain: 0.1, delay: i * 0.12 })); } },
+  notify:    { gap: 800,  play: () => { sndTone(1175, 0, 0.18, { gain: 0.1 }); sndTone(1568, 0, 0.25, { gain: 0.08, delay: 0.08 }); } },
+  countdown: { gap: 700,  play: () => { sndTone(880, 0, 0.09, { gain: 0.1 }); } },
+  timeup:    { gap: 2000, play: () => { [988, 988, 740].forEach((f, i) => sndTone(f, 0, i === 2 ? 0.35 : 0.12, { type: "square", gain: 0.05, delay: i * 0.16 })); } },
+  // 🎵 chimes
+  reward:    { gap: 800,  play: () => { [784, 988, 1319, 1568].forEach((f, i) => sndTone(f, 0, 0.3, { gain: 0.11, delay: i * 0.06 })); } },
+  levelup:   { gap: 1500, play: () => { [523, 659, 784].forEach((f, i) => sndTone(f, 0, 0.12, { type: "triangle", gain: 0.14, delay: i * 0.08 }));
+    sndTone(1047, 0, 0.5, { type: "triangle", gain: 0.16, delay: 0.26 }); sndTone(2093, 0, 0.3, { gain: 0.04, delay: 0.26 }); } },
+  // 💰 money
+  coinrain:  { gap: 1500, play: () => { for (let i = 0; i < 16; i++) sndTone(sndJit(2200, 0.3), 0, 0.07, { type: "triangle", gain: 0.07, delay: i * 0.045 + Math.random() * 0.03 }); } },
+  tick:      { gap: 1800, play: () => { sndTone(2600, 0, 0.02, { gain: 0.025 }); } },
+  // 🎰 casino (only while the Casino is on screen)
+  chip:      { gap: 45, cas: true, play: () => { sndNoise(0.03, { gain: 0.12, hp: 2500 }); sndTone(sndJit(2200, 0.06), 0, 0.03, { gain: 0.05 }); } },
+  card:      { gap: 55, cas: true, play: () => { sndNoise(0.06, { gain: 0.1, hp: 1800 }); sndTone(260, 0, 0.04, { gain: 0.05 }); } },
+  flip:      { gap: 80, cas: true, play: () => { sndNoise(0.04, { gain: 0.09, hp: 3000 }); sndTone(1200, 0, 0.02, { gain: 0.04 }); } },
+  peg:       { gap: 18, cas: true, play: (row = 0) => { sndTone(sndJit(1300 + row * 85, 0.03), 0, 0.04, { gain: 0.06 }); } },
+  plinkLow:  { gap: 60, cas: true, play: () => { sndTone(220, 0, 0.12, { gain: 0.08, to: 130 }); } },
+  plinkOk:   { gap: 60, cas: true, play: () => { sndTone(1047, 0, 0.12, { gain: 0.08 }); sndTone(1319, 0, 0.16, { gain: 0.08, delay: 0.05 }); } },
+  reel:      { gap: 40, cas: true, play: () => { sndNoise(0.02, { gain: 0.08, hp: 5000 }); sndTone(sndJit(1700, 0.05), 0, 0.015, { gain: 0.05 }); } },
+  ball:      { gap: 25, cas: true, play: () => { sndTone(sndJit(2600, 0.08), 0, 0.012, { gain: 0.06 }); sndNoise(0.012, { gain: 0.05, hp: 4000 }); } },
+  ballDrop:  { gap: 500, cas: true, play: () => { sndTone(3000, 0, 0.02, { gain: 0.08 }); sndTone(1800, 0, 0.03, { gain: 0.08, delay: 0.06 }); sndTone(140, 0, 0.12, { gain: 0.08, delay: 0.06 }); } },
+  climb:     { gap: 100, cas: true, play: (step = 0) => { sndTone(400 + step * 60, 0, 0.1, { type: "triangle", gain: 0.1 }); } },
+  win:       { gap: 600, cas: true, play: () => { [659, 784, 1047].forEach((f, i) => sndTone(f, 0, 0.16, { type: "triangle", gain: 0.12, delay: i * 0.08 })); } },
+  lose:      { gap: 600, cas: true, play: () => { sndTone(392, 0, 0.16, { type: "triangle", gain: 0.08 }); sndTone(311, 0, 0.26, { type: "triangle", gain: 0.08, delay: 0.14 }); } },
+  jackpot:   { gap: 2000, cas: true, play: () => { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => sndTone(f, 0, 0.3, { type: "triangle", gain: 0.12, delay: i * 0.07 }));
+    sndTone(2093, 0, 0.8, { type: "triangle", gain: 0.1, delay: 0.45 }); SND.coinrain.play(); } },
+});
+
+/* ----- 🖱️ UI ----- */
+var SND_QUIET = "#coin, .shTBtn, .rhTBtn, canvas, [data-nestauto], .nestBtn";   // these have their own sounds (or none)
+document.addEventListener("click", (e) => {
+  if (!e.isTrusted) return;
+  const el = e.target.closest("button, .btn, [role='button'], [role='switch'], .orSwitch, .orRow[data-or]");
+  if (!el || el.disabled || el.closest(SND_QUIET)) return;
+  const t = performance.now();
+  const sw = el.matches(".orSwitch, [role='switch']") ? el : el.querySelector(".orSwitch, [role='switch']");
+  if (el.closest("#tabs .tab")) return sfx("tab");
+  setTimeout(() => {
+    if (sndAny > t) return;                              // something louder already played for this click
+    if (sw) { const s2 = sw.isConnected ? sw : document.querySelector(".orSwitch.on, .orSwitch"); return sfx(s2 && s2.classList.contains("on") ? "toggleOn" : "toggleOff"); }
+    sfx("ui");
+  }, 25);
+}, true);
+// 🪟 pop-ups
+var showModal0 = showModal, hideModal0 = hideModal;
+showModal = function () { const was = $("modal").hidden; const r = showModal0.apply(this, arguments); if (was) sfx("open"); return r; };
+hideModal = function () { const was = !$("modal").hidden; const r = hideModal0.apply(this, arguments); if (was) sfx("close"); return r; };
+// ❌ errors in the bottom notice
+var showNotice0 = showNotice;
+showNotice = function (text) {
+  const r = showNotice0.apply(this, arguments);
+  if (/^\s*(❌|⛔|🚫)|not enough|you need |can't |cannot /i.test(String(text || ""))) sfx("error");
+  return r;
+};
+// 🔔 corner pop-ups: good news = chime, problems = warning, the rest = a soft ding (achievements and levels have their own)
+var showAlert0 = showAlert;
+showAlert = function (title, text, kind) {
+  const r = showAlert0.apply(this, arguments), tt = String(title || "");
+  if (/achievement|level/i.test(tt)) return r;
+  if (kind === "good" || /^\s*🎁/.test(tt)) sfx("reward");
+  else if (/fail|broke|liquidat|help|too late|crash/i.test(tt)) sfx("warn");
+  else sfx("notify");
+  return r;
+};
+// ⬆️ level-ups: 🦊 Gambler, 🦉 Investor, 🚚 Logistics
+var addXpRaw0 = addXpRaw, addInvestXp0 = addInvestXp, addLogiXp0 = addLogiXp;
+addXpRaw = function () { const b = levelInfo(state.casinoXp).level, r = addXpRaw0.apply(this, arguments); if (levelInfo(state.casinoXp).level > b) sfx("levelup"); return r; };
+addInvestXp = function () { const b = investLevel(), r = addInvestXp0.apply(this, arguments); if (investLevel() > b) sfx("levelup"); return r; };
+addLogiXp = function () { const b = logiLevel(), r = addLogiXp0.apply(this, arguments); if (logiLevel() > b) sfx("levelup"); return r; };
+// 💰 the "welcome back" money (plays at the first click, since browsers stay silent until then)
+var applyOffline0 = applyOffline;
+applyOffline = function () { const r = applyOffline0.apply(this, arguments); sfxSoon("coinrain"); return r; };
+// 🪙 a soft tick while money comes in on the Income page
+var sndMoneyWas = state.money;
+setInterval(() => { if (state.view === "income" && state.money > sndMoneyWas && !isPaused()) sfx("tick"); sndMoneyWas = state.money; }, 2000);
+// ⏳ the last 10 seconds of a tax bill, and the moment time runs out
+var taxTick0s = taxTick;
+taxTick = function () {
+  const wasPending = state.pendingTaxId;
+  const r = taxTick0s.apply(this, arguments);
+  if (wasPending == null && state.pendingTaxId != null) sfx("timeup");
+  else if (state.taxDebts.some(d => d.timeLeft > 0 && d.timeLeft <= 10) && !isPaused()) sfx("countdown");
+  return r;
+};
+
+/* ----- 🎰 casino ----- */
+// 🪙 chips and bet spots
+var SND_CHIP = ".chip, [data-seat], [data-bacspot], [data-bet], [data-chip], [data-freechip], [data-gcbet], [data-plinkobet], .spot";
+$("casinoView").addEventListener("click", (e) => { if (e.isTrusted && e.target.closest(SND_CHIP)) sfx("chip"); }, true);
+// 🃏 cards: one watcher for every card game (a new card = deal, a face-down card turned over = flip)
+var sndCards = { n: 0, back: 0 };
+new MutationObserver(() => {
+  const g = $("casinoGame"); if (!g) return;
+  const n = g.querySelectorAll(".pcard").length, back = g.querySelectorAll(".pcard.back").length;
+  if (n > sndCards.n) { const k = Math.min(6, n - sndCards.n); for (let i = 0; i < k; i++) setTimeout(() => sfx("card"), i * 110); }
+  else if (n === sndCards.n && back < sndCards.back) sfx("flip");
+  sndCards = { n, back };
+}).observe($("casinoGame"), { childList: true, subtree: true });
+// 🔻 Plinko: a "plink" at every peg (higher as the ball falls), then a sound for the slot it lands in
+var plinkoDrop0 = plinkoDrop;
+plinkoDrop = function () {
+  const before = new Set(plinko.balls);
+  const r = plinkoDrop0.apply(this, arguments);
+  plinko.balls.filter(b => !before.has(b)).forEach((b, j) => {
+    for (let row = 0; row < PLINKO_ROWS; row++) setTimeout(() => sfx("peg", row), (row + 1) * SEG_MS + j * 7);
+  });
+  return r;
+};
+var plinkoLand0 = plinkoLand;
+plinkoLand = function (ball) {
+  const r = plinkoLand0.apply(this, arguments), m = PLINKO_MULTS[ball.slot];
+  sfx(m >= 10 ? "jackpot" : m >= 2 ? "win" : m >= 1 ? "plinkOk" : "plinkLow");
+  return r;
+};
+// 🧬 Gene Cascade: reel ticks when a spin starts
+var gcSpin0 = gcSpin;
+gcSpin = function () { for (let i = 0; i < 7; i++) setTimeout(() => sfx("reel"), i * 55); return gcSpin0.apply(this, arguments); };
+// 🎡 Roulette: the ball's clicks slow down with the wheel, then it drops into its pocket
+var animateSpin0 = animateSpin;
+animateSpin = function (table) {
+  let t = 0, dt = 45;
+  while (t < SPIN_MS - 700) { setTimeout(() => sfx("ball"), t); t += dt; dt = Math.min(420, dt * 1.07); }
+  setTimeout(() => sfx("ballDrop"), SPIN_MS - 250);
+  return animateSpin0.apply(this, arguments);
+};
+// 🪜 Sky Climb: a rising note for every step, a crash, and the cash-out
+var climbDraw0 = climbDraw;
+climbDraw = async function () {
+  const r = await climbDraw0.apply(this, arguments);
+  if (climb.crashed || !climb.active) { if (climb.crashed) sfx("lose"); } else sfx("climb", climb.step || 0);
+  return r;
+};
+var climbCashOut0 = climbCashOut;
+climbCashOut = function () { const was = climb.active, r = climbCashOut0.apply(this, arguments); if (was && !climb.active) sfx("win"); return r; };
+// 🏆 every other game's result (roulette, blackjack, video poker, Hold'em, baccarat, Gene Cascade)
+var casinoRecord0s = casinoRecord;
+casinoRecord = function (w, r) {
+  const res = casinoRecord0s.apply(this, arguments);
+  if (w > 0 && !PLINKO_TABLES[currentGame] && !/^climb/.test(String(currentGame || ""))) {
+    if (r >= w * 10) sfx("jackpot");
+    else if (r > w * 1.01) sfx("win");
+    else if (r < w * 0.99) sfx("lose");
+  }
+  return res;
+};
 
 })();
