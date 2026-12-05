@@ -444,9 +444,9 @@ let counterTipOn = false;
 function counterTipFill() {
   const tip = $("counterTip"); if (!tip) return;
   const m = Math.max(0, state.money), u = (d, n) => (Math.floor(m / d * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 });
-  const rows = [["💎", "pcoin", PCOIN, "platinum"], ["🥇", "gcoin", GCOIN, "gold"], ["🥈", "scoin", SCOIN, "silver"], ["🥉", "bcoin", 1, "bronze"]]
-    .filter(([, , d]) => d === 1 || m >= d / 1e3)
-    .map(([e, n, d, name]) => `<div><span>${e}</span><b>${d === 1 ? Math.floor(m).toLocaleString() : u(d)}</b><span>${n}</span><small>${name}</small></div>`).join("");
+  const rows = [["pcoin", PCOIN, "platinum"], ["gcoin", GCOIN, "gold"], ["scoin", SCOIN, "silver"], ["bcoin", 1, "bronze"]]
+    .filter(([, d]) => d === 1 || m >= d / 1e3)
+    .map(([n, d, name]) => `<div><b>${d === 1 ? Math.floor(m).toLocaleString() : u(d)}</b><span>${n}</span><small>${name}</small></div>`).join("");
   if (tip.dataset.h !== rows) { tip.dataset.h = rows; tip.innerHTML = rows; }
 }
 function updateCounterNow() {

@@ -4291,6 +4291,8 @@ H("🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, 
   "🔊 <b>¡El juego tiene sonido!</b> Botones, pestañas, ventanas, la moneda, las compras, las cifras de dinero, las subidas de nivel, los logros, los avisos y las facturas de impuestos; todos los juegos del 🎰 casino (fichas, cartas, los clavos del Plinko, los rodillos, la bola de la ruleta, los premios y los botes); 🚀 Nebula Strike, 🏎️ Rush Hour y ⛏️ la Mina de oro; los lanzamientos 🌌 espaciales, los escaneos y saltos de la Grieta; y tus 🐾 mascotas. Cambia el volumen o silencia todo en ⚙️ Ajustes → Sonido.");
 H("⚡ Smoother play: Plinko with many balls and casino auto-play use much less CPU, and the sound engine rests when nothing is playing.",
   "⚡ Juego más fluido: Plinko con muchas bolas y el juego automático del casino gastan mucha menos CPU, y el motor de sonido descansa cuando no suena nada.");
+H("🪙 Cleaner coin lists: the money hover box, “How the coins work” and the Wiki show the coins without the small medal icons.",
+  "🪙 Listas de monedas más limpias: el cuadro al pasar sobre tu dinero, «Cómo funcionan las monedas» y la Wiki muestran las monedas sin los pequeños iconos de medallas.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -5448,9 +5450,9 @@ var counterTipOn = false;
 function counterTipFill() {
   const tip = $("counterTip"); if (!tip) return;
   const m = Math.max(0, state.money), u = (d, n) => (Math.floor(m / d * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 });
-  const rows = [["💎", "pcoin", PCOIN, "platinum"], ["🥇", "gcoin", GCOIN, "gold"], ["🥈", "scoin", SCOIN, "silver"], ["🥉", "bcoin", 1, "bronze"]]
-    .filter(([, , d]) => d === 1 || m >= d / 1e3)
-    .map(([e, n, d, name]) => `<div><span>${e}</span><b>${d === 1 ? Math.floor(m).toLocaleString() : u(d)}</b><span>${n}</span><small>${name}</small></div>`).join("");
+  const rows = [["pcoin", PCOIN, "platinum"], ["gcoin", GCOIN, "gold"], ["scoin", SCOIN, "silver"], ["bcoin", 1, "bronze"]]
+    .filter(([, d]) => d === 1 || m >= d / 1e3)
+    .map(([n, d, name]) => `<div><b>${d === 1 ? Math.floor(m).toLocaleString() : u(d)}</b><span>${n}</span><small>${name}</small></div>`).join("");
   if (tip.dataset.h !== rows) { tip.dataset.h = rows; tip.innerHTML = rows; }
 }
 function updateCounterNow() {
@@ -12874,8 +12876,8 @@ function wikiGeneral() {
     <p><b>Empire of Coins</b> is an idle tycoon game. Click the coin, build businesses, play the casino, invest, run a logistics empire, and grow your fortune up to <b>1 gcoin</b>, where you can prestige (then 5, 10 and 20 gcoin).</p>
     <h3>Money units</h3>
     ${wt(["Unit", "Value", "Where you see it"], [
-      ["🥉 bcoin (bronze)", "1", "Normal amounts"], ["🥈 scoin (silver, sc)", `${(1e6).toLocaleString()} bcoin`, "Amounts from 1 million (your main counter switches at 100 scoin)"],
-      ["🥇 gcoin (gold)", `${(1e6).toLocaleString()} scoin`, "Very big amounts"], ["💎 pcoin (platinum)", `${(1e6).toLocaleString()} gcoin`, "The biggest amounts (from 1,000,000 gcoin)"]])}
+      ["bcoin (bronze)", "1", "Normal amounts"], ["scoin (silver, sc)", `${(1e6).toLocaleString()} bcoin`, "Amounts from 1 million (your main counter switches at 100 scoin)"],
+      ["gcoin (gold)", `${(1e6).toLocaleString()} scoin`, "Very big amounts"], ["pcoin (platinum)", `${(1e6).toLocaleString()} gcoin`, "The biggest amounts (from 1,000,000 gcoin)"]])}
     <p class="muted">Hover your money counter to see it in the other unit.</p>
     <h3>The tabs</h3>
     ${wt(["Tab", "What you do there"], [
@@ -15460,6 +15462,7 @@ var PATCH_NOTES = [
     "🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",
     "🏆 5 new achievements for the Nano Spider Nest.",
     "⚡ Smoother play: Plinko with many balls and casino auto-play use much less CPU, and the sound engine rests when nothing is playing.",
+    "🪙 Cleaner coin lists: the money hover box, “How the coins work” and the Wiki show the coins without the small medal icons.",
   ] },
   { date: "4 December 2026", title: "Empire of Coins", items: [
     "🚀 <b>Nebula Strike: combos and Overdrive.</b> Destroy enemies without losing a life to build a 🔥 streak that multiplies your score up to ×5. After beating level 4, unlock the new ⚡ <b>Overdrive</b> upgrade: fill the bar by destroying enemies, then unleash 3–5 seconds of super-fire.",

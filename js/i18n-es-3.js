@@ -2913,6 +2913,8 @@ H("🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, 
   "🔊 <b>¡El juego tiene sonido!</b> Botones, pestañas, ventanas, la moneda, las compras, las cifras de dinero, las subidas de nivel, los logros, los avisos y las facturas de impuestos; todos los juegos del 🎰 casino (fichas, cartas, los clavos del Plinko, los rodillos, la bola de la ruleta, los premios y los botes); 🚀 Nebula Strike, 🏎️ Rush Hour y ⛏️ la Mina de oro; los lanzamientos 🌌 espaciales, los escaneos y saltos de la Grieta; y tus 🐾 mascotas. Cambia el volumen o silencia todo en ⚙️ Ajustes → Sonido.");
 H("⚡ Smoother play: Plinko with many balls and casino auto-play use much less CPU, and the sound engine rests when nothing is playing.",
   "⚡ Juego más fluido: Plinko con muchas bolas y el juego automático del casino gastan mucha menos CPU, y el motor de sonido descansa cuando no suena nada.");
+H("🪙 Cleaner coin lists: the money hover box, “How the coins work” and the Wiki show the coins without the small medal icons.",
+  "🪙 Listas de monedas más limpias: el cuadro al pasar sobre tu dinero, «Cómo funcionan las monedas» y la Wiki muestran las monedas sin los pequeños iconos de medallas.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
