@@ -65,6 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "5 December 2026", title: "Empire of Coins", items: [
+    "🔊 <b>The game has sound!</b> Clicking the coin, buying businesses and upgrades, reaching a new money milestone (1K, 1M, 1B…), unlocking an achievement, a tax bill arriving and prestige now have their own sound effects. Change the volume or mute everything in ⚙️ Settings → Sound.",
     "🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",
     "🏆 5 new achievements for the Nano Spider Nest.",
   ] },
