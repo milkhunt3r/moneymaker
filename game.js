@@ -4287,8 +4287,8 @@ H("🕷️ <b>Nano Spider Nest</b> (the 5th pet): it appears in the 🎰 Casino 
   "🕷️ <b>Nido de Nanoarañas</b> (la 5.ª mascota): aparece en la entrada del 🎰 Casino cuando la 🌀 Grieta está abierta y tienes nivel de jugador 50. Tócalo de 10 a 20 veces hasta que asome la cabeza grande: la primera vez que asoma, es tuyo (si lo tocas mientras la cabeza está fuera, se enfada y se esconde durante un minuto). Mientras está activo, paga cada factura de impuestos en cuanto tienes el dinero, acepta los premios Nobel por ti (sin ventanas ni pausas) y añade <b>Juego automático</b> a Plinko y Gene Cascade (de 10 a 200 partidas con tu apuesta actual) y <b>Reapuesta automática</b> a la Ruleta (tus últimas apuestas, de 10 a 100 tiradas). El juego automático sigue en otras pestañas; para cuando se acaban las partidas o el dinero y luego te muestra lo que has ganado o perdido. Mientras está en marcha no puedes jugar a mano ni cambiar de mesa.");
 /* 🔊 sound (js/22c-audio.js) */
 Object.assign(ES, { "Sound": "Sonido", "Sound effects": "Efectos de sonido", "Mute all sound": "Silenciar todo el sonido", "Sound effects volume": "Volumen de los efectos de sonido" });
-H("🔊 <b>The game has sound!</b> Clicking the coin, buying businesses and upgrades, reaching a new money milestone (1K, 1M, 1B…), unlocking an achievement, a tax bill arriving and prestige now have their own sound effects. Change the volume or mute everything in ⚙️ Settings → Sound.",
-  "🔊 <b>¡El juego tiene sonido!</b> Pulsar la moneda, comprar negocios y mejoras, alcanzar una nueva cifra de dinero (1K, 1M, 1B…), desbloquear un logro, recibir una factura de impuestos y hacer prestigio ahora tienen sus propios efectos de sonido. Cambia el volumen o silencia todo en ⚙️ Ajustes → Sonido.");
+H("🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
+  "🔊 <b>¡El juego tiene sonido!</b> Botones, pestañas, ventanas, la moneda, las compras, las cifras de dinero, las subidas de nivel, los logros, los avisos y las facturas de impuestos; todos los juegos del 🎰 casino (fichas, cartas, los clavos del Plinko, los rodillos, la bola de la ruleta, los premios y los botes); 🚀 Nebula Strike, 🏎️ Rush Hour y ⛏️ la Mina de oro; los lanzamientos 🌌 espaciales, los escaneos y saltos de la Grieta; y tus 🐾 mascotas. Cambia el volumen o silencia todo en ⚙️ Ajustes → Sonido.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -15451,7 +15451,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "5 December 2026", title: "Empire of Coins", items: [
-    "🔊 <b>The game has sound!</b> Clicking the coin, buying businesses and upgrades, reaching a new money milestone (1K, 1M, 1B…), unlocking an achievement, a tax bill arriving and prestige now have their own sound effects. Change the volume or mute everything in ⚙️ Settings → Sound.",
+    "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
     "🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",
     "🏆 5 new achievements for the Nano Spider Nest.",
   ] },
@@ -27679,6 +27679,7 @@ function sfx(name, arg) {
   const s = SND[name];
   if (!s || !sndReady || !sndOn() || document.hidden || sndCtx.state !== "running") return;
   if (s.cas && state.view !== "casino") return;   // 🎰 casino sounds only while you're in the Casino (not auto-play on other tabs)
+  if (s.space && state.view !== "logistics") return;   // 🌌 space sounds only while Logistics is on screen (not auto-explore elsewhere)
   const now = performance.now();
   if (sndLast[name] != null && now - sndLast[name] < s.gap) return;
   sndLast[name] = now; sndAny = now;
@@ -28006,5 +28007,50 @@ mineStep = function () {
 };
 var mineFinish0 = mineFinish;     mineFinish = function (rescued) { const r = mineFinish0.apply(this, arguments); sfx(rescued ? "arcadeWin" : "arcadeLose"); return r; };
 var openChest0 = openChest;       openChest = function () { const r = openChest0.apply(this, arguments); sfx("coinrain"); return r; };
+
+/* =====================================================================
+   🌌 SPACE and 🐾 PETS (stage 4)
+   ===================================================================== */
+Object.assign(SND, {
+  launch:  { gap: 400, space: true, play: () => { sndNoise(0.6, { gain: 0.08, hp: 600 }); sndTone(120, 0, 0.6, { gain: 0.08, to: 500, attack: 0.1 }); } },
+  ping:    { gap: 400, space: true, play: () => { sndTone(1400, 0, 0.5, { gain: 0.1 }); sndTone(1400, 0, 0.4, { gain: 0.035, delay: 0.28 }); sndTone(1400, 0, 0.3, { gain: 0.015, delay: 0.52 }); } },
+  hum:     { gap: 4000, space: true, play: () => { sndTone(55, 0, 1.8, { type: "sawtooth", gain: 0.03, attack: 0.4 }); sndTone(55.8, 0, 1.8, { type: "sawtooth", gain: 0.03, attack: 0.4 });
+    sndTone(110, 0, 1.8, { gain: 0.05, attack: 0.5 }); sndTone(1760, 0, 0.9, { gain: 0.01, attack: 0.5, delay: 0.5 }); } },
+  warp:    { gap: 1500, space: true, play: () => { sndTone(300, 0, 0.45, { gain: 0.08, to: 2400 }); sndTone(2400, 0, 0.4, { gain: 0.05, to: 400, delay: 0.4 }); sndNoise(0.5, { gain: 0.04, hp: 3000, delay: 0.1 }); } },
+  // 🕷️ the Nano Spider Nest
+  chirp:   { gap: 80,  play: () => { sndTone(sndJit(3000, 0.05), 0, 0.04, { type: "square", gain: 0.025, to: 2200 }); sndTone(2600, 0, 0.03, { type: "square", gain: 0.02, delay: 0.05 }); } },
+  peek:    { gap: 600, play: () => { [2200, 2600, 3100].forEach((f, i) => sndTone(f, 0, 0.05, { type: "square", gain: 0.03, delay: i * 0.08 })); } },
+  angry:   { gap: 800, play: () => { sndTone(420, 0, 0.12, { type: "sawtooth", gain: 0.05, to: 260 }); sndTone(400, 0, 0.16, { type: "sawtooth", gain: 0.05, to: 220, delay: 0.14 }); } },
+  happy:   { gap: 600, play: () => { [2600, 3200, 3600].forEach((f, i) => sndTone(f, 0, 0.06, { type: "triangle", gain: 0.05, delay: i * 0.06 })); } },
+  // 🤖 Digy and 🐼 Bao
+  beep:    { gap: 200, play: () => { sndTone(880, 0, 0.06, { type: "square", gain: 0.045 }); sndTone(1320, 0, 0.07, { type: "square", gain: 0.045, delay: 0.08 }); } },
+  pop:     { gap: 200, play: () => { sndTone(300, 0, 0.07, { gain: 0.14, to: 900 }); sndTone(1800, 0, 0.04, { gain: 0.04, delay: 0.05 }); } },
+});
+
+/* ----- 🌌 space ----- */
+var spLaunch0 = spLaunch;         spLaunch = function () { const n = SP.trips.length, r = spLaunch0.apply(this, arguments); if (SP.trips.length > n) sfx("launch"); return r; };
+var spSendGift0 = spSendGift;     spSendGift = function () { const n = SP.trips.length, r = spSendGift0.apply(this, arguments); if (SP.trips.length > n) sfx("launch"); return r; };
+var spHarvLaunch0 = spHarvLaunch; spHarvLaunch = function () { const r = spHarvLaunch0.apply(this, arguments); sfx("launch"); return r; };
+var spDriftExplore0 = spDriftExplore; spDriftExplore = function () { const b = SP.drift.scout; const r = spDriftExplore0.apply(this, arguments); if (SP.drift.scout && SP.drift.scout !== b) sfx("launch"); return r; };
+var rfSend0 = rfSend;             rfSend = function (id, escort, t0, auto) { const r = rfSend0.apply(this, arguments); if (!auto) sfx("launch"); return r; };
+var cmLaunch0 = cmLaunch;         cmLaunch = function (o, S, t0, auto) { const r = cmLaunch0.apply(this, arguments); if (!auto) sfx("launch"); return r; };
+var rfScanDo0 = rfScanDo;         rfScanDo = function () { const r = rfScanDo0.apply(this, arguments); sfx("ping"); return r; };
+// 🌀 the Rift hums when you open its page; a warp sweep when a ⚡ Warp Surge starts
+var sndPage = null;
+var spApplyPage0 = spApplyPage;
+spApplyPage = function () { const r = spApplyPage0.apply(this, arguments); if (state.logiPage === "rift" && sndPage !== "rift" && typeof RF !== "undefined" && RF.open) sfx("hum"); sndPage = state.logiPage; return r; };
+var sndWarp = typeof RF !== "undefined" ? RF.warpUntil || 0 : 0;
+setInterval(() => { if (typeof RF === "undefined") return; const w = RF.warpUntil || 0; if (w > sndWarp && w > Date.now()) sfx("warp"); sndWarp = w; }, 1000);
+
+/* ----- 🐾 pets ----- */
+var nestPlay0 = nestPlay;
+nestPlay = function (steps) {
+  const f = (steps || []).map(x => x[0]);
+  sfx(f.includes("annoyed") ? "angry" : f.includes("peek-3") ? "peek" : f.includes("happy") ? "happy" : "chirp");
+  return nestPlay0.apply(this, arguments);
+};
+var digyPoke0 = digyPoke;         digyPoke = function () { const r = digyPoke0.apply(this, arguments); if (typeof digyOn === "function" && digyOn()) sfx("beep"); return r; };
+var digyHaul0 = digyHaul;         digyHaul = function (t) { const r = digyHaul0.apply(this, arguments); if (Date.now() - t < 5000) sfx("beep"); return r; };
+var baoDeliver0 = baoDeliver;     baoDeliver = function () { const r = baoDeliver0.apply(this, arguments); sfx("pop"); return r; };
 
 })();

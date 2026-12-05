@@ -72,6 +72,7 @@ function sfx(name, arg) {
   const s = SND[name];
   if (!s || !sndReady || !sndOn() || document.hidden || sndCtx.state !== "running") return;
   if (s.cas && state.view !== "casino") return;   // 🎰 casino sounds only while you're in the Casino (not auto-play on other tabs)
+  if (s.space && state.view !== "logistics") return;   // 🌌 space sounds only while Logistics is on screen (not auto-explore elsewhere)
   const now = performance.now();
   if (sndLast[name] != null && now - sndLast[name] < s.gap) return;
   sndLast[name] = now; sndAny = now;
@@ -399,3 +400,48 @@ mineStep = function () {
 };
 const mineFinish0 = mineFinish;     mineFinish = function (rescued) { const r = mineFinish0.apply(this, arguments); sfx(rescued ? "arcadeWin" : "arcadeLose"); return r; };
 const openChest0 = openChest;       openChest = function () { const r = openChest0.apply(this, arguments); sfx("coinrain"); return r; };
+
+/* =====================================================================
+   🌌 SPACE and 🐾 PETS (stage 4)
+   ===================================================================== */
+Object.assign(SND, {
+  launch:  { gap: 400, space: true, play: () => { sndNoise(0.6, { gain: 0.08, hp: 600 }); sndTone(120, 0, 0.6, { gain: 0.08, to: 500, attack: 0.1 }); } },
+  ping:    { gap: 400, space: true, play: () => { sndTone(1400, 0, 0.5, { gain: 0.1 }); sndTone(1400, 0, 0.4, { gain: 0.035, delay: 0.28 }); sndTone(1400, 0, 0.3, { gain: 0.015, delay: 0.52 }); } },
+  hum:     { gap: 4000, space: true, play: () => { sndTone(55, 0, 1.8, { type: "sawtooth", gain: 0.03, attack: 0.4 }); sndTone(55.8, 0, 1.8, { type: "sawtooth", gain: 0.03, attack: 0.4 });
+    sndTone(110, 0, 1.8, { gain: 0.05, attack: 0.5 }); sndTone(1760, 0, 0.9, { gain: 0.01, attack: 0.5, delay: 0.5 }); } },
+  warp:    { gap: 1500, space: true, play: () => { sndTone(300, 0, 0.45, { gain: 0.08, to: 2400 }); sndTone(2400, 0, 0.4, { gain: 0.05, to: 400, delay: 0.4 }); sndNoise(0.5, { gain: 0.04, hp: 3000, delay: 0.1 }); } },
+  // 🕷️ the Nano Spider Nest
+  chirp:   { gap: 80,  play: () => { sndTone(sndJit(3000, 0.05), 0, 0.04, { type: "square", gain: 0.025, to: 2200 }); sndTone(2600, 0, 0.03, { type: "square", gain: 0.02, delay: 0.05 }); } },
+  peek:    { gap: 600, play: () => { [2200, 2600, 3100].forEach((f, i) => sndTone(f, 0, 0.05, { type: "square", gain: 0.03, delay: i * 0.08 })); } },
+  angry:   { gap: 800, play: () => { sndTone(420, 0, 0.12, { type: "sawtooth", gain: 0.05, to: 260 }); sndTone(400, 0, 0.16, { type: "sawtooth", gain: 0.05, to: 220, delay: 0.14 }); } },
+  happy:   { gap: 600, play: () => { [2600, 3200, 3600].forEach((f, i) => sndTone(f, 0, 0.06, { type: "triangle", gain: 0.05, delay: i * 0.06 })); } },
+  // 🤖 Digy and 🐼 Bao
+  beep:    { gap: 200, play: () => { sndTone(880, 0, 0.06, { type: "square", gain: 0.045 }); sndTone(1320, 0, 0.07, { type: "square", gain: 0.045, delay: 0.08 }); } },
+  pop:     { gap: 200, play: () => { sndTone(300, 0, 0.07, { gain: 0.14, to: 900 }); sndTone(1800, 0, 0.04, { gain: 0.04, delay: 0.05 }); } },
+});
+
+/* ----- 🌌 space ----- */
+const spLaunch0 = spLaunch;         spLaunch = function () { const n = SP.trips.length, r = spLaunch0.apply(this, arguments); if (SP.trips.length > n) sfx("launch"); return r; };
+const spSendGift0 = spSendGift;     spSendGift = function () { const n = SP.trips.length, r = spSendGift0.apply(this, arguments); if (SP.trips.length > n) sfx("launch"); return r; };
+const spHarvLaunch0 = spHarvLaunch; spHarvLaunch = function () { const r = spHarvLaunch0.apply(this, arguments); sfx("launch"); return r; };
+const spDriftExplore0 = spDriftExplore; spDriftExplore = function () { const b = SP.drift.scout; const r = spDriftExplore0.apply(this, arguments); if (SP.drift.scout && SP.drift.scout !== b) sfx("launch"); return r; };
+const rfSend0 = rfSend;             rfSend = function (id, escort, t0, auto) { const r = rfSend0.apply(this, arguments); if (!auto) sfx("launch"); return r; };
+const cmLaunch0 = cmLaunch;         cmLaunch = function (o, S, t0, auto) { const r = cmLaunch0.apply(this, arguments); if (!auto) sfx("launch"); return r; };
+const rfScanDo0 = rfScanDo;         rfScanDo = function () { const r = rfScanDo0.apply(this, arguments); sfx("ping"); return r; };
+// 🌀 the Rift hums when you open its page; a warp sweep when a ⚡ Warp Surge starts
+let sndPage = null;
+const spApplyPage0 = spApplyPage;
+spApplyPage = function () { const r = spApplyPage0.apply(this, arguments); if (state.logiPage === "rift" && sndPage !== "rift" && typeof RF !== "undefined" && RF.open) sfx("hum"); sndPage = state.logiPage; return r; };
+let sndWarp = typeof RF !== "undefined" ? RF.warpUntil || 0 : 0;
+setInterval(() => { if (typeof RF === "undefined") return; const w = RF.warpUntil || 0; if (w > sndWarp && w > Date.now()) sfx("warp"); sndWarp = w; }, 1000);
+
+/* ----- 🐾 pets ----- */
+const nestPlay0 = nestPlay;
+nestPlay = function (steps) {
+  const f = (steps || []).map(x => x[0]);
+  sfx(f.includes("annoyed") ? "angry" : f.includes("peek-3") ? "peek" : f.includes("happy") ? "happy" : "chirp");
+  return nestPlay0.apply(this, arguments);
+};
+const digyPoke0 = digyPoke;         digyPoke = function () { const r = digyPoke0.apply(this, arguments); if (typeof digyOn === "function" && digyOn()) sfx("beep"); return r; };
+const digyHaul0 = digyHaul;         digyHaul = function (t) { const r = digyHaul0.apply(this, arguments); if (Date.now() - t < 5000) sfx("beep"); return r; };
+const baoDeliver0 = baoDeliver;     baoDeliver = function () { const r = baoDeliver0.apply(this, arguments); sfx("pop"); return r; };
