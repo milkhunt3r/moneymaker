@@ -4289,6 +4289,8 @@ H("🕷️ <b>Nano Spider Nest</b> (the 5th pet): it appears in the 🎰 Casino 
 Object.assign(ES, { "Sound": "Sonido", "Sound effects": "Efectos de sonido", "Mute all sound": "Silenciar todo el sonido", "Sound effects volume": "Volumen de los efectos de sonido" });
 H("🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
   "🔊 <b>¡El juego tiene sonido!</b> Botones, pestañas, ventanas, la moneda, las compras, las cifras de dinero, las subidas de nivel, los logros, los avisos y las facturas de impuestos; todos los juegos del 🎰 casino (fichas, cartas, los clavos del Plinko, los rodillos, la bola de la ruleta, los premios y los botes); 🚀 Nebula Strike, 🏎️ Rush Hour y ⛏️ la Mina de oro; los lanzamientos 🌌 espaciales, los escaneos y saltos de la Grieta; y tus 🐾 mascotas. Cambia el volumen o silencia todo en ⚙️ Ajustes → Sonido.");
+H("⚡ Smoother play: Plinko with many balls and casino auto-play use much less CPU, and the sound engine rests when nothing is playing.",
+  "⚡ Juego más fluido: Plinko con muchas bolas y el juego automático del casino gastan mucha menos CPU, y el motor de sonido descansa cuando no suena nada.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -10303,7 +10305,10 @@ function plinkoFrame(now) {
   const before = plinko.balls.length;
   plinko.balls = plinko.balls.filter(b => !b.done);
   if (cv) drawPlinko(cv.getContext("2d"), now);
-  if (before !== plinko.balls.length) {
+  // a ball landed: save and redraw the buttons (at most ~3× a second while balls are still falling; always at the end)
+  if (before !== plinko.balls.length) plinko.dirty = true;
+  if (plinko.dirty && (plinko.balls.length === 0 || now - (plinko.uiAt || 0) > 350)) {
+    plinko.dirty = false; plinko.uiAt = now;
     save();
     renderPlinkoControls();
     if (plinko.balls.length === 0) {
@@ -15454,6 +15459,7 @@ var PATCH_NOTES = [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
     "🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",
     "🏆 5 new achievements for the Nano Spider Nest.",
+    "⚡ Smoother play: Plinko with many balls and casino auto-play use much less CPU, and the sound engine rests when nothing is playing.",
   ] },
   { date: "4 December 2026", title: "Empire of Coins", items: [
     "🚀 <b>Nebula Strike: combos and Overdrive.</b> Destroy enemies without losing a life to build a 🔥 streak that multiplies your score up to ×5. After beating level 4, unlock the new ⚡ <b>Overdrive</b> upgrade: fill the bar by destroying enemies, then unleash 3–5 seconds of super-fire.",
@@ -27650,9 +27656,15 @@ function sndTone(f, t, dur, { type = "sine", gain = 0.2, attack = 0.005, to = nu
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   o.connect(g); g.connect(sndOut); o.start(t0); o.stop(t0 + dur + 0.05);
 }
+var sndNoiseBufs = new Map();   // one noise buffer per length, made once and reused (no new buffer per sound)
 function sndNoise(dur, { gain = 0.15, hp = 3000, delay = 0 } = {}) {
-  const c = sndCtx, t0 = c.currentTime + delay, n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const c = sndCtx, t0 = c.currentTime + delay, key = Math.round(dur * 100);
+  let buf = sndNoiseBufs.get(key);
+  if (!buf) {
+    const n = Math.max(1, Math.floor(c.sampleRate * key / 100)); buf = c.createBuffer(1, n, c.sampleRate);
+    const d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    sndNoiseBufs.set(key, buf);
+  }
   const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
   s.buffer = buf; f.type = "highpass"; f.frequency.value = hp; g.gain.value = gain;
   s.connect(f); f.connect(g); g.connect(sndOut); s.start(t0);
@@ -27680,14 +27692,19 @@ var sndLast = {};
 var sndAny = -1e9;   // when the last sound played (a plain button click stays silent if something else just played)
 function sfx(name, arg) {
   const s = SND[name];
-  if (!s || !sndReady || !sndOn() || document.hidden || sndCtx.state !== "running") return;
+  if (!s || !sndReady || !sndOn() || document.hidden || sndCtx.state === "closed") return;
   if (s.cas && state.view !== "casino") return;   // 🎰 casino sounds only while you're in the Casino (not auto-play on other tabs)
   if (s.space && state.view !== "logistics") return;   // 🌌 space sounds only while Logistics is on screen (not auto-explore elsewhere)
   const now = performance.now();
   if (sndLast[name] != null && now - sndLast[name] < s.gap) return;
   sndLast[name] = now; sndAny = now;
+  if (sndCtx.state !== "running") { sndCtx.resume().then(() => { try { s.play(arg); } catch (e) {} }).catch(() => {}); return; }   // woken from its rest
   try { s.play(arg); } catch (e) {}
 }
+// 💤 the audio engine rests after 8 s of silence (saves CPU and battery), and wakes up for the next sound
+setInterval(() => { if (sndCtx && sndCtx.state === "running" && performance.now() - sndAny > 8000) sndCtx.suspend().catch(() => {}); }, 3000);
+// can a casino sound play right now? (checked before scheduling many timers, so nothing is queued for nothing)
+var sndCasLive = () => sndReady && sndOn() && !document.hidden && sndCtx.state !== "closed" && state.view === "casino";
 // a sound for a moment that happened before the first click (e.g. the "welcome back" pop-up): plays at the first click
 var sndQueued = null;
 function sfxSoon(name) { if (sndReady) sfx(name); else sndQueued = { name, at: Date.now() }; }
@@ -27868,21 +27885,32 @@ var SND_CHIP = ".chip, [data-seat], [data-bacspot], [data-bet], [data-chip], [da
 $("casinoView").addEventListener("click", (e) => { if (e.isTrusted && e.target.closest(SND_CHIP)) sfx("chip"); }, true);
 // 🃏 cards: one watcher for every card game (a new card = deal, a face-down card turned over = flip)
 var sndCards = { n: 0, back: 0 };
-new MutationObserver(() => {
-  const g = $("casinoGame"); if (!g) return;
-  const n = g.querySelectorAll(".pcard").length, back = g.querySelectorAll(".pcard.back").length;
-  if (n > sndCards.n) { const k = Math.min(6, n - sndCards.n); for (let i = 0; i < k; i++) setTimeout(() => sfx("card"), i * 110); }
-  else if (n === sndCards.n && back < sndCards.back) sfx("flip");
-  sndCards = { n, back };
+var sndCardsPending = false;
+new MutationObserver(() => {   // batched: counted once per frame, and only while the Casino is on screen
+  if (sndCardsPending || state.view !== "casino") return;
+  sndCardsPending = true;
+  requestAnimationFrame(() => {
+    sndCardsPending = false;
+    const g = $("casinoGame"); if (!g) return;
+    const n = g.getElementsByClassName("pcard").length, back = g.querySelectorAll(".pcard.back").length;
+    if (sndCasLive()) {
+      if (n > sndCards.n) { const k = Math.min(6, n - sndCards.n); for (let i = 0; i < k; i++) setTimeout(() => sfx("card"), i * 110); }
+      else if (n === sndCards.n && back < sndCards.back) sfx("flip");
+    }
+    sndCards = { n, back };
+  });
 }).observe($("casinoGame"), { childList: true, subtree: true });
 // 🔻 Plinko: a "plink" at every peg (higher as the ball falls), then a sound for the slot it lands in
 var plinkoDrop0 = plinkoDrop;
+var sndPegRun = -1e9;
 plinkoDrop = function () {
-  const before = new Set(plinko.balls);
-  const r = plinkoDrop0.apply(this, arguments);
-  plinko.balls.filter(b => !before.has(b)).forEach((b, j) => {
-    for (let row = 0; row < PLINKO_ROWS; row++) setTimeout(() => sfx("peg", row), (row + 1) * SEG_MS + j * 7);
-  });
+  if (!sndCasLive()) return plinkoDrop0.apply(this, arguments);
+  const n0 = plinko.balls.length, r = plinkoDrop0.apply(this, arguments), now = performance.now();
+  // one ball's pegs at a time is enough (many balls at once would only be a blur of the same plinks)
+  if (plinko.balls.length > n0 && now - sndPegRun > 140) {
+    sndPegRun = now;
+    for (let row = 0; row < PLINKO_ROWS; row++) setTimeout(() => sfx("peg", row), (row + 1) * SEG_MS);
+  }
   return r;
 };
 var plinkoLand0 = plinkoLand;
@@ -27893,10 +27921,11 @@ plinkoLand = function (ball) {
 };
 // 🧬 Gene Cascade: reel ticks when a spin starts
 var gcSpin0 = gcSpin;
-gcSpin = function () { for (let i = 0; i < 7; i++) setTimeout(() => sfx("reel"), i * 55); return gcSpin0.apply(this, arguments); };
+gcSpin = function () { if (sndCasLive()) for (let i = 0; i < 7; i++) setTimeout(() => sfx("reel"), i * 55); return gcSpin0.apply(this, arguments); };
 // 🎡 Roulette: the ball's clicks slow down with the wheel, then it drops into its pocket
 var animateSpin0 = animateSpin;
 animateSpin = function (table) {
+  if (!sndCasLive()) return animateSpin0.apply(this, arguments);
   let t = 0, dt = 45;
   while (t < SPIN_MS - 700) { setTimeout(() => sfx("ball"), t); t += dt; dt = Math.min(420, dt * 1.07); }
   setTimeout(() => sfx("ballDrop"), SPIN_MS - 250);

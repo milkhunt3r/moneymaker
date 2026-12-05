@@ -128,7 +128,10 @@ function plinkoFrame(now) {
   const before = plinko.balls.length;
   plinko.balls = plinko.balls.filter(b => !b.done);
   if (cv) drawPlinko(cv.getContext("2d"), now);
-  if (before !== plinko.balls.length) {
+  // a ball landed: save and redraw the buttons (at most ~3× a second while balls are still falling; always at the end)
+  if (before !== plinko.balls.length) plinko.dirty = true;
+  if (plinko.dirty && (plinko.balls.length === 0 || now - (plinko.uiAt || 0) > 350)) {
+    plinko.dirty = false; plinko.uiAt = now;
     save();
     renderPlinkoControls();
     if (plinko.balls.length === 0) {

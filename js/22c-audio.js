@@ -40,9 +40,15 @@ function sndTone(f, t, dur, { type = "sine", gain = 0.2, attack = 0.005, to = nu
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   o.connect(g); g.connect(sndOut); o.start(t0); o.stop(t0 + dur + 0.05);
 }
+const sndNoiseBufs = new Map();   // one noise buffer per length, made once and reused (no new buffer per sound)
 function sndNoise(dur, { gain = 0.15, hp = 3000, delay = 0 } = {}) {
-  const c = sndCtx, t0 = c.currentTime + delay, n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const c = sndCtx, t0 = c.currentTime + delay, key = Math.round(dur * 100);
+  let buf = sndNoiseBufs.get(key);
+  if (!buf) {
+    const n = Math.max(1, Math.floor(c.sampleRate * key / 100)); buf = c.createBuffer(1, n, c.sampleRate);
+    const d = buf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    sndNoiseBufs.set(key, buf);
+  }
   const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
   s.buffer = buf; f.type = "highpass"; f.frequency.value = hp; g.gain.value = gain;
   s.connect(f); f.connect(g); g.connect(sndOut); s.start(t0);
@@ -70,14 +76,19 @@ const sndLast = {};
 let sndAny = -1e9;   // when the last sound played (a plain button click stays silent if something else just played)
 function sfx(name, arg) {
   const s = SND[name];
-  if (!s || !sndReady || !sndOn() || document.hidden || sndCtx.state !== "running") return;
+  if (!s || !sndReady || !sndOn() || document.hidden || sndCtx.state === "closed") return;
   if (s.cas && state.view !== "casino") return;   // 🎰 casino sounds only while you're in the Casino (not auto-play on other tabs)
   if (s.space && state.view !== "logistics") return;   // 🌌 space sounds only while Logistics is on screen (not auto-explore elsewhere)
   const now = performance.now();
   if (sndLast[name] != null && now - sndLast[name] < s.gap) return;
   sndLast[name] = now; sndAny = now;
+  if (sndCtx.state !== "running") { sndCtx.resume().then(() => { try { s.play(arg); } catch (e) {} }).catch(() => {}); return; }   // woken from its rest
   try { s.play(arg); } catch (e) {}
 }
+// 💤 the audio engine rests after 8 s of silence (saves CPU and battery), and wakes up for the next sound
+setInterval(() => { if (sndCtx && sndCtx.state === "running" && performance.now() - sndAny > 8000) sndCtx.suspend().catch(() => {}); }, 3000);
+// can a casino sound play right now? (checked before scheduling many timers, so nothing is queued for nothing)
+const sndCasLive = () => sndReady && sndOn() && !document.hidden && sndCtx.state !== "closed" && state.view === "casino";
 // a sound for a moment that happened before the first click (e.g. the "welcome back" pop-up): plays at the first click
 let sndQueued = null;
 function sfxSoon(name) { if (sndReady) sfx(name); else sndQueued = { name, at: Date.now() }; }
@@ -258,21 +269,32 @@ const SND_CHIP = ".chip, [data-seat], [data-bacspot], [data-bet], [data-chip], [
 $("casinoView").addEventListener("click", (e) => { if (e.isTrusted && e.target.closest(SND_CHIP)) sfx("chip"); }, true);
 // 🃏 cards: one watcher for every card game (a new card = deal, a face-down card turned over = flip)
 let sndCards = { n: 0, back: 0 };
-new MutationObserver(() => {
-  const g = $("casinoGame"); if (!g) return;
-  const n = g.querySelectorAll(".pcard").length, back = g.querySelectorAll(".pcard.back").length;
-  if (n > sndCards.n) { const k = Math.min(6, n - sndCards.n); for (let i = 0; i < k; i++) setTimeout(() => sfx("card"), i * 110); }
-  else if (n === sndCards.n && back < sndCards.back) sfx("flip");
-  sndCards = { n, back };
+let sndCardsPending = false;
+new MutationObserver(() => {   // batched: counted once per frame, and only while the Casino is on screen
+  if (sndCardsPending || state.view !== "casino") return;
+  sndCardsPending = true;
+  requestAnimationFrame(() => {
+    sndCardsPending = false;
+    const g = $("casinoGame"); if (!g) return;
+    const n = g.getElementsByClassName("pcard").length, back = g.querySelectorAll(".pcard.back").length;
+    if (sndCasLive()) {
+      if (n > sndCards.n) { const k = Math.min(6, n - sndCards.n); for (let i = 0; i < k; i++) setTimeout(() => sfx("card"), i * 110); }
+      else if (n === sndCards.n && back < sndCards.back) sfx("flip");
+    }
+    sndCards = { n, back };
+  });
 }).observe($("casinoGame"), { childList: true, subtree: true });
 // 🔻 Plinko: a "plink" at every peg (higher as the ball falls), then a sound for the slot it lands in
 const plinkoDrop0 = plinkoDrop;
+let sndPegRun = -1e9;
 plinkoDrop = function () {
-  const before = new Set(plinko.balls);
-  const r = plinkoDrop0.apply(this, arguments);
-  plinko.balls.filter(b => !before.has(b)).forEach((b, j) => {
-    for (let row = 0; row < PLINKO_ROWS; row++) setTimeout(() => sfx("peg", row), (row + 1) * SEG_MS + j * 7);
-  });
+  if (!sndCasLive()) return plinkoDrop0.apply(this, arguments);
+  const n0 = plinko.balls.length, r = plinkoDrop0.apply(this, arguments), now = performance.now();
+  // one ball's pegs at a time is enough (many balls at once would only be a blur of the same plinks)
+  if (plinko.balls.length > n0 && now - sndPegRun > 140) {
+    sndPegRun = now;
+    for (let row = 0; row < PLINKO_ROWS; row++) setTimeout(() => sfx("peg", row), (row + 1) * SEG_MS);
+  }
   return r;
 };
 const plinkoLand0 = plinkoLand;
@@ -283,10 +305,11 @@ plinkoLand = function (ball) {
 };
 // 🧬 Gene Cascade: reel ticks when a spin starts
 const gcSpin0 = gcSpin;
-gcSpin = function () { for (let i = 0; i < 7; i++) setTimeout(() => sfx("reel"), i * 55); return gcSpin0.apply(this, arguments); };
+gcSpin = function () { if (sndCasLive()) for (let i = 0; i < 7; i++) setTimeout(() => sfx("reel"), i * 55); return gcSpin0.apply(this, arguments); };
 // 🎡 Roulette: the ball's clicks slow down with the wheel, then it drops into its pocket
 const animateSpin0 = animateSpin;
 animateSpin = function (table) {
+  if (!sndCasLive()) return animateSpin0.apply(this, arguments);
   let t = 0, dt = 45;
   while (t < SPIN_MS - 700) { setTimeout(() => sfx("ball"), t); t += dt; dt = Math.min(420, dt * 1.07); }
   setTimeout(() => sfx("ballDrop"), SPIN_MS - 250);
