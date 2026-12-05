@@ -311,3 +311,91 @@ casinoRecord = function (w, r) {
   }
   return res;
 };
+
+/* =====================================================================
+   🕹️ ARCADE (stage 3): 🚀 Nebula Strike, 🏎️ Rush Hour, ⛏️ Gold Mine. Retro sounds (square and noise).
+   ===================================================================== */
+Object.assign(SND, {
+  laser:     { gap: 80,   play: () => { sndTone(sndJit(1400, 0.05), 0, 0.07, { type: "square", gain: 0.035, to: 600 }); } },
+  hit:       { gap: 50,   play: () => { sndNoise(0.02, { gain: 0.05, hp: 2000 }); sndTone(300, 0, 0.03, { type: "square", gain: 0.03 }); } },
+  boom:      { gap: 60,   play: () => { sndNoise(0.25, { gain: 0.14, hp: 200 }); sndTone(sndJit(120, 0.1), 0, 0.25, { gain: 0.14, to: 50 }); } },
+  bigboom:   { gap: 200,  play: () => { sndNoise(0.7, { gain: 0.2, hp: 90 }); sndTone(90, 0, 0.8, { gain: 0.2, to: 30 }); sndNoise(0.3, { gain: 0.08, hp: 1500, delay: 0.25 }); } },
+  hurt:      { gap: 300,  play: () => { sndTone(300, 0, 0.3, { type: "square", gain: 0.07, to: 80 }); sndNoise(0.15, { gain: 0.08, hp: 600 }); } },
+  shieldUp:  { gap: 300,  play: () => { sndTone(400, 0, 0.25, { gain: 0.1, to: 1200 }); sndTone(1800, 0, 0.2, { gain: 0.03, delay: 0.15 }); } },
+  shieldBreak: { gap: 300, play: () => { sndNoise(0.25, { gain: 0.12, hp: 4000 }); [2000, 2600, 1700].forEach((f, i) => sndTone(f, 0, 0.12, { type: "triangle", gain: 0.06, delay: i * 0.04 })); } },
+  missile:   { gap: 200,  play: () => { sndTone(200, 0, 0.3, { type: "sawtooth", gain: 0.05, to: 900 }); sndNoise(0.3, { gain: 0.06, hp: 1200 }); } },
+  overdrive: { gap: 1000, play: () => { sndTone(150, 0, 0.5, { type: "sawtooth", gain: 0.07, to: 1500 }); [523, 784, 1047, 1568].forEach((f, i) => sndTone(f, 0, 0.08, { type: "square", gain: 0.04, delay: 0.3 + i * 0.05 })); } },
+  powerup:   { gap: 120,  play: () => { [523, 784, 1047, 1568].forEach((f, i) => sndTone(f, 0, 0.05, { type: "square", gain: 0.05, delay: i * 0.035 })); } },
+  dust:      { gap: 40,   play: () => { sndTone(sndJit(2400, 0.08), 0, 0.03, { type: "square", gain: 0.025 }); } },
+  alarm:     { gap: 3000, play: () => { [700, 500, 700, 500, 700, 500].forEach((f, i) => sndTone(f, 0, 0.14, { type: "square", gain: 0.05, delay: i * 0.17 })); } },
+  arcadeWin: { gap: 2000, play: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => sndTone(f, 0, i === 5 ? 0.4 : 0.1, { type: "square", gain: 0.06, delay: i * 0.1 })); } },
+  arcadeLose: { gap: 2000, play: () => { [392, 330, 262, 196].forEach((f, i) => sndTone(f, 0, i === 3 ? 0.45 : 0.16, { type: "square", gain: 0.05, delay: i * 0.17 })); } },
+  // 🏎️ Rush Hour
+  rcoin:     { gap: 40,   play: () => { sndTone(1568, 0, 0.05, { type: "square", gain: 0.04 }); sndTone(2093, 0, 0.1, { type: "square", gain: 0.04, delay: 0.05 }); } },
+  near:      { gap: 80,   play: (combo = 1) => { sndNoise(0.12, { gain: 0.06, hp: 2500 }); sndTone(600 + Math.min(10, combo) * 60, 0, 0.12, { gain: 0.06, to: 900 + Math.min(10, combo) * 60 }); } },
+  crash:     { gap: 300,  play: () => { sndNoise(0.35, { gain: 0.16, hp: 300 }); sndTone(110, 0, 0.3, { gain: 0.16, to: 45 }); sndNoise(0.1, { gain: 0.06, hp: 5000, delay: 0.05 }); } },
+  nitro:     { gap: 500,  play: () => { sndTone(120, 0, 0.6, { type: "sawtooth", gain: 0.06, to: 600 }); sndNoise(0.6, { gain: 0.07, hp: 800 }); } },
+  // ⛏️ Gold Mine
+  dig:       { gap: 60,   play: () => { sndNoise(0.04, { gain: 0.08, hp: 800 }); sndTone(sndJit(180, 0.1), 0, 0.05, { gain: 0.06 }); } },
+  step:      { gap: 60,   play: () => { sndTone(sndJit(250, 0.05), 0, 0.03, { type: "triangle", gain: 0.04 }); } },
+  ore:       { gap: 80,   play: () => { sndTone(1800, 0, 0.1, { type: "triangle", gain: 0.08 }); sndTone(2700, 0, 0.14, { type: "triangle", gain: 0.06, delay: 0.04 }); } },
+  thunk:     { gap: 300,  play: () => { sndTone(90, 0, 0.12, { gain: 0.1 }); } },
+  lava:      { gap: 800,  play: () => { sndNoise(0.5, { gain: 0.12, hp: 300 }); sndTone(60, 0, 0.6, { gain: 0.12 }); } },
+});
+
+/* ----- 🚀 Nebula Strike ----- */
+const shGun0 = shGun;               shGun = function () { const r = shGun0.apply(this, arguments); sfx("laser"); return r; };
+const shHitEnemy0 = shHitEnemy;     shHitEnemy = function () { const r = shHitEnemy0.apply(this, arguments); sfx("hit"); return r; };
+const shKill0 = shKill;             shKill = function (e) { const big = e && (e.boss || /brute|carrier|sentinel/.test(e.type || "")); const r = shKill0.apply(this, arguments); sfx(big ? "bigboom" : "boom"); return r; };
+const shBoom0 = shBoom;             shBoom = function (x, y, rad) { const r = shBoom0.apply(this, arguments); sfx((rad || 0) >= 60 ? "bigboom" : "boom"); return r; };
+const shHurt0 = shHurt;
+shHurt = function (R) {
+  const h = R.p.hearts, bl = R.blocks || 0, r = shHurt0.apply(this, arguments);
+  if (R.p.hearts < h) sfx("hurt"); else if ((R.blocks || 0) > bl) sfx("shieldBreak");
+  return r;
+};
+const shUseShield0 = shUseShield;   shUseShield = function (R) { const was = R && R.p.shield; const r = shUseShield0.apply(this, arguments); if (R && R.p.shield && !was) sfx("shieldUp"); return r; };
+const shUseSpecial0 = shUseSpecial; shUseSpecial = function (R) { const n = R && R.p.ammo; const r = shUseSpecial0.apply(this, arguments); if (R && R.p.ammo < n) sfx("missile"); return r; };
+const shUseOverdrive0 = shUseOverdrive; shUseOverdrive = function (R) { const t = R && R.odT; const r = shUseOverdrive0.apply(this, arguments); if (R && R.odT > (t || 0)) sfx("overdrive"); return r; };
+const shCollect0 = shCollect;       shCollect = function (R, k) { const r = shCollect0.apply(this, arguments); sfx(k && k.k === "dust" ? "dust" : "powerup"); return r; };
+const shBossMake0 = shBossMake;     shBossMake = function () { sfx("alarm"); return shBossMake0.apply(this, arguments); };
+const shBossKilled0 = shBossKilled; shBossKilled = function () { const r = shBossKilled0.apply(this, arguments); sfx("bigboom"); setTimeout(() => sfx("arcadeWin"), 500); return r; };
+const shWin0 = shWin;               shWin = function () { const r = shWin0.apply(this, arguments); setTimeout(() => sfx("arcadeWin"), 300); return r; };
+const shLose0 = shLose;             shLose = function () { const r = shLose0.apply(this, arguments); sfx("arcadeLose"); return r; };
+
+/* ----- 🏎️ Rush Hour: compare the race before and after each frame ----- */
+const rhStep0 = rhStep;
+rhStep = function (dt) {
+  const R = rhR;
+  const b = R ? { coins: R.coins, near: R.near, dents: R.dents, nitroT: R.nitroT, shieldT: R.shieldT, fuel: R.fuel, magnetT: R.magnetT, end: R.end } : null;
+  const r = rhStep0.apply(this, arguments);
+  if (R && b) {
+    if (R.coins > b.coins) sfx("rcoin");
+    if (R.near > b.near) sfx("near", R.combo);
+    if (R.dents < b.dents) sfx("crash");
+    else if (b.shieldT > 0 && !(R.shieldT > 0) && R.hurtT > 0) sfx("shieldBreak");
+    if ((R.shieldT || 0) > (b.shieldT || 0) || (R.magnetT || 0) > (b.magnetT || 0) || (R.fuel || 0) > (b.fuel || 0) + 1) sfx("powerup");
+    if (R.end && !b.end) setTimeout(() => sfx(R.dents <= 0 ? "arcadeLose" : "arcadeWin"), 400);
+  }
+  return r;
+};
+const rhNitro0 = rhNitro;           rhNitro = function () { const t = rhR && rhR.nitroT; const r = rhNitro0.apply(this, arguments); if (rhR && rhR.nitroT > (t || 0)) sfx("nitro"); return r; };
+
+/* ----- ⛏️ Gold Mine ----- */
+const mineStep0 = mineStep;
+mineStep = function () {
+  const R = M.run;
+  const b = R ? { x: R.x, y: R.y, bag: R.bag.length, chests: R.chests || 0, flows: R.flows.length, hits: R.hits.reduce((a, v) => a + v, 0) } : null;
+  const r = mineStep0.apply(this, arguments);
+  if (R && b && M.run === R) {
+    if (R.flows.length > b.flows) sfx("lava");
+    else if ((R.chests || 0) > b.chests) sfx("reward");
+    else if (R.bag.length > b.bag) sfx("ore");
+    else if (R.x !== b.x || R.y !== b.y) sfx("step");
+    else if (R.hits.reduce((a, v) => a + v, 0) > b.hits) sfx("dig");
+    else if (/Bedrock|Lava!/.test(R.msg || "")) sfx("thunk");
+  }
+  return r;
+};
+const mineFinish0 = mineFinish;     mineFinish = function (rescued) { const r = mineFinish0.apply(this, arguments); sfx(rescued ? "arcadeWin" : "arcadeLose"); return r; };
+const openChest0 = openChest;       openChest = function () { const r = openChest0.apply(this, arguments); sfx("coinrain"); return r; };
