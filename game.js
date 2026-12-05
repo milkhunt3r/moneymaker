@@ -18156,7 +18156,7 @@ __eocLoaded = 38;
    ===================================================================== */
 var CLOUD_URL = "https://wxgbjblreysikhwngclb.supabase.co";
 var CLOUD_KEY = "sb_publishable_ye9UrsqgQDIqlkR03IVoKg_QSpSX1gu";   // publishable key: safe in the page (RLS protects the data)
-var CLOUD_LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
+var CLOUD_LIB = "assets/lib/supabase-2.120.0.js";   // 🔒 a fixed, checked copy of @supabase/supabase-js shipped with the game (no outside CDN). To upgrade: add the new file with its version in the name and change this line.
 var CLOUD_EVERY = 60000;
 var CLOUD_META = "eoc-cloud", LOCAL_AT = "eoc-local-at", LOCAL_GRACE = 15000;
 
