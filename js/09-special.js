@@ -89,6 +89,17 @@ function goldProfit() {
   return st.out + (state.invest.gold || 0) - st.in;
 }
 
+// ⛏️ buy one gold mine (the Income page button, and 🤖 Digy's automatic restock); returns the new mine, or null
+function mineBuy() {
+  if (state.special.mines.length >= MINE_MAX || state.money < MINE_PRICE || goldProfit() < MINE_UNLOCK) return null;
+  state.money -= MINE_PRICE;
+  // how much gold this mine holds: random 20M - 30M (rounded to 100k)
+  const capacity = (MINE_CAP_MIN + secureRandomInt((MINE_CAP_MAX - MINE_CAP_MIN) / 100000 + 1) * 100000);
+  const m = { id: state.nextId++, capacity, mined: 0 };
+  state.special.mines.push(m);
+  state.stats.minesBought++;
+  return m;
+}
 let mineWasUnlocked = null;
 function mineTick() {
   const unlocked = goldProfit() >= MINE_UNLOCK;
@@ -125,7 +136,7 @@ function mineTick() {
   });
   if (emptied) {
     state.special.mines = state.special.mines.filter(m => m.mined < m.capacity);
-    showNotice("⛏️ A gold mine ran out of gold and closed. You can buy a new one.");
+    if (!(typeof digyRestock === "function" && digyRestock())) showNotice("⛏️ A gold mine ran out of gold and closed. You can buy a new one.");
     render();
   }
   return income;

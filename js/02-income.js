@@ -585,13 +585,8 @@ $("shop").addEventListener("click", (event) => {
     showNotice(`⚖️ Hired a ${ATTORNEYS[type].name}!`);
   }
   if (action === "buySpecial" && btn.dataset.special === "mine") {
-    if (state.special.mines.length >= MINE_MAX || state.money < MINE_PRICE || goldProfit() < MINE_UNLOCK) return;
-    state.money -= MINE_PRICE;
-    // how much gold this mine holds: random 20M - 30M (rounded to 100k)
-    const capacity = (MINE_CAP_MIN + secureRandomInt((MINE_CAP_MAX - MINE_CAP_MIN) / 100000 + 1) * 100000);
-    state.special.mines.push({ id: state.nextId++, capacity, mined: 0 });
-    state.stats.minesBought++;
-    showNotice("⛏️ Gold mine bought! It holds " + coins(capacity) + " of gold.");
+    const m = mineBuy(); if (!m) return;
+    showNotice("⛏️ Gold mine bought! It holds " + coins(m.capacity) + " of gold.");
   }
   if (action === "buySpecial" && btn.dataset.special === "agency") {
     if (state.special.agency || state.money < AGENCY_PRICE || reProfit() < AGENCY_UNLOCK) return;

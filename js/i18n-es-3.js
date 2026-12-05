@@ -2915,6 +2915,14 @@ H("⚡ Smoother play: Plinko with many balls and casino auto-play use much less 
   "⚡ Juego más fluido: Plinko con muchas bolas y el juego automático del casino gastan mucha menos CPU, y el motor de sonido descansa cuando no suena nada.");
 H("🪙 Cleaner coin lists: the money hover box, “How the coins work” and the Wiki show the coins without the small medal icons.",
   "🪙 Listas de monedas más limpias: el cuadro al pasar sobre tu dinero, «Cómo funcionan las monedas» y la Wiki muestran las monedas sin los pequeños iconos de medallas.");
+/* 🤖 Digy restocks gold mines */
+Object.assign(ES, { "He keeps your ⛏️ Gold Mines (Income → Special businesses) open: when one runs out of gold, he buys a new one as soon as you have the money.":
+  "Mantiene abiertas tus ⛏️ minas de oro (Ingresos → Negocios especiales): cuando una se queda sin oro, compra una nueva en cuanto tengas el dinero." });
+Object.assign(ES, { "Mines bought": "Minas compradas", "A gold mine ran out of gold and closed. You can buy a new one.": "Una mina de oro se ha quedado sin oro y ha cerrado. Puedes comprar una nueva." });
+rx(String.raw`(.+) bought a new gold mine for (.+)\.`, "$1 ha comprado una mina de oro nueva por $2.");
+rx(String.raw`(.+) bought (\d+) new gold mines for (.+)\.`, "$1 ha comprado $2 minas de oro nuevas por $3.");
+H("🤖 <b>Digy</b> now also keeps your ⛏️ Gold Mines (💰 Income → Special businesses) open: when a mine runs out of gold, he buys a new one as soon as you have the money.",
+  "🤖 <b>Digy</b> ahora también mantiene abiertas tus ⛏️ minas de oro (💰 Ingresos → Negocios especiales): cuando una mina se queda sin oro, compra una nueva en cuanto tengas el dinero.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

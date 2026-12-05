@@ -21,6 +21,16 @@ const digyOn = () => digyOwned() && !state.digy.off;
 const digyIco = () => `<img class="digyPetIco" src="assets/icons/tab-pet.webp" alt="">`;
 const digyOres = (list) => Object.keys(list).map(k => `<span class="digyOre">${oreIcon(k)}<b>${list[k]}</b></span>`).join("");
 const digyHaulHtml = () => `<span class="digyOres">${digyOres(DIGY_HAUL)}</span>`;
+/* ----- ⛏️ he also keeps your Gold Mines (Income → Special businesses) open: when one runs out of gold (or a mine slot
+   is empty) he buys a new one, as soon as you have the money ----- */
+function digyRestock() {
+  if (!digyOn() || isPaused()) return 0;
+  let n = 0;
+  while (mineBuy()) n++;
+  if (n) { state.digy.mines = (state.digy.mines || 0) + n; showNotice(`🤖 ${digyName()} bought ${n > 1 ? n + " new gold mines" : "a new gold mine"} for ${fmt(MINE_PRICE * n)}.`); render(); }
+  return n;
+}
+setInterval(() => { if (state.special.mines.length < MINE_MAX) digyRestock(); }, 2000);
 if (digyOwned()) { const D = state.digy; D.hauls = D.hauls || 0; D.ores = D.ores || {}; }
 
 /* ----- 🗿 the offer in the Kragg panel (Space Logistics) ----- */

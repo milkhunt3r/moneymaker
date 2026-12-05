@@ -69,6 +69,7 @@ const PATCH_NOTES = [
     "🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",
     "🏆 5 new achievements for the Nano Spider Nest.",
     "⚡ Smoother play: Plinko with many balls and casino auto-play use much less CPU, and the sound engine rests when nothing is playing.",
+    "🤖 <b>Digy</b> now also keeps your ⛏️ Gold Mines (💰 Income → Special businesses) open: when a mine runs out of gold, he buys a new one as soon as you have the money.",
     "🪙 Cleaner coin lists: the money hover box, “How the coins work” and the Wiki show the coins without the small medal icons.",
   ] },
   { date: "4 December 2026", title: "Empire of Coins", items: [

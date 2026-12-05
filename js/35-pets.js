@@ -42,7 +42,7 @@ function petLive() {
   if (digyHas()) {
     const D = state.digy, o = D.ores || {};
     v.dStatus = digyStatus();
-    v.dStats = `<span>${pi("hauls", "⛏️")} Hauls: <b>${(D.hauls || 0).toLocaleString()}</b></span>${Object.keys(DIGY_HAUL).map(k => `<span class="digyOre">${oreIcon(k)}<b>${(o[k] || 0).toLocaleString()}</b></span>`).join("")}<span>${pi("heart", "❤️")} Petted: <b>${(D.pets || 0).toLocaleString()}</b></span><span>${pi("grumpy", "😤")} Disturbed: <b>${(D.pokes || 0).toLocaleString()}</b></span>`;
+    v.dStats = `<span>${pi("hauls", "⛏️")} Hauls: <b>${(D.hauls || 0).toLocaleString()}</b></span>${Object.keys(DIGY_HAUL).map(k => `<span class="digyOre">${oreIcon(k)}<b>${(o[k] || 0).toLocaleString()}</b></span>`).join("")}<span>⛏️ Mines bought: <b>${(D.mines || 0).toLocaleString()}</b></span><span>${pi("heart", "❤️")} Petted: <b>${(D.pets || 0).toLocaleString()}</b></span><span>${pi("grumpy", "😤")} Disturbed: <b>${(D.pokes || 0).toLocaleString()}</b></span>`;
   }
   if (baoHas()) {
     const B = state.bao, left = (B.next || 0) - Date.now();
@@ -132,6 +132,7 @@ function renderPetPage() {
         <li>🔋 His battery is your ⛏️ mine energy. When it's full, he wakes up and digs for 30 seconds, using ⚡ 3 energy.</li>
         <li><span>⛏️ Every dig brings this haul to your vault:</span> ${digyHaulHtml()}</li>
         <li>⏸️ He never digs while you're in a run, and you can't start a run while he digs.</li>
+        <li>🏭 He keeps your ⛏️ Gold Mines (Income → Special businesses) open: when one runs out of gold, he buys a new one as soon as you have the money.</li>
         <li>🌙 He keeps working while the game is closed (up to 24 hours).</li>
         <li>❤️ Click him to pet him (5 in a row and he jumps for joy). Don't poke him while he digs: he gets grumpy!</li>
       </ul></details></div>` : "";

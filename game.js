@@ -4293,6 +4293,14 @@ H("⚡ Smoother play: Plinko with many balls and casino auto-play use much less 
   "⚡ Juego más fluido: Plinko con muchas bolas y el juego automático del casino gastan mucha menos CPU, y el motor de sonido descansa cuando no suena nada.");
 H("🪙 Cleaner coin lists: the money hover box, “How the coins work” and the Wiki show the coins without the small medal icons.",
   "🪙 Listas de monedas más limpias: el cuadro al pasar sobre tu dinero, «Cómo funcionan las monedas» y la Wiki muestran las monedas sin los pequeños iconos de medallas.");
+/* 🤖 Digy restocks gold mines */
+Object.assign(ES, { "He keeps your ⛏️ Gold Mines (Income → Special businesses) open: when one runs out of gold, he buys a new one as soon as you have the money.":
+  "Mantiene abiertas tus ⛏️ minas de oro (Ingresos → Negocios especiales): cuando una se queda sin oro, compra una nueva en cuanto tengas el dinero." });
+Object.assign(ES, { "Mines bought": "Minas compradas", "A gold mine ran out of gold and closed. You can buy a new one.": "Una mina de oro se ha quedado sin oro y ha cerrado. Puedes comprar una nueva." });
+rx(String.raw`(.+) bought a new gold mine for (.+)\.`, "$1 ha comprado una mina de oro nueva por $2.");
+rx(String.raw`(.+) bought (\d+) new gold mines for (.+)\.`, "$1 ha comprado $2 minas de oro nuevas por $3.");
+H("🤖 <b>Digy</b> now also keeps your ⛏️ Gold Mines (💰 Income → Special businesses) open: when a mine runs out of gold, he buys a new one as soon as you have the money.",
+  "🤖 <b>Digy</b> ahora también mantiene abiertas tus ⛏️ minas de oro (💰 Ingresos → Negocios especiales): cuando una mina se queda sin oro, compra una nueva en cuanto tengas el dinero.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -5591,13 +5599,8 @@ $("shop").addEventListener("click", (event) => {
     showNotice(`⚖️ Hired a ${ATTORNEYS[type].name}!`);
   }
   if (action === "buySpecial" && btn.dataset.special === "mine") {
-    if (state.special.mines.length >= MINE_MAX || state.money < MINE_PRICE || goldProfit() < MINE_UNLOCK) return;
-    state.money -= MINE_PRICE;
-    // how much gold this mine holds: random 20M - 30M (rounded to 100k)
-    const capacity = (MINE_CAP_MIN + secureRandomInt((MINE_CAP_MAX - MINE_CAP_MIN) / 100000 + 1) * 100000);
-    state.special.mines.push({ id: state.nextId++, capacity, mined: 0 });
-    state.stats.minesBought++;
-    showNotice("⛏️ Gold mine bought! It holds " + coins(capacity) + " of gold.");
+    const m = mineBuy(); if (!m) return;
+    showNotice("⛏️ Gold mine bought! It holds " + coins(m.capacity) + " of gold.");
   }
   if (action === "buySpecial" && btn.dataset.special === "agency") {
     if (state.special.agency || state.money < AGENCY_PRICE || reProfit() < AGENCY_UNLOCK) return;
@@ -9548,6 +9551,17 @@ function goldProfit() {
   return st.out + (state.invest.gold || 0) - st.in;
 }
 
+// ⛏️ buy one gold mine (the Income page button, and 🤖 Digy's automatic restock); returns the new mine, or null
+function mineBuy() {
+  if (state.special.mines.length >= MINE_MAX || state.money < MINE_PRICE || goldProfit() < MINE_UNLOCK) return null;
+  state.money -= MINE_PRICE;
+  // how much gold this mine holds: random 20M - 30M (rounded to 100k)
+  const capacity = (MINE_CAP_MIN + secureRandomInt((MINE_CAP_MAX - MINE_CAP_MIN) / 100000 + 1) * 100000);
+  const m = { id: state.nextId++, capacity, mined: 0 };
+  state.special.mines.push(m);
+  state.stats.minesBought++;
+  return m;
+}
 var mineWasUnlocked = null;
 function mineTick() {
   const unlocked = goldProfit() >= MINE_UNLOCK;
@@ -9584,7 +9598,7 @@ function mineTick() {
   });
   if (emptied) {
     state.special.mines = state.special.mines.filter(m => m.mined < m.capacity);
-    showNotice("⛏️ A gold mine ran out of gold and closed. You can buy a new one.");
+    if (!((__eocLoaded >= 57 && typeof digyRestock === "function") && digyRestock())) showNotice("⛏️ A gold mine ran out of gold and closed. You can buy a new one.");
     render();
   }
   return income;
@@ -15462,6 +15476,7 @@ var PATCH_NOTES = [
     "🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",
     "🏆 5 new achievements for the Nano Spider Nest.",
     "⚡ Smoother play: Plinko with many balls and casino auto-play use much less CPU, and the sound engine rests when nothing is playing.",
+    "🤖 <b>Digy</b> now also keeps your ⛏️ Gold Mines (💰 Income → Special businesses) open: when a mine runs out of gold, he buys a new one as soon as you have the money.",
     "🪙 Cleaner coin lists: the money hover box, “How the coins work” and the Wiki show the coins without the small medal icons.",
   ] },
   { date: "4 December 2026", title: "Empire of Coins", items: [
@@ -21353,7 +21368,7 @@ function petLive() {
   if (digyHas()) {
     const D = state.digy, o = D.ores || {};
     v.dStatus = digyStatus();
-    v.dStats = `<span>${pi("hauls", "⛏️")} Hauls: <b>${(D.hauls || 0).toLocaleString()}</b></span>${Object.keys(DIGY_HAUL).map(k => `<span class="digyOre">${oreIcon(k)}<b>${(o[k] || 0).toLocaleString()}</b></span>`).join("")}<span>${pi("heart", "❤️")} Petted: <b>${(D.pets || 0).toLocaleString()}</b></span><span>${pi("grumpy", "😤")} Disturbed: <b>${(D.pokes || 0).toLocaleString()}</b></span>`;
+    v.dStats = `<span>${pi("hauls", "⛏️")} Hauls: <b>${(D.hauls || 0).toLocaleString()}</b></span>${Object.keys(DIGY_HAUL).map(k => `<span class="digyOre">${oreIcon(k)}<b>${(o[k] || 0).toLocaleString()}</b></span>`).join("")}<span>⛏️ Mines bought: <b>${(D.mines || 0).toLocaleString()}</b></span><span>${pi("heart", "❤️")} Petted: <b>${(D.pets || 0).toLocaleString()}</b></span><span>${pi("grumpy", "😤")} Disturbed: <b>${(D.pokes || 0).toLocaleString()}</b></span>`;
   }
   if (baoHas()) {
     const B = state.bao, left = (B.next || 0) - Date.now();
@@ -21443,6 +21458,7 @@ function renderPetPage() {
         <li>🔋 His battery is your ⛏️ mine energy. When it's full, he wakes up and digs for 30 seconds, using ⚡ 3 energy.</li>
         <li><span>⛏️ Every dig brings this haul to your vault:</span> ${digyHaulHtml()}</li>
         <li>⏸️ He never digs while you're in a run, and you can't start a run while he digs.</li>
+        <li>🏭 He keeps your ⛏️ Gold Mines (Income → Special businesses) open: when one runs out of gold, he buys a new one as soon as you have the money.</li>
         <li>🌙 He keeps working while the game is closed (up to 24 hours).</li>
         <li>❤️ Click him to pet him (5 in a row and he jumps for joy). Don't poke him while he digs: he gets grumpy!</li>
       </ul></details></div>` : "";
@@ -24658,6 +24674,16 @@ var digyOn = () => digyOwned() && !state.digy.off;
 var digyIco = () => `<img class="digyPetIco" src="assets/icons/tab-pet.webp" alt="">`;
 var digyOres = (list) => Object.keys(list).map(k => `<span class="digyOre">${oreIcon(k)}<b>${list[k]}</b></span>`).join("");
 var digyHaulHtml = () => `<span class="digyOres">${digyOres(DIGY_HAUL)}</span>`;
+/* ----- ⛏️ he also keeps your Gold Mines (Income → Special businesses) open: when one runs out of gold (or a mine slot
+   is empty) he buys a new one, as soon as you have the money ----- */
+function digyRestock() {
+  if (!digyOn() || isPaused()) return 0;
+  let n = 0;
+  while (mineBuy()) n++;
+  if (n) { state.digy.mines = (state.digy.mines || 0) + n; showNotice(`🤖 ${digyName()} bought ${n > 1 ? n + " new gold mines" : "a new gold mine"} for ${fmt(MINE_PRICE * n)}.`); render(); }
+  return n;
+}
+setInterval(() => { if (state.special.mines.length < MINE_MAX) digyRestock(); }, 2000);
 if (digyOwned()) { const D = state.digy; D.hauls = D.hauls || 0; D.ores = D.ores || {}; }
 
 /* ----- 🗿 the offer in the Kragg panel (Space Logistics) ----- */
