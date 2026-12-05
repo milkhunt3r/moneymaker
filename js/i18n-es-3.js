@@ -2837,6 +2837,76 @@ H("🚀 <b>Nebula Strike: combos and Overdrive.</b> Destroy enemies without losi
 ES["C / U"] = "C / U";
 hrx(String.raw`<b>([^<]+)<\/b> ⚡ (?:Overdrive|Sobrecarga)`, "<b>$1</b> ⚡ Sobrecarga");
 rx(String.raw`(💀 )?Very hard · (about 5 min|5 min)( · Boss)?`, (m, e, t, b) => `${e || ""}Muy difícil · ${t === "5 min" ? "5 min" : "unos 5 min"}${b ? " · Jefe" : ""}`);
+/* 🕷️ Nano Spider Nest (js/38c-nest.js) */
+Object.assign(ES, { "Auto-play": "Juego automático", "Auto-rebet": "Reapuesta automática", "Stop": "Parar", "balls": "bolas", "spins": "tiradas", "Starting…": "Empezando…",
+  "Auto-play:": "Juego automático:", "Auto-rebet:": "Reapuesta automática:", "Welcome home!": "¡Bienvenido a casa!",
+  "🕷️ Spin once first: it repeats your last bets.": "🕷️ Haz una tirada primero: repite tus últimas apuestas.", "Spin once first: it repeats your last bets.": "Haz una tirada primero: repite tus últimas apuestas.",
+  "🕷️ Auto-play is running. Stop it first.": "🕷️ El juego automático está en marcha. Páralo primero.", "Auto-play is running. Stop it first.": "El juego automático está en marcha. Páralo primero.",
+  "🔻 Wait for the balls in the air to land first.": "🔻 Espera a que caigan las bolas que están en el aire.", "Wait for the balls in the air to land first.": "Espera a que caigan las bolas que están en el aire.",
+  "Auto-play finished": "Juego automático terminado", "Auto-rebet finished": "Reapuesta automática terminada", "🕷️ Auto-play finished": "🕷️ Juego automático terminado", "🕷️ Auto-rebet finished": "🕷️ Reapuesta automática terminada",
+  "Balls dropped": "Bolas lanzadas", "Spins played": "Tiradas jugadas", "Total bet": "Apuesta total", "Paid back (with cashback)": "Devuelto (con reembolso)", "Profit": "Beneficio", "Loss": "Pérdida",
+  "🕷️ You found the Nano Spider Nest!": "🕷️ ¡Has encontrado el Nido de Nanoarañas!", "You found the Nano Spider Nest!": "¡Has encontrado el Nido de Nanoarañas!",
+  "Pays your tax bills as soon as you have the money.": "Paga tus facturas de impuestos en cuanto tienes el dinero.",
+  "Accepts your Nobel Prizes for you.": "Acepta tus premios Nobel por ti.",
+  "Rename it or let it rest on the 🐾 Pets page. You can still poke the nest… but not while the head is out.": "Cámbiale el nombre o déjala descansar en la página 🐾 Mascotas. Puedes seguir tocando el nido… pero no mientras asoma la cabeza.",
+  "Your nano spider": "Tu nanoaraña", "Go see it →": "Ir a verla →",
+  "Lives in the 🎰 Casino lobby: pays taxes, accepts Nobel Prizes and auto-plays for you.": "Vive en la entrada del 🎰 Casino: paga impuestos, acepta premios Nobel y juega por ti.",
+  "Resting. No tax paying, no prizes, no auto-play.": "Descansando. No paga impuestos, no acepta premios y no juega sola.",
+  "Pays each tax bill as soon as you have the money for it, with no pop-up and no pause.": "Paga cada factura de impuestos en cuanto tienes el dinero, sin ventana y sin pausa.",
+  "Accepts Nobel Prizes for you, with no pop-up and no pause.": "Acepta los premios Nobel por ti, sin ventana y sin pausa.",
+  "Auto-play keeps going while you're on other tabs. It stops when all games are played or you run out of money, then shows your profit or loss.": "El juego automático sigue mientras estás en otras pestañas. Para cuando se han jugado todas las partidas o te quedas sin dinero, y luego te muestra lo que has ganado o perdido.",
+  "Nano spiders run around the Casino now and then. Poke the nest and the big head peeks out, but don't poke it while the head is out!": "De vez en cuando, unas nanoarañas corren por el Casino. Toca el nido y asomará la cabeza grande, ¡pero no la toques mientras está fuera!",
+  "Something lives in the casino walls": "Algo vive en las paredes del casino",
+  "High rollers who have seen the Rift say something skitters in the casino walls.": "Los grandes apostadores que han visto la Grieta dicen que algo correteа por las paredes del casino.",
+  "Something in the walls": "Algo en las paredes", "Find the Nano Spider Nest in the Casino": "Encuentra el Nido de Nanoarañas en el Casino",
+  "Don't poke the spider": "No toques a la araña", "Annoy the nano spider by poking it while its head is out": "Enfada a la nanoaraña tocándola mientras asoma la cabeza",
+  "Eight arms on the lever": "Ocho patas en la palanca", "Let the spider auto-play 500 Gene Cascade spins": "Deja que la araña juegue 500 tiradas automáticas de Gene Cascade",
+  "Ball dropper": "Lanzabolas", "Let the spider auto-play 500 Plinko balls": "Deja que la araña lance 500 bolas automáticas de Plinko",
+  "Same again, please": "Otra de lo mismo, por favor", "Let the spider auto-rebet 300 Roulette spins": "Deja que la araña reapueste 300 tiradas de Ruleta" });
+ES["High rollers who have seen the Rift say something skitters in the casino walls."] = "Los grandes apostadores que han visto la Grieta dicen que algo corretea por las paredes del casino.";
+rx(String.raw`(💤 )?(.+) is resting\. Turn it back on in 🐾 Pets\.`, "$1$2 está descansando. Vuelve a activarla en 🐾 Mascotas.");
+rx(String.raw`(😠 )?(.+) is annoyed! It hides for a minute\.`, "$1¡$2 se ha enfadado! Se esconde durante un minuto.");
+rx(String.raw`(🕷️ )?(.+) paid a tax bill: (.+)\.`, "$1$2 ha pagado una factura de impuestos: $3.");
+rx(String.raw`(🏅 )?(.+) accepted a Nobel Prize for you: \+(.+)!`, "$1¡$2 ha aceptado un premio Nobel por ti: +$3!");
+rx(String.raw`([+−][^ ]+) so far`, "$1 de momento");
+rx(String.raw`plays one ball at a time at (.+)`, "lanza una bola cada vez, de $1");
+rx(String.raw`plays at (.+) a spin`, "juega a $1 por tirada");
+rx(String.raw`plays your last bets \((.+) a spin\)`, "repite tus últimas apuestas ($1 por tirada)");
+rx(String.raw`Your nano spider · together since (.+)`, "Tu nanoaraña · juntas desde el $1");
+rx(String.raw`(Plinko|Gene Cascade|Roulette) · (.+)`, (m, g, w) => `${g === "Roulette" ? "Ruleta" : g} · ${w
+  .replace(/^All (\d+) balls played\.$/, "Se han jugado las $1 bolas.").replace(/^All (\d+) spins played\.$/, "Se han jugado las $1 tiradas.")
+  .replace("Stopped early: not enough money for the next bet.", "Parado antes de tiempo: no hay dinero para la siguiente apuesta.")
+  .replace(/^Stopped: (.+) went to rest\.$/, "Parado: $1 se ha ido a descansar.").replace("Stopped because something went wrong.", "Parado porque algo ha fallado.").replace(/^Stopped\.$/, "Parado.")}`);
+hrx(String.raw`Something has been living in the casino walls all along\. Meet <b(?: data-noi18n)?>(.+?)<\/b>, a nano spider with a very tidy mind\. It's your pet now\.`,
+  "Algo llevaba todo este tiempo viviendo en las paredes del casino. Te presentamos a <b data-noi18n>$1</b>, una nanoaraña muy ordenada. Ahora es tu mascota.");
+hrx(String.raw`🧾 Pays your tax bills as soon as you have the money\.`, "🧾 Paga tus facturas de impuestos en cuanto tienes el dinero.");
+hrx(String.raw`🏅 Accepts your Nobel Prizes for you\.`, "🏅 Acepta tus premios Nobel por ti.");
+hrx(String.raw`🕷️ Adds <b>Auto-play<\/b> to Plinko and Gene Cascade, and <b>Auto-rebet<\/b> to Roulette\.`, "🕷️ Añade <b>Juego automático</b> a Plinko y Gene Cascade, y <b>Reapuesta automática</b> a la Ruleta.");
+hrx(String.raw`🔻🧬 <b>Auto-play<\/b> in Plinko and Gene Cascade: pick 10 to 200 games; it plays them at your current bet\.`, "🔻🧬 <b>Juego automático</b> en Plinko y Gene Cascade: elige de 10 a 200 partidas y las juega con tu apuesta actual.");
+hrx(String.raw`🎡 <b>Auto-rebet<\/b> in Roulette: repeats your last bets for 10 to 100 spins\.`, "🎡 <b>Reapuesta automática</b> en la Ruleta: repite tus últimas apuestas durante 10 a 100 tiradas.");
+hrx(String.raw`💤 <b>Resting\.<\/b> It doesn't pay taxes, accept prizes or auto-play\.`, "💤 <b>Descansando.</b> No paga impuestos, no acepta premios y no juega sola.");
+hrx(String.raw`🕷️ <b>(Auto-rebetting|Auto-playing) (Plinko|Gene Cascade|Roulette):<\/b> (\d+) \/ (\d+)`, (m, a, g, x, y) => `🕷️ <b>${a === "Auto-rebetting" ? "Reapostando" : "Jugando"} ${g === "Roulette" ? "a la Ruleta" : `a ${g}`}:</b> ${x} / ${y}`);
+hrx(String.raw`🧾 <b>Waiting to pay a tax bill<\/b> \((.+?)\) as soon as you have the money\.`, "🧾 <b>Esperando para pagar una factura de impuestos</b> ($1) en cuanto tengas el dinero.");
+hrx(String.raw`👀 <b>Watching the casino\.<\/b> Ready to pay taxes, accept prizes and auto-play\.`, "👀 <b>Vigilando el casino.</b> Lista para pagar impuestos, aceptar premios y jugar por ti.");
+hrx(String.raw`\{i\} Taxes paid: <b>([\d.,]+)<\/b> \((.+?)\)`, "{i} Impuestos pagados: <b>$1</b> ($2)");
+hrx(String.raw`\{i\} Nobel Prizes: <b>([\d.,]+)<\/b>`, "{i} Premios Nobel: <b>$1</b>");
+hrx(String.raw`🔻 Plinko: <b>([\d.,]+)<\/b>`, "🔻 Plinko: <b>$1</b>"); hrx(String.raw`🧬 Slots: <b>([\d.,]+)<\/b>`, "🧬 Tragaperras: <b>$1</b>");
+hrx(String.raw`🎡 Roulette: <b>([\d.,]+)<\/b>`, "🎡 Ruleta: <b>$1</b>"); hrx(String.raw`👆 Pokes: <b>([\d.,]+)<\/b>`, "👆 Toques: <b>$1</b>");
+hrx(String.raw`(🕷️ )?<span>(.+?)<\/span> plays one ball at a time at (.+)`, "$1<span>$2</span> lanza una bola cada vez, de $3");
+hrx(String.raw`(🕷️ )?<span>(.+?)<\/span> plays at (.+) a spin`, "$1<span>$2</span> juega a $3 por tirada");
+hrx(String.raw`(🕷️ )?<span>(.+?)<\/span> plays your last bets \((.+) a spin\)`, "$1<span>$2</span> repite tus últimas apuestas ($3 por tirada)");
+Object.assign(ES, { "Nobel Prizes": "Premios Nobel", "Pokes": "Toques", "Taxes paid": "Impuestos pagados", "Slots": "Tragaperras",
+  "Auto-playing Plinko": "Jugando a Plinko", "Auto-playing Gene Cascade": "Jugando a Gene Cascade", "Auto-rebetting Roulette": "Reapostando a la Ruleta",
+  "Auto-playing Plinko:": "Jugando a Plinko:", "Auto-playing Gene Cascade:": "Jugando a Gene Cascade:", "Auto-rebetting Roulette:": "Reapostando a la Ruleta:",
+  "Something has been living in the casino walls all along. Meet": "Algo llevaba todo este tiempo viviendo en las paredes del casino. Te presentamos a",
+  ", a nano spider with a very tidy mind. It's your pet now.": ", una nanoaraña muy ordenada. Ahora es tu mascota." });
+rx(String.raw`Free chips: every ([\d.,]+) min → every ([\d.,]+) min`, (m, a, b) => `Fichas gratis: cada ${a.replace(".", ",")} min → cada ${b.replace(".", ",")} min`);
+H("🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",
+  "🕷️ <b>¡Llega la última mascota: el Nido de Nanoarañas!</b> Algo vive en las paredes del 🎰 Casino, pero solo los grandes apostadores (nivel de jugador 50) que han abierto la 🌀 Grieta lo encontrarán. Toca el nido hasta que asome la cabeza grande y será tuyo. Paga tus facturas de impuestos en cuanto tienes el dinero, acepta los premios Nobel por ti y añade 🕷️ <b>Juego automático</b> a Plinko y Gene Cascade (hasta 200 partidas) y <b>Reapuesta automática</b> a la Ruleta (hasta 100 tiradas), incluso mientras estás en otras pestañas. Ahora también corren nanoarañas por el Casino.");
+H("🏆 5 new achievements for the Nano Spider Nest.",
+  "🏆 5 logros nuevos para el Nido de Nanoarañas.");
+H("🕷️ <b>Nano Spider Nest</b> (the 5th pet): it appears in the 🎰 Casino lobby once the 🌀 Rift is open and you are Gambler level 50. Poke it 10–20 times until the big head peeks out: the first peek makes it yours (poking while the head is out annoys it, and it hides for a minute). While Active it pays each tax bill as soon as you have the money for it, accepts Nobel Prizes for you (no pop-ups, no pauses), and adds <b>Auto-play</b> to Plinko and Gene Cascade (10–200 games at your current bet) and <b>Auto-rebet</b> to Roulette (your last bets, 10–100 spins). Auto-play keeps going on other tabs; it stops when the games are done or the money runs out and then shows your profit or loss. While it runs you can't play by hand or switch tables.",
+  "🕷️ <b>Nido de Nanoarañas</b> (la 5.ª mascota): aparece en la entrada del 🎰 Casino cuando la 🌀 Grieta está abierta y tienes nivel de jugador 50. Tócalo de 10 a 20 veces hasta que asome la cabeza grande: la primera vez que asoma, es tuyo (si lo tocas mientras la cabeza está fuera, se enfada y se esconde durante un minuto). Mientras está activo, paga cada factura de impuestos en cuanto tienes el dinero, acepta los premios Nobel por ti (sin ventanas ni pausas) y añade <b>Juego automático</b> a Plinko y Gene Cascade (de 10 a 200 partidas con tu apuesta actual) y <b>Reapuesta automática</b> a la Ruleta (tus últimas apuestas, de 10 a 100 tiradas). El juego automático sigue en otras pestañas; para cuando se acaban las partidas o el dinero y luego te muestra lo que has ganado o perdido. Mientras está en marcha no puedes jugar a mano ni cambiar de mesa.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

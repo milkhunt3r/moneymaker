@@ -16,6 +16,7 @@ const petOn = () => petHas() && !state.pet.hidden;
 const pipOn = () => pipHas() && !state.pip.off;
 const digyHas = () => typeof digyOwned === "function" && digyOwned();
 const baoHas = () => typeof baoOwned === "function" && baoOwned();
+const nestHas = () => typeof nestOwned === "function" && nestOwned();
 
 // 🔴 live parts (keyed by data-pv)
 function petLive() {
@@ -50,11 +51,12 @@ function petLive() {
       : `📮 <b>Ready to deliver.</b> He takes a gift to a friend as soon as one can get one (you need to be signed in).`;
     v.bStats = `<span>📮 Gifts delivered: <b>${(B.sent || 0).toLocaleString()}</b></span><span>❤️ Petted: <b>${(B.petted || 0).toLocaleString()}</b></span>`;
   }
+  if (nestHas()) { v.nStatus = nestStatus(); v.nStats = nestStats(); }
   return v;
 }
 
 function petNameHtml(k, name) {
-  if (petEditing === k) return `<input class="petNameInput" id="${k === "pet" ? "petName" : k === "digy" ? "digyName" : k === "bao" ? "baoName" : "pipName"}" maxlength="16" value="${escapeHtml(name)}" aria-label="Name" data-noi18n>`;
+  if (petEditing === k) return `<input class="petNameInput" id="${k === "pet" ? "petName" : k === "digy" ? "digyName" : k === "bao" ? "baoName" : k === "nest" ? "nestName" : "pipName"}" maxlength="16" value="${escapeHtml(name)}" aria-label="Name" data-noi18n>`;
   return `<span data-noi18n>${escapeHtml(name)}</span><button class="petEdit" data-petedit="${k}" title="Rename" aria-label="Rename">✏️</button>`;
 }
 function petSwitchRow(attr, on, onText, offText) {
@@ -67,7 +69,8 @@ function renderPetPage() {
   const has = petHas(), pip = pipHas(), P = state.pet || {}, Q = state.pip || {}, v = petLive();
   const dg = digyHas(), D = state.digy || {};
   const bh = baoHas(), Bo = state.bao || {};
-  const owned = (has ? 1 : 0) + (pip ? 1 : 0) + (dg ? 1 : 0) + (bh ? 1 : 0);
+  const nh = nestHas();
+  const owned = (has ? 1 : 0) + (pip ? 1 : 0) + (dg ? 1 : 0) + (bh ? 1 : 0) + (nh ? 1 : 0);
   // 🐾 collection row
   const slot = (k, img, name, hint) => k ? `<button class="petPick" data-petgo="${k}"><img src="${img}" alt=""><span data-noi18n>${escapeHtml(name)}</span></button>`
     : `<div class="petPick unknown" title="${hint}"><span class="petQ">?</span><span>${hint}</span></div>`;
@@ -78,12 +81,13 @@ function renderPetPage() {
       ${slot(pip && "pip", "assets/pip/pip-portrait.webp", pipHas() ? pipName() : "", "🎨 An art-loving alien race")}
       ${slot(dg && "digy", "assets/digy/digy-portrait.webp", dg ? digyName() : "", "🗿 The rock-eating Kragg")}
       ${slot(bh && "bao", "assets/icons/ico-pet-panda.webp", bh ? baoName() : "", "🎁 A gift from a friend")}
-      ${Array.from({ length: PET_SLOTS - 4 }, () => slot(null, "", "", "Coming in a future update")).join("")}
+      ${slot(nh && "nest", "assets/nest/portrait.webp", nh ? nestName() : "", "🕸️ Something lives in the casino walls")}
     </div>
-    ${owned < 4 ? `<div class="muted petFind">${!has ? "<span>🏴‍☠️ Open pirate loot boxes in 🎮 Mini-games → 🚀 Nebula Strike (levels 4 and 5, or the pirate chest in the hangar). Every box has a small chance to hold a pet.</span>" : ""}
+    ${owned < PET_SLOTS ? `<div class="muted petFind">${!has ? "<span>🏴‍☠️ Open pirate loot boxes in 🎮 Mini-games → 🚀 Nebula Strike (levels 4 and 5, or the pirate chest in the hangar). Every box has a small chance to hold a pet.</span>" : ""}
       ${!pip ? "<span>🎨 Rumour has it an art-loving alien race has a painter who'd love a new home.</span>" : ""}
       ${!dg ? "<span>🗿 The rock-eating Kragg are said to build little mining robots for their friends.</span>" : ""}
-      ${!bh ? "<span>🎁 Gifts from your friends have a tiny chance to hold a pet.</span>" : ""}</div>` : ""}</div>`;
+      ${!bh ? "<span>🎁 Gifts from your friends have a tiny chance to hold a pet.</span>" : ""}
+      ${!nh ? "<span>🕸️ High rollers who have seen the Rift say something skitters in the casino walls.</span>" : ""}</div>` : ""}</div>`;
   const mine = has ? `<div class="card petCard" id="petCard-pet">
       <div class="petHero"><img class="petHeroPic" src="assets/pet/pet-portrait.webp" alt="">
         <div class="petHeroInfo"><h2 class="petNameH">${petNameHtml("pet", petCleanName(P.name) || "Mochi")}</h2>
@@ -146,13 +150,13 @@ function renderPetPage() {
         <li>🐼 Between deliveries he sleeps, breaks bamboo and eats it.</li>
         <li>❤️ Click him to pet him.</li>
       </ul></details></div>` : "";
-  box.innerHTML = top + mine + pipCard + digyCard + baoCard;
+  box.innerHTML = top + mine + pipCard + digyCard + baoCard + (nh ? nestCardHtml() : "");
   box.querySelectorAll("details.petHow").forEach((d, i) => { if (open[i]) d.open = true; });
   petPageSig = petSig();
   const inp = box.querySelector(".petNameInput"); if (inp) { inp.focus(); inp.select(); }
 }
 // what decides the page's layout (anything else is a live part)
-const petSig = () => [baoHas(), baoHas() && !state.bao.off, baoHas() && state.bao.name, petHas(), pipHas(), digyHas(), digyHas() && !state.digy.off, digyHas() && state.digy.name, petOn(), pipOn(), !!(state.pip && state.pip.sellAll), state.pet && state.pet.name, state.pip && state.pip.name, petEditing, LANG].join("|");
+const petSig = () => [nestHas(), nestHas() && !state.nest.off, nestHas() && state.nest.name, baoHas(), baoHas() && !state.bao.off, baoHas() && state.bao.name, petHas(), pipHas(), digyHas(), digyHas() && !state.digy.off, digyHas() && state.digy.name, petOn(), pipOn(), !!(state.pip && state.pip.sellAll), state.pet && state.pet.name, state.pip && state.pip.name, petEditing, LANG].join("|");
 
 // every second: update the live parts only (or rebuild if the layout changed)
 setInterval(() => {
@@ -169,7 +173,7 @@ $("petPage").addEventListener("click", (e) => {
   const go = e.target.closest("[data-petgo]");
   if (go) { const c = $("petCard-" + go.dataset.petgo); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const vis = e.target.closest("[data-petvisit]");
-  if (vis) { if (vis.dataset.petvisit === "bao") { prof.tab = "friends"; showView("profile"); } else if (vis.dataset.petvisit === "pet") showView("income"); else if (vis.dataset.petvisit === "digy") openGame("mine"); else openGame("art"); }
+  if (vis) { if (vis.dataset.petvisit === "bao") { prof.tab = "friends"; showView("profile"); } else if (vis.dataset.petvisit === "pet") showView("income"); else if (vis.dataset.petvisit === "digy") openGame("mine"); else if (vis.dataset.petvisit === "nest") { if (typeof nestAutoOn === "function" && !nestAutoOn() && casCanLeave()) currentGame = null; showView("casino"); } else openGame("art"); }
 });
 // ✏️ rename: Enter or leaving the field saves (the change handlers in js/33-pet.js and js/36-pip.js store the name)
 $("petPage").addEventListener("keydown", (e) => { if (e.target.classList.contains("petNameInput") && (e.key === "Enter" || e.key === "Escape")) e.target.blur(); });

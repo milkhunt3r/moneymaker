@@ -4215,6 +4215,76 @@ H("🚀 <b>Nebula Strike: combos and Overdrive.</b> Destroy enemies without losi
 ES["C / U"] = "C / U";
 hrx(String.raw`<b>([^<]+)<\/b> ⚡ (?:Overdrive|Sobrecarga)`, "<b>$1</b> ⚡ Sobrecarga");
 rx(String.raw`(💀 )?Very hard · (about 5 min|5 min)( · Boss)?`, (m, e, t, b) => `${e || ""}Muy difícil · ${t === "5 min" ? "5 min" : "unos 5 min"}${b ? " · Jefe" : ""}`);
+/* 🕷️ Nano Spider Nest (js/38c-nest.js) */
+Object.assign(ES, { "Auto-play": "Juego automático", "Auto-rebet": "Reapuesta automática", "Stop": "Parar", "balls": "bolas", "spins": "tiradas", "Starting…": "Empezando…",
+  "Auto-play:": "Juego automático:", "Auto-rebet:": "Reapuesta automática:", "Welcome home!": "¡Bienvenido a casa!",
+  "🕷️ Spin once first: it repeats your last bets.": "🕷️ Haz una tirada primero: repite tus últimas apuestas.", "Spin once first: it repeats your last bets.": "Haz una tirada primero: repite tus últimas apuestas.",
+  "🕷️ Auto-play is running. Stop it first.": "🕷️ El juego automático está en marcha. Páralo primero.", "Auto-play is running. Stop it first.": "El juego automático está en marcha. Páralo primero.",
+  "🔻 Wait for the balls in the air to land first.": "🔻 Espera a que caigan las bolas que están en el aire.", "Wait for the balls in the air to land first.": "Espera a que caigan las bolas que están en el aire.",
+  "Auto-play finished": "Juego automático terminado", "Auto-rebet finished": "Reapuesta automática terminada", "🕷️ Auto-play finished": "🕷️ Juego automático terminado", "🕷️ Auto-rebet finished": "🕷️ Reapuesta automática terminada",
+  "Balls dropped": "Bolas lanzadas", "Spins played": "Tiradas jugadas", "Total bet": "Apuesta total", "Paid back (with cashback)": "Devuelto (con reembolso)", "Profit": "Beneficio", "Loss": "Pérdida",
+  "🕷️ You found the Nano Spider Nest!": "🕷️ ¡Has encontrado el Nido de Nanoarañas!", "You found the Nano Spider Nest!": "¡Has encontrado el Nido de Nanoarañas!",
+  "Pays your tax bills as soon as you have the money.": "Paga tus facturas de impuestos en cuanto tienes el dinero.",
+  "Accepts your Nobel Prizes for you.": "Acepta tus premios Nobel por ti.",
+  "Rename it or let it rest on the 🐾 Pets page. You can still poke the nest… but not while the head is out.": "Cámbiale el nombre o déjala descansar en la página 🐾 Mascotas. Puedes seguir tocando el nido… pero no mientras asoma la cabeza.",
+  "Your nano spider": "Tu nanoaraña", "Go see it →": "Ir a verla →",
+  "Lives in the 🎰 Casino lobby: pays taxes, accepts Nobel Prizes and auto-plays for you.": "Vive en la entrada del 🎰 Casino: paga impuestos, acepta premios Nobel y juega por ti.",
+  "Resting. No tax paying, no prizes, no auto-play.": "Descansando. No paga impuestos, no acepta premios y no juega sola.",
+  "Pays each tax bill as soon as you have the money for it, with no pop-up and no pause.": "Paga cada factura de impuestos en cuanto tienes el dinero, sin ventana y sin pausa.",
+  "Accepts Nobel Prizes for you, with no pop-up and no pause.": "Acepta los premios Nobel por ti, sin ventana y sin pausa.",
+  "Auto-play keeps going while you're on other tabs. It stops when all games are played or you run out of money, then shows your profit or loss.": "El juego automático sigue mientras estás en otras pestañas. Para cuando se han jugado todas las partidas o te quedas sin dinero, y luego te muestra lo que has ganado o perdido.",
+  "Nano spiders run around the Casino now and then. Poke the nest and the big head peeks out, but don't poke it while the head is out!": "De vez en cuando, unas nanoarañas corren por el Casino. Toca el nido y asomará la cabeza grande, ¡pero no la toques mientras está fuera!",
+  "Something lives in the casino walls": "Algo vive en las paredes del casino",
+  "High rollers who have seen the Rift say something skitters in the casino walls.": "Los grandes apostadores que han visto la Grieta dicen que algo correteа por las paredes del casino.",
+  "Something in the walls": "Algo en las paredes", "Find the Nano Spider Nest in the Casino": "Encuentra el Nido de Nanoarañas en el Casino",
+  "Don't poke the spider": "No toques a la araña", "Annoy the nano spider by poking it while its head is out": "Enfada a la nanoaraña tocándola mientras asoma la cabeza",
+  "Eight arms on the lever": "Ocho patas en la palanca", "Let the spider auto-play 500 Gene Cascade spins": "Deja que la araña juegue 500 tiradas automáticas de Gene Cascade",
+  "Ball dropper": "Lanzabolas", "Let the spider auto-play 500 Plinko balls": "Deja que la araña lance 500 bolas automáticas de Plinko",
+  "Same again, please": "Otra de lo mismo, por favor", "Let the spider auto-rebet 300 Roulette spins": "Deja que la araña reapueste 300 tiradas de Ruleta" });
+ES["High rollers who have seen the Rift say something skitters in the casino walls."] = "Los grandes apostadores que han visto la Grieta dicen que algo corretea por las paredes del casino.";
+rx(String.raw`(💤 )?(.+) is resting\. Turn it back on in 🐾 Pets\.`, "$1$2 está descansando. Vuelve a activarla en 🐾 Mascotas.");
+rx(String.raw`(😠 )?(.+) is annoyed! It hides for a minute\.`, "$1¡$2 se ha enfadado! Se esconde durante un minuto.");
+rx(String.raw`(🕷️ )?(.+) paid a tax bill: (.+)\.`, "$1$2 ha pagado una factura de impuestos: $3.");
+rx(String.raw`(🏅 )?(.+) accepted a Nobel Prize for you: \+(.+)!`, "$1¡$2 ha aceptado un premio Nobel por ti: +$3!");
+rx(String.raw`([+−][^ ]+) so far`, "$1 de momento");
+rx(String.raw`plays one ball at a time at (.+)`, "lanza una bola cada vez, de $1");
+rx(String.raw`plays at (.+) a spin`, "juega a $1 por tirada");
+rx(String.raw`plays your last bets \((.+) a spin\)`, "repite tus últimas apuestas ($1 por tirada)");
+rx(String.raw`Your nano spider · together since (.+)`, "Tu nanoaraña · juntas desde el $1");
+rx(String.raw`(Plinko|Gene Cascade|Roulette) · (.+)`, (m, g, w) => `${g === "Roulette" ? "Ruleta" : g} · ${w
+  .replace(/^All (\d+) balls played\.$/, "Se han jugado las $1 bolas.").replace(/^All (\d+) spins played\.$/, "Se han jugado las $1 tiradas.")
+  .replace("Stopped early: not enough money for the next bet.", "Parado antes de tiempo: no hay dinero para la siguiente apuesta.")
+  .replace(/^Stopped: (.+) went to rest\.$/, "Parado: $1 se ha ido a descansar.").replace("Stopped because something went wrong.", "Parado porque algo ha fallado.").replace(/^Stopped\.$/, "Parado.")}`);
+hrx(String.raw`Something has been living in the casino walls all along\. Meet <b(?: data-noi18n)?>(.+?)<\/b>, a nano spider with a very tidy mind\. It's your pet now\.`,
+  "Algo llevaba todo este tiempo viviendo en las paredes del casino. Te presentamos a <b data-noi18n>$1</b>, una nanoaraña muy ordenada. Ahora es tu mascota.");
+hrx(String.raw`🧾 Pays your tax bills as soon as you have the money\.`, "🧾 Paga tus facturas de impuestos en cuanto tienes el dinero.");
+hrx(String.raw`🏅 Accepts your Nobel Prizes for you\.`, "🏅 Acepta tus premios Nobel por ti.");
+hrx(String.raw`🕷️ Adds <b>Auto-play<\/b> to Plinko and Gene Cascade, and <b>Auto-rebet<\/b> to Roulette\.`, "🕷️ Añade <b>Juego automático</b> a Plinko y Gene Cascade, y <b>Reapuesta automática</b> a la Ruleta.");
+hrx(String.raw`🔻🧬 <b>Auto-play<\/b> in Plinko and Gene Cascade: pick 10 to 200 games; it plays them at your current bet\.`, "🔻🧬 <b>Juego automático</b> en Plinko y Gene Cascade: elige de 10 a 200 partidas y las juega con tu apuesta actual.");
+hrx(String.raw`🎡 <b>Auto-rebet<\/b> in Roulette: repeats your last bets for 10 to 100 spins\.`, "🎡 <b>Reapuesta automática</b> en la Ruleta: repite tus últimas apuestas durante 10 a 100 tiradas.");
+hrx(String.raw`💤 <b>Resting\.<\/b> It doesn't pay taxes, accept prizes or auto-play\.`, "💤 <b>Descansando.</b> No paga impuestos, no acepta premios y no juega sola.");
+hrx(String.raw`🕷️ <b>(Auto-rebetting|Auto-playing) (Plinko|Gene Cascade|Roulette):<\/b> (\d+) \/ (\d+)`, (m, a, g, x, y) => `🕷️ <b>${a === "Auto-rebetting" ? "Reapostando" : "Jugando"} ${g === "Roulette" ? "a la Ruleta" : `a ${g}`}:</b> ${x} / ${y}`);
+hrx(String.raw`🧾 <b>Waiting to pay a tax bill<\/b> \((.+?)\) as soon as you have the money\.`, "🧾 <b>Esperando para pagar una factura de impuestos</b> ($1) en cuanto tengas el dinero.");
+hrx(String.raw`👀 <b>Watching the casino\.<\/b> Ready to pay taxes, accept prizes and auto-play\.`, "👀 <b>Vigilando el casino.</b> Lista para pagar impuestos, aceptar premios y jugar por ti.");
+hrx(String.raw`\{i\} Taxes paid: <b>([\d.,]+)<\/b> \((.+?)\)`, "{i} Impuestos pagados: <b>$1</b> ($2)");
+hrx(String.raw`\{i\} Nobel Prizes: <b>([\d.,]+)<\/b>`, "{i} Premios Nobel: <b>$1</b>");
+hrx(String.raw`🔻 Plinko: <b>([\d.,]+)<\/b>`, "🔻 Plinko: <b>$1</b>"); hrx(String.raw`🧬 Slots: <b>([\d.,]+)<\/b>`, "🧬 Tragaperras: <b>$1</b>");
+hrx(String.raw`🎡 Roulette: <b>([\d.,]+)<\/b>`, "🎡 Ruleta: <b>$1</b>"); hrx(String.raw`👆 Pokes: <b>([\d.,]+)<\/b>`, "👆 Toques: <b>$1</b>");
+hrx(String.raw`(🕷️ )?<span>(.+?)<\/span> plays one ball at a time at (.+)`, "$1<span>$2</span> lanza una bola cada vez, de $3");
+hrx(String.raw`(🕷️ )?<span>(.+?)<\/span> plays at (.+) a spin`, "$1<span>$2</span> juega a $3 por tirada");
+hrx(String.raw`(🕷️ )?<span>(.+?)<\/span> plays your last bets \((.+) a spin\)`, "$1<span>$2</span> repite tus últimas apuestas ($3 por tirada)");
+Object.assign(ES, { "Nobel Prizes": "Premios Nobel", "Pokes": "Toques", "Taxes paid": "Impuestos pagados", "Slots": "Tragaperras",
+  "Auto-playing Plinko": "Jugando a Plinko", "Auto-playing Gene Cascade": "Jugando a Gene Cascade", "Auto-rebetting Roulette": "Reapostando a la Ruleta",
+  "Auto-playing Plinko:": "Jugando a Plinko:", "Auto-playing Gene Cascade:": "Jugando a Gene Cascade:", "Auto-rebetting Roulette:": "Reapostando a la Ruleta:",
+  "Something has been living in the casino walls all along. Meet": "Algo llevaba todo este tiempo viviendo en las paredes del casino. Te presentamos a",
+  ", a nano spider with a very tidy mind. It's your pet now.": ", una nanoaraña muy ordenada. Ahora es tu mascota." });
+rx(String.raw`Free chips: every ([\d.,]+) min → every ([\d.,]+) min`, (m, a, b) => `Fichas gratis: cada ${a.replace(".", ",")} min → cada ${b.replace(".", ",")} min`);
+H("🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",
+  "🕷️ <b>¡Llega la última mascota: el Nido de Nanoarañas!</b> Algo vive en las paredes del 🎰 Casino, pero solo los grandes apostadores (nivel de jugador 50) que han abierto la 🌀 Grieta lo encontrarán. Toca el nido hasta que asome la cabeza grande y será tuyo. Paga tus facturas de impuestos en cuanto tienes el dinero, acepta los premios Nobel por ti y añade 🕷️ <b>Juego automático</b> a Plinko y Gene Cascade (hasta 200 partidas) y <b>Reapuesta automática</b> a la Ruleta (hasta 100 tiradas), incluso mientras estás en otras pestañas. Ahora también corren nanoarañas por el Casino.");
+H("🏆 5 new achievements for the Nano Spider Nest.",
+  "🏆 5 logros nuevos para el Nido de Nanoarañas.");
+H("🕷️ <b>Nano Spider Nest</b> (the 5th pet): it appears in the 🎰 Casino lobby once the 🌀 Rift is open and you are Gambler level 50. Poke it 10–20 times until the big head peeks out: the first peek makes it yours (poking while the head is out annoys it, and it hides for a minute). While Active it pays each tax bill as soon as you have the money for it, accepts Nobel Prizes for you (no pop-ups, no pauses), and adds <b>Auto-play</b> to Plinko and Gene Cascade (10–200 games at your current bet) and <b>Auto-rebet</b> to Roulette (your last bets, 10–100 spins). Auto-play keeps going on other tabs; it stops when the games are done or the money runs out and then shows your profit or loss. While it runs you can't play by hand or switch tables.",
+  "🕷️ <b>Nido de Nanoarañas</b> (la 5.ª mascota): aparece en la entrada del 🎰 Casino cuando la 🌀 Grieta está abierta y tienes nivel de jugador 50. Tócalo de 10 a 20 veces hasta que asome la cabeza grande: la primera vez que asoma, es tuyo (si lo tocas mientras la cabeza está fuera, se enfada y se esconde durante un minuto). Mientras está activo, paga cada factura de impuestos en cuanto tienes el dinero, acepta los premios Nobel por ti (sin ventanas ni pausas) y añade <b>Juego automático</b> a Plinko y Gene Cascade (de 10 a 200 partidas con tu apuesta actual) y <b>Reapuesta automática</b> a la Ruleta (tus últimas apuestas, de 10 a 100 tiradas). El juego automático sigue en otras pestañas; para cuando se acaban las partidas o el dinero y luego te muestra lo que has ganado o perdido. Mientras está en marcha no puedes jugar a mano ni cambiar de mesa.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -11945,6 +12015,11 @@ var ACHIEVEMENTS = [
   { id: "giftSend50", cat: "general", icon: "🎀", name: "Generous soul",       desc: "Send 50 gifts to friends (Bao's deliveries count too)", goal: 50, get: () => (state.gifts && state.gifts.sent) || 0 },
   { id: "giftOpen20", cat: "general", icon: "📦", name: "Unwrapping spree",    desc: "Open 20 gifts from friends", goal: 20, get: () => (state.gifts && state.gifts.opened) || 0 },
   { id: "baoFind",    cat: "general", icon: "🐼", name: "Special delivery",    desc: "Find Bao the panda in a gift", goal: 1, get: () => state.bao && state.bao.owned ? 1 : 0 },
+  { id: "nestFind",   cat: "general", icon: "🕷️", name: "Something in the walls", desc: "Find the Nano Spider Nest in the Casino", goal: 1, get: () => state.nest && state.nest.owned ? 1 : 0 },
+  { id: "nestAnnoy",  cat: "general", icon: "😠", name: "Don't poke the spider",  desc: "Annoy the nano spider by poking it while its head is out", goal: 1, get: () => (state.nest && state.nest.annoys) || 0 },
+  { id: "nestSlots",  cat: "general", icon: "🧬", name: "Eight arms on the lever", desc: "Let the spider auto-play 500 Gene Cascade spins", goal: 500, get: () => (state.nest && state.nest.auto && state.nest.auto.gc) || 0 },
+  { id: "nestPlinko", cat: "general", icon: "🔻", name: "Ball dropper",            desc: "Let the spider auto-play 500 Plinko balls", goal: 500, get: () => (state.nest && state.nest.auto && state.nest.auto.plinko) || 0 },
+  { id: "nestRoul",   cat: "general", icon: "🎡", name: "Same again, please",      desc: "Let the spider auto-rebet 300 Roulette spins", goal: 300, get: () => (state.nest && state.nest.auto && state.nest.auto.roulette) || 0 },
   { id: "baoPet100",  cat: "general", icon: "💕", name: "Panda whisperer",     desc: "Pet Bao 100 times", goal: 100, get: () => (state.bao && state.bao.petted) || 0 },
   { id: "baoSent10",  cat: "general", icon: "📮", name: "Mail on time",        desc: "Bao delivers 10 gifts for you", goal: 10, get: () => (state.bao && state.bao.sent) || 0 },
   { id: "baoSent50",  cat: "general", icon: "🏅", name: "Employee of the month", desc: "Bao delivers 50 gifts for you", goal: 50, get: () => (state.bao && state.bao.sent) || 0 },
@@ -12233,7 +12308,7 @@ if (!state.achievements) state.achievements = {};
 if (state.achievements.bigWin) { if (!state.achievements.royal) state.achievements.royal = state.achievements.bigWin; delete state.achievements.bigWin; }
 
 // 🏅 painted achievement badges (assets/ach/<id>.webp); achievements without one keep their emoji
-var petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned].filter(Boolean).length;
+var petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned, state.bao && state.bao.owned, state.nest && state.nest.owned].filter(Boolean).length;
 var ACH_PICS = new Set(["rfSealed", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "rfSealed", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
   "tax10", "tax100", "tax1000", "cosmetic1", "emperor", "fullSet",
   "click100", "click1k", "click10k", "click100k", "inc5k", "inc10k", "nobel1", "nobel5", "nobel10", "sciSpace", "spaceOk", "spaceFail",
@@ -12512,6 +12587,7 @@ function doPrestige(id) {
     pip: state.pip,             // 🐾 Pip the painter stays too
     digy: state.digy,           // 🤖 Digy the mining robot stays too
     bao: state.bao,             // 🐼 Bao the panda mail carrier stays too
+    nest: state.nest,           // 🕷️ the Nano Spider Nest stays too
     gifts: state.gifts,         // 🎁 gift counts (the Gift Factory itself resets with the special buildings)
     taxHoliday: TAX_HOLIDAY,   // 🛡️ no tax inspections for the first 10 minutes
     recruitPlan: state.recruitPlan,   // 🧑‍💼 the Recruitment Agency's staffing plan (the building itself resets)
@@ -13151,7 +13227,8 @@ function wikiArt() {
     <h2>🎁 Gifts</h2>
     <p>🎁 <b>Gift Factory</b> (⭐ Special building, 50 scoin, unlocks when you have a friend): send each of your friends a gift every 24 hours in 👤 Profile → 👥 Friends → 🎁 Gifts. Gifts wait in your friend's inbox (a red dot on 👤) until they open them, one by one or all in a row. Each gift holds minutes of the receiver's income: Common 50% (40–60 min), Rare 30% (60–90), Epic 14% (90–120), Legendary 5% (3 hours), and 1% hides 🐼 Bao the panda. A player can get up to 20 gifts a day.</p>
     <p>🐼 <b>Bao</b> the panda mail carrier (a pet from gifts) lives at the top of 🎁 Gifts. Every 24 hours he takes a gift to the friend you haven't sent one to for the longest, without needing the Gift Factory. Between deliveries he sleeps, breaks bamboo and eats it, and he loves being petted.</p>
-    <h2>🏎️ Rush Hour</h2>
+
+    <p>🕷️ <b>Nano Spider Nest</b> (the 5th pet): it appears in the 🎰 Casino lobby once the 🌀 Rift is open and you are Gambler level 50. Poke it 10–20 times until the big head peeks out: the first peek makes it yours (poking while the head is out annoys it, and it hides for a minute). While Active it pays each tax bill as soon as you have the money for it, accepts Nobel Prizes for you (no pop-ups, no pauses), and adds <b>Auto-play</b> to Plinko and Gene Cascade (10–200 games at your current bet) and <b>Auto-rebet</b> to Roulette (your last bets, 10–100 spins). Auto-play keeps going on other tabs; it stops when the games are done or the money runs out and then shows your profit or loss. While it runs you can't play by hand or switch tables.</p>    <h2>🏎️ Rush Hour</h2>
     <p>🏎️ <b>Rush Hour</b> (unlocks with your first 🔧 Car Repair Shop): a vertical car race. Steer in every direction (arrows / WASD, or drag on a phone) to dodge the traffic, grab coins and fuel, and go as far as you can. The speed steps up every 12 seconds and a new road comes every 1.5 km (city, highway, desert, night city). Close passes are <b>near misses</b> that score extra and build a combo. The run ends when your car has no dents left or the fuel runs out. Every coin pays 0.5 s of income and every 100 m pays 1 s of income.</p>
     <p>🛠️ <b>Garage</b>: 6 cars from the Hatchback to the Supercar, each with its own dents, steering and score multiplier, and 5 upgrades for every car (handling, armour, nitro, magnet, fuel tank), paid with minutes of income. Your car businesses help: every 🚗 Car Wash you own opens 3 paint colours, owning a 🔧 Car Repair Shop gives +1 dent, and every 🚘 Car Salon opens the next car (the Sports car and Supercar open at 8 km and 12 km in one run).</p>
     ${typeof SH_LEVELS === "object" ? `<h2>🚀 Nebula Strike</h2>
@@ -15365,6 +15442,10 @@ addEventListener("resize", fitBrand); fitBrand();
 
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
+  { date: "5 December 2026", title: "Empire of Coins", items: [
+    "🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",
+    "🏆 5 new achievements for the Nano Spider Nest.",
+  ] },
   { date: "4 December 2026", title: "Empire of Coins", items: [
     "🚀 <b>Nebula Strike: combos and Overdrive.</b> Destroy enemies without losing a life to build a 🔥 streak that multiplies your score up to ×5. After beating level 4, unlock the new ⚡ <b>Overdrive</b> upgrade: fill the bar by destroying enemies, then unleash 3–5 seconds of super-fire.",
     "📋 New research in 🤖 Automation: <b>Crafting automation</b> (3 levels). Queue up to 3 more crafting batches, and each one starts the moment the last one ends, even while the game is closed. The first two levels cost alien goods, the last one crafted resources.",
@@ -21225,6 +21306,7 @@ var petOn = () => petHas() && !state.pet.hidden;
 var pipOn = () => pipHas() && !state.pip.off;
 var digyHas = () => typeof digyOwned === "function" && digyOwned();
 var baoHas = () => typeof baoOwned === "function" && baoOwned();
+var nestHas = () => typeof nestOwned === "function" && nestOwned();
 
 // 🔴 live parts (keyed by data-pv)
 function petLive() {
@@ -21259,11 +21341,12 @@ function petLive() {
       : `📮 <b>Ready to deliver.</b> He takes a gift to a friend as soon as one can get one (you need to be signed in).`;
     v.bStats = `<span>📮 Gifts delivered: <b>${(B.sent || 0).toLocaleString()}</b></span><span>❤️ Petted: <b>${(B.petted || 0).toLocaleString()}</b></span>`;
   }
+  if (nestHas()) { v.nStatus = nestStatus(); v.nStats = nestStats(); }
   return v;
 }
 
 function petNameHtml(k, name) {
-  if (petEditing === k) return `<input class="petNameInput" id="${k === "pet" ? "petName" : k === "digy" ? "digyName" : k === "bao" ? "baoName" : "pipName"}" maxlength="16" value="${escapeHtml(name)}" aria-label="Name" data-noi18n>`;
+  if (petEditing === k) return `<input class="petNameInput" id="${k === "pet" ? "petName" : k === "digy" ? "digyName" : k === "bao" ? "baoName" : k === "nest" ? "nestName" : "pipName"}" maxlength="16" value="${escapeHtml(name)}" aria-label="Name" data-noi18n>`;
   return `<span data-noi18n>${escapeHtml(name)}</span><button class="petEdit" data-petedit="${k}" title="Rename" aria-label="Rename">✏️</button>`;
 }
 function petSwitchRow(attr, on, onText, offText) {
@@ -21276,7 +21359,8 @@ function renderPetPage() {
   const has = petHas(), pip = pipHas(), P = state.pet || {}, Q = state.pip || {}, v = petLive();
   const dg = digyHas(), D = state.digy || {};
   const bh = baoHas(), Bo = state.bao || {};
-  const owned = (has ? 1 : 0) + (pip ? 1 : 0) + (dg ? 1 : 0) + (bh ? 1 : 0);
+  const nh = nestHas();
+  const owned = (has ? 1 : 0) + (pip ? 1 : 0) + (dg ? 1 : 0) + (bh ? 1 : 0) + (nh ? 1 : 0);
   // 🐾 collection row
   const slot = (k, img, name, hint) => k ? `<button class="petPick" data-petgo="${k}"><img src="${img}" alt=""><span data-noi18n>${escapeHtml(name)}</span></button>`
     : `<div class="petPick unknown" title="${hint}"><span class="petQ">?</span><span>${hint}</span></div>`;
@@ -21287,12 +21371,13 @@ function renderPetPage() {
       ${slot(pip && "pip", "assets/pip/pip-portrait.webp", pipHas() ? pipName() : "", "🎨 An art-loving alien race")}
       ${slot(dg && "digy", "assets/digy/digy-portrait.webp", dg ? digyName() : "", "🗿 The rock-eating Kragg")}
       ${slot(bh && "bao", "assets/icons/ico-pet-panda.webp", bh ? baoName() : "", "🎁 A gift from a friend")}
-      ${Array.from({ length: PET_SLOTS - 4 }, () => slot(null, "", "", "Coming in a future update")).join("")}
+      ${slot(nh && "nest", "assets/nest/portrait.webp", nh ? nestName() : "", "🕸️ Something lives in the casino walls")}
     </div>
-    ${owned < 4 ? `<div class="muted petFind">${!has ? "<span>🏴‍☠️ Open pirate loot boxes in 🎮 Mini-games → 🚀 Nebula Strike (levels 4 and 5, or the pirate chest in the hangar). Every box has a small chance to hold a pet.</span>" : ""}
+    ${owned < PET_SLOTS ? `<div class="muted petFind">${!has ? "<span>🏴‍☠️ Open pirate loot boxes in 🎮 Mini-games → 🚀 Nebula Strike (levels 4 and 5, or the pirate chest in the hangar). Every box has a small chance to hold a pet.</span>" : ""}
       ${!pip ? "<span>🎨 Rumour has it an art-loving alien race has a painter who'd love a new home.</span>" : ""}
       ${!dg ? "<span>🗿 The rock-eating Kragg are said to build little mining robots for their friends.</span>" : ""}
-      ${!bh ? "<span>🎁 Gifts from your friends have a tiny chance to hold a pet.</span>" : ""}</div>` : ""}</div>`;
+      ${!bh ? "<span>🎁 Gifts from your friends have a tiny chance to hold a pet.</span>" : ""}
+      ${!nh ? "<span>🕸️ High rollers who have seen the Rift say something skitters in the casino walls.</span>" : ""}</div>` : ""}</div>`;
   const mine = has ? `<div class="card petCard" id="petCard-pet">
       <div class="petHero"><img class="petHeroPic" src="assets/pet/pet-portrait.webp" alt="">
         <div class="petHeroInfo"><h2 class="petNameH">${petNameHtml("pet", petCleanName(P.name) || "Mochi")}</h2>
@@ -21355,13 +21440,13 @@ function renderPetPage() {
         <li>🐼 Between deliveries he sleeps, breaks bamboo and eats it.</li>
         <li>❤️ Click him to pet him.</li>
       </ul></details></div>` : "";
-  box.innerHTML = top + mine + pipCard + digyCard + baoCard;
+  box.innerHTML = top + mine + pipCard + digyCard + baoCard + (nh ? nestCardHtml() : "");
   box.querySelectorAll("details.petHow").forEach((d, i) => { if (open[i]) d.open = true; });
   petPageSig = petSig();
   const inp = box.querySelector(".petNameInput"); if (inp) { inp.focus(); inp.select(); }
 }
 // what decides the page's layout (anything else is a live part)
-var petSig = () => [baoHas(), baoHas() && !state.bao.off, baoHas() && state.bao.name, petHas(), pipHas(), digyHas(), digyHas() && !state.digy.off, digyHas() && state.digy.name, petOn(), pipOn(), !!(state.pip && state.pip.sellAll), state.pet && state.pet.name, state.pip && state.pip.name, petEditing, LANG].join("|");
+var petSig = () => [nestHas(), nestHas() && !state.nest.off, nestHas() && state.nest.name, baoHas(), baoHas() && !state.bao.off, baoHas() && state.bao.name, petHas(), pipHas(), digyHas(), digyHas() && !state.digy.off, digyHas() && state.digy.name, petOn(), pipOn(), !!(state.pip && state.pip.sellAll), state.pet && state.pet.name, state.pip && state.pip.name, petEditing, LANG].join("|");
 
 // every second: update the live parts only (or rebuild if the layout changed)
 setInterval(() => {
@@ -21378,7 +21463,7 @@ $("petPage").addEventListener("click", (e) => {
   const go = e.target.closest("[data-petgo]");
   if (go) { const c = $("petCard-" + go.dataset.petgo); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const vis = e.target.closest("[data-petvisit]");
-  if (vis) { if (vis.dataset.petvisit === "bao") { prof.tab = "friends"; showView("profile"); } else if (vis.dataset.petvisit === "pet") showView("income"); else if (vis.dataset.petvisit === "digy") openGame("mine"); else openGame("art"); }
+  if (vis) { if (vis.dataset.petvisit === "bao") { prof.tab = "friends"; showView("profile"); } else if (vis.dataset.petvisit === "pet") showView("income"); else if (vis.dataset.petvisit === "digy") openGame("mine"); else if (vis.dataset.petvisit === "nest") { if (typeof nestAutoOn === "function" && !nestAutoOn() && casCanLeave()) currentGame = null; showView("casino"); } else openGame("art"); }
 });
 // ✏️ rename: Enter or leaving the field saves (the change handlers in js/33-pet.js and js/36-pip.js store the name)
 $("petPage").addEventListener("keydown", (e) => { if (e.target.classList.contains("petNameInput") && (e.key === "Enter" || e.key === "Escape")) e.target.blur(); });
@@ -25169,7 +25254,7 @@ function frCodeBox(row, big) {
 }
 // ⚔️ challenge a friend: opens 🎰 Casino → ⚔️ Online casino with this friend picked (choose a game and a bet there)
 function frChallengeBtn(p) {
-  return (__eocLoaded >= 61 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
+  return (__eocLoaded >= 62 && typeof duChallenge === "function") && frOnline(p) ? `<button class="btn small" data-fr="duel" data-id="${p.user_id}"><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : "";
 }
 function renderFriends(row) {
   const box = $("friendsBox"); if (!box) return;
@@ -25233,7 +25318,7 @@ document.addEventListener("click", (e) => {
   if (k === "duel") {   // ⚔️ to the Online casino lobby with this friend picked
     if (inModal) hideModal();
     if (typeof DU === "object") DU.pick = b.dataset.id;
-    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 61 && typeof duApplyPage === "function")) duApplyPage();
+    state.casinoPage = "online"; showView("casino"); if ((__eocLoaded >= 62 && typeof duApplyPage === "function")) duApplyPage();
     setTimeout(() => { const el = document.querySelector(".frRow.pick"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 150);
   }
   if (k === "add") { if (inModal) hideModal(); frAdd(b.dataset.id); }
@@ -25586,8 +25671,426 @@ setInterval(() => {
 var giftProfLoadOrig = profLoad;
 profLoad = async function () { await giftProfLoadOrig(); if (prof.row && prof.friendsOn) giftLoad(); };
 
-// ===== js/39-duels.js =====
+// ===== js/38c-nest.js =====
 __eocLoaded = 61;
+/* =====================================================================
+   🕷️ THE NANO SPIDER NEST (the 5th pet), in the 🎰 Casino lobby.
+   · Appears once the 🌀 Rift is open and you are Gambler level 50 (once seen, it stays).
+   · You can't pet it, you poke it. After 10–20 pokes the big spider head peeks out; the first peek makes it yours.
+     Poking while the head is out annoys it (red eyes): it hides and ignores pokes for a minute.
+   · Once yours, tiny nano spiders run around the Casino now and then (from the nest, or back into it).
+   · While Active (🐾 Pets page switch) it:
+       🧾 pays every tax bill as soon as you have the money for the whole bill (no pop-up, no pause);
+       🏅 accepts Nobel Prizes for you (no pop-up, no pause);
+       🕷️ adds Auto-play to Plinko and Gene Cascade (10–200 games, your current bet) and Auto-rebet to Roulette
+          (your last bets, 10–100 spins). It keeps playing on other tabs, stops when the games are done or the money
+          runs out, and then shows what you won or lost. While it runs you can't change the table or play by hand.
+   · Art: assets/nest/ — nest-*.webp (all frames line up), spider-run-1..4 / spider-carry-1..4 (seen from above,
+     facing up), btn-auto / btn-rebet / btn-stop, ico-tax / ico-nobel, portrait.
+   ===================================================================== */
+var NEST_V = "1";
+var nestSrc = (f) => `assets/nest/${f}.webp?v=${NEST_V}`;
+var NEST_LV = 50;
+if (!state.nest) state.nest = {};
+var NS = state.nest;
+NS.auto = NS.auto || { plinko: 0, gc: 0, roulette: 0 };
+var nestOwned = () => !!NS.owned;
+var nestOn = () => nestOwned() && !NS.off;
+var nestName = () => String(NS.name || "").replace(/[<>"'`&]/g, "").trim().slice(0, 16) || "Byte";
+var nestNeed = () => 10 + secureRandomInt(11);   // pokes until the next peek: 10–20
+function nestAvail() {
+  if (NS.owned || NS.seen) return true;
+  const rift = typeof RF !== "undefined" && RF.open;
+  if (rift && levelInfo(state.casinoXp).level >= NEST_LV) { NS.seen = Date.now(); NS.need = NS.need || nestNeed(); save(); return true; }
+  return false;
+}
+// 🖼️ load every frame once, so the animation never flickers
+var NEST_FRAMES = ["idle", "poked", "peek-1", "peek-2", "peek-3", "retreat", "annoyed", "happy", "rest"];
+var NEST_SPIDER = ["run-1", "run-2", "run-3", "run-4", "carry-1", "carry-2", "carry-3", "carry-4"];
+var nestLoaded = false;
+function nestPreload() {
+  if (nestLoaded) return; nestLoaded = true;
+  [...NEST_FRAMES.map(f => "nest-" + f), ...NEST_SPIDER.map(f => "spider-" + f)].forEach(f => { const i = new Image(); i.src = nestSrc(f); });
+}
+
+/* ----- 🕸️ the nest in the lobby: one element that is moved into each new lobby (so its animation isn't reset) ----- */
+var nestEl = document.createElement("button");
+nestEl.className = "nestBtn"; nestEl.type = "button";
+nestEl.innerHTML = `<img class="nestPic" src="${nestSrc("nest-idle")}" alt="" draggable="false"><span class="nestTag" data-noi18n></span>`;
+var nestFrame = "idle", nestBusy = false, nestSeq = 0;
+var nestShow = (f) => { nestFrame = f; nestEl.querySelector(".nestPic").src = nestSrc("nest-" + f); };
+var nestRestFrame = () => nestOwned() && NS.off ? "rest" : "idle";
+function nestTagPaint() { const t = nestEl.querySelector(".nestTag"); t.textContent = nestOwned() ? nestName() : ""; t.hidden = !nestOwned(); }
+var nestWait = (ms) => new Promise(r => setTimeout(r, ms));
+// play a list of [frame, ms]; a newer sequence cancels an older one
+async function nestPlay(steps, then) {
+  const my = ++nestSeq; nestBusy = true;
+  for (const [f, ms] of steps) { if (my !== nestSeq) return; nestShow(f); await nestWait(ms); }
+  if (my !== nestSeq) return;
+  nestBusy = false; nestShow(then || nestRestFrame());
+}
+var nestHeadOut = () => nestFrame === "peek-3" || nestFrame === "happy";
+
+// a short happy look when it does a job (only if you're looking at it)
+function nestHappy() { if (nestEl.isConnected && !nestBusy) nestPlay([["peek-1", 140], ["peek-2", 160], ["happy", 2200], ["retreat", 450]]); }
+
+nestEl.addEventListener("click", () => {
+  if (!nestAvail()) return;
+  nestPreload();
+  if (nestOwned() && NS.off) { showNotice(`💤 ${nestName()} is resting. Turn it back on in 🐾 Pets.`); return; }
+  const now = Date.now();
+  if (NS.hideUntil && now < NS.hideUntil) { nestPlay([["poked", 160]]); return; }   // annoyed: ignores you for a minute
+  NS.pokes = (NS.pokes || 0) + 1;
+  // 😠 poked while the head was out
+  if (nestHeadOut()) {
+    NS.annoys = (NS.annoys || 0) + 1; NS.hideUntil = now + 60000; save();
+    showNotice(`😠 ${nestName()} is annoyed! It hides for a minute.`);
+    nestPlay([["annoyed", 1900], ["retreat", 500]]);
+    return;
+  }
+  NS.need = (NS.need || nestNeed()) - 1;
+  if (NS.need > 0) {
+    save();
+    nestPlay([["poked", 220]]);
+    if (nestOwned() && secureRandomInt(3) === 0) nestSpawn(true);
+    return;
+  }
+  // 👀 the head peeks out
+  NS.need = nestNeed(); NS.peeks = (NS.peeks || 0) + 1;
+  const first = !nestOwned();
+  if (first) { NS.owned = true; NS.at = now; NS.name = NS.name || "Byte"; }
+  save();
+  nestPlay([["poked", 200], ["peek-1", 260], ["peek-2", 300], ["peek-3", 2600], ["retreat", 500]]);
+  if (first) setTimeout(nestFound, 1100);
+  else if (secureRandomInt(2) === 0) setTimeout(() => nestSpawn(true), 700);
+});
+
+function nestFound() {
+  nestTagPaint();
+  showModal(`<div class="nestFound"><img class="nestFoundPic" src="${nestSrc("portrait")}" alt="">
+    <h2>🕷️ You found the Nano Spider Nest!</h2>
+    <p>Something has been living in the casino walls all along. Meet <b data-noi18n>${escapeHtml(nestName())}</b>, a nano spider with a very tidy mind. It's your pet now.</p>
+    <ul class="petDoes">
+      <li>🧾 Pays your tax bills as soon as you have the money.</li>
+      <li>🏅 Accepts your Nobel Prizes for you.</li>
+      <li>🕷️ Adds <b>Auto-play</b> to Plinko and Gene Cascade, and <b>Auto-rebet</b> to Roulette.</li>
+    </ul>
+    <p class="muted">Rename it or let it rest on the 🐾 Pets page. You can still poke the nest… but not while the head is out.</p>
+    <button class="btn big" data-modal="close">Welcome home!</button></div>`);
+  $("modalBox").classList.add("gold");
+  if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
+  if ((__eocLoaded >= 7 && typeof render === "function")) render();
+}
+
+// ⤵️ put the nest into the lobby after every lobby redraw
+var casLobbyHtml0 = casLobbyHtml;
+casLobbyHtml = function () {
+  const h = casLobbyHtml0();
+  if (!nestAvail()) return h;
+  return h.replace("<h2>Choose a game</h2>", `<div class="casLobbyTop"><h2>Choose a game</h2><span id="nestMount"></span></div>`);
+};
+var renderCasino0 = renderCasino;
+renderCasino = function () {
+  renderCasino0.apply(this, arguments);
+  const m = $("nestMount");
+  if (m) { nestPreload(); nestTagPaint(); if (!nestBusy) nestShow(nestRestFrame()); m.replaceWith(nestEl); }
+};
+
+/* ----- 🕷️ nano spiders running around the Casino ----- */
+var nestLayer = document.createElement("div");
+nestLayer.id = "nestSpiders"; nestLayer.setAttribute("aria-hidden", "true");
+document.body.appendChild(nestLayer);
+var nestCalm = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var nestCasinoShown = () => state.view === "casino" && !$("casinoView").hidden && !document.hidden;
+var nestRunning = 0;
+function nestSpawn(fromNest = false) {
+  if (!nestOwned() || NS.off || !nestCasinoShown() || nestCalm() || nestRunning >= 4) return;
+  nestPreload();
+  const W = innerWidth, H = innerHeight, size = W < 600 ? 26 : 34;
+  const edge = () => { const s = secureRandomInt(4), r = Math.random();
+    return s === 0 ? [-size, r * H] : s === 1 ? [W + size, r * H] : s === 2 ? [r * W, -size] : [r * W, H + size]; };
+  const nr = nestEl.isConnected ? nestEl.getBoundingClientRect() : null;
+  const nestPt = nr && nr.bottom > 0 && nr.top < H ? [nr.left + nr.width * 0.5, nr.top + nr.height * 0.62] : null;
+  let a, b, carry = false;
+  if (nestPt && (fromNest || secureRandomInt(2) === 0)) {
+    if (fromNest || secureRandomInt(2) === 0) { a = nestPt; b = edge(); }     // out of the nest
+    else { a = edge(); b = nestPt; carry = secureRandomInt(2) === 0; }         // home, sometimes with a chip
+  } else { a = edge(); b = edge(); if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) < W * 0.5) b = [W - a[0], H - a[1]]; }
+  const dx = b[0] - a[0], dy = b[1] - a[1], dist = Math.hypot(dx, dy), ms = dist / (W < 600 ? 230 : 300) * 1000;
+  const ang = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+  const im = document.createElement("img");
+  im.className = "nestSpider"; im.alt = ""; im.style.width = im.style.height = size + "px";
+  const set = carry ? "carry" : "run";
+  nestLayer.appendChild(im); nestRunning++;
+  const t0 = performance.now();
+  // little wiggle so they don't run on rails
+  const wob = (Math.random() - 0.5) * 0.9, nx = -dy / (dist || 1), ny = dx / (dist || 1);
+  const step = (now) => {
+    const k = Math.min(1, (now - t0) / ms), side = Math.sin(k * Math.PI) * wob * 60;
+    const x = a[0] + dx * k + nx * side, y = a[1] + dy * k + ny * side;
+    im.src = nestSrc(`spider-${set}-${1 + (Math.floor((now - t0) / 70) % 4)}`);
+    im.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px) rotate(${ang}deg)`;
+    if (k < 1 && nestCasinoShown()) requestAnimationFrame(step);
+    else { im.remove(); nestRunning--; }
+  };
+  requestAnimationFrame(step);
+}
+// every 30–90 seconds while you're in the Casino
+(function nestTimer() {
+  setTimeout(() => { if (nestOwned() && nestCasinoShown()) { nestSpawn(); if (secureRandomInt(3) === 0) setTimeout(() => nestSpawn(), 600 + secureRandomInt(900)); } nestTimer(); },
+    30000 + secureRandomInt(60000));
+})();
+
+/* ----- 🧾 taxes and 🏅 Nobel Prizes ----- */
+function nestPayTaxes() {
+  if (!nestOn() || state.gameOver) return;
+  const bills = [...state.taxDebts].sort((a, b) => a.timeLeft - b.timeLeft);
+  for (const d of bills) {
+    if (state.money < d.amount) continue;
+    state.money -= d.amount;
+    if ((__eocLoaded >= 15 && typeof taxRefund === "function")) taxRefund(d.amount);
+    state.taxDebts = state.taxDebts.filter(x => x !== d);
+    state.stats.taxPaid = (state.stats.taxPaid || 0) + 1;
+    NS.taxN = (NS.taxN || 0) + 1; NS.taxSum = (NS.taxSum || 0) + d.amount;
+    if (state.pendingTaxId === d.id) { state.pendingTaxId = null; hideModal(); }   // the "time is up" pop-up was open
+    showNotice(`🕷️ ${nestName()} paid a tax bill: ${fmt(d.amount)}.`);
+    nestHappy();
+  }
+  if ((__eocLoaded >= 7 && typeof updateDebt === "function")) updateDebt();
+}
+var taxTick0 = taxTick;
+taxTick = function () { nestPayTaxes(); taxTick0.apply(this, arguments); nestPayTaxes(); };
+
+function nestNobel() {
+  const lab = sci().lab;
+  if (!nestOn() || !lab || !lab.pending) return false;
+  lab.pending = null;
+  lab.prizes = (lab.prizes || 0) + 1;
+  state.stats.nobels = (state.stats.nobels || 0) + 1;
+  state.money += LAB_REWARD;
+  NS.nobels = (NS.nobels || 0) + 1;
+  if (!$("modal").hidden && $("modalBox").querySelector("[data-nobel]")) hideModal();
+  updateCounter(); save();
+  showNotice(`🏅 ${nestName()} accepted a Nobel Prize for you: +${fmt(LAB_REWARD)}!`);
+  nestHappy();
+  return true;
+}
+var showNobel0 = showNobel;
+showNobel = function () { if (nestNobel()) return; showNobel0.apply(this, arguments); };
+setInterval(nestNobel, 2000);   // a prize that was already waiting (e.g. after a reload)
+
+/* =====================================================================
+   🕷️ AUTO-PLAY: Plinko, Gene Cascade (slots) and Roulette (auto-rebet)
+   ===================================================================== */
+var NEST_COUNTS = { plinko: [10, 25, 50, 100, 200], gc: [10, 25, 50, 100, 200], roulette: [10, 25, 50, 100] };
+var NEST_GAME_NAME = { plinko: "Plinko", gc: "Gene Cascade", roulette: "Roulette" };
+NS.pick = NS.pick || { plinko: 50, gc: 50, roulette: 25 };
+var NA = null;   // the run: { game, table, n, done, bet, back, stop, reason }
+var nestKind = (id = currentGame) => PLINKO_TABLES[id] ? "plinko" : (typeof GC_TABLES !== "undefined" && GC_TABLES[id]) ? "gc" : ROULETTE_TABLES[id] ? "roulette" : null;
+var nestAutoOn = () => !!NA;
+var nestVisible = () => nestCasinoShown();
+
+// 💰 count only the bets and returns of the auto-played table
+var casinoRecord0 = casinoRecord;
+casinoRecord = function (w, r) { if (NA && currentGame === NA.table) { NA.bet += w; NA.back += r; } return casinoRecord0.apply(this, arguments); };
+
+function nestAutoHtml(kind) {
+  if (!nestOn()) return "";
+  const rb = kind === "roulette", pic = rb ? "btn-rebet" : "btn-auto";
+  if (NA && NA.table === currentGame) {
+    const net = NA.back - NA.bet;
+    return `<div class="nestAuto run"><img class="nestAutoSp" src="${nestSrc("spider-run-1")}" alt="">
+      <span class="nestAutoTxt"><b>${rb ? "Auto-rebet" : "Auto-play"}: <span data-noi18n>${NA.done} / ${NA.n}</span></b>
+        <small>${NA.bet ? `${net >= 0 ? "+" : "−"}${fmt(Math.abs(net))} so far` : "Starting…"}</small></span>
+      <button class="nestAutoBtn stop" data-nestauto="stop"><img src="${nestSrc("btn-stop")}" alt=""><span>Stop</span></button></div>`;
+  }
+  const can = rb ? Object.keys(roulette.lastBets || {}).length > 0 : true;
+  const opts = NEST_COUNTS[kind].map(n => `<option value="${n}" ${NS.pick[kind] === n ? "selected" : ""}>${n}</option>`).join("");
+  const unit = kind === "plinko" ? "balls" : "spins";
+  const what = kind === "plinko" ? `one ball at a time at ${fmt(plinko.bet)}` : kind === "gc" ? `at ${fmt(state.gc[currentGame].bet)} a spin` : can ? `your last bets (${fmt(Object.values(roulette.lastBets).reduce((a, b) => a + b, 0))} a spin)` : "";
+  return `<div class="nestAuto"><button class="nestAutoBtn" data-nestauto="start" ${can ? "" : "disabled"}><img src="${nestSrc(pic)}" alt=""><span>${rb ? "Auto-rebet" : "Auto-play"}</span></button>
+    <label class="nestAutoN"><select data-nestauto-n="${kind}">${opts}</select> ${unit}</label>
+    <small class="muted nestAutoWhat">${can ? `🕷️ <span data-noi18n>${escapeHtml(nestName())}</span> plays ${what}` : "🕷️ Spin once first: it repeats your last bets."}</small></div>`;
+}
+// keep the bar fresh without redrawing the table
+function nestAutoPaint() {
+  document.querySelectorAll("#casinoGame .nestAuto").forEach(el => { const k = nestKind(); if (k) el.outerHTML = nestAutoHtml(k); });
+}
+// ⤵️ the bar goes under each game's buttons
+var renderPlinkoControls0 = renderPlinkoControls;
+renderPlinkoControls = function () {
+  renderPlinkoControls0.apply(this, arguments);
+  const box = $("plinkoControls"); if (box && isPlinko() && nestOn()) box.insertAdjacentHTML("beforeend", nestAutoHtml("plinko"));
+};
+var renderGeneCascade0 = renderGeneCascade;
+renderGeneCascade = function () {
+  renderGeneCascade0.apply(this, arguments);
+  const a = document.querySelector("#casinoGame .gcActions"); if (a && nestOn()) a.insertAdjacentHTML("afterend", nestAutoHtml("gc"));
+};
+var renderRoulette0 = renderRoulette;
+renderRoulette = function () {
+  renderRoulette0.apply(this, arguments);
+  const a = document.querySelector("#casinoGame .bjActions"); if (a && nestOn()) a.insertAdjacentHTML("afterend", nestAutoHtml("roulette"));
+};
+
+document.addEventListener("change", (e) => {
+  const s = e.target.closest("[data-nestauto-n]"); if (!s) return;
+  NS.pick[s.dataset.nestautoN] = Number(s.value); save();
+});
+// ⛔ while it runs: no hand play, no table switching
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-nestauto]");
+  if (b) { e.preventDefault(); if (b.dataset.nestauto === "stop") { if (NA) { NA.stop = true; NA.reason = NA.reason || "stopped"; } } else nestAutoStart(); return; }
+  if (!NA) return;
+  const block = e.target.closest("#casinoGame [data-plinko], #casinoGame [data-plinkobet], #casinoGame [data-gc='spin'], #casinoGame [data-gc='buy'], #casinoGame [data-gcbet], #casinoGame [data-bet], #casinoGame [data-chip], #casinoGame [data-freechip], #casinoGame #spin, #casinoGame #rebet, #casinoGame #clearBets, #casinoGame #undoBet, #casinoGame [data-back], #casinoGame [data-game], [data-castier]");
+  if (block) { e.preventDefault(); e.stopImmediatePropagation(); showNotice("🕷️ Auto-play is running. Stop it first."); }
+}, true);
+var casCanLeave0 = casCanLeave;
+casCanLeave = function () { return !NA && casCanLeave0.apply(this, arguments); };
+
+function nestAutoStart() {
+  const kind = nestKind(); if (!kind || NA || !nestOn() || isPaused()) return;
+  const id = currentGame, n = NS.pick[kind] || NEST_COUNTS[kind][0];
+  if (kind === "plinko" && plinko.balls.length) return showNotice("🔻 Wait for the balls in the air to land first.");
+  if (kind === "gc" && (gcBusy || state.gc[id].pending)) return;
+  if (kind === "roulette") {
+    if (roulette.spinning || !Object.keys(roulette.lastBets || {}).length) return;
+    if (totalBets() > 0) { refundTo(id, totalBets() - freeReturn(id)); setBets(roulette, {}); }   // chips you placed by hand go back
+  }
+  NA = { game: kind, table: id, n, done: 0, bet: 0, back: 0, stop: false, reason: null, t0: Date.now() };
+  nestAutoPaint();
+  nestAutoLoop().catch(err => { console.error(err); nestAutoEnd("error"); });
+}
+
+async function nestAutoLoop() {
+  const run = NA, id = run.table;
+  const live = () => NA === run && !run.stop && nestOn() && currentGame === id;
+  while (live() && run.done < run.n) {
+    if (isPaused()) { await nestWait(500); continue; }
+    if (run.game === "plinko") {
+      if (plinko.balls.length >= PLINKO_MAX_BALLS) { await nestWait(120); continue; }
+      if (purse(id) < plinko.bet) { run.reason = "money"; break; }
+      const keep = plinko.count; plinko.count = 1;
+      plinkoDrop(); plinko.count = keep;
+      run.done++; NS.auto.plinko++;
+      await nestWait(nestVisible() ? 220 : 140);
+    } else if (run.game === "gc") {
+      const st = state.gc[id];
+      if (!gcUnlocked()) { run.reason = "stopped"; break; }
+      if (gcBusy || st.pending) { await nestWait(150); continue; }
+      if (state.casinoChips < st.bet) { run.reason = "money"; break; }
+      const p = gcSpin();
+      if (!nestVisible()) gcSkip = true;   // nobody is watching: skip the falling animation
+      await p;
+      if (st.pending) gcSettle(id, false);
+      run.done++; NS.auto.gc++;
+      await nestWait(nestVisible() ? 500 : 60);
+    } else {
+      const t = ROULETTE_TABLES[id];
+      if (t.spinning) { await nestWait(200); continue; }
+      const last = { ...t.lastBets }, need = Object.values(last).reduce((a, b) => a + b, 0);
+      if (!need) { run.reason = "stopped"; break; }
+      if (state.casinoChips < need) { run.reason = "money"; break; }
+      roulette = t;
+      state.casinoChips -= need;
+      setBets(t, last);
+      spinRoulette(!nestVisible());
+      while (t.spinning) await nestWait(150);
+      run.done++; NS.auto.roulette++;
+      await nestWait(nestVisible() ? 900 : 80);
+    }
+    save(); nestAutoPaint();
+    if ((__eocLoaded >= 21 && typeof checkAchievements === "function") && run.done % 10 === 0) checkAchievements();
+  }
+  if (!run.reason) run.reason = run.done >= run.n ? "done" : !nestOn() ? "rest" : currentGame !== id ? "left" : "stopped";
+  // 🔻 let the last balls land before the summary
+  if (run.game === "plinko") { let guard = 0; while (plinko.balls.length && guard++ < 300) await nestWait(100); }
+  nestAutoEnd(run.reason);
+}
+
+function nestAutoEnd(reason) {
+  const run = NA; if (!run) return;
+  NA = null;
+  const net = run.back - run.bet, rb = run.game === "roulette";
+  const why = reason === "done" ? `All ${run.n} ${run.game === "plinko" ? "balls" : "spins"} played.`
+    : reason === "money" ? "Stopped early: not enough money for the next bet."
+    : reason === "rest" ? `Stopped: ${nestName()} went to rest.`
+    : reason === "error" ? "Stopped because something went wrong." : "Stopped.";
+  save(); render(); if ((__eocLoaded >= 21 && typeof checkAchievements === "function")) checkAchievements();
+  if (currentGame === run.table) { const k = nestKind(); if (k === "plinko") renderPlinkoControls(); else renderCasino(); }
+  showModal(`<div class="nestEnd"><img class="nestEndPic" src="${nestSrc(net >= 0 ? "btn-auto" : "btn-stop")}" alt="">
+    <h2>🕷️ ${rb ? "Auto-rebet" : "Auto-play"} finished</h2>
+    <p class="muted">${NEST_GAME_NAME[run.game]} · ${why}</p>
+    <table class="wikiTable nestEndTbl">
+      <tr><td>${run.game === "plinko" ? "Balls dropped" : "Spins played"}</td><td><b>${run.done.toLocaleString()}</b></td></tr>
+      <tr><td>Total bet</td><td><b>${fmt(run.bet)}</b></td></tr>
+      <tr><td>Paid back (with cashback)</td><td><b>${fmt(run.back)}</b></td></tr>
+      <tr class="${net >= 0 ? "up" : "down"}"><td>${net >= 0 ? "Profit" : "Loss"}</td><td><b>${net >= 0 ? "+" : "−"}${fmt(Math.abs(net))}</b></td></tr>
+    </table>
+    <button class="btn big" data-modal="close">OK</button></div>`);
+}
+
+// 🎡 Roulette: a quick spin (no wheel animation) when nobody is watching
+var spinRoulette0 = spinRoulette;
+spinRoulette = function (fast = false) {
+  if (!fast) return spinRoulette0.apply(this, arguments);
+  const table = roulette, result = secureRandomInt(37);
+  table.spinning = true;
+  table.lastBets = { ...table.bets };
+  freeLast[table.id] = [...freeTbl(table.id).placed];
+  state.rouletteSpin = { id: table.id, result };
+  save();
+  setTimeout(() => rouletteSettle(table, result), 500);
+};
+
+// 🔴 the run stops by itself if the pet is turned off
+setInterval(() => { if (NA && !nestOn()) { NA.stop = true; NA.reason = "rest"; } }, 1000);
+
+/* ----- 🐾 Pets page: name change ----- */
+document.addEventListener("change", (e) => {
+  if (e.target.id !== "nestName" || !nestOwned()) return;
+  NS.name = petCleanName(e.target.value) || "Byte"; e.target.value = NS.name; save(); nestTagPaint();
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest('[data-nest="toggle"]'); if (!b || !nestOwned()) return;
+  NS.off = !NS.off; save(); nestShow(nestRestFrame());
+  if ((__eocLoaded >= 45 && typeof renderPetPage === "function")) renderPetPage();
+});
+function nestStatus() {
+  if (NS.off) return `💤 <b>Resting.</b> It doesn't pay taxes, accept prizes or auto-play.`;
+  if (NA) return `🕷️ <b>${NA.game === "roulette" ? "Auto-rebetting" : "Auto-playing"} ${NEST_GAME_NAME[NA.game]}:</b> ${NA.done} / ${NA.n}`;
+  if (state.taxDebts.length) return `🧾 <b>Waiting to pay a tax bill</b> (${fmt(totalDebt())}) as soon as you have the money.`;
+  return `👀 <b>Watching the casino.</b> Ready to pay taxes, accept prizes and auto-play.`;
+}
+function nestStats() {
+  const a = NS.auto || {};
+  return `<span><img class="ico pti" src="${nestSrc("ico-tax")}" alt=""> Taxes paid: <b>${(NS.taxN || 0).toLocaleString()}</b> (${fmt(NS.taxSum || 0)})</span>
+    <span><img class="ico pti" src="${nestSrc("ico-nobel")}" alt=""> Nobel Prizes: <b>${(NS.nobels || 0).toLocaleString()}</b></span>
+    <span>🔻 Plinko: <b>${(a.plinko || 0).toLocaleString()}</b></span><span>🧬 Slots: <b>${(a.gc || 0).toLocaleString()}</b></span><span>🎡 Roulette: <b>${(a.roulette || 0).toLocaleString()}</b></span>
+    <span>👆 Pokes: <b>${(NS.pokes || 0).toLocaleString()}</b></span>`;
+}
+function nestCardHtml() {
+  if (!nestOwned()) return "";
+  return `<div class="card petCard" id="petCard-nest">
+      <div class="petHero"><img class="petHeroPic" src="${nestSrc("portrait")}" alt="">
+        <div class="petHeroInfo"><h2 class="petNameH">${petNameHtml("nest", nestName())}</h2>
+          <div class="muted">Your nano spider${NS.at ? ` · together since ${new Date(NS.at).toLocaleDateString()}` : ""}</div>
+          <div class="petStatus"><span data-pv="nStatus">${nestStatus()}</span><button class="btn small" data-petvisit="nest">Go see it →</button></div>
+          <div class="petStats" data-pv="nStats">${nestStats()}</div></div></div>
+      ${petSwitchRow('data-nest="toggle"', !NS.off, "Lives in the 🎰 Casino lobby: pays taxes, accepts Nobel Prizes and auto-plays for you.", "Resting. No tax paying, no prizes, no auto-play.")}
+      <details class="petHow"><summary>ℹ️ How it works</summary>
+      <ul class="petDoes">
+        <li>🧾 Pays each tax bill as soon as you have the money for it, with no pop-up and no pause.</li>
+        <li>🏅 Accepts Nobel Prizes for you, with no pop-up and no pause.</li>
+        <li>🔻🧬 <b>Auto-play</b> in Plinko and Gene Cascade: pick 10 to 200 games; it plays them at your current bet.</li>
+        <li>🎡 <b>Auto-rebet</b> in Roulette: repeats your last bets for 10 to 100 spins.</li>
+        <li>🔄 Auto-play keeps going while you're on other tabs. It stops when all games are played or you run out of money, then shows your profit or loss.</li>
+        <li>🕸️ Nano spiders run around the Casino now and then. Poke the nest and the big head peeks out, but don't poke it while the head is out!</li>
+      </ul></details></div>`;
+}
+
+// ===== js/39-duels.js =====
+__eocLoaded = 62;
 /* =====================================================================
    ⚔️ ONLINE CASINO: duels against friends (🎰 Casino → ⚔️ Online casino on the left).
    · ✊✋✌️ Rock Paper Scissors (best of 3) and 🎲 Dice Battle (each round both secretly pick 2–5 dice; any 1 scores 0; best of 3 or 5); a tie is played again.
@@ -26182,7 +26685,7 @@ function ocApplyTab() {
   $("duelsBox").hidden = tog; $("bjtBox").hidden = !tog;
   ocNav();
   if (state.casinoPage !== "online") return;
-  if (tog) { if ((__eocLoaded >= 62 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
+  if (tog) { if ((__eocLoaded >= 63 && typeof renderBjt === "function")) { renderBjt(); bjtPending(); } }
   else { renderDuels(); duPending(); }
 }
 (function duSetup() {
@@ -26223,7 +26726,7 @@ function duMoneyTick() { const m = $("duMoney"); if (m) { const t = fmt(state.mo
 setInterval(duMoneyTick, 500);
 
 // ===== js/39b-bj-table.js =====
-__eocLoaded = 62;
+__eocLoaded = 63;
 /* =====================================================================
    🃏 PLAY TOGETHER: a 7-seat blackjack table with your friends (Casino → Online casino → Play together)
    The database is the dealer (docs/supabase-bj.sql): it shuffles, deals, keeps the hole card secret,
@@ -26699,7 +27202,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/39c-uth-table.js =====
-__eocLoaded = 63;
+__eocLoaded = 64;
 /* =====================================================================
    🤠 PLAY TOGETHER: Ultimate Texas Hold'em with friends (5 seats, up to 3 players, 1–2 seats each)
    The database is the dealer (docs/supabase-uth.sql); this page shows the table and sends your decisions.
@@ -27045,7 +27548,7 @@ setInterval(() => {
 }, 1000);
 
 // ===== js/40-coin-input.js =====
-__eocLoaded = 64;
+__eocLoaded = 65;
 /* =====================================================================
    🪙 COIN UNIT SWITCH next to every money box: type the amount in bcoin, scoin (1M) or gcoin (1M scoin),
    instead of counting zeros. The rest of the game is not changed: each money box still reports its amount

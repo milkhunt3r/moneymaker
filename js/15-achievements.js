@@ -69,6 +69,11 @@ const ACHIEVEMENTS = [
   { id: "giftSend50", cat: "general", icon: "🎀", name: "Generous soul",       desc: "Send 50 gifts to friends (Bao's deliveries count too)", goal: 50, get: () => (state.gifts && state.gifts.sent) || 0 },
   { id: "giftOpen20", cat: "general", icon: "📦", name: "Unwrapping spree",    desc: "Open 20 gifts from friends", goal: 20, get: () => (state.gifts && state.gifts.opened) || 0 },
   { id: "baoFind",    cat: "general", icon: "🐼", name: "Special delivery",    desc: "Find Bao the panda in a gift", goal: 1, get: () => state.bao && state.bao.owned ? 1 : 0 },
+  { id: "nestFind",   cat: "general", icon: "🕷️", name: "Something in the walls", desc: "Find the Nano Spider Nest in the Casino", goal: 1, get: () => state.nest && state.nest.owned ? 1 : 0 },
+  { id: "nestAnnoy",  cat: "general", icon: "😠", name: "Don't poke the spider",  desc: "Annoy the nano spider by poking it while its head is out", goal: 1, get: () => (state.nest && state.nest.annoys) || 0 },
+  { id: "nestSlots",  cat: "general", icon: "🧬", name: "Eight arms on the lever", desc: "Let the spider auto-play 500 Gene Cascade spins", goal: 500, get: () => (state.nest && state.nest.auto && state.nest.auto.gc) || 0 },
+  { id: "nestPlinko", cat: "general", icon: "🔻", name: "Ball dropper",            desc: "Let the spider auto-play 500 Plinko balls", goal: 500, get: () => (state.nest && state.nest.auto && state.nest.auto.plinko) || 0 },
+  { id: "nestRoul",   cat: "general", icon: "🎡", name: "Same again, please",      desc: "Let the spider auto-rebet 300 Roulette spins", goal: 300, get: () => (state.nest && state.nest.auto && state.nest.auto.roulette) || 0 },
   { id: "baoPet100",  cat: "general", icon: "💕", name: "Panda whisperer",     desc: "Pet Bao 100 times", goal: 100, get: () => (state.bao && state.bao.petted) || 0 },
   { id: "baoSent10",  cat: "general", icon: "📮", name: "Mail on time",        desc: "Bao delivers 10 gifts for you", goal: 10, get: () => (state.bao && state.bao.sent) || 0 },
   { id: "baoSent50",  cat: "general", icon: "🏅", name: "Employee of the month", desc: "Bao delivers 50 gifts for you", goal: 50, get: () => (state.bao && state.bao.sent) || 0 },
@@ -357,7 +362,7 @@ if (!state.achievements) state.achievements = {};
 if (state.achievements.bigWin) { if (!state.achievements.royal) state.achievements.royal = state.achievements.bigWin; delete state.achievements.bigWin; }
 
 // 🏅 painted achievement badges (assets/ach/<id>.webp); achievements without one keep their emoji
-const petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned].filter(Boolean).length;
+const petCount = () => [state.pet && state.pet.owned && !state.pet.pending, state.pip && state.pip.owned, state.digy && state.digy.owned, state.bao && state.bao.owned, state.nest && state.nest.owned].filter(Boolean).length;
 const ACH_PICS = new Set(["rfSealed", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "rfSealed", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly", "rfWin1", "rfWin50", "rfSiege", "rfArmada", "giftSend10", "giftSend50", "giftOpen20", "baoFind", "baoPet100", "baoSent10", "baoSent50", "rhKm5", "rhKm10", "rhKm15", "rhRuns10", "rhRuns50", "rhRuns100", "rhMaxed", "rhFlame1", "rhFlame3", "ptTrio", "ptBj10", "ptBj50", "ptBj100", "ptUth10", "ptUth50", "ptUth100", "pets2", "duelVault1", "duelVault5", "duelVault20", "pets3", "digyGet", "digy5", "digy50", "digyLove", "cash1s", "cash10s", "cash100s", "cash1g", "cash5g", "cash10g", "cash20g", "prestige1", "prestige2", "prestige4",
   "tax10", "tax100", "tax1000", "cosmetic1", "emperor", "fullSet",
   "click100", "click1k", "click10k", "click100k", "inc5k", "inc10k", "nobel1", "nobel5", "nobel10", "sciSpace", "spaceOk", "spaceFail",

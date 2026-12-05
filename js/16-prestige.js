@@ -94,6 +94,7 @@ function doPrestige(id) {
     pip: state.pip,             // 🐾 Pip the painter stays too
     digy: state.digy,           // 🤖 Digy the mining robot stays too
     bao: state.bao,             // 🐼 Bao the panda mail carrier stays too
+    nest: state.nest,           // 🕷️ the Nano Spider Nest stays too
     gifts: state.gifts,         // 🎁 gift counts (the Gift Factory itself resets with the special buildings)
     taxHoliday: TAX_HOLIDAY,   // 🛡️ no tax inspections for the first 10 minutes
     recruitPlan: state.recruitPlan,   // 🧑‍💼 the Recruitment Agency's staffing plan (the building itself resets)
