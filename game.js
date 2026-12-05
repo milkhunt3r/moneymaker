@@ -20832,8 +20832,9 @@ function rhHud(g, R) {
   g.fillText(R.score.toLocaleString(), 12, 18);
   g.font = "700 13px system-ui, sans-serif"; g.fillStyle = "#cfd3ff";
   g.fillText(`${rhFmtM(R.m)} · ${Math.round(R.vis * (R.speed / R.base) * 3.6 / 23 * 1.6)} km/h`, 12, 42);
-  // coins
-  rhDrawImg(g, "rh-coin", RHW - 150, 18, 22, 22); g.font = "800 16px system-ui, sans-serif"; g.fillStyle = "#fff"; g.fillText(String(R.coins), RHW - 136, 19);
+  // top right: 🪙 coins, then the ⛽ fuel bar (all inside the 480 px wide picture)
+  const fw = 110, fx = RHW - 14 - fw, fy = 12, f = R.fuel / R.fuelMax;
+  rhDrawImg(g, "rh-coin", fx - 92, 18, 22, 22); g.font = "800 16px system-ui, sans-serif"; g.fillStyle = "#fff"; g.textAlign = "left"; g.fillText(String(R.coins), fx - 78, 19);
   // dents
   // (the left ones are the dents you have left; lost ones fade out, and the icons pulse red right after a hit)
   const dw = 18, hit = R.hurtT > 0 && Math.floor(R.hurtT * 8) % 2;
@@ -20845,7 +20846,6 @@ function rhHud(g, R) {
   g.fillText(`${R.dents}/${R.maxDents}`, RHW - 14 - R.maxDents * (dw + 3) - 2, 43);
   g.textAlign = "left";
   // fuel bar
-  const fw = 120, fx = RHW - 150 + 52, fy = 12, f = R.fuel / R.fuelMax;
   g.fillStyle = "rgba(255,255,255,0.15)"; g.fillRect(fx, fy, fw, 12);
   g.fillStyle = f < 0.25 ? "#ff5d6c" : f < 0.5 ? "#ffb347" : "#5ee08a"; g.fillRect(fx, fy, fw * f, 12);
   rhDrawImg(g, "rh-fuel", fx - 12, fy + 6, 18, 18);
@@ -20883,11 +20883,14 @@ function rhDraw() {
   }
   g.globalAlpha = 1;
   g.restore();
+  // the top bar and the pause screen use the same scale as the road (⛶ full screen draws everything bigger), without the shake
+  g.save(); g.setTransform(cv.width / RHW, 0, 0, cv.height / RHH, 0, 0);
   rhHud(g, R);
   if (R.paused && !R.end) {
     g.fillStyle = "rgba(0,0,0,0.55)"; g.fillRect(0, 0, RHW, RHH); g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "900 36px system-ui, sans-serif";
     g.fillText(rhT("Paused"), RHW / 2, RHH / 2 - 20); g.font = "600 16px system-ui, sans-serif"; g.fillText(rhT("Press P or tap ▶ to go on"), RHW / 2, RHH / 2 + 20);
   }
+  g.restore();
 }
 var rhT = (s) => (typeof t === "function" ? t(s) : s);   // canvas text goes through the translations by hand
 // the dent icon: the wrench + heart icon
