@@ -178,7 +178,7 @@ function duFriendsHtml() {
   if (!list.length) return `<p class="muted">You have no friends to challenge yet. Add some in 👤 Profile → 👥 Friends.</p>`;
   const picked = list.find(p => p.user_id === DU.pick);
   return `${picked ? `<p class="duPickHint" data-noi18n>${LANG === "es" ? `⚔️ Elige un juego y una apuesta arriba, y pulsa <b>Retar</b> junto a <b>${escapeHtml(picked.nickname)}</b>.` : `⚔️ Choose a game and a bet above, then press <b>Challenge</b> next to <b>${escapeHtml(picked.nickname)}</b>.`}</p>` : ""}<div class="frList">${list.map(p => `<div class="frRow ${frOnline(p) ? "" : "off"} ${p.user_id === DU.pick ? "pick" : ""}"><span class="frWho">${profAvatarImg(p.avatar, "frAv")}${frDot(p)}<span class="frName" data-noi18n>${escapeHtml(p.nickname)}</span>
-      ${"money" in p ? `<span class="frMini">${profCoinImg(p.coin, "duCoinS")} ${fmt(Number(p.money) || 0)}</span>` : ""}</span>
+      ${"money" in p ? (p.hide_money ? `<span class="frMini muted">🙈 Money hidden</span>` : `<span class="frMini">${profCoinImg(p.coin, "duCoinS")} ${fmt(Number(p.money) || 0)}</span>`) : ""}</span>
     <span class="frBtns">${frOnline(p) ? `<button class="btn small" data-du="challenge" data-id="${p.user_id}" ${DU.busy || DU.out || (typeof ptAtTable === "function" && ptAtTable()) ? "disabled" : ""}><img class="ico" src="assets/duel/ico-duel.webp" alt="">Challenge</button>` : `<span class="muted">Offline</span>`}</span></div>`).join("")}</div>`;
 }
 function duOddsHtml() {   // what this bet wins or loses

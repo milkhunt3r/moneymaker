@@ -243,6 +243,25 @@ begin
 end; $$;
 revoke all on function public.duel_step(bigint) from public, anon, authenticated;
 
+-- 🔒 one online game at a time: challenging, accepting and joining a 🃏/🤠 table take this lock for the players involved,
+-- so two requests sent at the same moment can't both pass the "already busy?" checks (always locked in the same order: no deadlocks)
+create or replace function public.play_lock(u1 uuid, u2 uuid default null) returns void language plpgsql security definer set search_path = '' as $$
+declare x uuid := least(u1, coalesce(u2, u1)); y uuid := greatest(u1, coalesce(u2, u1));
+begin
+  perform pg_advisory_xact_lock(hashtext('eoc-play'), hashtext(x::text));
+  if y <> x then perform pg_advisory_xact_lock(hashtext('eoc-play'), hashtext(y::text)); end if;
+end; $$;
+-- 🃏🤠 is this player sitting at a Play together table? (false if those tables haven't been set up)
+create or replace function public.play_at_table(u uuid) returns boolean language plpgsql security definer set search_path = '' as $$
+begin
+  if to_regclass('public.bj_members') is not null and exists (select 1 from public.bj_members m join public.bj_tables t on t.id = m.table_id
+     where m.user_id = u and m.status = 'in' and t.status = 'open' and m.seen > now() - interval '2 minutes') then return true; end if;
+  if to_regclass('public.uth_members') is not null and exists (select 1 from public.uth_members m join public.uth_tables t on t.id = m.table_id
+     where m.user_id = u and m.status = 'in' and t.status = 'open' and m.seen > now() - interval '2 minutes') then return true; end if;
+  return false;
+end; $$;
+revoke all on function public.play_lock(uuid, uuid), public.play_at_table(uuid) from public, anon, authenticated;
+
 -- ---------- what the game calls ----------
 -- challenge a friend who is online (both players must have at least the bet, as their profiles show)
 -- p_goal: kept for game versions that send it; every new race goes to 42 · p_best: 🎲 Dice Battle, best of 3 or 5
@@ -253,6 +272,7 @@ language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); new_id bigint;
 begin
   if me is null or p_opp is null or me = p_opp then raise exception 'bad_player' using errcode = 'P0001'; end if;
+  perform public.play_lock(me, p_opp);
   if p_game not in ('rps', 'dice', 'chest', 'race', 'vault') then raise exception 'bad_game' using errcode = 'P0001'; end if;
   if p_bet is null or p_bet < 1 or p_bet >= 1e300 then raise exception 'bad_bet' using errcode = 'P0001'; end if;
   p_goal := 42;   -- 🏁 every race goes to 42 (other games don't use it)
@@ -264,11 +284,13 @@ begin
   if not exists (select 1 from public.profiles where user_id = p_opp and last_seen > now() - interval '3 minutes') then
     raise exception 'offline' using errcode = 'P0001';
   end if;
-  if (select money from public.profiles where user_id = me) < p_bet * 0.98 then raise exception 'no_money' using errcode = 'P0001'; end if;
-  if (select money from public.profiles where user_id = p_opp) < p_bet * 0.98 then raise exception 'opp_no_money' using errcode = 'P0001'; end if;
+  if public.money_of(me) < p_bet * 0.98 then raise exception 'no_money' using errcode = 'P0001'; end if;
+  if public.money_of(p_opp) < p_bet * 0.98 then raise exception 'opp_no_money' using errcode = 'P0001'; end if;
   update public.duels set status = 'expired', ended_at = now() where status = 'invited' and created_at < now() - interval '60 seconds';
   if exists (select 1 from public.duels where status in ('invited', 'active') and (me in (a, b))) then raise exception 'busy' using errcode = 'P0001'; end if;
   if exists (select 1 from public.duels where status in ('invited', 'active') and (p_opp in (a, b))) then raise exception 'opp_busy' using errcode = 'P0001'; end if;
+  if public.play_at_table(me) then raise exception 'busy' using errcode = 'P0001'; end if;
+  if public.play_at_table(p_opp) then raise exception 'opp_busy' using errcode = 'P0001'; end if;
   insert into public.duels (game, a, b, bet, seen_a, goal, best) values (p_game, me, p_opp, p_bet, now(), p_goal, p_best) returning id into new_id;
   return new_id;
 end; $$;
@@ -278,6 +300,8 @@ create or replace function public.duel_respond(p_id bigint, p_accept boolean) re
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); d public.duels; first text := case when random() < 0.5 then 'a' else 'b' end;
 begin
+  select * into d from public.duels where id = p_id;
+  if d.id is not null then perform public.play_lock(d.a, d.b); end if;
   select * into d from public.duels where id = p_id for update;
   if d.id is null or d.b <> me then raise exception 'not_yours' using errcode = 'P0001'; end if;
   if d.status <> 'invited' then raise exception 'gone' using errcode = 'P0001'; end if;
@@ -288,7 +312,8 @@ begin
   if not p_accept then
     update public.duels set status = 'declined', ended_at = now() where id = d.id returning * into d;
   else
-    if exists (select 1 from public.duels where status = 'active' and me in (a, b)) then raise exception 'busy' using errcode = 'P0001'; end if;
+    if exists (select 1 from public.duels where status = 'active' and id <> d.id and me in (a, b)) or public.play_at_table(me) then raise exception 'busy' using errcode = 'P0001'; end if;
+    if exists (select 1 from public.duels where status = 'active' and id <> d.id and d.a in (a, b)) or public.play_at_table(d.a) then raise exception 'opp_busy' using errcode = 'P0001'; end if;
     update public.duels set status = 'active', round = 1, deadline = now() + case when d.game = 'vault' then interval '35 seconds' else interval '15 seconds' end, seen_a = now(), seen_b = now(),
       st = case when d.game = 'race' then jsonb_build_object('turn', first, 'tp', 0) when d.game = 'vault' then public.duel_vault_new() else '{}'::jsonb end,
       -- 🏁 Race: the second to roll starts with 4 points (going first wins about 55% of races to 42 otherwise; with 4 it's about 50/50)

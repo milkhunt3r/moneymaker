@@ -33,7 +33,7 @@ begin
                  and ((f.requester = me and f.addressee = p_to) or (f.requester = p_to and f.addressee = me))) then
     raise exception 'not_friends' using errcode = 'P0001';
   end if;
-  perform pg_advisory_xact_lock(hashtext(me::text || p_to::text));   -- two quick taps can't send two gifts
+  perform pg_advisory_xact_lock(hashtext('eoc-gift'), hashtext(p_to::text));   -- 🔒 one gift to this player at a time: two quick taps can't send two gifts, and many friends at once can't pass the inbox limit
   if exists (select 1 from public.gifts where from_u = me and to_u = p_to and created_at > now() - interval '24 hours') then
     raise exception 'cooldown' using errcode = 'P0001';
   end if;

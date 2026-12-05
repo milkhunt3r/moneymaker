@@ -142,7 +142,7 @@ begin
     select coalesce((select sum(h.bet) from public.bj_hands h join public.bj_seats s on s.table_id = h.table_id and s.seat = h.seat where h.table_id = tid and s.user_id = me), 0)
          + coalesce((select sum(ins) from public.bj_seats where table_id = tid and user_id = me), 0) into used;
   end if;
-  return used + extra <= coalesce((select money from public.profiles where user_id = me), 0) * 1.02 + 1;
+  return used + extra <= coalesce(public.money_of(me), 0) * 1.02 + 1;
 end; $$;
 
 -- ---------- the dealer ----------
@@ -353,10 +353,11 @@ declare me uuid := auth.uid(); t public.bj_tables;
 begin
   if me is null or not exists (select 1 from public.profiles where user_id = me) then raise exception 'no_profile' using errcode = 'P0001'; end if;
   if p_tier not in ('low', 'high', 'super') then raise exception 'bad_tier' using errcode = 'P0001'; end if;
+  perform public.play_lock(me);   -- 🔒 see supabase-duels.sql
   perform public.bj_forget(me);
   if public.bj_my_table(me) is not null or public.bj_in_uth(me) then raise exception 'busy' using errcode = 'P0001'; end if;
   if exists (select 1 from public.duels where status in ('invited', 'active') and me in (a, b)) then raise exception 'busy_duel' using errcode = 'P0001'; end if;
-  if (select money from public.profiles where user_id = me) < (public.bj_limits(p_tier))[1] then raise exception 'no_money' using errcode = 'P0001'; end if;
+  if public.money_of(me) < (public.bj_limits(p_tier))[1] then raise exception 'no_money' using errcode = 'P0001'; end if;
   insert into public.bj_tables (host, tier, shoe) values (me, p_tier, public.bj_new_shoe()) returning * into t;
   insert into public.bj_members (table_id, user_id) values (t.id, me);
   insert into public.bj_seats (table_id, seat) select t.id, g from generate_series(1, 7) g;
@@ -389,6 +390,7 @@ create or replace function public.bjt_respond(p_inv bigint, p_accept boolean) re
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); i public.bj_invites; t public.bj_tables;
 begin
+  perform public.play_lock(me);   -- 🔒 see supabase-duels.sql
   select * into i from public.bj_invites where id = p_inv for update;
   if i.id is null or i.to_u <> me then raise exception 'not_yours' using errcode = 'P0001'; end if;
   if i.status <> 'open' then raise exception 'gone' using errcode = 'P0001'; end if;

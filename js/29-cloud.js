@@ -208,7 +208,7 @@ function cloudRowsHtml(inSettings) {   // inSettings: the ⚙️ Settings copy a
   return `<div class="orRow cloudInfo">${icon}<span class="grow"><b data-noi18n>${escapeHtml(cloud.user.email || "Google account")}</b><small id="cloudSt">${st}</small></span></div>` +
     `<div class="cloudBtns">${inSettings ? `<button data-cloud="now">${acI("cloud")}<span>Sync now</span></button>` : ""}<button data-cloud="out">Sign out</button><button data-cloud="del" class="danger">Delete account</button></div>`;
 }
-const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function updateCloudUi() {
   const box = $("cloudRows");
   if (box) box.innerHTML = cloudRowsHtml();

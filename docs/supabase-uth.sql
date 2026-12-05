@@ -137,7 +137,7 @@ create or replace function public.uth_money_ok(tid bigint, me uuid, extra double
 declare used double precision;
 begin
   select coalesce(sum(ante * 2 + trips + play), 0) into used from public.uth_seats where table_id = tid and user_id = me;
-  return used + extra <= coalesce((select money from public.profiles where user_id = me), 0) * 1.02 + 1;
+  return used + extra <= coalesce(public.money_of(me), 0) * 1.02 + 1;
 end; $$;
 -- (a player is at most at one table, blackjack or Hold'em)
 create or replace function public.uth_my_table(u uuid) returns bigint language sql stable security definer set search_path = '' as $$
@@ -332,9 +332,10 @@ declare me uuid := auth.uid(); t public.uth_tables;
 begin
   if me is null or not exists (select 1 from public.profiles where user_id = me) then raise exception 'no_profile' using errcode = 'P0001'; end if;
   if p_tier not in ('low', 'high', 'super') then raise exception 'bad_tier' using errcode = 'P0001'; end if;
+  perform public.play_lock(me);   -- 🔒 see supabase-duels.sql
   if public.uth_busy(me) then raise exception 'busy' using errcode = 'P0001'; end if;
   if exists (select 1 from public.duels where status in ('invited', 'active') and me in (a, b)) then raise exception 'busy_duel' using errcode = 'P0001'; end if;
-  if (select money from public.profiles where user_id = me) < (public.bj_limits(p_tier))[1] * 2 then raise exception 'no_money' using errcode = 'P0001'; end if;
+  if public.money_of(me) < (public.bj_limits(p_tier))[1] * 2 then raise exception 'no_money' using errcode = 'P0001'; end if;
   insert into public.uth_tables (host, tier) values (me, p_tier) returning * into t;
   insert into public.uth_members (table_id, user_id) values (t.id, me);
   insert into public.uth_seats (table_id, seat) select t.id, g from generate_series(1, 5) g;
@@ -365,6 +366,7 @@ create or replace function public.utht_respond(p_inv bigint, p_accept boolean) r
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); i public.uth_invites; t public.uth_tables;
 begin
+  perform public.play_lock(me);   -- 🔒 see supabase-duels.sql
   select * into i from public.uth_invites where id = p_inv for update;
   if i.id is null or i.to_u <> me then raise exception 'not_yours' using errcode = 'P0001'; end if;
   if i.status <> 'open' then raise exception 'gone' using errcode = 'P0001'; end if;

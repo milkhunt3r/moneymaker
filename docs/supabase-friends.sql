@@ -64,6 +64,7 @@ create index if not exists friendships_addressee_idx on public.friendships (addr
 create or replace function public.friendships_guard() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   if tg_op = 'INSERT' then
+    perform pg_advisory_xact_lock(hashtext('eoc-friend'), hashtext(new.requester::text));   -- 🔒 a burst of requests can't slip past the limits below
     new.status := 'pending';
     new.created_at := now();
     if (select count(*) from public.friendships f where f.requester = new.requester and f.status = 'pending') >= 50 then
