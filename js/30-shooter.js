@@ -77,6 +77,23 @@ const SH_UPS = {
                 eff: (l) => l ? `${l + 2} sec of super-fire when the bar is full` : "no overdrive" },
 };
 const SH_UP_IDS = Object.keys(SH_UPS);
+/* ----- 🗑️ JUNKYARD (opens with the first clear of level 6): a Junkyard skin for the Dart, Bulwark and Sovereign
+   (on / off in the hangar) and 2 unique one-level upgrades per ship, each ✨ 5,000 stardust + 1 gcoin ----- */
+SH.jy = SH.jy || {};       // { ship: { upgrade: true } }
+SH.skin = SH.skin || {};   // { ship: true } = the Junkyard skin is on
+const SH_JY_DUST = 5000, SH_JY_GC = 1;
+const SH_JY = {
+  dart:      [{ k: "shield2", icon: "🛡️", name: "Double shield",    eff: "Two shield charges: use them one after the other; each recharges on its own" },
+              { k: "fury",    icon: "🔥", name: "Shield fury",      eff: "+20% damage while your shield is up and for 3 seconds after it ends" }],
+  bulwark:   [{ k: "life",    icon: "❤️", name: "Scrap hull",       eff: "+1 life" },
+              { k: "rage",    icon: "💢", name: "Last stand",       eff: "+5% damage for every life you have lost" }],
+  sovereign: [{ k: "od2",     icon: "⚡", name: "Overcharged core", eff: "⚡ Overdrive charges 2× faster" },
+              { k: "openshield", icon: "🏁", name: "Opening shield", eff: "Every run starts with a shield that blocks the first hit (your normal shield stays ready)" }],
+};
+const shJyOpen = () => SH.done >= 6;
+const shJy = (ship, k) => !!(SH.jy[ship] && SH.jy[ship][k]);
+const shJyCan = () => SH.dust >= SH_JY_DUST && state.money >= SH_JY_GC * GCOIN;
+const shSkinImg = (id) => shJyOpen() && SH_JY[id] && SH.skin[id] ? `ship-${id}-junk` : `ship-${id}`;
 const shUp = (ship, k) => ((SH.up[ship] || {})[k] || 0);
 /* ⛏️ ore from the Gold Mine Dig 🏦 vault, needed on top of stardust for some levels (the same for every ship).
    Key = the level you are buying. */
@@ -105,8 +122,8 @@ const SH_LEVELS = [
   { n: 4, name: "Pirate's Cove",    boss: "Admiral Dreadmaw", boss1: "Captain Cutlass", img: "boss-dreadmaw", diff: "💀 Very hard", time: "about 5 min", len: 120, loot: true, dustFirst: 600, dustAgain: 150 },
   // 🗺️ survive 5 minutes (no boss); the same pirate loot box as level 4
   { n: 5, name: "Pirates' Lost Treasure", boss: null, img: "level5-map", diff: "💀 Very hard", time: "5 min", len: 300, survive: true, loot: true, dustFirst: 800, dustAgain: 200 },
-  // 👑 one big 4-phase boss fight after a short 2-minute stretch (the special reward comes later: stardust only for now)
-  { n: 6, name: "The Boss Graveyard", boss: "Scrap King", img: "boss-king1", diff: "☠️ Extreme", time: "about 7 min", len: 120, first: 0, again: 0, soon: true, dustFirst: 1200, dustAgain: 300 },
+  // 👑 one big 4-phase boss fight after a short 2-minute stretch; the first clear opens the 🗑️ Junkyard (3 ship skins + unique upgrades)
+  { n: 6, name: "The Boss Graveyard", boss: "Scrap King", img: "boss-king1", diff: "☠️ Extreme", time: "about 7 min", len: 120, first: 0, again: 0, junk: true, dustFirst: 1200, dustAgain: 300 },
 ];
 /* ----- 🏴‍☠️ PIRATE LOOT BOX (level 4): minutes of income by rarity, or the pet -----
    Once you have the pet, its 5% goes to Epic (you can only have one pet). */
@@ -136,7 +153,8 @@ const shDustIco = `<span class="shDustIco">✨</span>`;
 /* ----- 🛸 HANGAR PAGE ----- */
 // "!" on the side tabs: a ship you can buy now / an upgrade for your ship you can afford now
 const shShipBuyable = () => SH_SHIP_IDS.some(id => { const s = SH_SHIPS[id]; return !SH.owned.includes(id) && !(s.needs && SH.done < s.needs) && SH.dust >= s.price; });
-const shUpBuyable = () => SH_UP_IDS.some(k => { const c = shUpCost(SH.ship, k); return c && SH.dust >= c && shHasOre(shUpOre(SH.ship, k)); });
+const shUpBuyable = () => SH_UP_IDS.some(k => { const c = shUpCost(SH.ship, k); return c && SH.dust >= c && shHasOre(shUpOre(SH.ship, k)); })
+  || (shJyOpen() && (SH_JY[SH.ship] || []).some(U => !shJy(SH.ship, U.k)) && shJyCan());
 function renderShooter() {
   const v = $("shooterView"); if (!v) return;
   if (!shUnlocked()) {
@@ -176,8 +194,9 @@ function renderShooter() {
         <div class="shBossPic"><img src="assets/shooter/${L.img}.webp" alt="${L.boss || L.name}"></div>
         <h3>Level ${L.n}: ${L.name}</h3>
         <div class="muted">${L.diff} · ${L.time} · ${L.survive ? "No boss: <b>survive!</b>" : L.boss1 ? `Bosses: <b>${L.boss1}</b> and <b>${L.boss}</b>` : `Boss: <b>${L.boss}</b>`}</div>
-        <div class="shLvReward">${L.soon
-          ? `${shDustIco} ${done ? L.dustAgain : L.dustFirst} stardust · 🎁 a special reward is coming soon${done ? (SH.best[L.n] ? `<br>✅ Cleared · Best time ${shClock(SH.best[L.n])}` : "<br>✅ Cleared") : ""}${SH.bestScore[L.n] ? `${done ? " · " : "<br>"}⭐ Best score ${SH.bestScore[L.n].toLocaleString()}` : ""}`
+        <div class="shLvReward">${L.junk
+          ? done ? `✅ Cleared${SH.best[L.n] ? ` · Best time ${shClock(SH.best[L.n])}` : ""}${SH.bestScore[L.n] ? ` · ⭐ Best score ${SH.bestScore[L.n].toLocaleString()}` : ""}<br>Play again: ${shDustIco} ${L.dustAgain}`
+            : `First clear: 🎨 <b>3 Junkyard ship skins</b> + 🗑️ <b>Junkyard upgrades</b> + ${shDustIco} ${L.dustFirst}${SH.bestScore[L.n] ? `<br>⭐ Best score ${SH.bestScore[L.n].toLocaleString()}` : ""}`
           : L.loot
           ? `🏴‍☠️ Every clear: a <b>pirate loot box</b> (40–180 min of income${shHasPet() ? "" : " or a rare pet"}) + ${shDustIco} ${done ? L.dustAgain : L.dustFirst}${done ? (SH.best[L.n] ? `<br>✅ Cleared · Best time ${shClock(SH.best[L.n])}` : "<br>✅ Cleared") : ""}${SH.bestScore[L.n] ? `${done ? " · " : "<br>"}⭐ Best score ${SH.bestScore[L.n].toLocaleString()}` : ""}`
           : done
@@ -194,9 +213,10 @@ function renderShooter() {
         const s = SH_SHIPS[id], own = SH.owned.includes(id), sel = id === ship, locked = s.needs && SH.done < s.needs;
         const bar = (label, val) => `<div class="shBar"><span>${label}</span><i><b style="width:${Math.round(Math.min(1, val) * 100)}%"></b></i></div>`;
         return `<div class="shShip ${sel ? "sel" : ""} ${own ? "" : "notOwned"}">
-          <div class="shShipPic"><img src="assets/shooter/ship-${id}.webp" alt="${s.name}"></div>
+          <div class="shShipPic"><img src="assets/shooter/${shSkinImg(id)}.webp" alt="${s.name}"></div>
           <b>${s.name}</b><div class="muted shShipDesc">${s.desc}</div>
           ${bar("Speed", s.speed / 400)}${bar("Lives", s.hearts / 5)}${bar("Firepower", shDps(id) / 16)}
+          ${own && shJyOpen() && SH_JY[id] ? `<button class="btn small ghost shSkinBtn ${SH.skin[id] ? "on" : ""}" data-sh-skin="${id}">🎨 Junkyard skin: ${SH.skin[id] ? "On" : "Off"}</button>` : ""}
           ${sel ? `<button class="btn small" disabled>✅ Flying</button>`
             : own ? `<button class="btn small" data-sh-ship="${id}">🛸 Fly this ship</button>`
             : locked ? `<button class="btn small" disabled>🔒 Beat level ${s.needs} · ${shDustIco} ${s.price.toLocaleString()}</button>`
@@ -226,10 +246,36 @@ function renderShooter() {
           : `<div class="mineUpEff next">✅ Max level</div>`}
         </div>`;
       }).join("")}</div>
+      ${shJyHtml(ship)}
     </div></div></div></div>
     <p class="muted shStatsLine">Runs: ${SH.runs} · Levels won: ${SH.wins} · Enemies destroyed: ${SH.kills.toLocaleString()} · Hits blocked: ${SH.blocks} · Stardust earned: ${SH.dustAll.toLocaleString()} · Money earned: ${fmt(SH.earned)}${SH.bestStreak ? `<span class="shStreakRec"> · 🔥 Best streak: ${SH.bestStreak}</span>` : ""}</p>`;
 }
 
+// 🗑️ the ship's two Junkyard upgrades (under the normal ones)
+function shJyHtml(ship) {
+  const list = SH_JY[ship], open = shJyOpen();
+  const head = `<h3 class="shUpTitle">🗑️ Junkyard upgrades</h3>
+    <p class="muted">Unique upgrades for each ship, salvaged from the Boss Graveyard. One level each: ${shDustIco} ${SH_JY_DUST.toLocaleString()} + 🪙 ${fmt(SH_JY_GC * GCOIN)}.</p>`;
+  if (!list) return head + `<p class="muted">The ${SH_SHIPS[ship].name} has no Junkyard upgrades. The Dart, Bulwark and Sovereign each have two.</p>`;
+  return head + `<div class="mineUpGrid">${list.map(U => {
+    const pic = `<img class="ico mnUp" src="assets/icons/ico-sh-jy-${U.k}.webp" alt="" data-fb="${U.icon}">`, got = shJy(ship, U.k);
+    return `<div class="mineUp ${!open ? "locked" : got ? "maxed" : ""}">
+      <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">${!open ? "🔒" : got ? "✅" : "Lv 0/1"}</span></div>
+      <div class="mineUpEff">${U.eff}</div>
+      ${!open ? `<button class="btn small" disabled>🔒 Beat level 6 first</button>`
+        : got ? `<div class="mineUpEff next">✅ Bought</div>`
+        : `<button class="btn small" data-sh-jy="${U.k}" ${shJyCan() ? "" : "disabled"}>⬆️ Buy · ${shDustIco} ${SH_JY_DUST.toLocaleString()} + 🪙 ${fmt(SH_JY_GC * GCOIN)}</button>`}
+    </div>`;
+  }).join("")}</div>`;
+}
+function shBuyJy(k) {
+  const ship = SH.ship, U = (SH_JY[ship] || []).find(x => x.k === k);
+  if (!U || !shJyOpen() || shJy(ship, k) || !shJyCan()) return;
+  SH.dust -= SH_JY_DUST; state.money -= SH_JY_GC * GCOIN;
+  SH.jy[ship] = SH.jy[ship] || {}; SH.jy[ship][k] = true;
+  showNotice(`🗑️ ${SH_SHIPS[ship].name}: ${U.name}!`);
+  save(); updateCounter(); renderShooter();
+}
 function shBuyShip(id) {
   const s = SH_SHIPS[id];
   if (!s || SH.owned.includes(id) || (s.needs && SH.done < s.needs) || SH.dust < s.price) return;
@@ -252,6 +298,8 @@ $("shooterView").addEventListener("click", (e) => {
   const buy = t.closest("[data-sh-buy]"); if (buy && !buy.disabled) return shBuyShip(buy.dataset.shBuy);
   const sel = t.closest("[data-sh-ship]"); if (sel && SH.owned.includes(sel.dataset.shShip)) { SH.ship = sel.dataset.shShip; save(); return renderShooter(); }
   const up = t.closest("[data-sh-up]"); if (up && !up.disabled) return shBuyUp(up.dataset.shUp);
+  const jy = t.closest("[data-sh-jy]"); if (jy && !jy.disabled) return shBuyJy(jy.dataset.shJy);
+  const sk = t.closest("[data-sh-skin]"); if (sk && shJyOpen()) { const id = sk.dataset.shSkin; SH.skin[id] = !SH.skin[id]; save(); return renderShooter(); }
 });
 // ⌨️ change a key: click the button, then press the new key (Esc cancels)
 document.addEventListener("click", (e) => {

@@ -73,7 +73,7 @@ const SH_COMBO_COL = ["#ffffff", "#7ad7ff", "#8dff8a", "#ffd34d", "#ff7a3b"];
 const SH_OD_FULL = 40, SH_OD_RATE = 2.5;
 function shOdCharge(R, v) {
   if (!R.st.od || R.odT > 0 || R.od >= SH_OD_FULL) return;
-  R.od = Math.min(SH_OD_FULL, R.od + v);
+  R.od = Math.min(SH_OD_FULL, R.od + v * (R.st.odMul || 1));
   if (R.od >= SH_OD_FULL) shText(R.p.x, R.p.y - 70, t("⚡ OVERDRIVE READY!"), "#ffb13b");
 }
 function shUseOverdrive(R) {
@@ -85,9 +85,11 @@ function shUseOverdrive(R) {
 const shBossList = (R) => R.cfg.bosses || (R.cfg.boss ? [R.cfg.boss] : []);
 function shStats() {
   const id = SH.ship, s = SH_SHIPS[id], u = (k) => shUp(id, k);
-  return { id, speed: s.speed, hearts: s.hearts + u("hull"), dmg: s.dmg * (1 + 0.15 * u("dmg")), dmgMul: 1 + 0.15 * u("dmg"),
+  return { id, speed: s.speed, hearts: s.hearts + u("hull") + (shJy(id, "life") ? 1 : 0), dmg: s.dmg * (1 + 0.15 * u("dmg")), dmgMul: 1 + 0.15 * u("dmg"),
     rate: s.rate * (1 + 0.1 * u("rate")), shieldCd: 15 - u("shieldCd"), shieldTime: 1.5 + 0.1 * u("shieldTime"),
-    ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: "ship-" + id };
+    ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: shSkinImg(id),
+    // 🗑️ Junkyard upgrades
+    shields: shJy(id, "shield2") ? 2 : 1, fury: shJy(id, "fury"), rage: shJy(id, "rage"), odMul: shJy(id, "od2") ? 2 : 1, openShield: shJy(id, "openshield") };
 }
 
 /* ---------------------------------------------------------------------
@@ -98,7 +100,7 @@ function shStart(lv) {
   if (state.gameFull) gfEnter("sh");   // ⛶ "Play in full screen" (Play is a click, so the browser allows it)
   const st = shStats(), L = SH_LEVELS[lv - 1], cfg = SH_CFG[lv - 1];
   shR = { lv, L, cfg, st, t: 0, phase: "intro", bgX: 0,
-    p: { x: 150, y: SHH / 2, hearts: st.hearts, inv: 2, cool: 0, shield: 0, shieldCd: 0, special: null, ammo: 0, spCool: 0, tdx: 0, tdy: 0 },
+    p: { x: 150, y: SHH / 2, hearts: st.hearts, inv: 2, cool: 0, shield: 0, shieldCd: 0, charges: st.shields, furyT: 0, open: st.openShield, special: null, ammo: 0, spCool: 0, tdx: 0, tdy: 0 },
     en: [], pb: [], eb: [], fx: [], pk: [], beams: [], laser: 0, boss: null,
     nextWave: 3, nextCarrier: 16, segStart: 0, bossIdx: 0, kills: 0, streak: 0, bestStreak: 0, mult: 1, od: 0, odT: 0, odUsed: 0, dust: 0, score: 0, hits: 0, blocks: 0, shake: 0, banner: null, paused: false, end: null,
     stars: Array.from({ length: 90 }, (_, i) => ({ x: Math.random() * SHW, y: Math.random() * SHH, z: i % 3 })),
@@ -235,8 +237,13 @@ function shEnemyShot(x, y, ang, spd, kind = "eb", o = {}) {
 }
 const shAim = (x, y) => Math.atan2(shR.p.y - y, shR.p.x - x);
 function shPlayerShot(x, y, vx, vy, dmg, kind, r) { shR.pb.push({ x, y, vx, vy, dmg, kind, r }); }
+// 🗑️ Junkyard damage bonuses: Dart's shield fury (+20% with the shield up and 3 s after), Bulwark's last stand (+5% per lost life)
+function shBuff(R) {
+  const P = R.p, st = R.st;
+  return (st.fury && (P.shield > 0 || P.furyT > 0) ? 1.2 : 1) * (st.rage ? 1 + 0.05 * Math.max(0, st.hearts - P.hearts) : 1);
+}
 function shGun(R) {
-  const P = R.p, st = R.st, nx = P.x + st.w * 0.42;
+  const P = R.p, st = { ...R.st, dmg: R.st.dmg * shBuff(R) }, nx = P.x + st.w * 0.42;
   if (st.gun === "single") shPlayerShot(nx, P.y + 3, 760, 0, st.dmg, "single", 5);
   if (st.gun === "twin") { shPlayerShot(nx, P.y - 4, 900, 0, st.dmg, "twin", 4); shPlayerShot(nx, P.y + 6, 900, 0, st.dmg, "twin", 4); }
   if (st.gun === "heavy") { shPlayerShot(nx, P.y - 9, 620, 0, st.dmg, "heavy", 7); shPlayerShot(nx, P.y + 9, 620, 0, st.dmg, "heavy", 7); }
@@ -249,7 +256,7 @@ function shGun(R) {
 }
 function shUseSpecial(R) {
   const P = R.p; if (!P.special || P.ammo <= 0 || P.spCool > 0 || R.phase === "dead") return;
-  const S = SH_SPECIAL[P.special], m = R.st.dmgMul, nx = P.x + R.st.w * 0.4;
+  const S = SH_SPECIAL[P.special], m = R.st.dmgMul * shBuff(R), nx = P.x + R.st.w * 0.4;
   P.spCool = S.cd; P.ammo--;
   if (P.special === "missile") shPlayerShot(nx, P.y, 420, 0, 8 * m, "missile", 8);
   if (P.special === "laser") R.laser = 0.6;
@@ -258,8 +265,9 @@ function shUseSpecial(R) {
   if (P.ammo <= 0) P.special = null;
 }
 function shUseShield(R) {
-  const P = R.p; if (P.shieldCd > 0 || R.phase === "dead" || R.end) return;
-  P.shield = R.st.shieldTime; P.shieldCd = R.st.shieldCd;
+  const P = R.p; if (P.charges <= 0 || P.shield > 0 || R.phase === "dead" || R.end) return;
+  P.charges--; P.shield = R.st.shieldTime;
+  if (P.shieldCd <= 0) P.shieldCd = R.st.shieldCd;   // 🛡️ charges recharge one at a time (the Dart's Double shield has 2)
 }
 
 /* ---------------------------------------------------------------------
@@ -317,6 +325,12 @@ function shHitEnemy(e, dmg) {
 function shHurt(R) {
   const P = R.p;
   if (P.inv > 0 || R.phase === "dead" || R.end) return false;
+  if (P.open) {   // 🏁 the Sovereign's opening shield: blocks the first hit of the run
+    P.open = false; P.inv = 0.6; R.blocks++; SH.blocks++;
+    shRing(P.x, P.y, 70, "rgba(255,215,90,0.95)"); shFx(P.x, P.y, 14, "#ffe08a", 200, 3);
+    shText(P.x, P.y - 40, t("BLOCKED!"), "#ffe08a");
+    return "blocked";
+  }
   if (P.shield > 0) {
     P.shield = 0; P.inv = 0.6; R.blocks++; SH.blocks++;
     shRing(P.x, P.y, 70, "rgba(120,240,255,0.95)"); shFx(P.x, P.y, 14, "#8ff6ff", 200, 3);
@@ -729,8 +743,8 @@ function shUpdate(dt) {
     const maxX = R.boss && R.boss.away ? SHW - st.w * 0.45 : R.boss && !R.boss.dead ? Math.min(SHW * 0.7, R.boss.def.hx - R.boss.w * 0.5 - 40) : SHW * 0.7;   // the whole screen while the boss is away
     P.x = shClamp(P.x, st.w * 0.45, Math.max(st.w * 0.45, maxX)); P.y = shClamp(P.y, 48, SHH - 20);
     P.cool -= dt; P.spCool -= dt; P.inv -= dt;
-    if (P.shield > 0) P.shield -= dt;
-    if (P.shieldCd > 0) P.shieldCd -= dt;
+    if (P.shield > 0) { P.shield -= dt; P.furyT = 3; } else if (P.furyT > 0) P.furyT -= dt;
+    if (P.shieldCd > 0 && (P.shieldCd -= dt) <= 0) { P.charges = Math.min(st.shields, P.charges + 1); if (P.charges < st.shields) P.shieldCd = st.shieldCd; }
     if (R.odT > 0) R.odT = Math.max(0, R.odT - dt);
     if (R.multPop > 0) R.multPop = Math.max(0, R.multPop - dt * 2);
     const firing = (SH.auto || shKeys.Space || shKeys.KeyJ || R.touching || R.odT > 0) && R.phase !== "intro" && R.phase !== "won";
@@ -833,7 +847,7 @@ function shUpdate(dt) {
   // ⚡ laser: everything on the ship's line takes damage; enemy shots on it are erased
   if (R.laser > 0) {
     R.laser -= dt;
-    const dps = 60 * st.dmgMul;
+    const dps = 60 * st.dmgMul * shBuff(R);
     for (const e of R.en) if (!e.dead && e.x > P.x && Math.abs(e.y - P.y) < e.r + 14) shHitEnemy(e, dps * dt);
     if (b && b.inv <= 0 && bc.some(([cx, cy, cr]) => cx > P.x && Math.abs(cy - P.y) < cr + 14)) { b.hp -= dps * dt; b.flash = 0.05; shOdCharge(R, dps * dt / b.max * 50); if (b.hp <= 0) shBossKilled(R, b); }
     for (const s of R.eb) if (s.x > P.x && Math.abs(s.y - P.y) < 18) s.dead = true;
@@ -1181,6 +1195,13 @@ function shDraw() {
       }
       shDrawImg(g, st.img, P.x, P.y, st.w);
     }
+    if (P.open && P.shield <= 0) {   // 🏁 opening shield: a thin gold bubble
+      const r = st.w * 0.6;
+      g.save(); g.globalAlpha = 0.55 + 0.15 * Math.sin(R.t * 4);
+      g.fillStyle = shRad(g, P.x, P.y, r * 0.5, r, ["rgba(255,215,90,0.03)", "rgba(255,215,90,0.15)", "rgba(255,235,150,0.5)"]);
+      g.beginPath(); g.ellipse(P.x, P.y, r, r * 0.72, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(255,225,120,0.9)"; g.lineWidth = 2; g.stroke(); g.restore();
+    }
     if (P.shield > 0) {
       const k = P.shield < 0.4 ? (Math.floor(R.t * 16) % 2 ? 0.3 : 0.9) : 0.9, r = st.w * 0.62;
       g.save(); g.globalAlpha = k;
@@ -1211,11 +1232,13 @@ function shDrawHud(g, R) {
   for (let i = 0; i < st.hearts; i++) shHeart(g, 22 + i * 26, 21, 10, i < P.hearts);
   // 🛡️ shield
   let x = 30 + st.hearts * 26 + 14;
-  const ready = P.shieldCd <= 0, k = ready ? 1 : 1 - P.shieldCd / st.shieldCd;
+  const ready = P.charges > 0, k = P.shieldCd <= 0 ? 1 : 1 - P.shieldCd / st.shieldCd;
   g.beginPath(); g.arc(x, 20, 14, 0, Math.PI * 2); g.fillStyle = P.shield > 0 ? "rgba(120,240,255,0.6)" : ready ? "rgba(80,200,255,0.35)" : "rgba(255,255,255,0.08)"; g.fill();
   g.beginPath(); g.arc(x, 20, 14, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); g.strokeStyle = ready ? "#8ff6ff" : "#5c7a99"; g.lineWidth = 3; g.stroke();
   { const pic = shIcon("btn-shield"); if (pic) { g.globalAlpha = ready || P.shield > 0 ? 1 : 0.5; g.drawImage(pic, x - 10, 11, 20, 20); g.globalAlpha = 1; } else shTextOut(g, "🛡️", x, 21, 14); }
-  if (!ready) shTextOut(g, String(Math.ceil(P.shieldCd)), x + 26, 21, 15, "#b9d6ff");
+  if (P.shieldCd > 0) shTextOut(g, String(Math.ceil(P.shieldCd)), x + 26, 21, 15, "#b9d6ff");
+  if (st.shields > 1) shTextOut(g, `×${P.charges}`, x + 14, 7, 11, P.charges ? "#8ff6ff" : "#7a8aa8");   // 🛡️ Double shield: charges left
+  if (shBuff(R) > 1.001) shTextOut(g, `💥 +${Math.round((shBuff(R) - 1) * 100)}%`, 172, 52, 13, "#ffb13b", "left");   // 🗑️ Junkyard damage bonus right now
   x += 52;
   // 🎁 special weapon
   if (P.special) { const pic = shIcon("pk-" + P.special); if (pic) { g.drawImage(pic, x, 8, 26, 26); shTextOut(g, `×${P.ammo}`, x + 30, 21, 17, "#fff", "left"); } else shTextOut(g, `${SH_SPECIAL[P.special].icon} ×${P.ammo}`, x, 21, 17, "#fff", "left"); }
@@ -1332,6 +1355,7 @@ function shShowEnd() {
         <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>${sxI("lives")}Lives lost: <b>${R.hits}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span><span>🔥 Best streak: <b>${R.bestStreak}</b>${R.newStreak ? " · 🏅 new record!" : ""}</span></div>
         ${E.loot ? shLootHtml(E) : `<div class="shEndReward">${E.money ? `<span>💰 <b>+${fmt(E.money)}</b></span>` : ""}<span>${shDustIco} <b>+${R.dust.toLocaleString()}</b> stardust</span></div>`}
         ${E.first ? `<p class="shFirst">⭐ First clear!${R.lv < SH_LEVELS.length ? ` Level ${R.lv + 1} is now open.` : " You beat every level!"}</p>` : ""}
+        ${E.first && R.L.junk ? `<p class="shFirst">🎨 Junkyard ship skins and 🗑️ Junkyard upgrades unlocked! Find them in the 🛸 Hangar and ⬆️ Upgrades.</p>` : ""}
         <div class="moneyRow" style="justify-content:center" ${E.loot && !E.opened ? "hidden" : ""}>
           ${R.lv < SH_LEVELS.length ? `<button class="btn big" data-shp="next">▶ Level ${R.lv + 1}</button>` : ""}
           <button class="btn" data-shp="again">${sxI("again")}<span>Play again</span></button><button class="btn ghost" data-shp="hangar">🛸 Hangar</button></div></div>`

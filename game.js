@@ -4329,8 +4329,29 @@ H("🧾 Phase 2: the Taxman's volleys, coins and gold laser. 8 rocks orbit him: 
 H("🏴‍☠️ Phase 3: starts with the barrage (find the gaps), then both pirate bosses' attacks, and he calls in a pirate gunboat from time to time.",
   "🏴‍☠️ Fase 3: empieza con el bombardeo (busca los huecos), luego usa los ataques de los dos jefes piratas y de vez en cuando llama a una cañonera pirata.");
 H("🔥 Phase 4: everything at once, with the orbiting rocks back.", "🔥 Fase 4: todo a la vez, y vuelven las rocas en órbita.");
-H("👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks. A special reward for this level is coming soon.",
-  "👑 <b>Nebula Strike: ¡nivel 6, El cementerio de jefes!</b> Ábrete paso durante 2 minutos entre chatarra y restos, y enfréntate al <b>Rey Chatarra</b>: el Cangrejo Chatarra reconstruido con los restos de los demás jefes, con 4 fases, un aspecto nuevo en cada una y los ataques de todos los jefes que has vencido. Cuidado con sus rocas en órbita. Pronto habrá una recompensa especial para este nivel.");
+H("👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks.",
+  "👑 <b>Nebula Strike: ¡nivel 6, El cementerio de jefes!</b> Ábrete paso durante 2 minutos entre chatarra y restos, y enfréntate al <b>Rey Chatarra</b>: el Cangrejo Chatarra reconstruido con los restos de los demás jefes, con 4 fases, un aspecto nuevo en cada una y los ataques de todos los jefes que has vencido. Cuidado con sus rocas en órbita.");
+/* 🗑️ Nebula Strike: the Junkyard */
+Object.assign(ES, { "Junkyard upgrades": "Mejoras del Desguace", "Double shield": "Escudo doble", "Shield fury": "Furia del escudo", "Scrap hull": "Casco de chatarra", "Last stand": "Última resistencia",
+  "Overcharged core": "Núcleo sobrecargado", "Opening shield": "Escudo inicial", "Bought": "Comprada", "Beat level 6 first": "Supera antes el nivel 6",
+  "Two shield charges: use them one after the other; each recharges on its own": "Dos cargas de escudo: úsalas una tras otra; cada una se recarga por separado",
+  "+20% damage while your shield is up and for 3 seconds after it ends": "+20 % de daño mientras tu escudo está activo y durante 3 segundos después",
+  "+1 life": "+1 vida", "+5% damage for every life you have lost": "+5 % de daño por cada vida perdida",
+  "Overdrive charges 2× faster": "La sobrecarga se llena el doble de rápido",
+  "Every run starts with a shield that blocks the first hit (your normal shield stays ready)": "Cada partida empieza con un escudo que bloquea el primer golpe (tu escudo normal sigue listo)",
+  "Scrap the King": "Destrona al Rey", "Beat the Scrap King in level 6 of Nebula Strike": "Derrota al Rey Chatarra en el nivel 6 de Nebula Strike",
+  "Junkyard skin: On": "Aspecto del Desguace: activado", "Junkyard skin: Off": "Aspecto del Desguace: desactivado",
+  "Junkyard ship skins and 🗑️ Junkyard upgrades unlocked! Find them in the 🛸 Hangar and ⬆️ Upgrades.": "¡Aspectos de nave y 🗑️ mejoras del Desguace desbloqueados! Están en el 🛸 Hangar y en ⬆️ Mejoras." });
+rx(String.raw`(Dart|Bulwark|Sovereign): (Double shield|Shield fury|Scrap hull|Last stand|Overcharged core|Opening shield)!`, (m, a, b) => `${a}: ${ES[b]}!`);
+rx(String.raw`The (Sparrow) has no Junkyard upgrades\. The Dart, Bulwark and Sovereign each have two\.`, "La $1 no tiene mejoras del Desguace. La Dart, la Bulwark y la Sovereign tienen dos cada una.");
+hrx(String.raw`Unique upgrades for each ship, salvaged from the Boss Graveyard\. One level each: (.+)`, "Mejoras únicas para cada nave, rescatadas del Cementerio de jefes. Un nivel cada una: $1");
+rx(String.raw`Buy · ([\d.,]+) \+ 🪙 (.+)`, "Comprar · $1 + 🪙 $2");
+hrx(String.raw`First clear: 🎨 <b>3 Junkyard ship skins<\/b> \+ 🗑️ <b>Junkyard upgrades<\/b> \+ (.+)`, "Primera victoria: 🎨 <b>3 aspectos de nave del Desguace</b> + 🗑️ <b>mejoras del Desguace</b> + $1");
+rx(String.raw`🎨 3 ship skins \+ 🗑️ Junkyard upgrades \+ ✨ ([\d.,]+)`, "🎨 3 aspectos de nave + 🗑️ mejoras del Desguace + ✨ $1");
+H(`🗑️ <b>Junkyard</b> (opens with the first clear of level 6): a 🎨 Junkyard skin for the Dart, Bulwark and Sovereign (turn it on or off in the 🛸 Hangar), and two unique upgrades for each of those ships in ⬆️ Upgrades. Each has one level and costs ✨ 5,000 stardust + 🪙 1 gcoin.`,
+  `🗑️ <b>Desguace</b> (se abre con la primera victoria en el nivel 6): un 🎨 aspecto del Desguace para la Dart, la Bulwark y la Sovereign (actívalo o desactívalo en el 🛸 Hangar) y dos mejoras únicas para cada una de esas naves en ⬆️ Mejoras. Cada una tiene un nivel y cuesta ✨ 5.000 de polvo estelar + 🪙 1 gcoin.`);
+H("🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unlock 🎨 Junkyard skins for the Dart, Bulwark and Sovereign (on or off in the Hangar) and 2 unique upgrades for each of them: Double shield and Shield fury (Dart), Scrap hull and Last stand (Bulwark), Overcharged core and Opening shield (Sovereign). Plus a new achievement for beating the Scrap King.",
+  "🗑️ <b>Nebula Strike: ¡el Desguace!</b> Vence una vez al Rey Chatarra para desbloquear 🎨 aspectos del Desguace para la Dart, la Bulwark y la Sovereign (actívalos o desactívalos en el Hangar) y 2 mejoras únicas para cada una: Escudo doble y Furia del escudo (Dart), Casco de chatarra y Última resistencia (Bulwark), Núcleo sobrecargado y Escudo inicial (Sovereign). Además, un logro nuevo por vencer al Rey Chatarra.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -12268,6 +12289,7 @@ var ACHIEVEMENTS = [
       { id: "shLv3",     icon: "👁️", name: "Tax evasion",         desc: "Beat The Taxman in level 3 of Nebula Strike",         goal: 1, get: () => (N().done || 0) >= 3 ? 1 : 0 },
       { id: "shLv4",     icon: "🏴‍☠️", name: "Pirate's bane",       desc: "Beat Admiral Dreadmaw in level 4 of Nebula Strike", goal: 1, get: () => (N().done || 0) >= 4 ? 1 : 0 },
       { id: "shLv5",     icon: "🗺️", name: "Survivor of the graveyard", desc: "Survive 5 minutes in level 5 of Nebula Strike", goal: 1, get: () => (N().done || 0) >= 5 ? 1 : 0 },
+      { id: "shLv6",     icon: "👑", name: "Scrap the King",      desc: "Beat the Scrap King in level 6 of Nebula Strike",     goal: 1, get: () => (N().done || 0) >= 6 ? 1 : 0 },
       { id: "shLoot10",  icon: "💰", name: "Treasure hunter",     desc: "Open 10 pirate loot boxes",                       goal: 10, get: () => N().loots || 0 },
       { id: "petLove",   icon: "💖", name: "Best friends",        desc: "Pet your pet 100 times",                          goal: 100, get: () => (state.pet && state.pet.pets) || 0 },
       { id: "petTaps",   icon: "🐾", name: "Paw power",           desc: "Let your pet tap the coin 10,000 times",          goal: 10000, get: () => (state.pet && state.pet.taps) || 0 },
@@ -12384,7 +12406,7 @@ var ACH_PICS = new Set(["nestFind", "nestAnnoy", "nestSlots", "nestPlinko", "nes
   "astro", "station", "wash3", "repair3", "salon3", "casino2", "hotel2", "warehouse5", "law10", "agents100", "mine1", "mine4", "port", "recruit", "artbiz", "sciUni", "sciLab", "parks2", "boost-energy-10", "boost-energy-100", "boost-pill-10", "boost-pill-100", "boost-influence-10", "boost-influence-100", "mineCoal", "mineSilver", "mineGold", "mineDiamond", "mineChest1", "mineLift1", "mineLift20", "gene10", "gene50", "satellite", "play-roulette-100", "play-roulette-1000", "play-blackjack-100", "play-blackjack-1000", "play-plinko-100", "play-plinko-1000", "play-climb-100", "play-climb-1000", "play-vp-100", "play-vp-1000", "play-uth-100", "play-uth-1000", "bac50", "bac100", "bac500", "bacStreak3", "gc50", "gc100", "gc500", "gcFree", "gcBuy",
   // 🚀 Nebula Strike
   "duelRps1", "duelRps5", "duelRps20", "duelDice1", "duelDice5", "duelDice20", "duelChest1", "duelChest5", "duelChest20", "duelRace1", "duelRace5", "duelRace20", "spMeet1", "spMeet6", "spFriend", "spAlly", "spGifts50", "spMeet9", "spAllies3", "spRoute1", "spSold1k", "rfOpen", "rfScan25", "rfLogs", "rfNyx", "rfNyxAlly",
-  "shLv1", "shLv2", "shLv3", "shLv4", "shLv5", "shLoot10", "petLove", "petTaps", "shPet", "shPerfect", "shBlock50", "shKill1k", "shWins10", "shFleet", "shMaxShip", "shDust5k"]);
+  "shLv1", "shLv2", "shLv3", "shLv4", "shLv5", "shLv6", "shLoot10", "petLove", "petTaps", "shPet", "shPerfect", "shBlock50", "shKill1k", "shWins10", "shFleet", "shMaxShip", "shDust5k"]);
 var achIcon = (a, cls = "") => {
   if (!ACH_PICS.has(a.id)) return a.icon;
   const diff = (a.id.match(/^art(easy|medium|hard)\d/) || [])[1];   // 🖼️ Art Gallery brushes: a dot shows Easy / Medium / Hard
@@ -13299,8 +13321,8 @@ function wikiArt() {
       but if you lose all your lives, the level starts over from the beginning.</p>
     ${wt(["Level", "Difficulty", "Length", "Boss", "First clear", "Later clears"], SH_LEVELS.map(L =>
       [`${L.n}: ${L.name}`, L.diff, L.time, L.survive ? t("None (survive 5 min)") : L.boss1 ? `${L.boss1} + ${L.boss}` : L.boss,
-        L.soon ? `✨ ${L.dustFirst} (🎁 special reward coming soon)` : L.loot ? `🏴‍☠️ Loot box + ✨ ${L.dustFirst}` : `${L.first} min of income + ✨ ${L.dustFirst}`,
-        L.soon ? `✨ ${L.dustAgain}` : L.loot ? `🏴‍☠️ Loot box + ✨ ${L.dustAgain}` : `${L.again} min of income + ✨ ${L.dustAgain}`]))}
+        L.junk ? `🎨 3 ship skins + 🗑️ Junkyard upgrades + ✨ ${L.dustFirst}` : L.loot ? `🏴‍☠️ Loot box + ✨ ${L.dustFirst}` : `${L.first} min of income + ✨ ${L.dustFirst}`,
+        L.junk ? `✨ ${L.dustAgain}` : L.loot ? `🏴‍☠️ Loot box + ✨ ${L.dustAgain}` : `${L.again} min of income + ✨ ${L.dustAgain}`]))}
     <p>🏴‍☠️ <b>Pirate loot box</b> (levels 4 and 5, every clear): after Captain Cutlass, the waves continue for about 2 more minutes before Admiral Dreadmaw. Beat him to open a loot box (after your first win you can also buy one in the hangar for ✨ 10,000 stardust):</p>
     <p>🗺️ <b>Level 5: Pirates' Lost Treasure</b> has no boss: survive for 5 minutes while it keeps getting busier. Watch out for 🦈 sea sharks, powder monkeys with big cannonballs, and cursed rocks and broken masts that can't be destroyed (your shots bounce off them, so fly around them). Survive to win the same pirate loot box.</p>
     <p>👑 <b>Level 6: The Boss Graveyard</b>: 2 minutes of busy waves among junk asteroids, wrecks and broken girders (they can't be destroyed), then the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses. He has 4 phases and a new look in each; at 75%, 50% and 25% health he pulls back for 2 seconds to bolt on new parts (he can't be hurt meanwhile). All his attacks are a bit faster than the originals, and he keeps his claw dash.</p>
@@ -13308,6 +13330,8 @@ function wikiArt() {
       <li>🧾 Phase 2: the Taxman's volleys, coins and gold laser. 8 rocks orbit him: 2 hits each, they block your shots and hurt to touch; break them all and they come back 3 seconds later. They drop stardust and fill ⚡ overdrive faster.</li>
       <li>🏴‍☠️ Phase 3: starts with the barrage (find the gaps), then both pirate bosses' attacks, and he calls in a pirate gunboat from time to time.</li>
       <li>🔥 Phase 4: everything at once, with the orbiting rocks back.</li></ul>
+    <p>🗑️ <b>Junkyard</b> (opens with the first clear of level 6): a 🎨 Junkyard skin for the Dart, Bulwark and Sovereign (turn it on or off in the 🛸 Hangar), and two unique upgrades for each of those ships in ⬆️ Upgrades. Each has one level and costs ✨ 5,000 stardust + 🪙 1 gcoin.</p>
+    ${typeof SH_JY === "object" ? wt(["Ship", "Upgrade", "Effect"], Object.keys(SH_JY).flatMap(id => SH_JY[id].map(U => [SH_SHIPS[id].name, `${U.icon} ${U.name}`, U.eff]))) : ""}
     ${wt(["Rarity", "Chance", "Prize"], shLootOdds().filter(T => T.p).map(T => [T.k === "pet" ? "🐾 Pet" : T.name, `${T.p}%`, T.k === "pet" ? "A pet that lives on your 💰 Income page (you can only have one; after that its chance goes to Epic)" : T.min[0] === T.min[1] ? `${T.min[0]} min of income` : `${T.min[0]}–${T.min[1]} min of income`]))}
     <p class="muted">The income reward uses the same base as the Gold Mine Dig (business income over the last minute).</p>
     <p>🛡️ <b>Shield:</b> usable every 15 sec. It stays up 1.5 sec and blocks the next hit (a shot, an enemy or a boss beam), then breaks. If nothing hits it in time, it's wasted.</p>
@@ -15511,7 +15535,8 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "6 December 2026", title: "Nebula Strike, Rush Hour and profiles", items: [
-    "👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks. A special reward for this level is coming soon.",
+    "🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unlock 🎨 Junkyard skins for the Dart, Bulwark and Sovereign (on or off in the Hangar) and 2 unique upgrades for each of them: Double shield and Shield fury (Dart), Scrap hull and Last stand (Bulwark), Overcharged core and Opening shield (Sovereign). Plus a new achievement for beating the Scrap King.",
+    "👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks.",
     "🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
     "🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
     "🐶 Two new profile pictures: the Champion bulldog and the Tycoon lion (they replace the Painter mouse and the Bunny gambler).",
@@ -18591,6 +18616,23 @@ var SH_UPS = {
                 eff: (l) => l ? `${l + 2} sec of super-fire when the bar is full` : "no overdrive" },
 };
 var SH_UP_IDS = Object.keys(SH_UPS);
+/* ----- 🗑️ JUNKYARD (opens with the first clear of level 6): a Junkyard skin for the Dart, Bulwark and Sovereign
+   (on / off in the hangar) and 2 unique one-level upgrades per ship, each ✨ 5,000 stardust + 1 gcoin ----- */
+SH.jy = SH.jy || {};       // { ship: { upgrade: true } }
+SH.skin = SH.skin || {};   // { ship: true } = the Junkyard skin is on
+var SH_JY_DUST = 5000, SH_JY_GC = 1;
+var SH_JY = {
+  dart:      [{ k: "shield2", icon: "🛡️", name: "Double shield",    eff: "Two shield charges: use them one after the other; each recharges on its own" },
+              { k: "fury",    icon: "🔥", name: "Shield fury",      eff: "+20% damage while your shield is up and for 3 seconds after it ends" }],
+  bulwark:   [{ k: "life",    icon: "❤️", name: "Scrap hull",       eff: "+1 life" },
+              { k: "rage",    icon: "💢", name: "Last stand",       eff: "+5% damage for every life you have lost" }],
+  sovereign: [{ k: "od2",     icon: "⚡", name: "Overcharged core", eff: "⚡ Overdrive charges 2× faster" },
+              { k: "openshield", icon: "🏁", name: "Opening shield", eff: "Every run starts with a shield that blocks the first hit (your normal shield stays ready)" }],
+};
+var shJyOpen = () => SH.done >= 6;
+var shJy = (ship, k) => !!(SH.jy[ship] && SH.jy[ship][k]);
+var shJyCan = () => SH.dust >= SH_JY_DUST && state.money >= SH_JY_GC * GCOIN;
+var shSkinImg = (id) => shJyOpen() && SH_JY[id] && SH.skin[id] ? `ship-${id}-junk` : `ship-${id}`;
 var shUp = (ship, k) => ((SH.up[ship] || {})[k] || 0);
 /* ⛏️ ore from the Gold Mine Dig 🏦 vault, needed on top of stardust for some levels (the same for every ship).
    Key = the level you are buying. */
@@ -18619,8 +18661,8 @@ var SH_LEVELS = [
   { n: 4, name: "Pirate's Cove",    boss: "Admiral Dreadmaw", boss1: "Captain Cutlass", img: "boss-dreadmaw", diff: "💀 Very hard", time: "about 5 min", len: 120, loot: true, dustFirst: 600, dustAgain: 150 },
   // 🗺️ survive 5 minutes (no boss); the same pirate loot box as level 4
   { n: 5, name: "Pirates' Lost Treasure", boss: null, img: "level5-map", diff: "💀 Very hard", time: "5 min", len: 300, survive: true, loot: true, dustFirst: 800, dustAgain: 200 },
-  // 👑 one big 4-phase boss fight after a short 2-minute stretch (the special reward comes later: stardust only for now)
-  { n: 6, name: "The Boss Graveyard", boss: "Scrap King", img: "boss-king1", diff: "☠️ Extreme", time: "about 7 min", len: 120, first: 0, again: 0, soon: true, dustFirst: 1200, dustAgain: 300 },
+  // 👑 one big 4-phase boss fight after a short 2-minute stretch; the first clear opens the 🗑️ Junkyard (3 ship skins + unique upgrades)
+  { n: 6, name: "The Boss Graveyard", boss: "Scrap King", img: "boss-king1", diff: "☠️ Extreme", time: "about 7 min", len: 120, first: 0, again: 0, junk: true, dustFirst: 1200, dustAgain: 300 },
 ];
 /* ----- 🏴‍☠️ PIRATE LOOT BOX (level 4): minutes of income by rarity, or the pet -----
    Once you have the pet, its 5% goes to Epic (you can only have one pet). */
@@ -18650,7 +18692,8 @@ var shDustIco = `<span class="shDustIco">✨</span>`;
 /* ----- 🛸 HANGAR PAGE ----- */
 // "!" on the side tabs: a ship you can buy now / an upgrade for your ship you can afford now
 var shShipBuyable = () => SH_SHIP_IDS.some(id => { const s = SH_SHIPS[id]; return !SH.owned.includes(id) && !(s.needs && SH.done < s.needs) && SH.dust >= s.price; });
-var shUpBuyable = () => SH_UP_IDS.some(k => { const c = shUpCost(SH.ship, k); return c && SH.dust >= c && shHasOre(shUpOre(SH.ship, k)); });
+var shUpBuyable = () => SH_UP_IDS.some(k => { const c = shUpCost(SH.ship, k); return c && SH.dust >= c && shHasOre(shUpOre(SH.ship, k)); })
+  || (shJyOpen() && (SH_JY[SH.ship] || []).some(U => !shJy(SH.ship, U.k)) && shJyCan());
 function renderShooter() {
   const v = $("shooterView"); if (!v) return;
   if (!shUnlocked()) {
@@ -18690,8 +18733,9 @@ function renderShooter() {
         <div class="shBossPic"><img src="assets/shooter/${L.img}.webp" alt="${L.boss || L.name}"></div>
         <h3>Level ${L.n}: ${L.name}</h3>
         <div class="muted">${L.diff} · ${L.time} · ${L.survive ? "No boss: <b>survive!</b>" : L.boss1 ? `Bosses: <b>${L.boss1}</b> and <b>${L.boss}</b>` : `Boss: <b>${L.boss}</b>`}</div>
-        <div class="shLvReward">${L.soon
-          ? `${shDustIco} ${done ? L.dustAgain : L.dustFirst} stardust · 🎁 a special reward is coming soon${done ? (SH.best[L.n] ? `<br>✅ Cleared · Best time ${shClock(SH.best[L.n])}` : "<br>✅ Cleared") : ""}${SH.bestScore[L.n] ? `${done ? " · " : "<br>"}⭐ Best score ${SH.bestScore[L.n].toLocaleString()}` : ""}`
+        <div class="shLvReward">${L.junk
+          ? done ? `✅ Cleared${SH.best[L.n] ? ` · Best time ${shClock(SH.best[L.n])}` : ""}${SH.bestScore[L.n] ? ` · ⭐ Best score ${SH.bestScore[L.n].toLocaleString()}` : ""}<br>Play again: ${shDustIco} ${L.dustAgain}`
+            : `First clear: 🎨 <b>3 Junkyard ship skins</b> + 🗑️ <b>Junkyard upgrades</b> + ${shDustIco} ${L.dustFirst}${SH.bestScore[L.n] ? `<br>⭐ Best score ${SH.bestScore[L.n].toLocaleString()}` : ""}`
           : L.loot
           ? `🏴‍☠️ Every clear: a <b>pirate loot box</b> (40–180 min of income${shHasPet() ? "" : " or a rare pet"}) + ${shDustIco} ${done ? L.dustAgain : L.dustFirst}${done ? (SH.best[L.n] ? `<br>✅ Cleared · Best time ${shClock(SH.best[L.n])}` : "<br>✅ Cleared") : ""}${SH.bestScore[L.n] ? `${done ? " · " : "<br>"}⭐ Best score ${SH.bestScore[L.n].toLocaleString()}` : ""}`
           : done
@@ -18708,9 +18752,10 @@ function renderShooter() {
         const s = SH_SHIPS[id], own = SH.owned.includes(id), sel = id === ship, locked = s.needs && SH.done < s.needs;
         const bar = (label, val) => `<div class="shBar"><span>${label}</span><i><b style="width:${Math.round(Math.min(1, val) * 100)}%"></b></i></div>`;
         return `<div class="shShip ${sel ? "sel" : ""} ${own ? "" : "notOwned"}">
-          <div class="shShipPic"><img src="assets/shooter/ship-${id}.webp" alt="${s.name}"></div>
+          <div class="shShipPic"><img src="assets/shooter/${shSkinImg(id)}.webp" alt="${s.name}"></div>
           <b>${s.name}</b><div class="muted shShipDesc">${s.desc}</div>
           ${bar("Speed", s.speed / 400)}${bar("Lives", s.hearts / 5)}${bar("Firepower", shDps(id) / 16)}
+          ${own && shJyOpen() && SH_JY[id] ? `<button class="btn small ghost shSkinBtn ${SH.skin[id] ? "on" : ""}" data-sh-skin="${id}">🎨 Junkyard skin: ${SH.skin[id] ? "On" : "Off"}</button>` : ""}
           ${sel ? `<button class="btn small" disabled>✅ Flying</button>`
             : own ? `<button class="btn small" data-sh-ship="${id}">🛸 Fly this ship</button>`
             : locked ? `<button class="btn small" disabled>🔒 Beat level ${s.needs} · ${shDustIco} ${s.price.toLocaleString()}</button>`
@@ -18740,10 +18785,36 @@ function renderShooter() {
           : `<div class="mineUpEff next">✅ Max level</div>`}
         </div>`;
       }).join("")}</div>
+      ${shJyHtml(ship)}
     </div></div></div></div>
     <p class="muted shStatsLine">Runs: ${SH.runs} · Levels won: ${SH.wins} · Enemies destroyed: ${SH.kills.toLocaleString()} · Hits blocked: ${SH.blocks} · Stardust earned: ${SH.dustAll.toLocaleString()} · Money earned: ${fmt(SH.earned)}${SH.bestStreak ? `<span class="shStreakRec"> · 🔥 Best streak: ${SH.bestStreak}</span>` : ""}</p>`;
 }
 
+// 🗑️ the ship's two Junkyard upgrades (under the normal ones)
+function shJyHtml(ship) {
+  const list = SH_JY[ship], open = shJyOpen();
+  const head = `<h3 class="shUpTitle">🗑️ Junkyard upgrades</h3>
+    <p class="muted">Unique upgrades for each ship, salvaged from the Boss Graveyard. One level each: ${shDustIco} ${SH_JY_DUST.toLocaleString()} + 🪙 ${fmt(SH_JY_GC * GCOIN)}.</p>`;
+  if (!list) return head + `<p class="muted">The ${SH_SHIPS[ship].name} has no Junkyard upgrades. The Dart, Bulwark and Sovereign each have two.</p>`;
+  return head + `<div class="mineUpGrid">${list.map(U => {
+    const pic = `<img class="ico mnUp" src="assets/icons/ico-sh-jy-${U.k}.webp" alt="" data-fb="${U.icon}">`, got = shJy(ship, U.k);
+    return `<div class="mineUp ${!open ? "locked" : got ? "maxed" : ""}">
+      <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">${!open ? "🔒" : got ? "✅" : "Lv 0/1"}</span></div>
+      <div class="mineUpEff">${U.eff}</div>
+      ${!open ? `<button class="btn small" disabled>🔒 Beat level 6 first</button>`
+        : got ? `<div class="mineUpEff next">✅ Bought</div>`
+        : `<button class="btn small" data-sh-jy="${U.k}" ${shJyCan() ? "" : "disabled"}>⬆️ Buy · ${shDustIco} ${SH_JY_DUST.toLocaleString()} + 🪙 ${fmt(SH_JY_GC * GCOIN)}</button>`}
+    </div>`;
+  }).join("")}</div>`;
+}
+function shBuyJy(k) {
+  const ship = SH.ship, U = (SH_JY[ship] || []).find(x => x.k === k);
+  if (!U || !shJyOpen() || shJy(ship, k) || !shJyCan()) return;
+  SH.dust -= SH_JY_DUST; state.money -= SH_JY_GC * GCOIN;
+  SH.jy[ship] = SH.jy[ship] || {}; SH.jy[ship][k] = true;
+  showNotice(`🗑️ ${SH_SHIPS[ship].name}: ${U.name}!`);
+  save(); updateCounter(); renderShooter();
+}
 function shBuyShip(id) {
   const s = SH_SHIPS[id];
   if (!s || SH.owned.includes(id) || (s.needs && SH.done < s.needs) || SH.dust < s.price) return;
@@ -18766,6 +18837,8 @@ $("shooterView").addEventListener("click", (e) => {
   const buy = t.closest("[data-sh-buy]"); if (buy && !buy.disabled) return shBuyShip(buy.dataset.shBuy);
   const sel = t.closest("[data-sh-ship]"); if (sel && SH.owned.includes(sel.dataset.shShip)) { SH.ship = sel.dataset.shShip; save(); return renderShooter(); }
   const up = t.closest("[data-sh-up]"); if (up && !up.disabled) return shBuyUp(up.dataset.shUp);
+  const jy = t.closest("[data-sh-jy]"); if (jy && !jy.disabled) return shBuyJy(jy.dataset.shJy);
+  const sk = t.closest("[data-sh-skin]"); if (sk && shJyOpen()) { const id = sk.dataset.shSkin; SH.skin[id] = !SH.skin[id]; save(); return renderShooter(); }
 });
 // ⌨️ change a key: click the button, then press the new key (Esc cancels)
 document.addEventListener("click", (e) => {
@@ -19170,7 +19243,7 @@ var SH_COMBO_COL = ["#ffffff", "#7ad7ff", "#8dff8a", "#ffd34d", "#ff7a3b"];
 var SH_OD_FULL = 40, SH_OD_RATE = 2.5;
 function shOdCharge(R, v) {
   if (!R.st.od || R.odT > 0 || R.od >= SH_OD_FULL) return;
-  R.od = Math.min(SH_OD_FULL, R.od + v);
+  R.od = Math.min(SH_OD_FULL, R.od + v * (R.st.odMul || 1));
   if (R.od >= SH_OD_FULL) shText(R.p.x, R.p.y - 70, t("⚡ OVERDRIVE READY!"), "#ffb13b");
 }
 function shUseOverdrive(R) {
@@ -19182,9 +19255,11 @@ function shUseOverdrive(R) {
 var shBossList = (R) => R.cfg.bosses || (R.cfg.boss ? [R.cfg.boss] : []);
 function shStats() {
   const id = SH.ship, s = SH_SHIPS[id], u = (k) => shUp(id, k);
-  return { id, speed: s.speed, hearts: s.hearts + u("hull"), dmg: s.dmg * (1 + 0.15 * u("dmg")), dmgMul: 1 + 0.15 * u("dmg"),
+  return { id, speed: s.speed, hearts: s.hearts + u("hull") + (shJy(id, "life") ? 1 : 0), dmg: s.dmg * (1 + 0.15 * u("dmg")), dmgMul: 1 + 0.15 * u("dmg"),
     rate: s.rate * (1 + 0.1 * u("rate")), shieldCd: 15 - u("shieldCd"), shieldTime: 1.5 + 0.1 * u("shieldTime"),
-    ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: "ship-" + id };
+    ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: shSkinImg(id),
+    // 🗑️ Junkyard upgrades
+    shields: shJy(id, "shield2") ? 2 : 1, fury: shJy(id, "fury"), rage: shJy(id, "rage"), odMul: shJy(id, "od2") ? 2 : 1, openShield: shJy(id, "openshield") };
 }
 
 /* ---------------------------------------------------------------------
@@ -19195,7 +19270,7 @@ function shStart(lv) {
   if (state.gameFull) gfEnter("sh");   // ⛶ "Play in full screen" (Play is a click, so the browser allows it)
   const st = shStats(), L = SH_LEVELS[lv - 1], cfg = SH_CFG[lv - 1];
   shR = { lv, L, cfg, st, t: 0, phase: "intro", bgX: 0,
-    p: { x: 150, y: SHH / 2, hearts: st.hearts, inv: 2, cool: 0, shield: 0, shieldCd: 0, special: null, ammo: 0, spCool: 0, tdx: 0, tdy: 0 },
+    p: { x: 150, y: SHH / 2, hearts: st.hearts, inv: 2, cool: 0, shield: 0, shieldCd: 0, charges: st.shields, furyT: 0, open: st.openShield, special: null, ammo: 0, spCool: 0, tdx: 0, tdy: 0 },
     en: [], pb: [], eb: [], fx: [], pk: [], beams: [], laser: 0, boss: null,
     nextWave: 3, nextCarrier: 16, segStart: 0, bossIdx: 0, kills: 0, streak: 0, bestStreak: 0, mult: 1, od: 0, odT: 0, odUsed: 0, dust: 0, score: 0, hits: 0, blocks: 0, shake: 0, banner: null, paused: false, end: null,
     stars: Array.from({ length: 90 }, (_, i) => ({ x: Math.random() * SHW, y: Math.random() * SHH, z: i % 3 })),
@@ -19332,8 +19407,13 @@ function shEnemyShot(x, y, ang, spd, kind = "eb", o = {}) {
 }
 var shAim = (x, y) => Math.atan2(shR.p.y - y, shR.p.x - x);
 function shPlayerShot(x, y, vx, vy, dmg, kind, r) { shR.pb.push({ x, y, vx, vy, dmg, kind, r }); }
+// 🗑️ Junkyard damage bonuses: Dart's shield fury (+20% with the shield up and 3 s after), Bulwark's last stand (+5% per lost life)
+function shBuff(R) {
+  const P = R.p, st = R.st;
+  return (st.fury && (P.shield > 0 || P.furyT > 0) ? 1.2 : 1) * (st.rage ? 1 + 0.05 * Math.max(0, st.hearts - P.hearts) : 1);
+}
 function shGun(R) {
-  const P = R.p, st = R.st, nx = P.x + st.w * 0.42;
+  const P = R.p, st = { ...R.st, dmg: R.st.dmg * shBuff(R) }, nx = P.x + st.w * 0.42;
   if (st.gun === "single") shPlayerShot(nx, P.y + 3, 760, 0, st.dmg, "single", 5);
   if (st.gun === "twin") { shPlayerShot(nx, P.y - 4, 900, 0, st.dmg, "twin", 4); shPlayerShot(nx, P.y + 6, 900, 0, st.dmg, "twin", 4); }
   if (st.gun === "heavy") { shPlayerShot(nx, P.y - 9, 620, 0, st.dmg, "heavy", 7); shPlayerShot(nx, P.y + 9, 620, 0, st.dmg, "heavy", 7); }
@@ -19346,7 +19426,7 @@ function shGun(R) {
 }
 function shUseSpecial(R) {
   const P = R.p; if (!P.special || P.ammo <= 0 || P.spCool > 0 || R.phase === "dead") return;
-  const S = SH_SPECIAL[P.special], m = R.st.dmgMul, nx = P.x + R.st.w * 0.4;
+  const S = SH_SPECIAL[P.special], m = R.st.dmgMul * shBuff(R), nx = P.x + R.st.w * 0.4;
   P.spCool = S.cd; P.ammo--;
   if (P.special === "missile") shPlayerShot(nx, P.y, 420, 0, 8 * m, "missile", 8);
   if (P.special === "laser") R.laser = 0.6;
@@ -19355,8 +19435,9 @@ function shUseSpecial(R) {
   if (P.ammo <= 0) P.special = null;
 }
 function shUseShield(R) {
-  const P = R.p; if (P.shieldCd > 0 || R.phase === "dead" || R.end) return;
-  P.shield = R.st.shieldTime; P.shieldCd = R.st.shieldCd;
+  const P = R.p; if (P.charges <= 0 || P.shield > 0 || R.phase === "dead" || R.end) return;
+  P.charges--; P.shield = R.st.shieldTime;
+  if (P.shieldCd <= 0) P.shieldCd = R.st.shieldCd;   // 🛡️ charges recharge one at a time (the Dart's Double shield has 2)
 }
 
 /* ---------------------------------------------------------------------
@@ -19414,6 +19495,12 @@ function shHitEnemy(e, dmg) {
 function shHurt(R) {
   const P = R.p;
   if (P.inv > 0 || R.phase === "dead" || R.end) return false;
+  if (P.open) {   // 🏁 the Sovereign's opening shield: blocks the first hit of the run
+    P.open = false; P.inv = 0.6; R.blocks++; SH.blocks++;
+    shRing(P.x, P.y, 70, "rgba(255,215,90,0.95)"); shFx(P.x, P.y, 14, "#ffe08a", 200, 3);
+    shText(P.x, P.y - 40, t("BLOCKED!"), "#ffe08a");
+    return "blocked";
+  }
   if (P.shield > 0) {
     P.shield = 0; P.inv = 0.6; R.blocks++; SH.blocks++;
     shRing(P.x, P.y, 70, "rgba(120,240,255,0.95)"); shFx(P.x, P.y, 14, "#8ff6ff", 200, 3);
@@ -19826,8 +19913,8 @@ function shUpdate(dt) {
     const maxX = R.boss && R.boss.away ? SHW - st.w * 0.45 : R.boss && !R.boss.dead ? Math.min(SHW * 0.7, R.boss.def.hx - R.boss.w * 0.5 - 40) : SHW * 0.7;   // the whole screen while the boss is away
     P.x = shClamp(P.x, st.w * 0.45, Math.max(st.w * 0.45, maxX)); P.y = shClamp(P.y, 48, SHH - 20);
     P.cool -= dt; P.spCool -= dt; P.inv -= dt;
-    if (P.shield > 0) P.shield -= dt;
-    if (P.shieldCd > 0) P.shieldCd -= dt;
+    if (P.shield > 0) { P.shield -= dt; P.furyT = 3; } else if (P.furyT > 0) P.furyT -= dt;
+    if (P.shieldCd > 0 && (P.shieldCd -= dt) <= 0) { P.charges = Math.min(st.shields, P.charges + 1); if (P.charges < st.shields) P.shieldCd = st.shieldCd; }
     if (R.odT > 0) R.odT = Math.max(0, R.odT - dt);
     if (R.multPop > 0) R.multPop = Math.max(0, R.multPop - dt * 2);
     const firing = (SH.auto || shKeys.Space || shKeys.KeyJ || R.touching || R.odT > 0) && R.phase !== "intro" && R.phase !== "won";
@@ -19930,7 +20017,7 @@ function shUpdate(dt) {
   // ⚡ laser: everything on the ship's line takes damage; enemy shots on it are erased
   if (R.laser > 0) {
     R.laser -= dt;
-    const dps = 60 * st.dmgMul;
+    const dps = 60 * st.dmgMul * shBuff(R);
     for (const e of R.en) if (!e.dead && e.x > P.x && Math.abs(e.y - P.y) < e.r + 14) shHitEnemy(e, dps * dt);
     if (b && b.inv <= 0 && bc.some(([cx, cy, cr]) => cx > P.x && Math.abs(cy - P.y) < cr + 14)) { b.hp -= dps * dt; b.flash = 0.05; shOdCharge(R, dps * dt / b.max * 50); if (b.hp <= 0) shBossKilled(R, b); }
     for (const s of R.eb) if (s.x > P.x && Math.abs(s.y - P.y) < 18) s.dead = true;
@@ -20278,6 +20365,13 @@ function shDraw() {
       }
       shDrawImg(g, st.img, P.x, P.y, st.w);
     }
+    if (P.open && P.shield <= 0) {   // 🏁 opening shield: a thin gold bubble
+      const r = st.w * 0.6;
+      g.save(); g.globalAlpha = 0.55 + 0.15 * Math.sin(R.t * 4);
+      g.fillStyle = shRad(g, P.x, P.y, r * 0.5, r, ["rgba(255,215,90,0.03)", "rgba(255,215,90,0.15)", "rgba(255,235,150,0.5)"]);
+      g.beginPath(); g.ellipse(P.x, P.y, r, r * 0.72, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(255,225,120,0.9)"; g.lineWidth = 2; g.stroke(); g.restore();
+    }
     if (P.shield > 0) {
       const k = P.shield < 0.4 ? (Math.floor(R.t * 16) % 2 ? 0.3 : 0.9) : 0.9, r = st.w * 0.62;
       g.save(); g.globalAlpha = k;
@@ -20308,11 +20402,13 @@ function shDrawHud(g, R) {
   for (let i = 0; i < st.hearts; i++) shHeart(g, 22 + i * 26, 21, 10, i < P.hearts);
   // 🛡️ shield
   let x = 30 + st.hearts * 26 + 14;
-  const ready = P.shieldCd <= 0, k = ready ? 1 : 1 - P.shieldCd / st.shieldCd;
+  const ready = P.charges > 0, k = P.shieldCd <= 0 ? 1 : 1 - P.shieldCd / st.shieldCd;
   g.beginPath(); g.arc(x, 20, 14, 0, Math.PI * 2); g.fillStyle = P.shield > 0 ? "rgba(120,240,255,0.6)" : ready ? "rgba(80,200,255,0.35)" : "rgba(255,255,255,0.08)"; g.fill();
   g.beginPath(); g.arc(x, 20, 14, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2); g.strokeStyle = ready ? "#8ff6ff" : "#5c7a99"; g.lineWidth = 3; g.stroke();
   { const pic = shIcon("btn-shield"); if (pic) { g.globalAlpha = ready || P.shield > 0 ? 1 : 0.5; g.drawImage(pic, x - 10, 11, 20, 20); g.globalAlpha = 1; } else shTextOut(g, "🛡️", x, 21, 14); }
-  if (!ready) shTextOut(g, String(Math.ceil(P.shieldCd)), x + 26, 21, 15, "#b9d6ff");
+  if (P.shieldCd > 0) shTextOut(g, String(Math.ceil(P.shieldCd)), x + 26, 21, 15, "#b9d6ff");
+  if (st.shields > 1) shTextOut(g, `×${P.charges}`, x + 14, 7, 11, P.charges ? "#8ff6ff" : "#7a8aa8");   // 🛡️ Double shield: charges left
+  if (shBuff(R) > 1.001) shTextOut(g, `💥 +${Math.round((shBuff(R) - 1) * 100)}%`, 172, 52, 13, "#ffb13b", "left");   // 🗑️ Junkyard damage bonus right now
   x += 52;
   // 🎁 special weapon
   if (P.special) { const pic = shIcon("pk-" + P.special); if (pic) { g.drawImage(pic, x, 8, 26, 26); shTextOut(g, `×${P.ammo}`, x + 30, 21, 17, "#fff", "left"); } else shTextOut(g, `${SH_SPECIAL[P.special].icon} ×${P.ammo}`, x, 21, 17, "#fff", "left"); }
@@ -20429,6 +20525,7 @@ function shShowEnd() {
         <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>${sxI("lives")}Lives lost: <b>${R.hits}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span><span>🔥 Best streak: <b>${R.bestStreak}</b>${R.newStreak ? " · 🏅 new record!" : ""}</span></div>
         ${E.loot ? shLootHtml(E) : `<div class="shEndReward">${E.money ? `<span>💰 <b>+${fmt(E.money)}</b></span>` : ""}<span>${shDustIco} <b>+${R.dust.toLocaleString()}</b> stardust</span></div>`}
         ${E.first ? `<p class="shFirst">⭐ First clear!${R.lv < SH_LEVELS.length ? ` Level ${R.lv + 1} is now open.` : " You beat every level!"}</p>` : ""}
+        ${E.first && R.L.junk ? `<p class="shFirst">🎨 Junkyard ship skins and 🗑️ Junkyard upgrades unlocked! Find them in the 🛸 Hangar and ⬆️ Upgrades.</p>` : ""}
         <div class="moneyRow" style="justify-content:center" ${E.loot && !E.opened ? "hidden" : ""}>
           ${R.lv < SH_LEVELS.length ? `<button class="btn big" data-shp="next">▶ Level ${R.lv + 1}</button>` : ""}
           <button class="btn" data-shp="again">${sxI("again")}<span>Play again</span></button><button class="btn ghost" data-shp="hangar">🛸 Hangar</button></div></div>`

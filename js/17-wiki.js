@@ -393,8 +393,8 @@ function wikiArt() {
       but if you lose all your lives, the level starts over from the beginning.</p>
     ${wt(["Level", "Difficulty", "Length", "Boss", "First clear", "Later clears"], SH_LEVELS.map(L =>
       [`${L.n}: ${L.name}`, L.diff, L.time, L.survive ? t("None (survive 5 min)") : L.boss1 ? `${L.boss1} + ${L.boss}` : L.boss,
-        L.soon ? `✨ ${L.dustFirst} (🎁 special reward coming soon)` : L.loot ? `🏴‍☠️ Loot box + ✨ ${L.dustFirst}` : `${L.first} min of income + ✨ ${L.dustFirst}`,
-        L.soon ? `✨ ${L.dustAgain}` : L.loot ? `🏴‍☠️ Loot box + ✨ ${L.dustAgain}` : `${L.again} min of income + ✨ ${L.dustAgain}`]))}
+        L.junk ? `🎨 3 ship skins + 🗑️ Junkyard upgrades + ✨ ${L.dustFirst}` : L.loot ? `🏴‍☠️ Loot box + ✨ ${L.dustFirst}` : `${L.first} min of income + ✨ ${L.dustFirst}`,
+        L.junk ? `✨ ${L.dustAgain}` : L.loot ? `🏴‍☠️ Loot box + ✨ ${L.dustAgain}` : `${L.again} min of income + ✨ ${L.dustAgain}`]))}
     <p>🏴‍☠️ <b>Pirate loot box</b> (levels 4 and 5, every clear): after Captain Cutlass, the waves continue for about 2 more minutes before Admiral Dreadmaw. Beat him to open a loot box (after your first win you can also buy one in the hangar for ✨ 10,000 stardust):</p>
     <p>🗺️ <b>Level 5: Pirates' Lost Treasure</b> has no boss: survive for 5 minutes while it keeps getting busier. Watch out for 🦈 sea sharks, powder monkeys with big cannonballs, and cursed rocks and broken masts that can't be destroyed (your shots bounce off them, so fly around them). Survive to win the same pirate loot box.</p>
     <p>👑 <b>Level 6: The Boss Graveyard</b>: 2 minutes of busy waves among junk asteroids, wrecks and broken girders (they can't be destroyed), then the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses. He has 4 phases and a new look in each; at 75%, 50% and 25% health he pulls back for 2 seconds to bolt on new parts (he can't be hurt meanwhile). All his attacks are a bit faster than the originals, and he keeps his claw dash.</p>
@@ -402,6 +402,8 @@ function wikiArt() {
       <li>🧾 Phase 2: the Taxman's volleys, coins and gold laser. 8 rocks orbit him: 2 hits each, they block your shots and hurt to touch; break them all and they come back 3 seconds later. They drop stardust and fill ⚡ overdrive faster.</li>
       <li>🏴‍☠️ Phase 3: starts with the barrage (find the gaps), then both pirate bosses' attacks, and he calls in a pirate gunboat from time to time.</li>
       <li>🔥 Phase 4: everything at once, with the orbiting rocks back.</li></ul>
+    <p>🗑️ <b>Junkyard</b> (opens with the first clear of level 6): a 🎨 Junkyard skin for the Dart, Bulwark and Sovereign (turn it on or off in the 🛸 Hangar), and two unique upgrades for each of those ships in ⬆️ Upgrades. Each has one level and costs ✨ 5,000 stardust + 🪙 1 gcoin.</p>
+    ${typeof SH_JY === "object" ? wt(["Ship", "Upgrade", "Effect"], Object.keys(SH_JY).flatMap(id => SH_JY[id].map(U => [SH_SHIPS[id].name, `${U.icon} ${U.name}`, U.eff]))) : ""}
     ${wt(["Rarity", "Chance", "Prize"], shLootOdds().filter(T => T.p).map(T => [T.k === "pet" ? "🐾 Pet" : T.name, `${T.p}%`, T.k === "pet" ? "A pet that lives on your 💰 Income page (you can only have one; after that its chance goes to Epic)" : T.min[0] === T.min[1] ? `${T.min[0]} min of income` : `${T.min[0]}–${T.min[1]} min of income`]))}
     <p class="muted">The income reward uses the same base as the Gold Mine Dig (business income over the last minute).</p>
     <p>🛡️ <b>Shield:</b> usable every 15 sec. It stays up 1.5 sec and blocks the next hit (a shot, an enemy or a boss beam), then breaks. If nothing hits it in time, it's wasted.</p>

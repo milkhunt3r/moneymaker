@@ -2951,8 +2951,29 @@ H("🧾 Phase 2: the Taxman's volleys, coins and gold laser. 8 rocks orbit him: 
 H("🏴‍☠️ Phase 3: starts with the barrage (find the gaps), then both pirate bosses' attacks, and he calls in a pirate gunboat from time to time.",
   "🏴‍☠️ Fase 3: empieza con el bombardeo (busca los huecos), luego usa los ataques de los dos jefes piratas y de vez en cuando llama a una cañonera pirata.");
 H("🔥 Phase 4: everything at once, with the orbiting rocks back.", "🔥 Fase 4: todo a la vez, y vuelven las rocas en órbita.");
-H("👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks. A special reward for this level is coming soon.",
-  "👑 <b>Nebula Strike: ¡nivel 6, El cementerio de jefes!</b> Ábrete paso durante 2 minutos entre chatarra y restos, y enfréntate al <b>Rey Chatarra</b>: el Cangrejo Chatarra reconstruido con los restos de los demás jefes, con 4 fases, un aspecto nuevo en cada una y los ataques de todos los jefes que has vencido. Cuidado con sus rocas en órbita. Pronto habrá una recompensa especial para este nivel.");
+H("👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks.",
+  "👑 <b>Nebula Strike: ¡nivel 6, El cementerio de jefes!</b> Ábrete paso durante 2 minutos entre chatarra y restos, y enfréntate al <b>Rey Chatarra</b>: el Cangrejo Chatarra reconstruido con los restos de los demás jefes, con 4 fases, un aspecto nuevo en cada una y los ataques de todos los jefes que has vencido. Cuidado con sus rocas en órbita.");
+/* 🗑️ Nebula Strike: the Junkyard */
+Object.assign(ES, { "Junkyard upgrades": "Mejoras del Desguace", "Double shield": "Escudo doble", "Shield fury": "Furia del escudo", "Scrap hull": "Casco de chatarra", "Last stand": "Última resistencia",
+  "Overcharged core": "Núcleo sobrecargado", "Opening shield": "Escudo inicial", "Bought": "Comprada", "Beat level 6 first": "Supera antes el nivel 6",
+  "Two shield charges: use them one after the other; each recharges on its own": "Dos cargas de escudo: úsalas una tras otra; cada una se recarga por separado",
+  "+20% damage while your shield is up and for 3 seconds after it ends": "+20 % de daño mientras tu escudo está activo y durante 3 segundos después",
+  "+1 life": "+1 vida", "+5% damage for every life you have lost": "+5 % de daño por cada vida perdida",
+  "Overdrive charges 2× faster": "La sobrecarga se llena el doble de rápido",
+  "Every run starts with a shield that blocks the first hit (your normal shield stays ready)": "Cada partida empieza con un escudo que bloquea el primer golpe (tu escudo normal sigue listo)",
+  "Scrap the King": "Destrona al Rey", "Beat the Scrap King in level 6 of Nebula Strike": "Derrota al Rey Chatarra en el nivel 6 de Nebula Strike",
+  "Junkyard skin: On": "Aspecto del Desguace: activado", "Junkyard skin: Off": "Aspecto del Desguace: desactivado",
+  "Junkyard ship skins and 🗑️ Junkyard upgrades unlocked! Find them in the 🛸 Hangar and ⬆️ Upgrades.": "¡Aspectos de nave y 🗑️ mejoras del Desguace desbloqueados! Están en el 🛸 Hangar y en ⬆️ Mejoras." });
+rx(String.raw`(Dart|Bulwark|Sovereign): (Double shield|Shield fury|Scrap hull|Last stand|Overcharged core|Opening shield)!`, (m, a, b) => `${a}: ${ES[b]}!`);
+rx(String.raw`The (Sparrow) has no Junkyard upgrades\. The Dart, Bulwark and Sovereign each have two\.`, "La $1 no tiene mejoras del Desguace. La Dart, la Bulwark y la Sovereign tienen dos cada una.");
+hrx(String.raw`Unique upgrades for each ship, salvaged from the Boss Graveyard\. One level each: (.+)`, "Mejoras únicas para cada nave, rescatadas del Cementerio de jefes. Un nivel cada una: $1");
+rx(String.raw`Buy · ([\d.,]+) \+ 🪙 (.+)`, "Comprar · $1 + 🪙 $2");
+hrx(String.raw`First clear: 🎨 <b>3 Junkyard ship skins<\/b> \+ 🗑️ <b>Junkyard upgrades<\/b> \+ (.+)`, "Primera victoria: 🎨 <b>3 aspectos de nave del Desguace</b> + 🗑️ <b>mejoras del Desguace</b> + $1");
+rx(String.raw`🎨 3 ship skins \+ 🗑️ Junkyard upgrades \+ ✨ ([\d.,]+)`, "🎨 3 aspectos de nave + 🗑️ mejoras del Desguace + ✨ $1");
+H(`🗑️ <b>Junkyard</b> (opens with the first clear of level 6): a 🎨 Junkyard skin for the Dart, Bulwark and Sovereign (turn it on or off in the 🛸 Hangar), and two unique upgrades for each of those ships in ⬆️ Upgrades. Each has one level and costs ✨ 5,000 stardust + 🪙 1 gcoin.`,
+  `🗑️ <b>Desguace</b> (se abre con la primera victoria en el nivel 6): un 🎨 aspecto del Desguace para la Dart, la Bulwark y la Sovereign (actívalo o desactívalo en el 🛸 Hangar) y dos mejoras únicas para cada una de esas naves en ⬆️ Mejoras. Cada una tiene un nivel y cuesta ✨ 5.000 de polvo estelar + 🪙 1 gcoin.`);
+H("🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unlock 🎨 Junkyard skins for the Dart, Bulwark and Sovereign (on or off in the Hangar) and 2 unique upgrades for each of them: Double shield and Shield fury (Dart), Scrap hull and Last stand (Bulwark), Overcharged core and Opening shield (Sovereign). Plus a new achievement for beating the Scrap King.",
+  "🗑️ <b>Nebula Strike: ¡el Desguace!</b> Vence una vez al Rey Chatarra para desbloquear 🎨 aspectos del Desguace para la Dart, la Bulwark y la Sovereign (actívalos o desactívalos en el Hangar) y 2 mejoras únicas para cada una: Escudo doble y Furia del escudo (Dart), Casco de chatarra y Última resistencia (Bulwark), Núcleo sobrecargado y Escudo inicial (Sovereign). Además, un logro nuevo por vencer al Rey Chatarra.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
