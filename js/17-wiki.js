@@ -80,6 +80,23 @@ function wikiIncome() {
     ${wt(["Business", "Price", "Max", "Staff", "Worker income", "Unlock"], biz)}
     <h3>👤 Worker traits</h3>
     ${wt(["Trait", "Effect", "Businesses", "Chance"], traitRows)}
+    <h3>🏷️ Worker labels (what you see next to a worker)</h3>
+    ${wt(["Label", "Meaning"], [
+      ["⭐ boosted", "A Leader doubled this worker's income this second."],
+      ["🧑‍🏫 mentored", "A Mentor doubled the lowest-paid worker: this one."],
+      ["🛎️ served", "A Concierge doubled this worker: each Concierge doubles the 2 best-paid co-workers, so the top earners can be doubled several times."],
+      ["🛎️ off duty", `Only ${CONCIERGE_MAX} Concierges per hotel can work at once (Copycats copying a Concierge count too). The others are off duty: they earn their own pay but boost nobody.`],
+      ["🎓 50–200%", "An Apprentice: starts at half pay and gets better every minute, up to double."],
+      ["🦉☀️ awake or sleepy", "Night owls and morning people: double pay for 10 seconds, then half pay for 10 seconds."],
+      ["✋ quick!", "Quick hands: double pay every 5th second."],
+      ["🧳 VIP tip!", "A VIP guest tipped: ×20 this second."],
+      ["🤑 scammed! / 🚔 caught!", "A Scammer: sometimes triple pay, sometimes caught and losing three times the pay."],
+      ["😢 bullied", "A Bully took this worker's pay this second."],
+      ["😴 slacking / 🧹 kept busy", "A Lazy worker earned nothing; a Cleaner kept a Lazy worker busy so they earned normally."],
+      ["🥵 burnt out", "A Hard worker needs 10 seconds of rest and earns nothing."],
+      ["😡 complaint", "An Overcharger got a complaint: nothing for 15 seconds."],
+      ["as ⭐ Leader (Copycat)", "A Copycat copies the trait of a co-worker and works exactly like it (it picks someone new every now and then)."],
+    ])}
     <h3>🧮 Accountants (one per business)</h3>
     ${wt(["Accountant", "Effect"], Object.entries(ACCOUNTANTS).map(([k, a]) => [`${staffIco(k, a)}${a.name}`, a.desc]))}
     <h3>🤝 HR managers (one per business)</h3>

@@ -4347,7 +4347,7 @@ rx(String.raw`The (Sparrow) has no Junkyard upgrades\. The Dart, Bulwark and Sov
 hrx(String.raw`Unique upgrades for each ship, salvaged from the Boss Graveyard\. One level each: (.+)`, "Mejoras únicas para cada nave, rescatadas del Cementerio de jefes. Un nivel cada una: $1");
 rx(String.raw`Buy · ([\d.,]+) \+ 🪙 (.+)`, "Comprar · $1 + 🪙 $2");
 hrx(String.raw`First clear: 🎨 <b>3 Junkyard ship skins<\/b> \+ 🗑️ <b>Junkyard upgrades<\/b> \+ (.+)`, "Primera victoria: 🎨 <b>3 aspectos de nave del Desguace</b> + 🗑️ <b>mejoras del Desguace</b> + $1");
-rx(String.raw`🎨 3 ship skins \+ 🗑️ Junkyard upgrades \+ ✨ ([\d.,]+)`, "🎨 3 aspectos de nave + 🗑️ mejoras del Desguace + ✨ $1");
+rx(String.raw`(?:🎨 )?3 ship skins \+ 🗑️ Junkyard upgrades \+ ✨ ([\d.,]+)`, "3 aspectos de nave + 🗑️ mejoras del Desguace + ✨ $1");
 H(`🗑️ <b>Junkyard</b> (opens with the first clear of level 6): a 🎨 Junkyard skin for the Dart, Bulwark and Sovereign (turn it on or off in the 🛸 Hangar), and two unique upgrades for each of those ships in ⬆️ Upgrades. Each has one level and costs ✨ 5,000 stardust + 🪙 1 gcoin.`,
   `🗑️ <b>Desguace</b> (se abre con la primera victoria en el nivel 6): un 🎨 aspecto del Desguace para la Dart, la Bulwark y la Sovereign (actívalo o desactívalo en el 🛸 Hangar) y dos mejoras únicas para cada una de esas naves en ⬆️ Mejoras. Cada una tiene un nivel y cuesta ✨ 5.000 de polvo estelar + 🪙 1 gcoin.`);
 H("🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unlock 🎨 Junkyard skins for the Dart, Bulwark and Sovereign (on or off in the Hangar) and 2 unique upgrades for each of them: Double shield and Shield fury (Dart), Scrap hull and Last stand (Bulwark), Overcharged core and Opening shield (Sovereign). Plus a new achievement for beating the Scrap King.",
@@ -4400,6 +4400,42 @@ H("Every ship has its own upgrades. They are paid with <span>✨</span> stardust
 Object.assign(ES, { "Switch this upgrade off for this ship": "Desactivar esta mejora en esta nave", "Switch this upgrade back on": "Volver a activar esta mejora" });
 H("⛔ Nebula Strike: you can now switch any bought upgrade off (and back on) for each ship in ⬆️ Upgrades, including the Junkyard ones, for challenge runs.",
   "⛔ Nebula Strike: ahora puedes desactivar (y volver a activar) cualquier mejora comprada de cada nave en ⬆️ Mejoras, incluidas las del Desguace, para partidas de desafío.");
+/* 🏷️ wiki: worker labels */
+Object.assign(ES, {
+  "Worker labels (what you see next to a worker)": "Etiquetas de los trabajadores (lo que ves junto a cada trabajador)",
+  "Label": "Etiqueta",
+  "Meaning": "Significado",
+  "boosted": "potenciado",
+  "A Leader doubled this worker\"s income this second.": "Un Líder ha duplicado los ingresos de este trabajador en este segundo.",
+  "mentored": "tutelado",
+  "A Mentor doubled the lowest-paid worker: this one.": "Un Mentor ha duplicado al trabajador que menos gana: este.",
+  "served": "atendido",
+  "A Concierge doubled this worker: each Concierge doubles the 2 best-paid co-workers, so the top earners can be doubled several times.": "Un Conserje ha duplicado a este trabajador: cada Conserje duplica a los 2 compañeros que más ganan, así que los que más ganan pueden duplicarse varias veces.",
+  "off duty": "fuera de servicio",
+  "Only 5 Concierges per hotel can work at once (Copycats copying a Concierge count too). The others are off duty: they earn their own pay but boost nobody.": "Solo 5 Conserjes por hotel pueden trabajar a la vez (los Imitadores que copian a un Conserje también cuentan). Los demás están fuera de servicio: cobran su sueldo pero no potencian a nadie.",
+  "50–200%": "50–200 %",
+  "An Apprentice: starts at half pay and gets better every minute, up to double.": "Un Aprendiz: empieza cobrando la mitad y mejora cada minuto, hasta el doble.",
+  "awake or sleepy": "despierto o con sueño",
+  "Night owls and morning people: double pay for 10 seconds, then half pay for 10 seconds.": "Nocturnos y madrugadores: sueldo doble durante 10 segundos y luego la mitad durante 10 segundos.",
+  "quick!": "¡rápido!",
+  "Quick hands: double pay every 5th second.": "Manos rápidas: sueldo doble cada 5 segundos.",
+  "VIP tip!": "¡propina VIP!",
+  "A VIP guest tipped: ×20 this second.": "Un cliente VIP ha dejado propina: ×20 en este segundo.",
+  "scammed! / 🚔 caught!": "¡estafa! / 🚔 ¡pillado!",
+  "A Scammer: sometimes triple pay, sometimes caught and losing three times the pay.": "Un Estafador: a veces cobra el triple y a veces lo pillan y pierde el triple de su sueldo.",
+  "bullied": "acosado",
+  "A Bully took this worker\"s pay this second.": "Un Matón se ha quedado con el sueldo de este trabajador en este segundo.",
+  "slacking / 🧹 kept busy": "escaqueándose / 🧹 ocupado",
+  "A Lazy worker earned nothing; a Cleaner kept a Lazy worker busy so they earned normally.": "Un Vago no ha ganado nada; un Limpiador ha mantenido ocupado a un Vago para que gane lo normal.",
+  "burnt out": "quemado",
+  "A Hard worker needs 10 seconds of rest and earns nothing.": "Un Currante necesita 10 segundos de descanso y no gana nada.",
+  "complaint": "queja",
+  "An Overcharger got a complaint: nothing for 15 seconds.": "Un Clavador ha recibido una queja: nada durante 15 segundos.",
+  "as ⭐ Leader (Copycat)": "como ⭐ Líder (Imitador)",
+  "A Copycat copies the trait of a co-worker and works exactly like it (it picks someone new every now and then).": "Un Imitador copia el rasgo de un compañero y funciona exactamente igual (de vez en cuando elige a otro)."
+});
+Object.assign(ES, { "A Leader doubled this worker's income this second.": "Un Líder ha duplicado los ingresos de este trabajador en este segundo.",
+  "A Bully took this worker's pay this second.": "Un Matón se ha quedado con el sueldo de este trabajador en este segundo." });
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -13111,6 +13147,23 @@ function wikiIncome() {
     ${wt(["Business", "Price", "Max", "Staff", "Worker income", "Unlock"], biz)}
     <h3>👤 Worker traits</h3>
     ${wt(["Trait", "Effect", "Businesses", "Chance"], traitRows)}
+    <h3>🏷️ Worker labels (what you see next to a worker)</h3>
+    ${wt(["Label", "Meaning"], [
+      ["⭐ boosted", "A Leader doubled this worker's income this second."],
+      ["🧑‍🏫 mentored", "A Mentor doubled the lowest-paid worker: this one."],
+      ["🛎️ served", "A Concierge doubled this worker: each Concierge doubles the 2 best-paid co-workers, so the top earners can be doubled several times."],
+      ["🛎️ off duty", `Only ${CONCIERGE_MAX} Concierges per hotel can work at once (Copycats copying a Concierge count too). The others are off duty: they earn their own pay but boost nobody.`],
+      ["🎓 50–200%", "An Apprentice: starts at half pay and gets better every minute, up to double."],
+      ["🦉☀️ awake or sleepy", "Night owls and morning people: double pay for 10 seconds, then half pay for 10 seconds."],
+      ["✋ quick!", "Quick hands: double pay every 5th second."],
+      ["🧳 VIP tip!", "A VIP guest tipped: ×20 this second."],
+      ["🤑 scammed! / 🚔 caught!", "A Scammer: sometimes triple pay, sometimes caught and losing three times the pay."],
+      ["😢 bullied", "A Bully took this worker's pay this second."],
+      ["😴 slacking / 🧹 kept busy", "A Lazy worker earned nothing; a Cleaner kept a Lazy worker busy so they earned normally."],
+      ["🥵 burnt out", "A Hard worker needs 10 seconds of rest and earns nothing."],
+      ["😡 complaint", "An Overcharger got a complaint: nothing for 15 seconds."],
+      ["as ⭐ Leader (Copycat)", "A Copycat copies the trait of a co-worker and works exactly like it (it picks someone new every now and then)."],
+    ])}
     <h3>🧮 Accountants (one per business)</h3>
     ${wt(["Accountant", "Effect"], Object.entries(ACCOUNTANTS).map(([k, a]) => [`${staffIco(k, a)}${a.name}`, a.desc]))}
     <h3>🤝 HR managers (one per business)</h3>
