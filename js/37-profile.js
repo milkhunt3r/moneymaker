@@ -61,12 +61,14 @@ const profPetsNamed = () => [state.pet && state.pet.owned && !state.pet.pending 
 // avatars: the emblems of the 🎁 reward collections you have unlocked (assets/col/<id>.webp)
 const profColOpen = (col) => COSMETICS.some(c => c.collection === col.id && state.cosmetics.owned[c.id]) || (() => { const p = rewardProgress(col); return p.total > 0 && p.done >= p.total; })();
 // 🐾 starter avatars every player can pick (assets/avatars/<name>.webp), shown before the collection emblems
-const PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-pipmouse": "Painter mouse", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-bunny": "Bunny gambler" };
+const PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-bulldog": "Champion bulldog", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-lion": "Tycoon lion" };
 const profAvatarIds = () => Object.keys(PROF_STARTERS).concat(COLLECTIONS.filter(c => c.reward && COL_EMBLEMS.has(c.id) && !(c.hidden && c.hidden()) && profColOpen(c)).map(c => c.id));
 const profAvName = (id) => { if (PROF_STARTERS[id]) return PROF_STARTERS[id]; const c = COLLECTIONS.find(x => x.id === id); return c ? c.name.replace(/^\S+\s/, "") : ""; };
 // 🖼️ a profile frame rides on the avatar's saved name: "<avatar>--<frame>" (🏅 Sigil Armory, js/34k-space-legacy.js)
 const PROF_FRAMES = { titan: "assets/frames/titan.webp" };
-const avBase = (id) => String(id || "").replace(/--[a-z]+$/, "");
+// retired starter avatars show their replacement (players who picked them keep a picture)
+const PROF_AV_RENAMED = { "s-pipmouse": "s-bulldog", "s-bunny": "s-lion" };
+const avBase = (id) => { const b = String(id || "").replace(/--[a-z]+$/, ""); return PROF_AV_RENAMED[b] || b; };
 const avFrame = (id) => { const m = String(id || "").match(/--([a-z]+)$/); return m && PROF_FRAMES[m[1]] ? m[1] : ""; };
 const profAvatarImg = (id, cls = "") => { const f = avFrame(id), inner = profAvatarImg0(avBase(id), f ? "" : cls);
   return f ? `<span class="avFr ${cls}">${inner}<img class="avFrImg" src="${PROF_FRAMES[f]}" alt=""></span>` : inner; };

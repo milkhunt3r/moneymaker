@@ -1868,7 +1868,7 @@ Object.assign(ES, { "Fix: after signing out, a guest game no longer replaces you
 
 /* ===================== 🚀 NEBULA STRIKE (mini-game) ===================== */
 Object.assign(ES, {
-  "Nebula Strike": "Nebula Strike", "Nebula Strike and Rush Hour": "Nebula Strike y Rush Hour", "Sparrow": "Sparrow", "Dart": "Dart", "Bulwark": "Bulwark", "Sovereign": "Sovereign",
+  "Nebula Strike": "Nebula Strike", "Nebula Strike and Rush Hour": "Nebula Strike y Rush Hour", "Nebula Strike, Rush Hour and profiles": "Nebula Strike, Rush Hour y perfiles", "Sparrow": "Sparrow", "Dart": "Dart", "Bulwark": "Bulwark", "Sovereign": "Sovereign",
   "Scrap Belt": "Cinturón de Chatarra", "Hive Nebula": "Nebulosa Colmena", "Crimson Fortress": "Fortaleza Carmesí",
   "Scrap Crab": "Cangrejo Chatarra", "Hive Queen": "Reina de la Colmena", "The Taxman": "El Recaudador",
   "Speed": "Velocidad", "Lives": "Vidas", "Firepower": "Potencia de fuego", "Hangar": "Hangar", "First clear": "Primera victoria",
@@ -2708,7 +2708,7 @@ H("💰 <b>Bluff Chest</b>: each round one player hides the coin in one of 3 che
 H("🏁 <b>Race to 42</b>: take turns. On your turn, roll the die as often as you like and press <b>Bank</b> to add the turn's points to your total. Rolling a 1 loses this turn's points and ends your turn. The first to 42 wins. To keep it fair, the second to roll starts with 4 points. If your 15 seconds run out, you bank automatically.",
   "🏁 <b>Carrera a 42</b>: por turnos. En tu turno, tira el dado tantas veces como quieras y pulsa <b>Guardar</b> para sumar los puntos del turno a tu total. Si sacas un 1, pierdes los puntos de ese turno y se acaba tu turno. Gana quien llegue a 42. Para que sea justo, quien tira en segundo lugar empieza con 4 puntos. Si se acaban tus 15 segundos, se guardan automáticamente.");
 Object.assign(ES, { "Pick a starter avatar or the emblem of one of your 🎁 reward collections. Unlock more collections (🏆 Achievements → 🎁 Rewards) to get more avatars.": "Elige un avatar inicial o el emblema de una de tus colecciones de 🎁 recompensas. Desbloquea más colecciones (🏆 Logros → 🎁 Recompensas) para tener más avatares.",
-  "Painter mouse": "Ratón pintor", "Lucky cat": "Gato de la suerte", "Penguin banker": "Pingüino banquero", "Coin turtle": "Tortuga de monedas", "Bunny gambler": "Conejo apostador",
+  "Painter mouse": "Ratón pintor", "Champion bulldog": "Bulldog campeón", "Tycoon lion": "León magnate", "Lucky cat": "Gato de la suerte", "Penguin banker": "Pingüino banquero", "Coin turtle": "Tortuga de monedas", "Bunny gambler": "Conejo apostador",
   "👤 6 new starter avatars for your profile: everyone can pick them, even without unlocked rewards.": "👤 6 avatares iniciales nuevos para tu perfil: todos pueden elegirlos, aunque no tengan recompensas desbloqueadas." });
 // 🎰 casino: playing straight from your money
 Object.assign(ES, { "Bet your money on table games": "Apuesta tu dinero en juegos de mesa", "money": "dinero",
@@ -4307,6 +4307,8 @@ H("🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arr
   "🚀 Nebula Strike: los niveles 2 y 3 son 30 segundos más cortos hasta que llega el jefe.");
 H("🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
   "🏎️ Rush Hour: el 🧲 imán (la mejora y el objeto) ahora también atrae bidones de gasolina, escudos y nitro, no solo monedas.");
+H("🐶 Two new profile pictures: the Champion bulldog and the Tycoon lion (they replace the Painter mouse and the Bunny gambler).",
+  "🐶 Dos fotos de perfil nuevas: el Bulldog campeón y el León magnate (sustituyen al Ratón pintor y al Conejo apostador).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -15477,9 +15479,10 @@ addEventListener("resize", fitBrand); fitBrand();
 
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
-  { date: "6 December 2026", title: "Nebula Strike and Rush Hour", items: [
+  { date: "6 December 2026", title: "Nebula Strike, Rush Hour and profiles", items: [
     "🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
     "🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
+    "🐶 Two new profile pictures: the Champion bulldog and the Tycoon lion (they replace the Painter mouse and the Bunny gambler).",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
@@ -24964,12 +24967,14 @@ var profPetsNamed = () => [state.pet && state.pet.owned && !state.pet.pending ? 
 // avatars: the emblems of the 🎁 reward collections you have unlocked (assets/col/<id>.webp)
 var profColOpen = (col) => COSMETICS.some(c => c.collection === col.id && state.cosmetics.owned[c.id]) || (() => { const p = rewardProgress(col); return p.total > 0 && p.done >= p.total; })();
 // 🐾 starter avatars every player can pick (assets/avatars/<name>.webp), shown before the collection emblems
-var PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-pipmouse": "Painter mouse", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-bunny": "Bunny gambler" };
+var PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-bulldog": "Champion bulldog", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-lion": "Tycoon lion" };
 var profAvatarIds = () => Object.keys(PROF_STARTERS).concat(COLLECTIONS.filter(c => c.reward && COL_EMBLEMS.has(c.id) && !(c.hidden && c.hidden()) && profColOpen(c)).map(c => c.id));
 var profAvName = (id) => { if (PROF_STARTERS[id]) return PROF_STARTERS[id]; const c = COLLECTIONS.find(x => x.id === id); return c ? c.name.replace(/^\S+\s/, "") : ""; };
 // 🖼️ a profile frame rides on the avatar's saved name: "<avatar>--<frame>" (🏅 Sigil Armory, js/34k-space-legacy.js)
 var PROF_FRAMES = { titan: "assets/frames/titan.webp" };
-var avBase = (id) => String(id || "").replace(/--[a-z]+$/, "");
+// retired starter avatars show their replacement (players who picked them keep a picture)
+var PROF_AV_RENAMED = { "s-pipmouse": "s-bulldog", "s-bunny": "s-lion" };
+var avBase = (id) => { const b = String(id || "").replace(/--[a-z]+$/, ""); return PROF_AV_RENAMED[b] || b; };
 var avFrame = (id) => { const m = String(id || "").match(/--([a-z]+)$/); return m && PROF_FRAMES[m[1]] ? m[1] : ""; };
 var profAvatarImg = (id, cls = "") => { const f = avFrame(id), inner = profAvatarImg0(avBase(id), f ? "" : cls);
   return f ? `<span class="avFr ${cls}">${inner}<img class="avFrImg" src="${PROF_FRAMES[f]}" alt=""></span>` : inner; };
