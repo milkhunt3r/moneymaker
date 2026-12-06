@@ -4393,6 +4393,8 @@ H("🎡 Roulette: free chips below the table's minimum bet can no longer be plac
   "🎡 Ruleta: ya no se pueden poner fichas gratis por debajo de la apuesta mínima de la mesa (no aparecen en esa mesa).");
 H("🎡 Roulette: the wheel now stays in place: the result panel next to it has a fixed size, so long messages (wins, cashback, level ups) no longer push it around.",
   "🎡 Ruleta: la rueda ya no se mueve: el panel de resultados tiene un tamaño fijo, así que los mensajes largos (premios, reembolso, subidas de nivel) ya no la desplazan.");
+H("🧹 Steadier screens: the Investing page no longer jumps down a moment after opening, Blackjack and Hold'em tables keep their full size while you bet (the buttons don't move when the cards are dealt), and Plinko's buttons no longer shift when balls are in the air.",
+  "🧹 Pantallas más estables: la página de Inversiones ya no salta hacia abajo un momento después de abrirla, las mesas de Blackjack y Hold'em mantienen su tamaño mientras apuestas (los botones no se mueven al repartir) y los botones de Plinko ya no se desplazan con bolas en el aire.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -8438,7 +8440,7 @@ function renderBlackjack() {
         <div class="muted">Limits per hand: ${fmt(t.min)} – ${fmt(t.max)} · Blackjack pays 3:2 · Dealer stands on 17</div></div>
         <button class="btn ghost small" data-back="1" ${betting ? "" : "disabled"}>← All games</button></div>
 
-      <div class="bjFelt ${!t.dealer.length && !t.hands.length ? "empty" : ""}">
+      <div class="bjFelt">   <!-- (always full height: the buttons below don't jump down when the cards are dealt) -->
         <div class="bjDealer">
           <div class="bjLabel">Dealer</div>
           <div class="cardsRow">${t.dealer.map(cardHtml).join("")}</div>
@@ -9150,7 +9152,7 @@ function renderUth() {
         <div><b>Trips</b> (your hand, win or lose)<table>${[9, 8, 7, 6, 5, 4, 3].map(c => `<tr><td>${PK_NAMES[c]}</td><td>${UTH_TRIPS_PAYS[c]}:1</td></tr>`).join("")}</table></div>
       </div>`}
 
-      <div class="bjFelt ${showCards ? "" : "empty"}">
+      <div class="bjFelt">
         <div class="uthRow">
           <div class="bjLabel">Dealer</div>
           <div class="cardsRow">${showCards ? cardsOf(t.dealer, 2) : slotCard + slotCard}</div>
@@ -10566,7 +10568,7 @@ function renderPlinkoControls() {
       <div class="ballCount"><img class="ico" src="assets/plinko/ico-balls.webp" alt=""><span class="muted">Balls:</span>
         <input type="range" min="1" max="${PLINKO_MAX_BALLS}" value="${plinko.count}" id="plinkoCount"><b id="plinkoCountText">${plinko.count}</b></div>
       <button class="btn big plinkoDrop" data-plinko="drop" style="margin-top:0"><img class="ico" src="assets/plinko/ico-drop.webp" alt="">Drop ${plinko.count > 1 ? plinko.count + " balls" : "ball"} (${fmt(total)})</button>
-      <span class="muted">${flying ? flying + " in the air" : ""}</span>
+      <span class="muted plinkoAir">${flying ? flying + " in the air" : ""}</span>
     </div>
     <div id="plinkoHistory">${plinko.history.map(m => `<span style="background:${multColor(m)}">${m}×</span>`).join("")}</div>
     <div id="casinoMsg" class="${/\+/.test(plinko.message) ? "income" : "flash"}" style="margin-top:8px; text-align:center">${plinko.message}</div>`;
@@ -15653,6 +15655,7 @@ var PATCH_NOTES = [
     "🧬 Casino: Gene Cascade is now hidden in the lobby until you unlock it, and it's never your 🔥 Hot Table before then (you get another game instead).",
     "🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
     "🎡 Roulette: the wheel now stays in place: the result panel next to it has a fixed size, so long messages (wins, cashback, level ups) no longer push it around.",
+    "🧹 Steadier screens: the Investing page no longer jumps down a moment after opening, Blackjack and Hold'em tables keep their full size while you bet (the buttons don't move when the cards are dealt), and Plinko's buttons no longer shift when balls are in the air.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
@@ -18352,6 +18355,9 @@ $("investPane").addEventListener("input", ivPreview);
 ivModeApply();
 ivApply(); ivRefresh();
 setInterval(() => { ivRefresh(); ivPreview(); }, 1000);
+// fill the bar and the list the moment the page opens (not up to a second later, which pushed the page down)
+var ivShowView0 = showView;
+showView = function (v) { const r = ivShowView0.apply(this, arguments); if (v === "invest") ivRefresh(); return r; };
 
 // ===== js/29-cloud.js =====
 __eocLoaded = 38;

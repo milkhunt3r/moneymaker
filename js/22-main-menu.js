@@ -85,6 +85,7 @@ const PATCH_NOTES = [
     "🧬 Casino: Gene Cascade is now hidden in the lobby until you unlock it, and it's never your 🔥 Hot Table before then (you get another game instead).",
     "🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
     "🎡 Roulette: the wheel now stays in place: the result panel next to it has a fixed size, so long messages (wins, cashback, level ups) no longer push it around.",
+    "🧹 Steadier screens: the Investing page no longer jumps down a moment after opening, Blackjack and Hold'em tables keep their full size while you bet (the buttons don't move when the cards are dealt), and Plinko's buttons no longer shift when balls are in the air.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",

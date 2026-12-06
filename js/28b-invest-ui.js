@@ -116,3 +116,6 @@ $("investPane").addEventListener("input", ivPreview);
 ivModeApply();
 ivApply(); ivRefresh();
 setInterval(() => { ivRefresh(); ivPreview(); }, 1000);
+// fill the bar and the list the moment the page opens (not up to a second later, which pushed the page down)
+const ivShowView0 = showView;
+showView = function (v) { const r = ivShowView0.apply(this, arguments); if (v === "invest") ivRefresh(); return r; };

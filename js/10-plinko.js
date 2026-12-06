@@ -227,7 +227,7 @@ function renderPlinkoControls() {
       <div class="ballCount"><img class="ico" src="assets/plinko/ico-balls.webp" alt=""><span class="muted">Balls:</span>
         <input type="range" min="1" max="${PLINKO_MAX_BALLS}" value="${plinko.count}" id="plinkoCount"><b id="plinkoCountText">${plinko.count}</b></div>
       <button class="btn big plinkoDrop" data-plinko="drop" style="margin-top:0"><img class="ico" src="assets/plinko/ico-drop.webp" alt="">Drop ${plinko.count > 1 ? plinko.count + " balls" : "ball"} (${fmt(total)})</button>
-      <span class="muted">${flying ? flying + " in the air" : ""}</span>
+      <span class="muted plinkoAir">${flying ? flying + " in the air" : ""}</span>
     </div>
     <div id="plinkoHistory">${plinko.history.map(m => `<span style="background:${multColor(m)}">${m}×</span>`).join("")}</div>
     <div id="casinoMsg" class="${/\+/.test(plinko.message) ? "income" : "flash"}" style="margin-top:8px; text-align:center">${plinko.message}</div>`;

@@ -397,7 +397,7 @@ function renderBlackjack() {
         <div class="muted">Limits per hand: ${fmt(t.min)} – ${fmt(t.max)} · Blackjack pays 3:2 · Dealer stands on 17</div></div>
         <button class="btn ghost small" data-back="1" ${betting ? "" : "disabled"}>← All games</button></div>
 
-      <div class="bjFelt ${!t.dealer.length && !t.hands.length ? "empty" : ""}">
+      <div class="bjFelt">   <!-- (always full height: the buttons below don't jump down when the cards are dealt) -->
         <div class="bjDealer">
           <div class="bjLabel">Dealer</div>
           <div class="cardsRow">${t.dealer.map(cardHtml).join("")}</div>
@@ -1109,7 +1109,7 @@ function renderUth() {
         <div><b>Trips</b> (your hand, win or lose)<table>${[9, 8, 7, 6, 5, 4, 3].map(c => `<tr><td>${PK_NAMES[c]}</td><td>${UTH_TRIPS_PAYS[c]}:1</td></tr>`).join("")}</table></div>
       </div>`}
 
-      <div class="bjFelt ${showCards ? "" : "empty"}">
+      <div class="bjFelt">
         <div class="uthRow">
           <div class="bjLabel">Dealer</div>
           <div class="cardsRow">${showCards ? cardsOf(t.dealer, 2) : slotCard + slotCard}</div>
