@@ -4395,6 +4395,11 @@ H("🎡 Roulette: the wheel now stays in place: the result panel next to it has 
   "🎡 Ruleta: la rueda ya no se mueve: el panel de resultados tiene un tamaño fijo, así que los mensajes largos (premios, reembolso, subidas de nivel) ya no la desplazan.");
 H("🧹 Steadier screens: the Investing page no longer jumps down a moment after opening, Blackjack and Hold'em tables keep their full size while you bet (the buttons don't move when the cards are dealt), and Plinko's buttons no longer shift when balls are in the air.",
   "🧹 Pantallas más estables: la página de Inversiones ya no salta hacia abajo un momento después de abrirla, las mesas de Blackjack y Hold'em mantienen su tamaño mientras apuestas (los botones no se mueven al repartir) y los botones de Plinko ya no se desplazan con bolas en el aire.");
+H("Every ship has its own upgrades. They are paid with <span>✨</span> stardust. Switch any bought upgrade ⛔ off (and back on) for a challenge run.",
+  "Cada nave tiene sus propias mejoras. Se pagan con <span>✨</span> polvo estelar. Desactiva ⛔ (y vuelve a activar) cualquier mejora comprada para una partida de desafío.");
+Object.assign(ES, { "Switch this upgrade off for this ship": "Desactivar esta mejora en esta nave", "Switch this upgrade back on": "Volver a activar esta mejora" });
+H("⛔ Nebula Strike: you can now switch any bought upgrade off (and back on) for each ship in ⬆️ Upgrades, including the Junkyard ones, for challenge runs.",
+  "⛔ Nebula Strike: ahora puedes desactivar (y volver a activar) cualquier mejora comprada de cada nave en ⬆️ Mejoras, incluidas las del Desguace, para partidas de desafío.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -15656,6 +15661,7 @@ var PATCH_NOTES = [
     "🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
     "🎡 Roulette: the wheel now stays in place: the result panel next to it has a fixed size, so long messages (wins, cashback, level ups) no longer push it around.",
     "🧹 Steadier screens: the Investing page no longer jumps down a moment after opening, Blackjack and Hold'em tables keep their full size while you bet (the buttons don't move when the cards are dealt), and Plinko's buttons no longer shift when balls are in the air.",
+    "⛔ Nebula Strike: you can now switch any bought upgrade off (and back on) for each ship in ⬆️ Upgrades, including the Junkyard ones, for challenge runs.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
@@ -18748,6 +18754,11 @@ var SH_JY = {
 };
 var shJyOpen = () => SH.done >= 6;
 var shJy = (ship, k) => !!(SH.jy[ship] && SH.jy[ship][k]);
+var shJy0 = shJy;
+// ⛔ any bought upgrade (normal or Junkyard) can be switched off per ship, e.g. for a challenge run: SH.off = { ship: { upgrade: true } }
+SH.off = SH.off || {};
+var shUpOn = (ship, k) => !(SH.off[ship] && SH.off[ship][k]);
+var shOffBtn = (ship, k) => `<button class="shOffBtn ${shUpOn(ship, k) ? "" : "off"}" data-sh-off="${k}" title="${shUpOn(ship, k) ? "Switch this upgrade off for this ship" : "Switch this upgrade back on"}">${shUpOn(ship, k) ? "✅ On" : "⛔ Off"}</button>`;
 var shJyCan = () => SH.dust >= SH_JY_DUST && state.money >= SH_JY_GC * GCOIN;
 var shSkinImg = (id) => shJyOpen() && SH_JY[id] && SH.skin[id] ? `ship-${id}-junk` : `ship-${id}`;
 var shUp = (ship, k) => ((SH.up[ship] || {})[k] || 0);
@@ -18823,7 +18834,7 @@ function renderShooter() {
     ${mgHow("shooter", `
       <p>Fly through six sectors of space, shoot everything that moves, defeat the bosses, survive the pirates' graveyard and take on the Scrap King.
         Lose all your lives and the level starts over from the beginning.</p>
-      <p class="muted">🛡️ <b>Shield:</b> every ${15 - shUp(ship, "shieldCd")} sec. It stays up ${(1.5 + shUp(ship, "shieldTime") * 0.1).toFixed(1)} sec and blocks the next hit, so time it well.
+      <p class="muted">🛡️ <b>Shield:</b> every ${15 - (shUpOn(ship, "shieldCd") ? shUp(ship, "shieldCd") : 0)} sec. It stays up ${(1.5 + (shUpOn(ship, "shieldTime") ? shUp(ship, "shieldTime") : 0) * 0.1).toFixed(1)} sec and blocks the next hit, so time it well.
         📦 Shoot the glowing supply ships for special weapons: 🚀 homing missiles, ⚡ laser beam and 💠 nova spread.</p>
       <div class="shKeys muted">⌨️ Move: arrows or WASD · ⏸️ Pause: P or Esc<br>
         📱 Phone: drag anywhere on the screen to fly, and tap the buttons for the shield and special weapon.</div>
@@ -18883,7 +18894,7 @@ function renderShooter() {
     <div ${mgSec("sh", "ups", shTabNow)}>
     <div class="card shHangar">
       <h3 class="shUpTitle" style="margin-top:0">⬆️ Upgrades for the ${SH_SHIPS[ship].name}</h3>
-      <p class="muted">Every ship has its own upgrades. They are paid with ${shDustIco} stardust.</p>
+      <p class="muted">Every ship has its own upgrades. They are paid with ${shDustIco} stardust. Switch any bought upgrade ⛔ off (and back on) for a challenge run.</p>
       <p class="muted shOreNote">⛏️ The top levels also need 💎 diamonds or 🔴 rubies from your 🏦 vault in the Gold Mine Dig (keep ore after a run instead of selling it).
         You have ${shOreTag("diamond", `<b>${shVault().diamond || 0}</b>`)} · ${shOreTag("ruby", `<b>${shVault().ruby || 0}</b>`)}</p>
       <div class="mineUpGrid">${SH_UP_IDS.map(k => {
@@ -18893,13 +18904,14 @@ function renderShooter() {
           <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">🔒</span></div>
           <div class="mineUpEff">A bar that fills as you destroy enemies. When it is full: 3, 4 or 5 seconds of super-fire.</div>
           <button class="btn small" disabled>🔒 Beat level ${U.needs} first</button></div>`;
-        return `<div class="mineUp ${c ? "" : "maxed"}">
+        return `<div class="mineUp ${c ? "" : "maxed"} ${l && !shUpOn(ship, k) ? "upOff" : ""}">
           <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">Lv ${l}/${U.max}</span></div>
           <div class="mineUpEff">Now: ${U.eff(l)}</div>
           ${c ? `<div class="mineUpEff next">Next: ${U.eff(l + 1)}</div>
             ${ore ? `<div class="mineUpCost">${Object.keys(ore).map(o => `<span class="${(shVault()[o] || 0) >= ore[o] ? "" : "short"}">${shOreTag(o, `${shVault()[o] || 0}/${ore[o]}`)}</span>`).join("")}</div>` : ""}
             <button class="btn small" data-sh-up="${k}" ${SH.dust >= c && shHasOre(ore) ? "" : "disabled"}>⬆️ Upgrade · ${shDustIco} ${c.toLocaleString()}</button>`
           : `<div class="mineUpEff next">✅ Max level</div>`}
+          ${l ? `<div class="shOffRow">${shOffBtn(ship, k)}</div>` : ""}
         </div>`;
       }).join("")}</div>
       ${shJyHtml(ship)}
@@ -18915,11 +18927,11 @@ function shJyHtml(ship) {
   if (!list) return head + `<p class="muted">The ${SH_SHIPS[ship].name} has no Junkyard upgrades. The Dart, Bulwark and Sovereign each have two.</p>`;
   return head + `<div class="mineUpGrid">${list.map(U => {
     const pic = `<img class="ico mnUp" src="assets/icons/ico-sh-jy-${U.k}.webp" alt="" data-fb="${U.icon}">`, got = shJy(ship, U.k);
-    return `<div class="mineUp ${!open ? "locked" : got ? "maxed" : ""}">
-      <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">${!open ? "🔒" : got ? "✅" : "Lv 0/1"}</span></div>
+    return `<div class="mineUp ${!open ? "locked" : got ? "maxed" : ""} ${got && !shUpOn(ship, U.k) ? "upOff" : ""}">
+      <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">${!open ? "🔒" : got ? "" : "Lv 0/1"}</span></div>
       <div class="mineUpEff">${U.eff}</div>
       ${!open ? `<button class="btn small" disabled>🔒 Beat level 6 first</button>`
-        : got ? `<div class="mineUpEff next">✅ Bought</div>`
+        : got ? `<div class="mineUpEff next">✅ Bought</div><div class="shOffRow">${shOffBtn(ship, U.k)}</div>`
         : `<button class="btn small" data-sh-jy="${U.k}" ${shJyCan() ? "" : "disabled"}>⬆️ Buy · ${shDustIco} ${SH_JY_DUST.toLocaleString()} + 🪙 ${fmt(SH_JY_GC * GCOIN)}</button>`}
     </div>`;
   }).join("")}</div>`;
@@ -18954,6 +18966,7 @@ $("shooterView").addEventListener("click", (e) => {
   const buy = t.closest("[data-sh-buy]"); if (buy && !buy.disabled) return shBuyShip(buy.dataset.shBuy);
   const sel = t.closest("[data-sh-ship]"); if (sel && SH.owned.includes(sel.dataset.shShip)) { SH.ship = sel.dataset.shShip; save(); return renderShooter(); }
   const up = t.closest("[data-sh-up]"); if (up && !up.disabled) return shBuyUp(up.dataset.shUp);
+  const off = t.closest("[data-sh-off]"); if (off) { const k = off.dataset.shOff, o = SH.off[SH.ship] = SH.off[SH.ship] || {}; if (o[k]) delete o[k]; else o[k] = true; save(); return renderShooter(); }
   const jy = t.closest("[data-sh-jy]"); if (jy && !jy.disabled) return shBuyJy(jy.dataset.shJy);
   const sk = t.closest("[data-sh-skin]"); if (sk && shJyOpen()) { const id = sk.dataset.shSkin; SH.skin[id] = !SH.skin[id]; save(); return renderShooter(); }
 });
@@ -19371,7 +19384,8 @@ function shUseOverdrive(R) {
 }
 var shBossList = (R) => R.cfg.bosses || (R.cfg.boss ? [R.cfg.boss] : []);
 function shStats() {
-  const id = SH.ship, s = SH_SHIPS[id], u = (k) => shUp(id, k);
+  // (an upgrade switched ⛔ off in the upgrades page counts as not bought, for challenge runs)
+  const id = SH.ship, s = SH_SHIPS[id], u = (k) => shUpOn(id, k) ? shUp(id, k) : 0, shJy = (ship, k) => shUpOn(ship, k) && shJy0(ship, k);
   return { id, speed: s.speed, hearts: s.hearts + u("hull") + (shJy(id, "life") ? 1 : 0), dmg: s.dmg * (1 + 0.15 * u("dmg")), dmgMul: 1 + 0.15 * u("dmg"),
     rate: s.rate * (1 + 0.1 * u("rate")), shieldCd: 15 - u("shieldCd"), shieldTime: 1.5 + 0.1 * u("shieldTime"),
     ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: shSkinImg(id),

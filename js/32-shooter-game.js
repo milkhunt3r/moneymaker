@@ -84,7 +84,8 @@ function shUseOverdrive(R) {
 }
 const shBossList = (R) => R.cfg.bosses || (R.cfg.boss ? [R.cfg.boss] : []);
 function shStats() {
-  const id = SH.ship, s = SH_SHIPS[id], u = (k) => shUp(id, k);
+  // (an upgrade switched ⛔ off in the upgrades page counts as not bought, for challenge runs)
+  const id = SH.ship, s = SH_SHIPS[id], u = (k) => shUpOn(id, k) ? shUp(id, k) : 0, shJy = (ship, k) => shUpOn(ship, k) && shJy0(ship, k);
   return { id, speed: s.speed, hearts: s.hearts + u("hull") + (shJy(id, "life") ? 1 : 0), dmg: s.dmg * (1 + 0.15 * u("dmg")), dmgMul: 1 + 0.15 * u("dmg"),
     rate: s.rate * (1 + 0.1 * u("rate")), shieldCd: 15 - u("shieldCd"), shieldTime: 1.5 + 0.1 * u("shieldTime"),
     ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: shSkinImg(id),

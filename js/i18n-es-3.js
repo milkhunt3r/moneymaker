@@ -3017,6 +3017,11 @@ H("🎡 Roulette: the wheel now stays in place: the result panel next to it has 
   "🎡 Ruleta: la rueda ya no se mueve: el panel de resultados tiene un tamaño fijo, así que los mensajes largos (premios, reembolso, subidas de nivel) ya no la desplazan.");
 H("🧹 Steadier screens: the Investing page no longer jumps down a moment after opening, Blackjack and Hold'em tables keep their full size while you bet (the buttons don't move when the cards are dealt), and Plinko's buttons no longer shift when balls are in the air.",
   "🧹 Pantallas más estables: la página de Inversiones ya no salta hacia abajo un momento después de abrirla, las mesas de Blackjack y Hold'em mantienen su tamaño mientras apuestas (los botones no se mueven al repartir) y los botones de Plinko ya no se desplazan con bolas en el aire.");
+H("Every ship has its own upgrades. They are paid with <span>✨</span> stardust. Switch any bought upgrade ⛔ off (and back on) for a challenge run.",
+  "Cada nave tiene sus propias mejoras. Se pagan con <span>✨</span> polvo estelar. Desactiva ⛔ (y vuelve a activar) cualquier mejora comprada para una partida de desafío.");
+Object.assign(ES, { "Switch this upgrade off for this ship": "Desactivar esta mejora en esta nave", "Switch this upgrade back on": "Volver a activar esta mejora" });
+H("⛔ Nebula Strike: you can now switch any bought upgrade off (and back on) for each ship in ⬆️ Upgrades, including the Junkyard ones, for challenge runs.",
+  "⛔ Nebula Strike: ahora puedes desactivar (y volver a activar) cualquier mejora comprada de cada nave en ⬆️ Mejoras, incluidas las del Desguace, para partidas de desafío.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

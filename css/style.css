@@ -3501,3 +3501,7 @@ body.phone .lgLayout { grid-template-columns: 1fr; }
 .duOffer.err { background: rgba(255,80,80,0.15); border: 1px solid rgba(255,120,120,0.5); color: #ffb3b3; font-weight: 600; }
 .plinkoAir { min-width: 92px; text-align: left; }   /* "3 in the air" comes and goes without moving the buttons */
 #plinkoCountText { display: inline-block; min-width: 2ch; text-align: right; }
+/* 🚀 Nebula Strike: switch an upgrade off for a challenge */
+.shOffRow { margin-top: auto; padding-top: 4px; } .shOffBtn { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid rgba(110,220,130,0.6); background: rgba(60,180,90,0.18); color: #9ff0b0; white-space: nowrap; }
+.shOffBtn.off { border-color: rgba(255,120,120,0.6); background: rgba(255,80,80,0.15); color: #ffb3b3; }
+.mineUp.upOff { opacity: 0.6; } .mineUp.upOff .shOffBtn { opacity: 1; }

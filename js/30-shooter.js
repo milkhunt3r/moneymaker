@@ -92,6 +92,11 @@ const SH_JY = {
 };
 const shJyOpen = () => SH.done >= 6;
 const shJy = (ship, k) => !!(SH.jy[ship] && SH.jy[ship][k]);
+const shJy0 = shJy;
+// ⛔ any bought upgrade (normal or Junkyard) can be switched off per ship, e.g. for a challenge run: SH.off = { ship: { upgrade: true } }
+SH.off = SH.off || {};
+const shUpOn = (ship, k) => !(SH.off[ship] && SH.off[ship][k]);
+const shOffBtn = (ship, k) => `<button class="shOffBtn ${shUpOn(ship, k) ? "" : "off"}" data-sh-off="${k}" title="${shUpOn(ship, k) ? "Switch this upgrade off for this ship" : "Switch this upgrade back on"}">${shUpOn(ship, k) ? "✅ On" : "⛔ Off"}</button>`;
 const shJyCan = () => SH.dust >= SH_JY_DUST && state.money >= SH_JY_GC * GCOIN;
 const shSkinImg = (id) => shJyOpen() && SH_JY[id] && SH.skin[id] ? `ship-${id}-junk` : `ship-${id}`;
 const shUp = (ship, k) => ((SH.up[ship] || {})[k] || 0);
@@ -167,7 +172,7 @@ function renderShooter() {
     ${mgHow("shooter", `
       <p>Fly through six sectors of space, shoot everything that moves, defeat the bosses, survive the pirates' graveyard and take on the Scrap King.
         Lose all your lives and the level starts over from the beginning.</p>
-      <p class="muted">🛡️ <b>Shield:</b> every ${15 - shUp(ship, "shieldCd")} sec. It stays up ${(1.5 + shUp(ship, "shieldTime") * 0.1).toFixed(1)} sec and blocks the next hit, so time it well.
+      <p class="muted">🛡️ <b>Shield:</b> every ${15 - (shUpOn(ship, "shieldCd") ? shUp(ship, "shieldCd") : 0)} sec. It stays up ${(1.5 + (shUpOn(ship, "shieldTime") ? shUp(ship, "shieldTime") : 0) * 0.1).toFixed(1)} sec and blocks the next hit, so time it well.
         📦 Shoot the glowing supply ships for special weapons: 🚀 homing missiles, ⚡ laser beam and 💠 nova spread.</p>
       <div class="shKeys muted">⌨️ Move: arrows or WASD · ⏸️ Pause: P or Esc<br>
         📱 Phone: drag anywhere on the screen to fly, and tap the buttons for the shield and special weapon.</div>
@@ -227,7 +232,7 @@ function renderShooter() {
     <div ${mgSec("sh", "ups", shTabNow)}>
     <div class="card shHangar">
       <h3 class="shUpTitle" style="margin-top:0">⬆️ Upgrades for the ${SH_SHIPS[ship].name}</h3>
-      <p class="muted">Every ship has its own upgrades. They are paid with ${shDustIco} stardust.</p>
+      <p class="muted">Every ship has its own upgrades. They are paid with ${shDustIco} stardust. Switch any bought upgrade ⛔ off (and back on) for a challenge run.</p>
       <p class="muted shOreNote">⛏️ The top levels also need 💎 diamonds or 🔴 rubies from your 🏦 vault in the Gold Mine Dig (keep ore after a run instead of selling it).
         You have ${shOreTag("diamond", `<b>${shVault().diamond || 0}</b>`)} · ${shOreTag("ruby", `<b>${shVault().ruby || 0}</b>`)}</p>
       <div class="mineUpGrid">${SH_UP_IDS.map(k => {
@@ -237,13 +242,14 @@ function renderShooter() {
           <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">🔒</span></div>
           <div class="mineUpEff">A bar that fills as you destroy enemies. When it is full: 3, 4 or 5 seconds of super-fire.</div>
           <button class="btn small" disabled>🔒 Beat level ${U.needs} first</button></div>`;
-        return `<div class="mineUp ${c ? "" : "maxed"}">
+        return `<div class="mineUp ${c ? "" : "maxed"} ${l && !shUpOn(ship, k) ? "upOff" : ""}">
           <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">Lv ${l}/${U.max}</span></div>
           <div class="mineUpEff">Now: ${U.eff(l)}</div>
           ${c ? `<div class="mineUpEff next">Next: ${U.eff(l + 1)}</div>
             ${ore ? `<div class="mineUpCost">${Object.keys(ore).map(o => `<span class="${(shVault()[o] || 0) >= ore[o] ? "" : "short"}">${shOreTag(o, `${shVault()[o] || 0}/${ore[o]}`)}</span>`).join("")}</div>` : ""}
             <button class="btn small" data-sh-up="${k}" ${SH.dust >= c && shHasOre(ore) ? "" : "disabled"}>⬆️ Upgrade · ${shDustIco} ${c.toLocaleString()}</button>`
           : `<div class="mineUpEff next">✅ Max level</div>`}
+          ${l ? `<div class="shOffRow">${shOffBtn(ship, k)}</div>` : ""}
         </div>`;
       }).join("")}</div>
       ${shJyHtml(ship)}
@@ -259,11 +265,11 @@ function shJyHtml(ship) {
   if (!list) return head + `<p class="muted">The ${SH_SHIPS[ship].name} has no Junkyard upgrades. The Dart, Bulwark and Sovereign each have two.</p>`;
   return head + `<div class="mineUpGrid">${list.map(U => {
     const pic = `<img class="ico mnUp" src="assets/icons/ico-sh-jy-${U.k}.webp" alt="" data-fb="${U.icon}">`, got = shJy(ship, U.k);
-    return `<div class="mineUp ${!open ? "locked" : got ? "maxed" : ""}">
-      <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">${!open ? "🔒" : got ? "✅" : "Lv 0/1"}</span></div>
+    return `<div class="mineUp ${!open ? "locked" : got ? "maxed" : ""} ${got && !shUpOn(ship, U.k) ? "upOff" : ""}">
+      <div class="mineUpHead"><span class="mineUpIcon">${pic}</span><b>${U.name}</b><span class="mineUpLv">${!open ? "🔒" : got ? "" : "Lv 0/1"}</span></div>
       <div class="mineUpEff">${U.eff}</div>
       ${!open ? `<button class="btn small" disabled>🔒 Beat level 6 first</button>`
-        : got ? `<div class="mineUpEff next">✅ Bought</div>`
+        : got ? `<div class="mineUpEff next">✅ Bought</div><div class="shOffRow">${shOffBtn(ship, U.k)}</div>`
         : `<button class="btn small" data-sh-jy="${U.k}" ${shJyCan() ? "" : "disabled"}>⬆️ Buy · ${shDustIco} ${SH_JY_DUST.toLocaleString()} + 🪙 ${fmt(SH_JY_GC * GCOIN)}</button>`}
     </div>`;
   }).join("")}</div>`;
@@ -298,6 +304,7 @@ $("shooterView").addEventListener("click", (e) => {
   const buy = t.closest("[data-sh-buy]"); if (buy && !buy.disabled) return shBuyShip(buy.dataset.shBuy);
   const sel = t.closest("[data-sh-ship]"); if (sel && SH.owned.includes(sel.dataset.shShip)) { SH.ship = sel.dataset.shShip; save(); return renderShooter(); }
   const up = t.closest("[data-sh-up]"); if (up && !up.disabled) return shBuyUp(up.dataset.shUp);
+  const off = t.closest("[data-sh-off]"); if (off) { const k = off.dataset.shOff, o = SH.off[SH.ship] = SH.off[SH.ship] || {}; if (o[k]) delete o[k]; else o[k] = true; save(); return renderShooter(); }
   const jy = t.closest("[data-sh-jy]"); if (jy && !jy.disabled) return shBuyJy(jy.dataset.shJy);
   const sk = t.closest("[data-sh-skin]"); if (sk && shJyOpen()) { const id = sk.dataset.shSkin; SH.skin[id] = !SH.skin[id]; save(); return renderShooter(); }
 });
