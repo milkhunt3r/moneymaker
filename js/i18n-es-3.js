@@ -2986,6 +2986,8 @@ H("💰 Income page: business and worker earnings, and the trait a Copycat is co
 Object.assign(ES, { "Sort:": "Ordenar:", "Sort": "Ordenar", "Ordenar": "Ordenar", "/ sec": "/ s", "Hired": "Contratación", "Trait": "Rasgo", "Base": "Base", "Worker": "Trabajador" });
 H("👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
   "👷 Página de ingresos: los trabajadores muestran ahora su valor base en una columna propia (junto a sus ganancias), y puedes ordenarlos por orden de contratación, rasgo o base.");
+H("👷 Hiring cards now always keep the same size, so they don't jump around when you ask for new options.",
+  "👷 Las tarjetas de contratación mantienen siempre el mismo tamaño, así que ya no saltan al pedir nuevas opciones.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

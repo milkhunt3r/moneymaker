@@ -1146,6 +1146,10 @@ button.btn.small { padding: 4px 8px; font-size: 12px; }
 .choice b { display: block; margin-bottom: 4px; }
 .choice small { color: #b5b5c8; }
 .choice small b { display: inline; margin: 0; }   /* the trait name runs into its description */
+/* 👷 hiring cards: room for 4 lines of description, so the cards keep the same size when you ask for new options */
+.choice.cand { display: flex; flex-direction: column; align-items: flex-start; }
+.choice.cand br { display: none; }
+.choice.cand small { display: block; line-height: 1.4; min-height: 5.6em; }
 
 .staff { font-size: 14px; margin: 4px 0; }
 .specialHead { margin: 22px 0 12px; }

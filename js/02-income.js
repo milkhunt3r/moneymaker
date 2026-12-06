@@ -338,7 +338,7 @@ function render() {
       html += `<h4>Choose who to hire (${cost === 0 ? "free" : fmt(cost) + " money"})</h4><div class="choices">`;
       c.candidates.forEach((cand, k) => {
         const tr = TRAITS[cand.trait];
-        html += `<button class="choice" data-action="hire" data-company="${ci}" data-pick="${k}" data-cost="${cost}">
+        html += `<button class="choice cand" data-action="hire" data-company="${ci}" data-pick="${k}" data-cost="${cost}">
                    <b>${trIco(cand.trait)}${cand.name}</b>
                    <span class="income">${cand.base} / sec</span><br>
                    <small><b>${tr.name}</b>: ${tr.desc}</small></button>`;
