@@ -2983,6 +2983,9 @@ H("🎵 Every Nebula Strike level has music now.",
   "🎵 Ahora todos los niveles de Nebula Strike tienen música.");
 H("💰 Income page: business and worker earnings no longer flash to 0 when you hire, fire or open a business. They keep the last value until the next update.",
   "💰 Página de ingresos: las ganancias de los negocios y trabajadores ya no se ponen a 0 al contratar, despedir o abrir un negocio. Mantienen el último valor hasta la siguiente actualización.");
+Object.assign(ES, { "Sort:": "Ordenar:", "Sort": "Ordenar", "Ordenar": "Ordenar", "/ sec": "/ s", "Hired": "Contratación", "Trait": "Rasgo", "Base": "Base", "Worker": "Trabajador" });
+H("👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
+  "👷 Página de ingresos: los trabajadores muestran ahora su valor base en una columna propia (junto a sus ganancias), y puedes ordenarlos por orden de contratación, rasgo o base.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

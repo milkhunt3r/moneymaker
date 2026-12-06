@@ -4361,6 +4361,9 @@ H("🎵 Every Nebula Strike level has music now.",
   "🎵 Ahora todos los niveles de Nebula Strike tienen música.");
 H("💰 Income page: business and worker earnings no longer flash to 0 when you hire, fire or open a business. They keep the last value until the next update.",
   "💰 Página de ingresos: las ganancias de los negocios y trabajadores ya no se ponen a 0 al contratar, despedir o abrir un negocio. Mantienen el último valor hasta la siguiente actualización.");
+Object.assign(ES, { "Sort:": "Ordenar:", "Sort": "Ordenar", "Ordenar": "Ordenar", "/ sec": "/ s", "Hired": "Contratación", "Trait": "Rasgo", "Base": "Base", "Worker": "Trabajador" });
+H("👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
+  "👷 Página de ingresos: los trabajadores muestran ahora su valor base en una columna propia (junto a sus ganancias), y puedes ordenarlos por orden de contratación, rasgo o base.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -4688,7 +4691,7 @@ var staffIco = (key, o, cls = "staffI") => STAFF_PICS.includes(key) ? ico("st-" 
 // 👽 alliance bonuses from 🌌 Space (js/34-space.js loads later)
 var alienBonus = (key) => ((__eocLoaded >= 46 && typeof spAllyBonus === "function") ? spAllyBonus(key) : 0);
 var geneBonus = (cat) => (typeof geneCatCount === "function" ? geneCatCount(cat) * 0.01 : 0);
-var PREF_KEYS = ["sndVol", "sndMute", "musVol", "view", "coinUnit", "casinoPage", "logiPage", "rewardType", "rewardState", "gamePage", "incomePage", "achPage", "achHideDone", "achCat", "bgBright", "mapShow", "mapHidden", "cryptoChart", "cryptoTf", "cryptoMA", "investPage", "cryptoSel", "ivCard", "logiFleet", "mapBig", "mapHelp",
+var PREF_KEYS = ["sndVol", "sndMute", "musVol", "workerSort", "view", "coinUnit", "casinoPage", "logiPage", "rewardType", "rewardState", "gamePage", "incomePage", "achPage", "achHideDone", "achCat", "bgBright", "mapShow", "mapHidden", "cryptoChart", "cryptoTf", "cryptoMA", "investPage", "cryptoSel", "ivCard", "logiFleet", "mapBig", "mapHelp",
                    "vpPayHidden", "uthPayHidden", "groupCollapsed", "wikiPage", "numFmt", "lowFx", "popups", "mgTabs", "orDispOpen", "mgSnooze"];
 function splitState(st) {   // -> { progress, prefs }
   const progress = {}, prefs = {};
@@ -5380,15 +5383,24 @@ function render() {
     // Step 3: the running company
     if (!t.noStaff) html += `<div class="staff">${staffIco(c.accountant, ACCOUNTANTS[c.accountant])}Accountant: <b>${ACCOUNTANTS[c.accountant].name}</b></div>
              <div class="staff">${staffIco(c.hr, HR_OPTIONS[c.hr])}HR: <b>${HR_OPTIONS[c.hr].name}</b></div>`;
-    html += `<h4>Workers (${c.workers.length} / ${maxWorkers(c)})</h4>`;
+    // 👷 workers: name and trait · status · base · earnings now · Fire. Sorted by hiring order, trait or base (only the view; ids keep the real index)
+    const ws = ["hired", "trait", "base"].includes(state.workerSort) ? state.workerSort : "hired";
+    html += `<div class="workersHead"><h4>Workers (${c.workers.length} / ${maxWorkers(c)})</h4>${c.workers.length > 1 ? `<span class="wSort"><span class="muted">Sort:</span>${
+      [["hired", "Hired"], ["trait", "Trait"], ["base", "Base"]].map(([k, n]) => `<button class="wSortBtn ${ws === k ? "on" : ""}" data-action="wsort" data-sort="${k}">${n}</button>`).join("")}</span>` : ""}</div>`;
 
     if (c.workers.length === 0) html += `<div class="muted">No workers yet. Hire someone to start earning!</div>`;
+    else html += `<div class="worker wHead muted"><span class="name">Worker</span><span class="status"></span><span class="wbase">Base</span><span class="earn">/ sec</span><span class="wFireGap" aria-hidden="true"><span class="btn ghost small">Fire</span></span></div>`;
 
-    c.workers.forEach((w, wi) => {
-      const tr = TRAITS[w.trait];
+    const order = c.workers.map((w, wi) => wi);
+    const trName = (wi) => { const n = TRAITS[c.workers[wi].trait].name; return LANG === "es" ? (trText(n) ?? n) : n; };   // in the player's language
+    if (ws === "trait") order.sort((a, b) => trName(a).localeCompare(trName(b)) || c.workers[b].base - c.workers[a].base);
+    if (ws === "base") order.sort((a, b) => c.workers[b].base - c.workers[a].base || a - b);
+    order.forEach((wi) => {
+      const w = c.workers[wi], tr = TRAITS[w.trait];
       html += `<div class="worker" title="${tr.desc}">
-                 <span class="name">${trIco(w.trait)}${w.name} <span class="muted">${tr.name}<span id="w-copy-${ci}-${wi}"></span> · base ${w.base}</span></span>
+                 <span class="name">${trIco(w.trait)}${w.name} <span class="muted">${tr.name}<span id="w-copy-${ci}-${wi}"></span></span></span>
                  <span class="status" id="w-status-${ci}-${wi}" data-s="${incLastSt.get(w) || ""}">${incLastSt.has(w) ? statusHtml(incLastSt.get(w)) : ""}</span>
+                 <span class="wbase">${w.base}</span>
                  <span class="earn" id="w-earn-${ci}-${wi}">${(incLastWk.get(w) || 0).toFixed(1)}</span>
                  <button class="btn ghost small" data-action="fire" data-company="${ci}" data-worker="${wi}">Fire</button>
                </div>`;
@@ -5673,6 +5685,7 @@ $("shop").addEventListener("click", (event) => {
     state.groupCollapsed = state.groupCollapsed || {};
     state.groupCollapsed[btn.dataset.type] = !state.groupCollapsed[btn.dataset.type];
   }
+  if (action === "wsort") { state.workerSort = btn.dataset.sort; save(); return render(); }
   if (action === "accountant") company.accountant = btn.dataset.pick;
   if (action === "hr") company.hr = btn.dataset.pick;
   if (action === "refresh") {
@@ -15562,6 +15575,7 @@ var PATCH_NOTES = [
     "🎁 Rewards: new filter to show only the collections you've ✅ unlocked or the ones still 🔒 locked, with a count on each.",
     "⛶ Nebula Strike: the full-screen key is now <b>O</b> (Rush Hour still uses F).",
     "💰 Income page: business and worker earnings no longer flash to 0 when you hire, fire or open a business. They keep the last value until the next update.",
+    "👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",

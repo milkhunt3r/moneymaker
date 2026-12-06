@@ -306,15 +306,24 @@ function render() {
     // Step 3: the running company
     if (!t.noStaff) html += `<div class="staff">${staffIco(c.accountant, ACCOUNTANTS[c.accountant])}Accountant: <b>${ACCOUNTANTS[c.accountant].name}</b></div>
              <div class="staff">${staffIco(c.hr, HR_OPTIONS[c.hr])}HR: <b>${HR_OPTIONS[c.hr].name}</b></div>`;
-    html += `<h4>Workers (${c.workers.length} / ${maxWorkers(c)})</h4>`;
+    // 👷 workers: name and trait · status · base · earnings now · Fire. Sorted by hiring order, trait or base (only the view; ids keep the real index)
+    const ws = ["hired", "trait", "base"].includes(state.workerSort) ? state.workerSort : "hired";
+    html += `<div class="workersHead"><h4>Workers (${c.workers.length} / ${maxWorkers(c)})</h4>${c.workers.length > 1 ? `<span class="wSort"><span class="muted">Sort:</span>${
+      [["hired", "Hired"], ["trait", "Trait"], ["base", "Base"]].map(([k, n]) => `<button class="wSortBtn ${ws === k ? "on" : ""}" data-action="wsort" data-sort="${k}">${n}</button>`).join("")}</span>` : ""}</div>`;
 
     if (c.workers.length === 0) html += `<div class="muted">No workers yet. Hire someone to start earning!</div>`;
+    else html += `<div class="worker wHead muted"><span class="name">Worker</span><span class="status"></span><span class="wbase">Base</span><span class="earn">/ sec</span><span class="wFireGap" aria-hidden="true"><span class="btn ghost small">Fire</span></span></div>`;
 
-    c.workers.forEach((w, wi) => {
-      const tr = TRAITS[w.trait];
+    const order = c.workers.map((w, wi) => wi);
+    const trName = (wi) => { const n = TRAITS[c.workers[wi].trait].name; return LANG === "es" ? (trText(n) ?? n) : n; };   // in the player's language
+    if (ws === "trait") order.sort((a, b) => trName(a).localeCompare(trName(b)) || c.workers[b].base - c.workers[a].base);
+    if (ws === "base") order.sort((a, b) => c.workers[b].base - c.workers[a].base || a - b);
+    order.forEach((wi) => {
+      const w = c.workers[wi], tr = TRAITS[w.trait];
       html += `<div class="worker" title="${tr.desc}">
-                 <span class="name">${trIco(w.trait)}${w.name} <span class="muted">${tr.name}<span id="w-copy-${ci}-${wi}"></span> · base ${w.base}</span></span>
+                 <span class="name">${trIco(w.trait)}${w.name} <span class="muted">${tr.name}<span id="w-copy-${ci}-${wi}"></span></span></span>
                  <span class="status" id="w-status-${ci}-${wi}" data-s="${incLastSt.get(w) || ""}">${incLastSt.has(w) ? statusHtml(incLastSt.get(w)) : ""}</span>
+                 <span class="wbase">${w.base}</span>
                  <span class="earn" id="w-earn-${ci}-${wi}">${(incLastWk.get(w) || 0).toFixed(1)}</span>
                  <button class="btn ghost small" data-action="fire" data-company="${ci}" data-worker="${wi}">Fire</button>
                </div>`;
@@ -599,6 +608,7 @@ $("shop").addEventListener("click", (event) => {
     state.groupCollapsed = state.groupCollapsed || {};
     state.groupCollapsed[btn.dataset.type] = !state.groupCollapsed[btn.dataset.type];
   }
+  if (action === "wsort") { state.workerSort = btn.dataset.sort; save(); return render(); }
   if (action === "accountant") company.accountant = btn.dataset.pick;
   if (action === "hr") company.hr = btn.dataset.pick;
   if (action === "refresh") {
