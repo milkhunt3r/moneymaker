@@ -969,7 +969,7 @@ function renderGames() {
       </div>` : ""}
       ${typeof SH !== "undefined" ? (() => { const on = shUnlocked(); return `<div class="card gameCard ${on ? "" : "locked"}">
         <img class="gameIcon gameIconImg shGameIcon" src="assets/icons/ico-sh-game.webp" alt=""><h3>Nebula Strike${mgBang(rd.shooter)}</h3>
-        <p class="muted">Fly a spaceship through 5 levels of enemy waves, defeat the bosses and survive the pirates' graveyard.</p>
+        <p class="muted">Fly a spaceship through 6 levels of enemy waves, defeat the bosses, survive the pirates' graveyard and beat the Scrap King.</p>
         ${mgWhy(rd.shooter)}
         <div class="gameStatus">${on ? `🏁 ${SH.done} / ${SH_LEVELS.length} levels cleared · ${shDustIco} ${SH.dust.toLocaleString()}${typeof shR !== "undefined" && shR && !shR.end ? " · 🚀 level in progress" : ""}` : "🔒 Build the 🚀 Space Mission Center (💰 Income → 🔬 Science)"}</div>
         <button class="btn" data-game="shooter" ${on ? "" : "disabled"}>${typeof shR !== "undefined" && shR && !shR.end ? "▶ Continue" : "▶ Play"}</button>

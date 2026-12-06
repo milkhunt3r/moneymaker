@@ -65,6 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "6 December 2026", title: "Nebula Strike, Rush Hour and profiles", items: [
+    "👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks. A special reward for this level is coming soon.",
     "🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
     "🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
     "🐶 Two new profile pictures: the Champion bulldog and the Tycoon lion (they replace the Painter mouse and the Bunny gambler).",

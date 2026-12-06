@@ -503,8 +503,8 @@ Object.assign(ES, {
   "Shield time": "Duración del escudo", "Special ammo": "Munición especial", "Stardust magnet": "Imán de polvo estelar",
   "normal damage": "daño normal", "normal fire rate": "cadencia normal", "no extra lives": "sin vidas extra", "normal special weapon ammo": "munición especial normal",
   "no magnet": "sin imán", "small pull range": "alcance pequeño", "medium pull range": "alcance medio", "large pull range": "alcance grande",
-  "Fly through five sectors of space, shoot everything that moves, defeat the bosses and survive the pirates' graveyard. Lose all your lives and the level starts over from the beginning.":
-    "Vuela por cinco sectores del espacio, dispara a todo lo que se mueva, derrota a los jefes y sobrevive al cementerio pirata. Si pierdes todas tus vidas, el nivel empieza de nuevo desde el principio.",
+  "Fly through six sectors of space, shoot everything that moves, defeat the bosses, survive the pirates' graveyard and take on the Scrap King. Lose all your lives and the level starts over from the beginning.":
+    "Vuela por seis sectores del espacio, dispara a todo lo que se mueva, derrota a los jefes, sobrevive al cementerio pirata y enfréntate al Rey Chatarra. Si pierdes todas tus vidas, el nivel empieza de nuevo desde el principio.",
   "Move: arrows or WASD · 🛡️ Shield: Shift or K · 🚀 Special weapon: X or L · ⏸️ Pause: P or Esc":
     "Moverse: flechas o WASD · 🛡️ Escudo: Shift o K · 🚀 Arma especial: X o L · ⏸️ Pausa: P o Esc",
   "Phone: drag anywhere on the screen to fly, and tap the buttons for the shield and special weapon.":
@@ -552,9 +552,9 @@ Object.assign(ES, {
   "Onwards!": "¡Adelante!", "The final boss is waiting further ahead…": "El jefe final te espera más adelante…",
   "Captain Cutlass + Admiral Dreadmaw": "Capitán Sable + Almirante Fauces Negras",
   "A pet that lives on your 💰 Income page (you can only have one; after that its chance goes to Epic)": "Una mascota que vive en tu página de 💰 Ingresos (solo puedes tener una; después, su probabilidad pasa a Épico)",
-  "A side-scrolling space shooter. It opens when you build the 🚀 Space Mission Center (🔬 Science) and stays open for good, even after a prestige. Fly your ship through 5 levels of enemy waves; levels 1–4 end with a boss (level 4 has two), and in level 5 you must survive for 5 minutes. Beating a level opens the next one. Levels are free to play, but if you lose all your lives, the level starts over from the beginning.":
-    "Un matamarcianos de desplazamiento lateral. Se abre al construir el 🚀 Centro de misiones espaciales (🔬 Ciencia) y queda abierto para siempre, incluso tras un prestigio. Pilota tu nave por 5 niveles de oleadas enemigas; los niveles 1–4 terminan con un jefe (el nivel 4 tiene dos) y en el nivel 5 debes sobrevivir 5 minutos. Superar un nivel abre el siguiente. Jugar los niveles es gratis, pero si pierdes todas tus vidas, el nivel empieza de nuevo desde el principio.",
-  "Fly a spaceship through 5 levels of enemy waves, defeat the bosses and survive the pirates' graveyard.": "Pilota una nave por 5 niveles de oleadas enemigas, derrota a los jefes y sobrevive al cementerio pirata.",
+  "A side-scrolling space shooter. It opens when you build the 🚀 Space Mission Center (🔬 Science) and stays open for good, even after a prestige. Fly your ship through 6 levels of enemy waves; levels 1–4 end with a boss (level 4 has two), in level 5 you must survive for 5 minutes, and level 6 is one big fight against the Scrap King. Beating a level opens the next one. Levels are free to play, but if you lose all your lives, the level starts over from the beginning.":
+    "Un matamarcianos de desplazamiento lateral. Se abre al construir el 🚀 Centro de misiones espaciales (🔬 Ciencia) y queda abierto para siempre, incluso tras un prestigio. Pilota tu nave por 6 niveles de oleadas enemigas; los niveles 1–4 terminan con un jefe (el nivel 4 tiene dos), en el nivel 5 debes sobrevivir 5 minutos y el nivel 6 es un gran combate contra el Rey Chatarra. Superar un nivel abre el siguiente. Jugar los niveles es gratis, pero si pierdes todas tus vidas, el nivel empieza de nuevo desde el principio.",
+  "Fly a spaceship through 6 levels of enemy waves, defeat the bosses, survive the pirates' graveyard and beat the Scrap King.": "Pilota una nave por 6 niveles de oleadas enemigas, derrota a los jefes, sobrevive al cementerio pirata y vence al Rey Chatarra.",
   "Show on the Income page": "Mostrar en la página de Ingresos", "Name": "Nombre", "🐾 Pet": "🐾 Mascota", "The pet": "La mascota",
   "Best friends": "Mejores amigos", "Pet your pet 100 times": "Acaricia a tu mascota 100 veces", "Paw power": "Poder de patitas", "Let your pet tap the coin 10,000 times": "Deja que tu mascota pulse la moneda 10.000 veces",
   "Skip": "Saltar", "Support the game": "Apoya el juego", "Donate": "Donar", "Maybe later": "Quizás más tarde", "☕ Open Ko-fi": "☕ Abrir Ko-fi", "Open Ko-fi": "Abrir Ko-fi",
@@ -623,8 +623,8 @@ rx(String.raw`shield stays up ([\d.]+) sec( at max)?`, (m, n, x) => `el escudo d
 rx(String.raw`\+(\d+)% special weapon ammo( at max)?`, (m, n, x) => `+${n}% de munición especial${x ? " al máximo" : ""}`);
 rx(String.raw`large pull range at max`, "alcance grande al máximo");
 // hangar and levels
-rx(String.raw`Level (\d): (Scrap Belt|Hive Nebula|Crimson Fortress|Pirate's Cove|Pirates' Lost Treasure)( · (\d+:\d\d))?`, (m, n, l, c, tm) => `Nivel ${n}: ${shEsName(l)}${tm ? " · " + tm : ""}`);
-rx(String.raw`(\d): (Scrap Belt|Hive Nebula|Crimson Fortress|Pirate's Cove|Pirates' Lost Treasure)`, (m, n, l) => `${n}: ${shEsName(l)}`);
+rx(String.raw`Level (\d): (Scrap Belt|Hive Nebula|Crimson Fortress|Pirate's Cove|Pirates' Lost Treasure|The Boss Graveyard)( · (\d+:\d\d))?`, (m, n, l, c, tm) => `Nivel ${n}: ${shEsName(l)}${tm ? " · " + tm : ""}`);
+rx(String.raw`(\d): (Scrap Belt|Hive Nebula|Crimson Fortress|Pirate's Cove|Pirates' Lost Treasure|The Boss Graveyard)`, (m, n, l) => `${n}: ${shEsName(l)}`);
 rx(String.raw`Upgrades for the (Sparrow|Dart|Bulwark|Sovereign)`, "Mejoras de la $1");
 rx(String.raw`(?:🟢 )?Easy · about 5 min · Boss`, "Fácil · unos 5 min · Jefe");
 rx(String.raw`(?:🟠 )?Medium · about 6–7 min · Boss`, "Media · unos 6–7 min · Jefe");
@@ -651,12 +651,12 @@ rx(String.raw`Runs: (\d+) · Levels won: (\d+) · Enemies destroyed: ([\d.,]+) �
   "Partidas: $1 · Niveles ganados: $2 · Enemigos destruidos: $3 · Golpes bloqueados: $4 · Polvo estelar ganado: $5 · Dinero ganado: $6");
 rx(String.raw`You bought the (Sparrow|Dart|Bulwark|Sovereign)!`, "¡Has comprado la $1!");
 // in game
-const shEsBoss = (n) => ({ "Scrap Crab": "el Cangrejo Chatarra", "Hive Queen": "la Reina de la Colmena", "The Taxman": "El Recaudador", "Captain Cutlass": "el Capitán Sable", "Admiral Dreadmaw": "el Almirante Fauces Negras" })[n] || n;
-rx(String.raw`(Scrap Crab|Hive Queen|The Taxman|Captain Cutlass|Admiral Dreadmaw) is coming!`, (m, n) => `¡Se acerca ${shEsBoss(n)}!`);
-rx(String.raw`(?:⚠️ )?(Scrap Crab|Hive Queen|The Taxman|Captain Cutlass|Admiral Dreadmaw) is back!`, (m, n) => { const a = shEsBoss(n); return `⚠️ ¡${a[0].toUpperCase() + a.slice(1)} ha vuelto!`; });
-rx(String.raw`(?:⚠️ )?(Scrap Crab|Hive Queen|The Taxman|Captain Cutlass|Admiral Dreadmaw) is getting angry!`, (m, n) => { const a = shEsBoss(n); return `⚠️ ¡${a[0].toUpperCase() + a.slice(1)} se está enfadando!`; });
+const shEsBoss = (n) => ({ "Scrap Crab": "el Cangrejo Chatarra", "Hive Queen": "la Reina de la Colmena", "The Taxman": "El Recaudador", "Captain Cutlass": "el Capitán Sable", "Admiral Dreadmaw": "el Almirante Fauces Negras", "Scrap King": "el Rey Chatarra" })[n] || n;
+rx(String.raw`(Scrap Crab|Hive Queen|The Taxman|Captain Cutlass|Admiral Dreadmaw|Scrap King) is coming!`, (m, n) => `¡Se acerca ${shEsBoss(n)}!`);
+rx(String.raw`(?:⚠️ )?(Scrap Crab|Hive Queen|The Taxman|Captain Cutlass|Admiral Dreadmaw|Scrap King) is back!`, (m, n) => { const a = shEsBoss(n); return `⚠️ ¡${a[0].toUpperCase() + a.slice(1)} ha vuelto!`; });
+rx(String.raw`(?:⚠️ )?(Scrap Crab|Hive Queen|The Taxman|Captain Cutlass|Admiral Dreadmaw|Scrap King) is getting angry!`, (m, n) => { const a = shEsBoss(n); return `⚠️ ¡${a[0].toUpperCase() + a.slice(1)} se está enfadando!`; });
 rx(String.raw`Level (\d) cleared!`, "¡Nivel $1 superado!");
-hrx(String.raw`<b>(Scrap Crab|Hive Queen|The Taxman|Captain Cutlass|Admiral Dreadmaw)<\/b> was defeated in (\d+:\d\d)\.`, (m, n, tm) => `<b>${shEsName(n)}</b> ha sido derrotado en ${tm}.`);
+hrx(String.raw`<b>(Scrap Crab|Hive Queen|The Taxman|Captain Cutlass|Admiral Dreadmaw|Scrap King)<\/b> was defeated in (\d+:\d\d)\.`, (m, n, tm) => `<b>${shEsName(n)}</b> ha sido derrotado en ${tm}.`);
 rx(String.raw`was defeated in (\d+:\d\d)\.`, "ha sido derrotado en $1.");
 hrx(String.raw`✨ <b>\+([\d.,]+)<\/b> stardust`, "✨ <b>+$1</b> de polvo estelar");
 hrx(String.raw`<span>✨<\/span> <b>\+([\d.,]+)<\/b> stardust`, "<span>✨</span> <b>+$1</b> de polvo estelar");
@@ -2936,6 +2936,23 @@ H("🛡️ Three more profile pictures, free for everyone: the Rift Warden, the 
   "🛡️ Tres fotos de perfil más, gratis para todos: el Guardián de la Grieta, el Ancestral y el Piloto callejero.");
 H("🎁 Rewards: new filter to show only the collections you've ✅ unlocked or the ones still 🔒 locked, with a count on each.",
   "🎁 Recompensas: nuevo filtro para ver solo las colecciones ✅ desbloqueadas o las que siguen 🔒 bloqueadas, con el número de cada una.");
+/* 👑 Nebula Strike level 6 */
+Object.assign(ES, { "The Boss Graveyard": "El cementerio de jefes", "Scrap King": "Rey Chatarra", "☠️ Extreme": "☠️ Extremo", "Extreme": "Extremo", "about 7 min": "unos 7 min",
+  "Scrap King bolts on the Taxman's vault!": "¡El Rey Chatarra se atornilla la cámara acorazada del Recaudador!",
+  "Scrap King raises the pirate flag!": "¡El Rey Chatarra iza la bandera pirata!", "Scrap King goes all in!": "¡El Rey Chatarra lo da todo!", "Scrap King is back!": "¡El Rey Chatarra ha vuelto!" });
+rx(String.raw`(?:☠️ )?Extreme · about 7 min · Boss`, "Extremo · unos 7 min · Jefe");
+rx(String.raw`([\d.,]+) stardust · 🎁 a special reward is coming soon`, "$1 de polvo estelar · 🎁 pronto habrá una recompensa especial");
+rx(String.raw`(?:✨ )?([\d.,]+) \(🎁 special reward coming soon\)`, "$1 (🎁 recompensa especial muy pronto)");
+H(`👑 <b>Level 6: The Boss Graveyard</b>: 2 minutes of busy waves among junk asteroids, wrecks and broken girders (they can't be destroyed), then the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses. He has 4 phases and a new look in each; at 75%, 50% and 25% health he pulls back for 2 seconds to bolt on new parts (he can't be hurt meanwhile). All his attacks are a bit faster than the originals, and he keeps his claw dash.`,
+  `👑 <b>Nivel 6: El cementerio de jefes</b>: 2 minutos de oleadas intensas entre asteroides de chatarra, restos y vigas rotas (no se pueden destruir), y después el <b>Rey Chatarra</b>: el Cangrejo Chatarra reconstruido con los restos de los demás jefes. Tiene 4 fases y un aspecto nuevo en cada una; al 75 %, 50 % y 25 % de vida se retira 2 segundos para atornillarse piezas nuevas (mientras tanto no se le puede dañar). Todos sus ataques son algo más rápidos que los originales y conserva su embestida con las pinzas.`);
+H("🐝 Phase 1: the Hive Queen's acid attacks, plus a big wave of wasps.", "🐝 Fase 1: los ataques de ácido de la Reina de la Colmena, más una gran oleada de avispas.");
+H("🧾 Phase 2: the Taxman's volleys, coins and gold laser. 8 rocks orbit him: 2 hits each, they block your shots and hurt to touch; break them all and they come back 3 seconds later. They drop stardust and fill ⚡ overdrive faster.",
+  "🧾 Fase 2: las ráfagas, monedas y láser dorado del Recaudador. 8 rocas giran a su alrededor: aguantan 2 impactos, bloquean tus disparos y hacen daño al tocarlas; si las rompes todas, vuelven 3 segundos después. Sueltan polvo estelar y llenan la ⚡ sobrecarga más rápido.");
+H("🏴‍☠️ Phase 3: starts with the barrage (find the gaps), then both pirate bosses' attacks, and he calls in a pirate gunboat from time to time.",
+  "🏴‍☠️ Fase 3: empieza con el bombardeo (busca los huecos), luego usa los ataques de los dos jefes piratas y de vez en cuando llama a una cañonera pirata.");
+H("🔥 Phase 4: everything at once, with the orbiting rocks back.", "🔥 Fase 4: todo a la vez, y vuelven las rocas en órbita.");
+H("👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks. A special reward for this level is coming soon.",
+  "👑 <b>Nebula Strike: ¡nivel 6, El cementerio de jefes!</b> Ábrete paso durante 2 minutos entre chatarra y restos, y enfréntate al <b>Rey Chatarra</b>: el Cangrejo Chatarra reconstruido con los restos de los demás jefes, con 4 fases, un aspecto nuevo en cada una y los ataques de todos los jefes que has vencido. Cuidado con sus rocas en órbita. Pronto habrá una recompensa especial para este nivel.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

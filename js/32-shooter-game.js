@@ -30,7 +30,13 @@ const SH_CFG = [
   { waves: { shark: [1.6, 0], powder: [1.6, 0], skiff: [1.2, 0], raider: [1.2, 0], line: [1, 0], junk: [1.5, 0], sentinel: [1.4, 0], vee: [1.5, 0], sine: [1.2, 0],
       rocks: [2.2, 0], gunners: [1.6, 0], mines: [2.5, 0], column: [1, 0], brute: [1.2, 0], swarm: [1.6, 0], homers: [1.6, 0] },
     gap: [3.2, 3.2], spd: 1.25, fire: 1.85, hp: 2.6, bs: 300, survive: 300, filler: [1.6, 2.6], minOnScreen: 4, obstacles: true,
-    ramp: [[0, 4, 3.2, 2.2], [60, 5, 2.6, 1.8], [120, 7, 2.1, 1.4], [240, 8, 1.85, 1.25], [270, 9, 1.6, 1.0]] }
+    ramp: [[0, 4, 3.2, 2.2], [60, 5, 2.6, 1.8], [120, 7, 2.1, 1.4], [240, 8, 1.85, 1.25], [270, 9, 1.6, 1.0]] },
+  // 👑 level 6: the Boss Graveyard. 2 minutes as busy as level 5 between 120 and 240 s (about 8–9 enemies),
+  // junk asteroids and wrecks you can't destroy, then the Scrap King (4 phases)
+  { waves: { line: [1, 0], junk: [1.6, 0], sentinel: [1.3, 0], vee: [1.5, 0], sine: [1.2, 0], rocks: [2, 0], gunners: [1.6, 0], mines: [1.8, 0], column: [1, 0],
+      brute: [1.2, 0], swarm: [1.6, 0], homers: [1.6, 0], skiff: [1.2, 0], raider: [1.2, 0], shark: [1, 0], powder: [1, 0] },
+    gap: [2.1, 1.85], spd: 1.25, fire: 1.85, hp: 2.6, bs: 300, boss: "king", minOnScreen: 8, filler: [1.3, 2.1], obstacles: true,
+    preload: ["boss-king2", "boss-king3", "boss-king4", "king-rock", "junk-small", "junk-medium", "junk-big", "obst-wreck", "obst-girder"] },
 ];
 // enemy base stats (HP × the level's hp factor; ✨ stardust × 1 / 1.5 / 2 by level)
 const SH_EN = {
@@ -41,12 +47,14 @@ const SH_EN = {
   junk: { hp: 2, r: 17, dust: 1 }, sentinel: { hp: 6, r: 22, dust: 4 },
   shark: { hp: 3, r: 18, dust: 2 }, powder: { hp: 5, r: 22, dust: 3 },
   orock: { hp: 1e9, r: 40, dust: 0 }, mast: { hp: 1e9, r: 24, dust: 0 },   // 🪨 indestructible obstacles (dodge them)
+  wreck: { hp: 1e9, r: 46, dust: 0 }, girder: { hp: 1e9, r: 30, dust: 0 },   // 👑 level 6 wrecks
+  orbit: { hp: 2, r: 15, dust: 1 },   // 👑 the Scrap King's orbiting rocks
   skiff: { hp: 6, r: 26, dust: 3 }, raider: { hp: 3, r: 22, dust: 2 }, hook: { hp: 1, r: 13, dust: 0 },
 };
 // ⭐ score: points for every destroyed enemy (asteroids by size) and boss
 const SH_POINTS = { drone: 100, darter: 100, weaver: 150, gunner: 300, mine: 200, brute: 1000, homer: 200, tiny: 50, carrier: 250, tmissile: 100, junk: 120, sentinel: 400, skiff: 350, raider: 250, hook: 50, shark: 300, powder: 300 };
-const SH_BOSS_POINTS = { crab: 5000, hive: 10000, taxman: 20000, cutlass: 15000, dreadmaw: 30000 };
-const shPoints = (e) => e.type === "rock" ? Math.round(e.size * 3 / 10) * 10 : SH_POINTS[e.type] || 0;
+const SH_BOSS_POINTS = { crab: 5000, hive: 10000, taxman: 20000, cutlass: 15000, dreadmaw: 30000, king: 60000 };
+const shPoints = (e) => e.type === "rock" ? Math.round(e.size * 3 / 10) * 10 : e.type === "orbit" ? 150 : SH_POINTS[e.type] || 0;
 // 🎁 special weapons (ammo × the Special ammo upgrade)
 const SH_SPECIAL = {
   missile: { ammo: 8, icon: "🚀", name: "Homing missiles", cd: 0.25 },
@@ -97,7 +105,7 @@ function shStart(lv) {
     planet: { x: SHW + 200, y: shRand(120, 420), r: Math.round(shRand(50, 90)), next: 40 } };
   shR.banner = cfg.survive ? { big: t(`Level ${lv}`), small: t("Survive for 5 minutes!"), life: 3 } : { big: t(`Level ${lv}`), small: t(L.name), life: 3 };
   SH.runs++; save();
-  [st.img, L.img, `bg-level${lv}`, ...(cfg.survive ? ["rock-skull", "obst-rock", "obst-mast"] : [`bg-boss${lv}`]), "rock-small", "rock-medium", "rock-big", ...Object.values(SH_EN_PIC).map(p => p[0]),
+  [st.img, L.img, `bg-level${lv}`, ...(cfg.survive ? ["rock-skull", "obst-rock", "obst-mast"] : [`bg-boss${lv}`]), ...(cfg.preload || []), "rock-small", "rock-medium", "rock-big", ...Object.values(SH_EN_PIC).map(p => p[0]),
     ...(cfg.bosses || (cfg.boss ? [cfg.boss] : [])).flatMap(k => [SH_BOSS[k].img, SH_BOSS[k].dmgImg || SH_BOSS[k].img])].forEach(shImg);
   renderShooter(); shKick();
 }
@@ -205,6 +213,11 @@ const SH_WAVES = {
 };
 // 🪨 an indestructible obstacle drifting across (a cursed rock, or a long broken mast)
 function shSpawnObstacle(R) {
+  if (R.lv === 6) {   // 👑 a heavy wreck (vault door and hull) or a long broken girder
+    if (Math.random() < 0.4) shAdd("girder", SHW + 170, shRand(90, SHH - 90), { vx: -shRand(70, 95), solid: true, box: [140, 30], hp: 1e9 });
+    else shAdd("wreck", SHW + 70, shRand(80, SHH - 80), { vx: -shRand(75, 110), vy: shRand(-10, 10), solid: true, r: 46, hp: 1e9, spin: shRand(-0.4, 0.4) });
+    return;
+  }
   if (Math.random() < 0.4) shAdd("mast", SHW + 170, shRand(90, SHH - 90), { vx: -shRand(70, 95), solid: true, box: [138, 20], hp: 1e9 });
   else shAdd("orock", SHW + 60, shRand(70, SHH - 70), { vx: -shRand(80, 120), vy: shRand(-12, 12), solid: true, r: 42, hp: 1e9, spin: shRand(-0.5, 0.5) });
 }
@@ -274,7 +287,7 @@ function shKill(e) {
   R.streak++; if (R.streak > R.bestStreak) R.bestStreak = R.streak;
   const m = shMult(R.streak);
   if (m > R.mult) { R.mult = m; R.multPop = 1; shText(R.p.x, R.p.y - 46, `🔥 ${t("COMBO")} ×${m}!`, SH_COMBO_COL[m - 1]); }
-  shOdCharge(R, shClamp(e.dust, 1, 5));
+  shOdCharge(R, e.type === "orbit" ? 6 : shClamp(e.dust, 1, 5));   // 👑 the Scrap King's rocks charge overdrive faster
   const pts = shPoints(e) * R.mult; R.score += pts;
   if (pts >= 250) shText(e.x, e.y - e.r - 6, `+${pts}`, "#ffd34d");
   shBoom(e.x, e.y, e.r);
@@ -345,6 +358,10 @@ const SH_BOSS = {
   dreadmaw: { name: "Admiral Dreadmaw", img: "boss-dreadmaw", w: 460, ar: 398 / 800, hp: 2000, hx: SHW - 235, dust: 220,
     phases: [0.66, 0.33], dmgImg: "boss-dreadmaw-dmg", drift: true, noDrift: { jaw: 1 }, retreat: true,   // retreats for a bullet-wall barrage before his last phase
     circles: [[-0.42, 0.14, 0.06], [-0.28, 0.17, 0.07], [-0.12, 0.18, 0.08], [0.02, 0.16, 0.09], [0.17, 0.18, 0.08], [0.32, 0.17, 0.07], [0.44, 0.12, 0.05], [-0.02, -0.2, 0.07]] },
+  // 👑 level 6: the Scrap King, the Scrap Crab rebuilt from the wrecks of the other bosses. A new look every phase.
+  king: { name: "Scrap King", img: "boss-king1", imgs: ["boss-king1", "boss-king2", "boss-king3", "boss-king4"], w: 400, ar: 600 / 800, hp: 3600, hx: SHW - 210, dust: 400,
+    phases: [0.75, 0.5, 0.25], drift: true, noDrift: { dash: 1, beam: 1, skullbeam: 1, jaw: 1 }, retreat: true, retreatPh: 3, speed: 1.15,
+    circles: [[0.06, 0.02, 0.2], [-0.17, -0.06, 0.08], [-0.4, -0.18, 0.075], [-0.4, 0.22, 0.075], [0.36, 0.02, 0.09], [-0.05, 0.25, 0.08]] },
 };
 function shBossMake(k) {
   const d = SH_BOSS[k];
@@ -365,6 +382,14 @@ const SH_BOSS_SEQ = {
   cutlass: (b) => b.phase === 1 ? ["broadside", "idle", "grape", "idle", "skullbeam", "idle", "boarders", "idle"] : ["broadside", "grape", "skullbeam", "boarders", "idle"],
   dreadmaw: (b) => b.phase === 1 ? ["broadside", "idle", "core", "idle", "jaw", "idle", "treasure", "idle"]
     : b.phase === 2 ? ["broadside", "boarders", "core", "jaw", "treasure", "idle"] : ["curtain", "broadside", "jaw", "core", "boarders", "spiral", "jaw", "idle"],
+  // 👑 phase 1 hive, 2 Taxman (+ orbiting rocks), 3 pirates (after the barrage; calls in gunboats), 4 everything (+ rocks).
+  // A wasp swarm is never followed closely by a beam.
+  king: (b) => [
+    ["stream", "dash", "brood", "idle", "swarm", "ring", "dash", "spiral", "idle"],
+    ["volley", "dash", "coins", "beam", "idle", "volley", "dash", "coins", "idle"],
+    ["broadside", "dash", "gunboat", "grape", "skullbeam", "idle", "core", "dash", "treasure", "jaw", "boarders", "gunboat", "idle"],
+    ["volley", "dash", "ring", "jaw", "idle", "grape", "swarm", "coins", "dash", "broadside", "spiral", "beam", "idle", "core", "gunboat", "treasure", "dash", "stream", "brood", "idle"],
+  ][b.phase - 1],
   taxman: (b) => b.phase === 1 ? ["volley", "idle", "beam", "idle", "volley", "idle"]
     : b.phase === 2 ? ["volley", "coins", "idle", "beam", "missiles", "idle"] : ["curtain", "volley", "beam", "coins", "missiles", "beam", "idle"],
 };
@@ -484,6 +509,32 @@ const SH_BOSS_ACT = {
       shEvery(b, 0.2, 0.06, 40, (i) => { const [x, y] = shBossPt(b, 0.02, 0.19); shEnemyShot(x, y, i * 0.42 + Math.PI * 0.5, R.cfg.bs * 0.65, "acid"); });
     },
   },
+  // 👑 the Scrap King borrows the other bosses' attacks (their angrier versions) and keeps his own claw dash
+  king: (() => {
+    const from = (boss, act, ph) => (b, dt, R) => { const p = b.phase; b.phase = ph; SH_BOSS_ACT[boss][act](b, dt, R); b.phase = p; };
+    return {
+      idle(b, dt, R) { b.dur = [0.8, 0.7, 0.6, 0.45][b.phase - 1]; shBossTrack(b, R.p.y, 45, dt); },
+      dash: from("crab", "claw", 2),
+      stream: from("hive", "stream", 2), brood: from("hive", "brood", 2), ring: from("hive", "ring", 2), spiral: from("hive", "spiral", 2),
+      // 🐝 a big wave of wasps from behind him
+      swarm(b, dt, R) {
+        b.dur = 2.0;
+        shEvery(b, 0.2, 0.16, 8, (i) => shAdd("homer", SHW + 40, 60 + (i * 53) % (SHH - 120), { vx: -200, ang: Math.PI, hp: 2 * R.cfg.hp }));
+      },
+      volley: from("taxman", "volley", 2), coins: from("taxman", "coins", 2),
+      beam(b, dt, R) { shBossBeam(b, dt, R, -0.36, 0.03, b.phase === 4 ? 0.65 : 0.85, 34); },   // the gold laser under his eye
+      broadside: from("cutlass", "broadside", 2), grape: from("cutlass", "grape", 2), boarders: from("cutlass", "boarders", 2),
+      skullbeam(b, dt, R) { shBossBeam(b, dt, R, -0.22, 0.05, b.phase === 4 ? 0.6 : 0.75, 26, "green"); },
+      core(b, dt, R) { const p = b.phase; b.phase = 2; SH_BOSS_ACT.dreadmaw.core(b, dt, R); b.phase = p; },
+      jaw(b, dt, R) { shBossBeam(b, dt, R, -0.22, 0.08, b.phase === 4 ? 0.6 : 0.75, 40, "green"); },
+      treasure: from("dreadmaw", "treasure", 2),
+      // ⛵ calls in one pirate gunboat (never two at a time)
+      gunboat(b, dt, R) {
+        b.dur = 0.8;
+        if (!b.mem.done) { b.mem.done = true; if (!R.en.some(e => !e.dead && e.type === "skiff")) shAdd("skiff", SHW + 60, shPick([90, SHH - 70]), { vx: -170, stopX: shRand(560, 660), volleys: 0, fireT: 0.6, hp: 10 * R.cfg.hp }); }
+      },
+    };
+  })(),
   taxman: {
     idle(b, dt) { b.dur = [1.2, 0.9, 0.6][b.phase - 1]; },
     volley(b, dt, R) {
@@ -533,21 +584,76 @@ function shBossStep(R, b, dt) {
   // phases: crab and hive get angry at 50%, the Taxman at 66% and 33% (then he shows his battle damage)
   const f = b.hp / b.max;
   const ph = 1 + (b.def.phases || [0.5]).filter(x => f <= x).length;
+  if (ph > b.phase && b.k === "king" && !b.bolt) return shKingPhase(R, b, b.phase + 1);   // one phase at a time
+  if (b.bolt > 0) return shKingBolt(R, b, dt);
   if (ph > b.phase) {
     b.phase = ph; b.inv = 1.0; R.shake = 0.5;
     if (b.def.dmgImg && ph === (b.def.phases || [0.5]).length + 1) { b.img = b.def.dmgImg; for (let i = 0; i < 6; i++) shBoom(b.x + shRand(-0.4, 0.4) * b.w, b.y + shRand(-0.3, 0.3) * shBossH(b), 30); }
     R.banner = { big: t("⚠️ " + b.def.name + " is getting angry!"), small: "", life: 2, warn: true };
-    if (b.def.retreat && ph === (b.def.phases || [0.5]).length + 1) { b.away = { stage: "out", t: 0, next: 0, n: 0 }; b.warn = false; R.beams = []; }
+    if (b.def.retreat && ph === (b.def.retreatPh || (b.def.phases || [0.5]).length + 1)) { b.away = { stage: "out", t: 0, next: 0, n: 0 }; b.warn = false; R.beams = []; }
   }
   if (b.away) return shBossAway(R, b, dt);
   if (b.k === "hive") shBossTrack(b, SHH / 2 + 10 + Math.sin(b.t * (b.phase === 1 ? 0.8 : 1.1)) * 120, 120, dt);
   if (b.def.drift && !b.def.noDrift[b.act]) shBossTrack(b, SHH / 2 + Math.sin(b.t * 0.45) * 70, 45, dt);
-  b.at += dt;
+  if (b.k === "king") shOrbitTick(R, b, dt);
+  b.at += dt * (b.def.speed || 1);   // 👑 the Scrap King does everything a bit faster
   if (!b.act || b.at >= b.dur) {
     const seq = SH_BOSS_SEQ[b.k](b);
     b.i = (b.i + 1) % seq.length; b.act = seq[b.i]; b.at = 0; b.fired = 0; b.mem = {}; b.warn = false;
   }
   SH_BOSS_ACT[b.k][b.act](b, dt, R);
+}
+/* 👑 THE SCRAP KING: at 75%, 50% and 25% health he pulls back for 2 seconds, bolts on another boss's wreck (new look,
+   can't be hurt meanwhile) and starts the next phase. Phase 3 opens with the barrage (he leaves the screen).
+   In phases 2 and 4, 8 rocks orbit him: 2 hits each, they block your shots and hurt to touch;
+   break them all and they all come back 3 seconds later. */
+const SH_KING_BANNER = ["", "Scrap King bolts on the Taxman's vault!", "Scrap King raises the pirate flag!", "Scrap King goes all in!"];
+const SH_ORBIT_N = 8;
+function shKingPhase(R, b, ph) {
+  b.phase = ph; b.bolt = 2; b.inv = 2.2; b.act = null; b.warn = false; R.shake = 0.6; R.beams = [];
+  shOrbitClear(R, b);
+  R.banner = { big: t("⚠️ " + SH_KING_BANNER[ph - 1]), small: "", life: 2.2, warn: true };
+}
+function shKingBolt(R, b, dt) {
+  b.bolt -= dt;
+  b.x += shClamp((b.bolt > 0.6 ? b.def.hx + 60 : b.def.hx) - b.x, -160 * dt, 160 * dt); shBossTrack(b, SHH / 2, 90, dt);
+  if (Math.random() < 0.35) shFx(b.x + shRand(-0.4, 0.4) * b.w, b.y + shRand(-0.35, 0.35) * shBossH(b), 6, shPick(["#ffd34d", "#ff8a2b", "#ff5cf0"]), 160, 3);
+  if (b.bolt < 1 && !b.swapped) {   // 🔩 the new parts snap on
+    b.swapped = true; b.img = b.def.imgs[b.phase - 1]; R.shake = 0.5;
+    for (let i = 0; i < 5; i++) shBoom(b.x + shRand(-0.4, 0.4) * b.w, b.y + shRand(-0.3, 0.3) * shBossH(b), 26);
+  }
+  if (b.bolt <= 0) {
+    b.bolt = 0; b.swapped = false; b.inv = 0.3;
+    if (b.phase === b.def.retreatPh) { b.away = { stage: "out", t: 0, next: 0, n: 0 }; }
+  }
+}
+const shOrbitOn = (b) => b.phase === 2 || b.phase === 4;
+function shOrbitSpawn(R, b) {
+  b.orbit = b.orbit || { a: 0 };
+  for (let i = 0; i < SH_ORBIT_N; i++) {
+    const e = shAdd("orbit", b.x, b.y, { slot: i, boss: b, hp: Math.max(1, R.st.dmg * 1.5), spin: shRand(-2, 2), born: 0 });
+    shOrbitStep(R, e, 0);
+    shFx(e.x, e.y, 5, "#ff5cf0", 90, 2);
+  }
+}
+function shOrbitClear(R, b) {
+  R.en.forEach(e => { if (e.type === "orbit" && !e.dead) { e.dead = true; e.gone = true; shFx(e.x, e.y, 6, "#ff5cf0", 120, 3); } });
+  if (b.orbit) b.orbit.back = 0;
+}
+function shOrbitTick(R, b, dt) {
+  if (!shOrbitOn(b) || b.away) return;
+  const O = b.orbit = b.orbit || { a: 0 };
+  O.a += dt * (b.phase === 4 ? 1.1 : 0.9);
+  const alive = R.en.some(e => e.type === "orbit" && !e.dead);
+  if (alive) { O.back = 0; return; }
+  if (!O.back) O.back = R.t + (O.started ? 3 : 0);   // all broken: they come back 3 s later
+  if (R.t >= O.back) { O.started = true; O.back = 0; shOrbitSpawn(R, b); }
+}
+function shOrbitStep(R, e, dt) {
+  const b = e.boss; if (!b || b.dead) { e.dead = true; e.gone = true; return; }
+  const a = (b.orbit ? b.orbit.a : 0) + e.slot / SH_ORBIT_N * Math.PI * 2;
+  e.x = b.x + 0.05 * b.w + Math.cos(a) * b.w * 0.58; e.y = b.y + Math.sin(a) * b.w * 0.44;
+  e.rot += e.spin * dt;
 }
 /* 💀 Admiral Dreadmaw's barrage: before his last phase he sails off screen and sends walls of bullets.
    "v" walls sweep in from the right (a column of shots with one gap), "h" walls drop from the top or rise from the bottom
@@ -660,6 +766,7 @@ function shUpdate(dt) {
       const m = Math.random() < 0.45 ? shAdd("mine", SHW + 30, shRand(60, SHH - 60), { vx: -shRand(70, 110) * R.cfg.spd }) : SH_WAVES.rock1(R, R.cfg.spd);
       if (R.lastNudge === R.t) R.en[R.en.length - 1].x = SHW + 12;   // the "almost empty" one shows up right away
     }
+    if (R.cfg.obstacles && !R.cfg.survive && R.t >= (R.nextObst || 10)) { shSpawnObstacle(R); R.nextObst = R.t + shRand(7, 10); }
     if (R.t >= R.nextWave) { shSpawnWave(R); R.lastWaveAt = R.t; const k = Math.min(1, segT / R.L.len); R.nextWave = R.t + (R.cfg.gap[0] + (R.cfg.gap[1] - R.cfg.gap[0]) * k) * shRand(0.85, 1.15); }
     if (R.t >= R.nextCarrier) { shAdd("carrier", SHW + 40, shRand(90, SHH - 90), { vx: -90 }); R.nextCarrier = R.t + shRand(20, 28); }
     if (!R.cfg.survive && segT >= R.L.len) { R.phase = "warn"; R.warnT = 0; R.banner = { big: t("⚠️ WARNING"), small: t(SH_BOSS[shBossList(R)[R.bossIdx]].name + " is coming!"), life: 3.5, warn: true }; }
@@ -903,7 +1010,9 @@ function shEnemyStep(R, e, dt) {
       }
       break;
     }
-    case "orock": e.x += e.vx * dt; e.y += e.vy * dt; e.rot += e.spin * dt; break;
+    case "orock": case "wreck": e.x += e.vx * dt; e.y += e.vy * dt; e.rot += e.spin * dt; break;
+    case "girder": e.x += e.vx * dt; e.y = e.y0 + Math.sin(e.t * 0.7) * 8; break;
+    case "orbit": shOrbitStep(R, e, dt); break;
     case "mast": e.x += e.vx * dt; e.y = e.y0 + Math.sin(e.t * 0.8) * 10; break;
     case "carrier": e.x += e.vx * dt; if (e.fromTop) e.y += 60 * dt; else e.y = e.y0 + Math.sin(e.t * 2) * 30; break;
     case "rock": e.x += e.vx * dt; e.y += e.vy * dt; e.rot += e.spin * dt; break;
@@ -929,7 +1038,7 @@ function shDrawImg(g, name, x, y, w, alpha = 1) {
 // painted enemies: [picture, width on screen] (the height follows the picture)
 const SH_EN_PIC = { weaver: ["enemy-spinner", 50], drone: ["enemy-saucer", 58], darter: ["enemy-darter", 62], gunner: ["enemy-gunpod", 64],
   mine: ["enemy-mine", 46], homer: ["enemy-wasp", 58], tiny: ["enemy-swarm", 32],
-  brute: ["enemy-gunship", 116], shark: ["enemy-shark", 86], powder: ["enemy-powder", 72], orock: ["obst-rock", 100], mast: ["obst-mast", 300], skiff: ["enemy-skiff", 84], raider: ["enemy-raider", 66], hook: ["enemy-hook", 40], junk: ["enemy-junkbot", 54], sentinel: ["enemy-sentinel", 66], carrier: ["enemy-supply", 72], tmissile: ["enemy-tmissile", 44] };
+  brute: ["enemy-gunship", 116], shark: ["enemy-shark", 86], powder: ["enemy-powder", 72], orock: ["obst-rock", 100], mast: ["obst-mast", 300], wreck: ["obst-wreck", 112], girder: ["obst-girder", 300], orbit: ["king-rock", 40], skiff: ["enemy-skiff", 84], raider: ["enemy-raider", 66], hook: ["enemy-hook", 40], junk: ["enemy-junkbot", 54], sentinel: ["enemy-sentinel", 66], carrier: ["enemy-supply", 72], tmissile: ["enemy-tmissile", 44] };
 // small painted icons (assets/icons/ico-sh-*.webp), loaded once; null until ready
 const SH_ICON = {};
 function shIcon(n) {
@@ -969,6 +1078,7 @@ function shDraw() {
   if (lvBg.complete && lvBg.naturalWidth) {
     const w = lvBg.naturalWidth * SHH / lvBg.naturalHeight;
     for (let x = -((R.bgX * 0.35) % w); x < SHW; x += w) g.drawImage(lvBg, x, 0, w + 1, SHH);
+    if (lv === 6) { g.fillStyle = "rgba(10,5,25,0.3)"; g.fillRect(0, 0, SHW, SHH); }   // 👑 the junkyard is busy: dim it so ships and junk stand out
   } else {
     const neb = shNebula(lv), nx = -((R.bgX * 0.3) % 1920);
     g.drawImage(neb.c, nx, 0, 1920, 540); g.drawImage(neb.c, nx + 1920, 0, 1920, 540);
@@ -1011,7 +1121,7 @@ function shDraw() {
       }
       g.restore();
     }
-    if (b.def.dmgImg && b.img === b.def.dmgImg && Math.random() < 0.3) R.fx.push({ x: bx + shRand(-0.4, 0.4) * b.w, y: by - shRand(0, 0.3) * h, vx: -30, vy: -50, life: 0.9, max: 0.9, r: 8, c: "rgba(70,60,70,0.5)", smoke: true });
+    if ((b.def.dmgImg && b.img === b.def.dmgImg || b.k === "king" && b.phase === 4) && Math.random() < 0.3) R.fx.push({ x: bx + shRand(-0.4, 0.4) * b.w, y: by - shRand(0, 0.3) * h, vx: -30, vy: -50, life: 0.9, max: 0.9, r: 8, c: "rgba(70,60,70,0.5)", smoke: true });
   }
   // ☄️ beams (red warning line, then the beam)
   for (const bm of R.beams) {
@@ -1033,9 +1143,9 @@ function shDraw() {
     g.strokeStyle = "#8a8fa3"; g.lineWidth = 2; g.stroke(); g.restore();
   }
   for (const e of R.en) {
-    const rot = e.type === "weaver" || e.type === "rock" || e.type === "mine" || e.type === "orock" ? e.rot : (e.type === "homer" || e.type === "tmissile" || (e.type === "tiny" && e.home)) ? e.ang - Math.PI : 0;
+    const rot = e.type === "weaver" || e.type === "rock" || e.type === "mine" || e.type === "orock" || e.type === "wreck" || e.type === "orbit" ? e.rot : (e.type === "homer" || e.type === "tmissile" || (e.type === "tiny" && e.home)) ? e.ang - Math.PI : 0;
     // painted pictures for asteroids and spinners (drawn shapes until the picture has loaded)
-    const pic = e.type === "rock" ? (e.tier === "medium" && R.lv === 5 ? "rock-skull" : `rock-${e.tier || "medium"}`) : SH_EN_PIC[e.type] ? SH_EN_PIC[e.type][0] : null;
+    const pic = e.type === "rock" ? (R.lv === 6 ? `junk-${e.tier || "medium"}` : e.tier === "medium" && R.lv === 5 ? "rock-skull" : `rock-${e.tier || "medium"}`) : SH_EN_PIC[e.type] ? SH_EN_PIC[e.type][0] : null;
     const picW = e.type === "rock" ? e.size * 2.25 : SH_EN_PIC[e.type] ? SH_EN_PIC[e.type][1] : 50;
     if (pic && shDrawImgRot(g, pic, e.x, e.y, picW, rot)) {
       if (e.flash > 0) { g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.5; shDrawImgRot(g, pic, e.x, e.y, picW, rot); g.restore(); }
@@ -1141,7 +1251,8 @@ function shDrawHud(g, R) {
   if (R.boss && !R.boss.dead && !R.boss.entering) {
     const b = R.boss;
     g.fillStyle = "rgba(255,255,255,0.12)"; g.fillRect(bx, 13, bw, 14);
-    g.fillStyle = b.phase === 1 ? "#ff4d6a" : b.phase === 2 ? "#ff8a2b" : "#ffd02e"; g.fillRect(bx, 13, bw * Math.max(0, b.hp / b.max), 14);
+    g.fillStyle = ["#ff4d6a", "#ff8a2b", "#ffd02e", "#ff4df0"][b.phase - 1] || "#ffd02e"; g.fillRect(bx, 13, bw * Math.max(0, b.hp / b.max), 14);
+    for (const f of b.def.phases || []) { g.fillStyle = "rgba(10,5,30,0.7)"; g.fillRect(bx + bw * f - 1, 13, 2, 14); }   // where the next phase starts
     g.strokeStyle = "#1a0f2e"; g.lineWidth = 2; g.strokeRect(bx, 13, bw, 14);
     shTextOut(g, t(b.def.name), bx + bw / 2, 20, 13);
   } else if (R.cfg.survive) {   // ⏱️ survival timer: time left, with the chest at the end of the bar
@@ -1219,7 +1330,7 @@ function shShowEnd() {
         ${R.cfg.survive ? `<p>You survived <b>${shClock(R.cfg.survive)}</b> in the pirates' graveyard!</p>` : `<p><b>${R.L.boss}</b> was defeated in ${shClock(R.t)}.</p>`}
         <div class="shScore">⭐ Score: <b>${R.score.toLocaleString()}</b>${R.newBest ? ` <span class="shNewBest">${sxI("newbest")}New best score!</span>` : ""}</div>
         <div class="shEndStats"><span>${sxI("enemies")}Enemies destroyed: <b>${R.kills}</b></span><span>${sxI("lives")}Lives lost: <b>${R.hits}</b></span><span>🛡️ Hits blocked: <b>${R.blocks}</b></span><span>🔥 Best streak: <b>${R.bestStreak}</b>${R.newStreak ? " · 🏅 new record!" : ""}</span></div>
-        ${E.loot ? shLootHtml(E) : `<div class="shEndReward"><span>💰 <b>+${fmt(E.money)}</b></span><span>${shDustIco} <b>+${R.dust.toLocaleString()}</b> stardust</span></div>`}
+        ${E.loot ? shLootHtml(E) : `<div class="shEndReward">${E.money ? `<span>💰 <b>+${fmt(E.money)}</b></span>` : ""}<span>${shDustIco} <b>+${R.dust.toLocaleString()}</b> stardust</span></div>`}
         ${E.first ? `<p class="shFirst">⭐ First clear!${R.lv < SH_LEVELS.length ? ` Level ${R.lv + 1} is now open.` : " You beat every level!"}</p>` : ""}
         <div class="moneyRow" style="justify-content:center" ${E.loot && !E.opened ? "hidden" : ""}>
           ${R.lv < SH_LEVELS.length ? `<button class="btn big" data-shp="next">▶ Level ${R.lv + 1}</button>` : ""}
