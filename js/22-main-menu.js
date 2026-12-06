@@ -64,6 +64,9 @@ addEventListener("resize", fitBrand); fitBrand();
 
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
+  { date: "6 December 2026", title: "Nebula Strike", items: [
+    "🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
+  ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
     "🕷️ <b>The last pet is here: the Nano Spider Nest!</b> Something lives in the 🎰 Casino walls, but only high rollers (Gambler level 50) who have opened the 🌀 Rift will find it. Poke the nest until the big head peeks out and it's yours. It pays your tax bills as soon as you have the money, accepts Nobel Prizes for you, and adds 🕷️ <b>Auto-play</b> to Plinko and Gene Cascade (up to 200 games) and <b>Auto-rebet</b> to Roulette (up to 100 spins), even while you're on other tabs. Tiny nano spiders now run around the Casino too.",

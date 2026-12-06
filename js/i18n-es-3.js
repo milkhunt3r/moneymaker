@@ -578,7 +578,7 @@ Object.assign(ES, {
   "🏴‍☠️ Nebula Strike: after beating Admiral Dreadmaw, you can buy a <b>pirate chest</b> in the hangar for ✨ 10,000 stardust. Same prizes and odds as the level 4 loot box, pet included.":
     "🏴‍☠️ Nebula Strike: tras derrotar al Almirante Fauces Negras, puedes comprar un <b>cofre pirata</b> en el hangar por ✨ 10.000 de polvo estelar. Mismos premios y probabilidades que el cofre del botín del nivel 4, mascota incluida.", "⏩ Skip": "⏩ Saltar",
   "/ WASD": "/ WASD", "Shift / K": "Shift / K", "X / L": "X / L", "P / Esc": "P / Esc", "Move": "Moverse", "Shoot": "Disparar", "Auto-fire on": "Disparo automático", "Space": "Espacio",
-  "about 5 min": "unos 5 min", "about 6–7 min": "unos 6–7 min",
+  "about 5 min": "unos 5 min", "about 6–7 min": "unos 6–7 min", "about 6 min": "unos 6 min",
   // achievements
   "Scrap metal": "Chatarra", "Hive buster": "Revienta colmenas", "Tax evasion": "Evasión fiscal", "Untouchable": "Intocable", "Perfect timing": "Sincronización perfecta",
   "Space exterminator": "Exterminador espacial", "Veteran pilot": "Piloto veterano", "Full hangar": "Hangar completo", "Fully loaded": "A tope", "Stardust collector": "Coleccionista de polvo estelar",
@@ -629,6 +629,8 @@ rx(String.raw`Upgrades for the (Sparrow|Dart|Bulwark|Sovereign)`, "Mejoras de la
 rx(String.raw`(?:🟢 )?Easy · about 5 min · Boss`, "Fácil · unos 5 min · Jefe");
 rx(String.raw`(?:🟠 )?Medium · about 6–7 min · Boss`, "Media · unos 6–7 min · Jefe");
 rx(String.raw`(?:🔴 )?Hard · about 6–7 min · Boss`, "Difícil · unos 6–7 min · Jefe");
+rx(String.raw`(?:🟠 )?Medium · about 6 min · Boss`, "Media · unos 6 min · Jefe");
+rx(String.raw`(?:🔴 )?Hard · about 6 min · Boss`, "Difícil · unos 6 min · Jefe");
 Object.assign(ES, { "🟢 Easy": "🟢 Fácil", "🟠 Medium": "🟠 Media", "🔴 Hard": "🔴 Difícil", "Easy": "Fácil", "Medium": "Media", "Hard": "Difícil" });
 hrx(String.raw`First clear: 💰 <b>(${NUM})<\/b> \+ <span>✨<\/span> (\d+)`, "Primera victoria: 💰 <b>$1</b> + <span>✨</span> $2");
 hrx(String.raw`✅ Cleared(?: · Best time (\d+:\d\d))?(?: · ⭐ Best score ([\d.,]+))?<br>Play again: 💰 (${NUM}) \+ <span>✨<\/span> (\d+)`, (m, tm, sc, a, d) =>
@@ -2923,6 +2925,8 @@ rx(String.raw`(.+) bought a new gold mine for (.+)\.`, "$1 ha comprado una mina 
 rx(String.raw`(.+) bought (\d+) new gold mines for (.+)\.`, "$1 ha comprado $2 minas de oro nuevas por $3.");
 H("🤖 <b>Digy</b> now also keeps your ⛏️ Gold Mines (💰 Income → Special businesses) open: when a mine runs out of gold, he buys a new one as soon as you have the money.",
   "🤖 <b>Digy</b> ahora también mantiene abiertas tus ⛏️ minas de oro (💰 Ingresos → Negocios especiales): cuando una mina se queda sin oro, compra una nueva en cuanto tengas el dinero.");
+H("🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
+  "🚀 Nebula Strike: los niveles 2 y 3 son 30 segundos más cortos hasta que llega el jefe.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

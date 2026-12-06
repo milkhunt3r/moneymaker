@@ -99,8 +99,8 @@ const shUpCost = (ship, k) => { const l = shUp(ship, k), U = SH_UPS[k]; return l
 /* ----- 🗺️ LEVELS (len = seconds of waves before the boss; first / again = minutes of income) ----- */
 const SH_LEVELS = [
   { n: 1, name: "Scrap Belt",       boss: "Scrap Crab", img: "boss-crab",    diff: "🟢 Easy",   time: "about 5 min",   len: 255, first: 30,  again: 3, dustFirst: 100, dustAgain: 30 },
-  { n: 2, name: "Hive Nebula",      boss: "Hive Queen", img: "boss-hive",    diff: "🟠 Medium", time: "about 6–7 min", len: 345, first: 60,  again: 5, dustFirst: 200, dustAgain: 60 },
-  { n: 3, name: "Crimson Fortress", boss: "The Taxman", img: "boss-taxman",  diff: "🔴 Hard",   time: "about 6–7 min", len: 330, first: 120, again: 8, dustFirst: 400, dustAgain: 100 },
+  { n: 2, name: "Hive Nebula",      boss: "Hive Queen", img: "boss-hive",    diff: "🟠 Medium", time: "about 6 min",   len: 315, first: 60,  again: 5, dustFirst: 200, dustAgain: 60 },
+  { n: 3, name: "Crimson Fortress", boss: "The Taxman", img: "boss-taxman",  diff: "🔴 Hard",   time: "about 6 min",   len: 300, first: 120, again: 8, dustFirst: 400, dustAgain: 100 },
   // 🏴‍☠️ two bosses (len = each stretch of waves); every clear opens a pirate loot box instead of a fixed money reward
   { n: 4, name: "Pirate's Cove",    boss: "Admiral Dreadmaw", boss1: "Captain Cutlass", img: "boss-dreadmaw", diff: "💀 Very hard", time: "about 5 min", len: 120, loot: true, dustFirst: 600, dustAgain: 150 },
   // 🗺️ survive 5 minutes (no boss); the same pirate loot box as level 4
