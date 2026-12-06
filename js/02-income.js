@@ -259,7 +259,7 @@ function render() {
     if (staffReady(c) && !c.open) {
       const free = maxWorkers(c) - c.workers.length;
       return `<div class="card bizUnit compact ${free ? "needs" : ""}" id="c-card-${ci}">
-        <div class="row"><h3>${bizIco(t.id)}${title}</h3><span class="income" id="c-income-${ci}">+0 / sec</span></div>
+        <div class="row"><h3>${bizIco(t.id)}${title}</h3><span class="income ${(incLastCo.get(c) || 0) < 0 ? "neg" : ""}" id="c-income-${ci}">${incTxt(incLastCo.get(c) || 0)}</span></div>
         <div class="bizUnitLine">${t.noStaff ? "" : `${staffIco(c.accountant, ACCOUNTANTS[c.accountant])}${staffIco(c.hr, HR_OPTIONS[c.hr])}`}
           <span class="bizSlots"><i style="width:${c.workers.length / maxWorkers(c) * 100}%"></i></span><span class="muted">${c.workers.length} / ${maxWorkers(c)} workers</span>
           ${c.workers.length ? "" : `<span class="bizHint">Hire workers to start earning</span>`}
@@ -269,7 +269,7 @@ function render() {
       <div class="row">
         <h3>${bizIco(t.id)}${title}</h3>
         <span class="row">
-          <span class="income" id="c-income-${ci}">+0 / sec</span>
+          <span class="income ${(incLastCo.get(c) || 0) < 0 ? "neg" : ""}" id="c-income-${ci}">${incTxt(incLastCo.get(c) || 0)}</span>
           ${staffReady(c)
             ? `<button class="btn ghost small" data-action="toggle" data-company="${ci}"
                  title="Hide">▴ Hide</button>`
@@ -314,8 +314,8 @@ function render() {
       const tr = TRAITS[w.trait];
       html += `<div class="worker" title="${tr.desc}">
                  <span class="name">${trIco(w.trait)}${w.name} <span class="muted">${tr.name}<span id="w-copy-${ci}-${wi}"></span> · base ${w.base}</span></span>
-                 <span class="status" id="w-status-${ci}-${wi}"></span>
-                 <span class="earn" id="w-earn-${ci}-${wi}">0</span>
+                 <span class="status" id="w-status-${ci}-${wi}" data-s="${incLastSt.get(w) || ""}">${incLastSt.has(w) ? statusHtml(incLastSt.get(w)) : ""}</span>
+                 <span class="earn" id="w-earn-${ci}-${wi}">${(incLastWk.get(w) || 0).toFixed(1)}</span>
                  <button class="btn ghost small" data-action="fire" data-company="${ci}" data-worker="${wi}">Fire</button>
                </div>`;
     });
@@ -361,7 +361,7 @@ function render() {
         <div class="row">
           <h3>${bizIco(t.id)}${t.name} <span class="muted">× ${owned}</span></h3>
           <span class="row">
-            <span class="income" id="g-income-${t.id}">+0 / sec</span>
+            <span class="income ${(incLastGroup[t.id] || 0) < 0 ? "neg" : ""}" id="g-income-${t.id}">${incTxt(incLastGroup[t.id] || 0)}</span>
             <button class="btn ghost small" data-action="toggleGroup" data-type="${t.id}">${collapsed ? "▸ Show all" : "▾ Minimize all"}</button>
           </span>
         </div>
@@ -928,6 +928,9 @@ $("debt").addEventListener("click", payTaxDebt);
 let clickedThisSecond = 0;
 
 const flashUntil = {};   // keeps each company message on screen for 3 seconds
+// 🔁 the last second's numbers, so a page redraw (hiring, opening a card…) shows them right away instead of 0 until the next tick
+const incLastCo = new WeakMap(), incLastWk = new WeakMap(), incLastSt = new WeakMap(), incLastGroup = {};
+const incTxt = (n) => signed(n) + " / sec";
 const signed = (n) => Math.abs(n) >= SCOIN ? (n < 0 ? "" : "+") + fmt(n) : (n < 0 ? "" : "+") + n.toFixed(1);
 
 // One game second. Called by the game clock (see GAME CLOCK), which runs it once for every real second that passed.
@@ -942,6 +945,7 @@ function gameTick() {
     perSecond += r.total;
     groupIncome[c.typeId] = (groupIncome[c.typeId] || 0) + r.total;
     companyIncomeNow[ci] = r.total;   // used by amusement parks
+    incLastCo.set(c, r.total);
 
     const incomeEl = $("c-income-" + ci);
     if (incomeEl) { incomeEl.textContent = signed(r.total) + " / sec"; incomeEl.classList.toggle("neg", r.total < 0); }
@@ -954,6 +958,7 @@ function gameTick() {
     }
 
     r.perWorker.forEach((amount, wi) => {
+      const wk = c.workers[wi]; if (wk) { incLastWk.set(wk, amount); incLastSt.set(wk, r.status[wi]); }
       const earnEl = $("w-earn-" + ci + "-" + wi);
       const statusEl = $("w-status-" + ci + "-" + wi);
       const copyEl = $("w-copy-" + ci + "-" + wi);
@@ -966,7 +971,9 @@ function gameTick() {
     });
   });
 
+  for (const typeId in incLastGroup) if (!(typeId in groupIncome)) delete incLastGroup[typeId];
   for (const typeId in groupIncome) {
+    incLastGroup[typeId] = groupIncome[typeId];
     const el = $("g-income-" + typeId);
     if (el) { el.textContent = signed(groupIncome[typeId]) + " / sec"; el.classList.toggle("neg", groupIncome[typeId] < 0); }
   }
