@@ -65,6 +65,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
   { date: "6 December 2026", title: "Nebula Strike, Rush Hour and profiles", items: [
+    "🎵 <b>Music!</b> Nebula Strike level 6 now has its own music, with a separate track for the Scrap King fight. Set the music volume in ⚙️ Settings → Sound (Mute all sound mutes it too). More music is coming to the other levels and the game.",
     "🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unlock 🎨 Junkyard skins for the Dart, Bulwark and Sovereign (on or off in the Hangar) and 2 unique upgrades for each of them: Double shield and Shield fury (Dart), Scrap hull and Last stand (Bulwark), Overcharged core and Opening shield (Sovereign). Plus a new achievement for beating the Scrap King.",
     "👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks.",
     "🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",

@@ -2976,6 +2976,9 @@ H("🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unloc
   "🗑️ <b>Nebula Strike: ¡el Desguace!</b> Vence una vez al Rey Chatarra para desbloquear 🎨 aspectos del Desguace para la Dart, la Bulwark y la Sovereign (actívalos o desactívalos en el Hangar) y 2 mejoras únicas para cada una: Escudo doble y Furia del escudo (Dart), Casco de chatarra y Última resistencia (Bulwark), Núcleo sobrecargado y Escudo inicial (Sovereign). Además, un logro nuevo por vencer al Rey Chatarra.");
 H("⛶ Nebula Strike: the full-screen key is now <b>O</b> (Rush Hour still uses F).",
   "⛶ Nebula Strike: la tecla de pantalla completa ahora es la <b>O</b> (Rush Hour sigue usando la F).");
+Object.assign(ES, { "Music": "Música", "Music volume": "Volumen de la música" });
+H("🎵 <b>Music!</b> Nebula Strike level 6 now has its own music, with a separate track for the Scrap King fight. Set the music volume in ⚙️ Settings → Sound (Mute all sound mutes it too). More music is coming to the other levels and the game.",
+  "🎵 <b>¡Música!</b> El nivel 6 de Nebula Strike ya tiene su propia música, con otra pista para el combate contra el Rey Chatarra. Ajusta el volumen de la música en ⚙️ Ajustes → Sonido (Silenciar todo el sonido también la silencia). Pronto habrá música en los demás niveles y en el resto del juego.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

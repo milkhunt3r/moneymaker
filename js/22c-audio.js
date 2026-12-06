@@ -86,7 +86,7 @@ function sfx(name, arg) {
   try { s.play(arg); } catch (e) {}
 }
 // 💤 the audio engine rests after 8 s of silence (saves CPU and battery), and wakes up for the next sound
-setInterval(() => { if (sndCtx && sndCtx.state === "running" && performance.now() - sndAny > 8000) sndCtx.suspend().catch(() => {}); }, 3000);
+setInterval(() => { if (sndCtx && sndCtx.state === "running" && performance.now() - sndAny > 8000 && !(typeof musPlaying === "function" && musPlaying())) sndCtx.suspend().catch(() => {}); }, 3000);   // (not while 🎵 music plays)
 // can a casino sound play right now? (checked before scheduling many timers, so nothing is queued for nothing)
 const sndCasLive = () => sndReady && sndOn() && !document.hidden && sndCtx.state !== "closed" && state.view === "casino";
 // a sound for a moment that happened before the first click (e.g. the "welcome back" pop-up): plays at the first click
@@ -150,9 +150,15 @@ function sndSettingsHtml(icon) {
   return `<div class="orSec">Sound</div>
     <div class="orRow slider">${icon("sound")}<span class="grow">Sound effects</span><span class="orVal" id="orSndVal">${sndVol()}%</span>
       <input type="range" class="orRange" id="orSnd" min="0" max="100" step="5" value="${sndVol()}" style="--p:${sndVol()}%" aria-label="Sound effects volume"></div>
+    <div class="orRow slider">${icon("sound")}<span class="grow">Music</span><span class="orVal" id="orMusVal">${musVol()}%</span>
+      <input type="range" class="orRange" id="orMus" min="0" max="100" step="5" value="${musVol()}" style="--p:${musVol()}%" aria-label="Music volume"></div>
     <button class="orRow" data-or="sndMute">${icon("mute")}<span class="grow">Mute all sound</span><span class="orSwitch ${state.sndMute ? "on" : ""}" id="orSndMute"></span></button>`;
 }
 $("modalBox").addEventListener("input", (e) => {
+  if (e.target.id === "orMus") {   // 🎵 js/22d-music.js
+    state.musVol = Number(e.target.value); e.target.style.setProperty("--p", state.musVol + "%");
+    $("orMusVal").textContent = state.musVol + "%"; musLevel(); save(); return;
+  }
   if (e.target.id !== "orSnd") return;
   state.sndVol = Number(e.target.value);
   e.target.style.setProperty("--p", state.sndVol + "%");
@@ -161,7 +167,7 @@ $("modalBox").addEventListener("input", (e) => {
 });
 $("modalBox").addEventListener("change", (e) => { if (e.target.id === "orSnd") { sndStart(); setTimeout(() => sfx("buy"), 30); } });   // a sample at the new volume
 function sndToggleMute() {
-  state.sndMute = !state.sndMute; sndLevel(); save();
+  state.sndMute = !state.sndMute; sndLevel(); if (typeof musLevel === "function") musLevel(); save();
   const t = $("orSndMute"); if (t) t.classList.toggle("on", !!state.sndMute);
 }
 

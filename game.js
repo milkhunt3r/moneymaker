@@ -4354,6 +4354,9 @@ H("🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unloc
   "🗑️ <b>Nebula Strike: ¡el Desguace!</b> Vence una vez al Rey Chatarra para desbloquear 🎨 aspectos del Desguace para la Dart, la Bulwark y la Sovereign (actívalos o desactívalos en el Hangar) y 2 mejoras únicas para cada una: Escudo doble y Furia del escudo (Dart), Casco de chatarra y Última resistencia (Bulwark), Núcleo sobrecargado y Escudo inicial (Sovereign). Además, un logro nuevo por vencer al Rey Chatarra.");
 H("⛶ Nebula Strike: the full-screen key is now <b>O</b> (Rush Hour still uses F).",
   "⛶ Nebula Strike: la tecla de pantalla completa ahora es la <b>O</b> (Rush Hour sigue usando la F).");
+Object.assign(ES, { "Music": "Música", "Music volume": "Volumen de la música" });
+H("🎵 <b>Music!</b> Nebula Strike level 6 now has its own music, with a separate track for the Scrap King fight. Set the music volume in ⚙️ Settings → Sound (Mute all sound mutes it too). More music is coming to the other levels and the game.",
+  "🎵 <b>¡Música!</b> El nivel 6 de Nebula Strike ya tiene su propia música, con otra pista para el combate contra el Rey Chatarra. Ajusta el volumen de la música en ⚙️ Ajustes → Sonido (Silenciar todo el sonido también la silencia). Pronto habrá música en los demás niveles y en el resto del juego.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -4681,7 +4684,7 @@ var staffIco = (key, o, cls = "staffI") => STAFF_PICS.includes(key) ? ico("st-" 
 // 👽 alliance bonuses from 🌌 Space (js/34-space.js loads later)
 var alienBonus = (key) => ((__eocLoaded >= 46 && typeof spAllyBonus === "function") ? spAllyBonus(key) : 0);
 var geneBonus = (cat) => (typeof geneCatCount === "function" ? geneCatCount(cat) * 0.01 : 0);
-var PREF_KEYS = ["sndVol", "sndMute", "view", "coinUnit", "casinoPage", "logiPage", "rewardType", "rewardState", "gamePage", "incomePage", "achPage", "achHideDone", "achCat", "bgBright", "mapShow", "mapHidden", "cryptoChart", "cryptoTf", "cryptoMA", "investPage", "cryptoSel", "ivCard", "logiFleet", "mapBig", "mapHelp",
+var PREF_KEYS = ["sndVol", "sndMute", "musVol", "view", "coinUnit", "casinoPage", "logiPage", "rewardType", "rewardState", "gamePage", "incomePage", "achPage", "achHideDone", "achCat", "bgBright", "mapShow", "mapHidden", "cryptoChart", "cryptoTf", "cryptoMA", "investPage", "cryptoSel", "ivCard", "logiFleet", "mapBig", "mapHelp",
                    "vpPayHidden", "uthPayHidden", "groupCollapsed", "wikiPage", "numFmt", "lowFx", "popups", "mgTabs", "orDispOpen", "mgSnooze"];
 function splitState(st) {   // -> { progress, prefs }
   const progress = {}, prefs = {};
@@ -15537,6 +15540,7 @@ addEventListener("resize", fitBrand); fitBrand();
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
   { date: "6 December 2026", title: "Nebula Strike, Rush Hour and profiles", items: [
+    "🎵 <b>Music!</b> Nebula Strike level 6 now has its own music, with a separate track for the Scrap King fight. Set the music volume in ⚙️ Settings → Sound (Mute all sound mutes it too). More music is coming to the other levels and the game.",
     "🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unlock 🎨 Junkyard skins for the Dart, Bulwark and Sovereign (on or off in the Hangar) and 2 unique upgrades for each of them: Double shield and Shield fury (Dart), Scrap hull and Last stand (Bulwark), Overcharged core and Opening shield (Sovereign). Plus a new achievement for beating the Scrap King.",
     "👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks.",
     "🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
@@ -28007,7 +28011,7 @@ function sfx(name, arg) {
   try { s.play(arg); } catch (e) {}
 }
 // 💤 the audio engine rests after 8 s of silence (saves CPU and battery), and wakes up for the next sound
-setInterval(() => { if (sndCtx && sndCtx.state === "running" && performance.now() - sndAny > 8000) sndCtx.suspend().catch(() => {}); }, 3000);
+setInterval(() => { if (sndCtx && sndCtx.state === "running" && performance.now() - sndAny > 8000 && !(typeof musPlaying === "function" && musPlaying())) sndCtx.suspend().catch(() => {}); }, 3000);   // (not while 🎵 music plays)
 // can a casino sound play right now? (checked before scheduling many timers, so nothing is queued for nothing)
 var sndCasLive = () => sndReady && sndOn() && !document.hidden && sndCtx.state !== "closed" && state.view === "casino";
 // a sound for a moment that happened before the first click (e.g. the "welcome back" pop-up): plays at the first click
@@ -28071,9 +28075,15 @@ function sndSettingsHtml(icon) {
   return `<div class="orSec">Sound</div>
     <div class="orRow slider">${icon("sound")}<span class="grow">Sound effects</span><span class="orVal" id="orSndVal">${sndVol()}%</span>
       <input type="range" class="orRange" id="orSnd" min="0" max="100" step="5" value="${sndVol()}" style="--p:${sndVol()}%" aria-label="Sound effects volume"></div>
+    <div class="orRow slider">${icon("sound")}<span class="grow">Music</span><span class="orVal" id="orMusVal">${musVol()}%</span>
+      <input type="range" class="orRange" id="orMus" min="0" max="100" step="5" value="${musVol()}" style="--p:${musVol()}%" aria-label="Music volume"></div>
     <button class="orRow" data-or="sndMute">${icon("mute")}<span class="grow">Mute all sound</span><span class="orSwitch ${state.sndMute ? "on" : ""}" id="orSndMute"></span></button>`;
 }
 $("modalBox").addEventListener("input", (e) => {
+  if (e.target.id === "orMus") {   // 🎵 js/22d-music.js
+    state.musVol = Number(e.target.value); e.target.style.setProperty("--p", state.musVol + "%");
+    $("orMusVal").textContent = state.musVol + "%"; musLevel(); save(); return;
+  }
   if (e.target.id !== "orSnd") return;
   state.sndVol = Number(e.target.value);
   e.target.style.setProperty("--p", state.sndVol + "%");
@@ -28082,7 +28092,7 @@ $("modalBox").addEventListener("input", (e) => {
 });
 $("modalBox").addEventListener("change", (e) => { if (e.target.id === "orSnd") { sndStart(); setTimeout(() => sfx("buy"), 30); } });   // a sample at the new volume
 function sndToggleMute() {
-  state.sndMute = !state.sndMute; sndLevel(); save();
+  state.sndMute = !state.sndMute; sndLevel(); if (typeof musLevel === "function") musLevel(); save();
   const t = $("orSndMute"); if (t) t.classList.toggle("on", !!state.sndMute);
 }
 
@@ -28390,5 +28400,83 @@ nestPlay = function (steps) {
 var digyPoke0 = digyPoke;         digyPoke = function () { const r = digyPoke0.apply(this, arguments); if (typeof digyOn === "function" && digyOn()) sfx("beep"); return r; };
 var digyHaul0 = digyHaul;         digyHaul = function (t) { const r = digyHaul0.apply(this, arguments); if (Date.now() - t < 5000) sfx("beep"); return r; };
 var baoDeliver0 = baoDeliver;     baoDeliver = function () { const r = baoDeliver0.apply(this, arguments); sfx("pop"); return r; };
+
+// ===== js/22d-music.js =====
+__eocLoaded = 67;
+/* =====================================================================
+   🎵 MUSIC: real music files (assets/music/*.mp3), played through the same Web Audio as the sound effects
+   (js/22c-audio.js), but with their own volume.
+   · ⚙️ Settings → Sound: "Music" volume (0–100, default 40, state.musVol: a screen preference) and
+     "Mute all sound" mutes the music too.
+   · A track is only downloaded when it's needed (the next one is loaded a little before), and it loops.
+   · Every 0.25 s the game asks "which track should play now?" (musWant) and fades over to it, so no other
+     code has to start or stop music. Silent while the tab is hidden or a game is paused.
+   · Now: 🚀 Nebula Strike level 6 (waves, then the Scrap King fight).
+   ===================================================================== */
+var MUS = {
+  sh6:     "assets/music/sh-level6.mp3",
+  sh6boss: "assets/music/sh-boss6.mp3",
+};
+var musVol = () => (typeof state.musVol === "number" ? Math.max(0, Math.min(100, state.musVol)) : 40);
+var musOn = () => !state.sndMute && musVol() > 0;
+var musOut = null, musCur = null;   // musCur = { k, el, g }
+var musEls = {};                  // the <audio> of each track, made the first time it's needed
+
+function musGainNow() { return musOn() ? Math.pow(musVol() / 100, 1.6) * 0.8 : 0; }
+function musSetup() {
+  if (musOut || !sndCtx) return !!musOut;
+  musOut = sndCtx.createGain(); musOut.gain.value = musGainNow(); musOut.connect(sndCtx.destination);
+  return true;
+}
+var musLevel = () => { if (musOut) musOut.gain.setTargetAtTime(musGainNow(), sndCtx.currentTime, 0.1); };
+function musEl(k) {   // the track's <audio>, routed into the music volume
+  let m = musEls[k];
+  if (!m) {
+    const el = new Audio(); el.src = MUS[k]; el.loop = true; el.preload = "auto";
+    m = musEls[k] = { k, el, g: null };
+    try { const src = sndCtx.createMediaElementSource(el), g = sndCtx.createGain(); g.gain.value = 0; src.connect(g); g.connect(musOut); m.g = g; } catch (e) {}
+  }
+  return m;
+}
+var musPreload = (k) => { if (MUS[k] && musSetup()) musEl(k); };
+function musFade(m, to, sec) {
+  if (!m || !m.g) return;
+  const t = sndCtx.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(to, t + sec);
+}
+function musGo(k) {
+  if ((musCur && musCur.k) === k) { if (musCur && musCur.el.paused) { musCur.el.play().catch(() => {}); musFade(musCur, 1, 0.4); } return; }
+  const old = musCur;
+  if (old) { musFade(old, 0, 1.2); setTimeout(() => { if (musCur !== old) old.el.pause(); }, 1300); }
+  musCur = null;
+  if (!k) return;
+  const m = musEl(k);
+  m.el.currentTime = 0; m.el.play().catch(() => {});
+  musFade(m, 1, old ? 1.2 : 0.6);
+  musCur = m;
+}
+function musHold() {   // a pause: quietly stop the current track where it is (it carries on from there)
+  if (!musCur || musCur.el.paused) return;
+  const m = musCur; musFade(m, 0, 0.3); setTimeout(() => { if (musCur === m && musWant() !== m.k) m.el.pause(); }, 350);
+}
+
+// 🎯 which track should play right now?
+function musWant() {
+  if (typeof shR !== "undefined" && shR && shR.lv === 6 && !shR.end && typeof shVisible === "function" && shVisible()) {
+    if (shR.paused) return "hold";
+    return ["warn", "boss", "dying", "won"].includes(shR.phase) ? "sh6boss" : "sh6";
+  }
+  return null;
+}
+setInterval(() => {
+  if (!sndReady || !sndCtx || document.hidden) return;
+  const w = musWant();
+  if (!musOut && !w) return;
+  if (!musSetup()) return;
+  if (w === "sh6") musPreload("sh6boss");   // the boss music is ready before the boss
+  if (w === "hold") return musHold();
+  if (w && musOn() && sndCtx.state !== "running") sndCtx.resume().catch(() => {});
+  musGo(w);
+}, 250);
+var musPlaying = () => !!(musCur && !musCur.el.paused);
 
 })();
