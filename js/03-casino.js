@@ -152,7 +152,9 @@ function casLobbyHtml() {
   (state.casRecent || []).forEach(id => { if (cont.length < 4 && !cont.some(c => c.id === id) && CASINO_GAMES.some(g => g.id === id) && !casLock(id)) cont.push({ id }); });
   const contHtml = cont.length ? `<div class="casCont"><span class="casContLbl">▶ Continue playing</span>${cont.map(c => { const f = casFamOf(c.id);
     return `<button class="casContBtn ${c.hot ? "hot" : ""}" data-game="${c.id}">${casIco(c.id)}<span><b>${f ? f.name : c.id}</b><small>${casTierName(c.id)}${c.hot ? ` · <span class="hotTag">${ico("ui-hot", "pti")}HOT</span>` : ""}</small></span></button>`; }).join("")}</div>` : "";
-  const cards = CAS_FAMS.map(f => {
+  // 🧬 the slot (Gene Cascade) only shows up after your first prestige
+  const famShown = (f) => f.id !== "gc" || ((state.legacy && state.legacy.count) || 0) >= 1;
+  const cards = CAS_FAMS.filter(famShown).map(f => {
     const allLocked = f.tables.every(id => casLock(id)), hot = h.active && h.game.id === f.id;
     return `<div class="card casFam ${allLocked ? "locked" : ""} ${hot ? "hot" : ""}" ${allLocked ? "" : `data-game="${fav(f)}"`}>
       <div class="casFamHead">${casIco(f.tables[0])}<div><h3>${f.name}${hot ? ` <span class="hotTag">${ico("ui-hot", "pti")}HOT</span>` : ""}</h3><div class="muted">${f.desc}</div></div></div>

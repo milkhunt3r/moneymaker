@@ -4386,6 +4386,8 @@ H("⚔️ <b>Duel lobby!</b> After a duel you and your friend stay together: pre
   "⚔️ <b>¡Sala de duelos!</b> Después de un duelo, tu amigo y tú seguís juntos: pulsa 🔁 Revancha (mismo juego y apuesta), 🎮 Cambiar juego (cualquier juego o apuesta) o 🚪 Salir. Si los dos pulsáis Revancha, la siguiente partida empieza tras una cuenta atrás de 3 segundos. La sala muestra el marcador de la sesión y el dinero ganado o perdido, y se cierra tras un minuto sin nueva partida.");
 H("🔁 After a duel you both stay in a lobby: 🔁 Rematch (same game and bet), 🎮 Change game (any game or bet) or 🚪 Leave. The other player accepts, or presses the same; the next game starts after a 3-second countdown. An offer expires after 30 seconds, and the lobby closes when someone leaves, is away for 30 seconds or after a minute without a new game. The lobby shows your session score and the money won or lost against that friend.",
   "🔁 Después de un duelo os quedáis los dos en una sala: 🔁 Revancha (mismo juego y apuesta), 🎮 Cambiar juego (cualquier juego o apuesta) o 🚪 Salir. El otro jugador acepta, o pulsa lo mismo; la siguiente partida empieza tras una cuenta atrás de 3 segundos. Una oferta caduca a los 30 segundos, y la sala se cierra cuando alguien sale, se ausenta 30 segundos o tras un minuto sin nueva partida. La sala muestra el marcador de la sesión y el dinero ganado o perdido contra ese amigo.");
+H("🧬 Casino: Gene Cascade is now hidden in the lobby until your first prestige (it can't be played before that).",
+  "🧬 Casino: Gene Cascade ya no aparece en la sala hasta tu primer prestigio (antes no se puede jugar).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -6347,7 +6349,9 @@ function casLobbyHtml() {
   (state.casRecent || []).forEach(id => { if (cont.length < 4 && !cont.some(c => c.id === id) && CASINO_GAMES.some(g => g.id === id) && !casLock(id)) cont.push({ id }); });
   const contHtml = cont.length ? `<div class="casCont"><span class="casContLbl">▶ Continue playing</span>${cont.map(c => { const f = casFamOf(c.id);
     return `<button class="casContBtn ${c.hot ? "hot" : ""}" data-game="${c.id}">${casIco(c.id)}<span><b>${f ? f.name : c.id}</b><small>${casTierName(c.id)}${c.hot ? ` · <span class="hotTag">${ico("ui-hot", "pti")}HOT</span>` : ""}</small></span></button>`; }).join("")}</div>` : "";
-  const cards = CAS_FAMS.map(f => {
+  // 🧬 the slot (Gene Cascade) only shows up after your first prestige
+  const famShown = (f) => f.id !== "gc" || ((state.legacy && state.legacy.count) || 0) >= 1;
+  const cards = CAS_FAMS.filter(famShown).map(f => {
     const allLocked = f.tables.every(id => casLock(id)), hot = h.active && h.game.id === f.id;
     return `<div class="card casFam ${allLocked ? "locked" : ""} ${hot ? "hot" : ""}" ${allLocked ? "" : `data-game="${fav(f)}"`}>
       <div class="casFamHead">${casIco(f.tables[0])}<div><h3>${f.name}${hot ? ` <span class="hotTag">${ico("ui-hot", "pti")}HOT</span>` : ""}</h3><div class="muted">${f.desc}</div></div></div>
@@ -15628,6 +15632,7 @@ var PATCH_NOTES = [
     "👑 Scrap King: his claw dash now reaches all the way to the left edge (no more hiding in the corner), and his last phase lasts twice as long.",
     "🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
     "🕷️ Nano Spider Nest: fixed the nest sometimes missing from the Casino lobby (after loading the game or opening the Casino).",
+    "🧬 Casino: Gene Cascade is now hidden in the lobby until your first prestige (it can't be played before that).",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
