@@ -373,8 +373,8 @@ const SH_BOSS = {
     phases: [0.66, 0.33], dmgImg: "boss-dreadmaw-dmg", drift: true, noDrift: { jaw: 1 }, retreat: true,   // retreats for a bullet-wall barrage before his last phase
     circles: [[-0.42, 0.14, 0.06], [-0.28, 0.17, 0.07], [-0.12, 0.18, 0.08], [0.02, 0.16, 0.09], [0.17, 0.18, 0.08], [0.32, 0.17, 0.07], [0.44, 0.12, 0.05], [-0.02, -0.2, 0.07]] },
   // 👑 level 6: the Scrap King, the Scrap Crab rebuilt from the wrecks of the other bosses. A new look every phase.
-  king: { name: "Scrap King", img: "boss-king1", imgs: ["boss-king1", "boss-king2", "boss-king3", "boss-king4"], w: 360, ar: 600 / 800, hp: 3600, hx: SHW - 190, dust: 400,
-    phases: [0.75, 0.5, 0.25], drift: true, noDrift: { dash: 1, beam: 1, skullbeam: 1, jaw: 1 }, retreat: true, retreatPh: 3, speed: 1.15,
+  king: { name: "Scrap King", img: "boss-king1", imgs: ["boss-king1", "boss-king2", "boss-king3", "boss-king4"], w: 360, ar: 600 / 800, hp: 4500, hx: SHW - 190, dust: 400,
+    phases: [0.8, 0.6, 0.4],   // 900 health per phase, the last phase has 1,800 (twice as long) drift: true, noDrift: { dash: 1, beam: 1, skullbeam: 1, jaw: 1 }, retreat: true, retreatPh: 3, speed: 1.15,
     circles: [[0.06, 0.02, 0.2], [-0.17, -0.06, 0.08], [-0.4, -0.18, 0.075], [-0.4, 0.22, 0.075], [0.36, 0.02, 0.09], [-0.05, 0.25, 0.08]] },
 };
 function shBossMake(k) {
@@ -532,7 +532,7 @@ const SH_BOSS_ACT = {
       dash(b, dt, R) {
         const W = 1.95;   // in his own (×1.15) time
         b.dur = 1.6 + W;
-        const home = b.def.hx, far = 250;
+        const home = b.def.hx, far = b.w * 0.42;   // all the way: the claws reach the left edge of the screen
         if (b.at < W) { b.warn = true; shBossTrack(b, R.p.y, 160, dt); b.x = home; }
         else if (b.at < W + 0.45) { b.warn = false; const k = (b.at - W) / 0.45; b.x = home + (far - home) * (1 - (1 - k) ** 2); }
         else if (b.at < W + 0.7) b.x = far;
@@ -626,7 +626,7 @@ function shBossStep(R, b, dt) {
   }
   SH_BOSS_ACT[b.k][b.act](b, dt, R);
 }
-/* 👑 THE SCRAP KING: at 75%, 50% and 25% health he pulls back for 2 seconds, bolts on another boss's wreck (new look,
+/* 👑 THE SCRAP KING: at 80%, 60% and 40% health (the last phase is twice as long) he pulls back for 2 seconds, bolts on another boss's wreck (new look,
    can't be hurt meanwhile) and starts the next phase. Phase 3 opens with the barrage (he leaves the screen).
    In phases 2 and 4, 8 rocks orbit him: 2 hits each, they block your shots and hurt to touch;
    break them all and they all come back 3 seconds later. */

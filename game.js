@@ -4321,8 +4321,8 @@ Object.assign(ES, { "The Boss Graveyard": "El cementerio de jefes", "Scrap King"
 rx(String.raw`(?:☠️ )?Extreme · about 7 min · Boss`, "Extremo · unos 7 min · Jefe");
 rx(String.raw`([\d.,]+) stardust · 🎁 a special reward is coming soon`, "$1 de polvo estelar · 🎁 pronto habrá una recompensa especial");
 rx(String.raw`(?:✨ )?([\d.,]+) \(🎁 special reward coming soon\)`, "$1 (🎁 recompensa especial muy pronto)");
-H(`👑 <b>Level 6: The Boss Graveyard</b>: 2 minutes of busy waves among junk asteroids, wrecks and broken girders (they can't be destroyed), then the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses. He has 4 phases and a new look in each; at 75%, 50% and 25% health he pulls back for 2 seconds to bolt on new parts (he can't be hurt meanwhile). All his attacks are a bit faster than the originals, and he keeps his claw dash.`,
-  `👑 <b>Nivel 6: El cementerio de jefes</b>: 2 minutos de oleadas intensas entre asteroides de chatarra, restos y vigas rotas (no se pueden destruir), y después el <b>Rey Chatarra</b>: el Cangrejo Chatarra reconstruido con los restos de los demás jefes. Tiene 4 fases y un aspecto nuevo en cada una; al 75 %, 50 % y 25 % de vida se retira 2 segundos para atornillarse piezas nuevas (mientras tanto no se le puede dañar). Todos sus ataques son algo más rápidos que los originales y conserva su embestida con las pinzas.`);
+H(`👑 <b>Level 6: The Boss Graveyard</b>: 2 minutes of busy waves among junk asteroids, wrecks and broken girders (they can't be destroyed), then the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses. He has 4 phases and a new look in each; at 80%, 60% and 40% health he pulls back for 2 seconds to bolt on new parts (he can't be hurt meanwhile), and the last phase is twice as long as the others. All his attacks are a bit faster than the originals, and his claw dash reaches all the way to the left edge of the screen.`,
+  `👑 <b>Nivel 6: El cementerio de jefes</b>: 2 minutos de oleadas intensas entre asteroides de chatarra, restos y vigas rotas (no se pueden destruir), y después el <b>Rey Chatarra</b>: el Cangrejo Chatarra reconstruido con los restos de los demás jefes. Tiene 4 fases y un aspecto nuevo en cada una; al 80 %, 60 % y 40 % de vida se retira 2 segundos para atornillarse piezas nuevas (mientras tanto no se le puede dañar), y la última fase dura el doble que las demás. Todos sus ataques son algo más rápidos que los originales y su embestida con las pinzas llega hasta el borde izquierdo de la pantalla.`);
 H("🐝 Phase 1: the Hive Queen's acid attacks, plus a big wave of wasps.", "🐝 Fase 1: los ataques de ácido de la Reina de la Colmena, más una gran oleada de avispas.");
 H("🧾 Phase 2: the Taxman's volleys, coins and gold laser. 8 rocks orbit him: 2 hits each, they block your shots and hurt to touch; break them all and they come back 3 seconds later. They drop stardust and fill ⚡ overdrive faster.",
   "🧾 Fase 2: las ráfagas, monedas y láser dorado del Recaudador. 8 rocas giran a su alrededor: aguantan 2 impactos, bloquean tus disparos y hacen daño al tocarlas; si las rompes todas, vuelven 3 segundos después. Sueltan polvo estelar y llenan la ⚡ sobrecarga más rápido.");
@@ -4366,6 +4366,8 @@ H("👷 Income page: workers now show their base value in its own column (next t
   "👷 Página de ingresos: los trabajadores muestran ahora su valor base en una columna propia (junto a sus ganancias), y puedes ordenarlos por orden de contratación, rasgo o base.");
 H("👷 Hiring cards now always keep the same size, so they don't jump around when you ask for new options.",
   "👷 Las tarjetas de contratación mantienen siempre el mismo tamaño, así que ya no saltan al pedir nuevas opciones.");
+H("👑 Scrap King: his claw dash now reaches all the way to the left edge (no more hiding in the corner), and his last phase lasts twice as long.",
+  "👑 Rey Chatarra: su embestida con las pinzas llega ahora hasta el borde izquierdo (ya no vale esconderse en la esquina) y su última fase dura el doble.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -13356,7 +13358,7 @@ function wikiArt() {
         L.junk ? `✨ ${L.dustAgain}` : L.loot ? `🏴‍☠️ Loot box + ✨ ${L.dustAgain}` : `${L.again} min of income + ✨ ${L.dustAgain}`]))}
     <p>🏴‍☠️ <b>Pirate loot box</b> (levels 4 and 5, every clear): after Captain Cutlass, the waves continue for about 2 more minutes before Admiral Dreadmaw. Beat him to open a loot box (after your first win you can also buy one in the hangar for ✨ 10,000 stardust):</p>
     <p>🗺️ <b>Level 5: Pirates' Lost Treasure</b> has no boss: survive for 5 minutes while it keeps getting busier. Watch out for 🦈 sea sharks, powder monkeys with big cannonballs, and cursed rocks and broken masts that can't be destroyed (your shots bounce off them, so fly around them). Survive to win the same pirate loot box.</p>
-    <p>👑 <b>Level 6: The Boss Graveyard</b>: 2 minutes of busy waves among junk asteroids, wrecks and broken girders (they can't be destroyed), then the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses. He has 4 phases and a new look in each; at 75%, 50% and 25% health he pulls back for 2 seconds to bolt on new parts (he can't be hurt meanwhile). All his attacks are a bit faster than the originals, and he keeps his claw dash.</p>
+    <p>👑 <b>Level 6: The Boss Graveyard</b>: 2 minutes of busy waves among junk asteroids, wrecks and broken girders (they can't be destroyed), then the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses. He has 4 phases and a new look in each; at 80%, 60% and 40% health he pulls back for 2 seconds to bolt on new parts (he can't be hurt meanwhile), and the last phase is twice as long as the others. All his attacks are a bit faster than the originals, and his claw dash reaches all the way to the left edge of the screen.</p>
     <ul><li>🐝 Phase 1: the Hive Queen's acid attacks, plus a big wave of wasps.</li>
       <li>🧾 Phase 2: the Taxman's volleys, coins and gold laser. 8 rocks orbit him: 2 hits each, they block your shots and hurt to touch; break them all and they come back 3 seconds later. They drop stardust and fill ⚡ overdrive faster.</li>
       <li>🏴‍☠️ Phase 3: starts with the barrage (find the gaps), then both pirate bosses' attacks, and he calls in a pirate gunboat from time to time.</li>
@@ -15579,6 +15581,7 @@ var PATCH_NOTES = [
     "💰 Income page: business and worker earnings, and the trait a Copycat is copying, no longer disappear when you hire, fire or open a business. They keep the last value until the next update.",
     "👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
     "👷 Hiring cards now always keep the same size, so they don't jump around when you ask for new options.",
+    "👑 Scrap King: his claw dash now reaches all the way to the left edge (no more hiding in the corner), and his last phase lasts twice as long.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
@@ -19580,8 +19583,8 @@ var SH_BOSS = {
     phases: [0.66, 0.33], dmgImg: "boss-dreadmaw-dmg", drift: true, noDrift: { jaw: 1 }, retreat: true,   // retreats for a bullet-wall barrage before his last phase
     circles: [[-0.42, 0.14, 0.06], [-0.28, 0.17, 0.07], [-0.12, 0.18, 0.08], [0.02, 0.16, 0.09], [0.17, 0.18, 0.08], [0.32, 0.17, 0.07], [0.44, 0.12, 0.05], [-0.02, -0.2, 0.07]] },
   // 👑 level 6: the Scrap King, the Scrap Crab rebuilt from the wrecks of the other bosses. A new look every phase.
-  king: { name: "Scrap King", img: "boss-king1", imgs: ["boss-king1", "boss-king2", "boss-king3", "boss-king4"], w: 360, ar: 600 / 800, hp: 3600, hx: SHW - 190, dust: 400,
-    phases: [0.75, 0.5, 0.25], drift: true, noDrift: { dash: 1, beam: 1, skullbeam: 1, jaw: 1 }, retreat: true, retreatPh: 3, speed: 1.15,
+  king: { name: "Scrap King", img: "boss-king1", imgs: ["boss-king1", "boss-king2", "boss-king3", "boss-king4"], w: 360, ar: 600 / 800, hp: 4500, hx: SHW - 190, dust: 400,
+    phases: [0.8, 0.6, 0.4],   // 900 health per phase, the last phase has 1,800 (twice as long) drift: true, noDrift: { dash: 1, beam: 1, skullbeam: 1, jaw: 1 }, retreat: true, retreatPh: 3, speed: 1.15,
     circles: [[0.06, 0.02, 0.2], [-0.17, -0.06, 0.08], [-0.4, -0.18, 0.075], [-0.4, 0.22, 0.075], [0.36, 0.02, 0.09], [-0.05, 0.25, 0.08]] },
 };
 function shBossMake(k) {
@@ -19739,7 +19742,7 @@ var SH_BOSS_ACT = {
       dash(b, dt, R) {
         const W = 1.95;   // in his own (×1.15) time
         b.dur = 1.6 + W;
-        const home = b.def.hx, far = 250;
+        const home = b.def.hx, far = b.w * 0.42;   // all the way: the claws reach the left edge of the screen
         if (b.at < W) { b.warn = true; shBossTrack(b, R.p.y, 160, dt); b.x = home; }
         else if (b.at < W + 0.45) { b.warn = false; const k = (b.at - W) / 0.45; b.x = home + (far - home) * (1 - (1 - k) ** 2); }
         else if (b.at < W + 0.7) b.x = far;
@@ -19833,7 +19836,7 @@ function shBossStep(R, b, dt) {
   }
   SH_BOSS_ACT[b.k][b.act](b, dt, R);
 }
-/* 👑 THE SCRAP KING: at 75%, 50% and 25% health he pulls back for 2 seconds, bolts on another boss's wreck (new look,
+/* 👑 THE SCRAP KING: at 80%, 60% and 40% health (the last phase is twice as long) he pulls back for 2 seconds, bolts on another boss's wreck (new look,
    can't be hurt meanwhile) and starts the next phase. Phase 3 opens with the barrage (he leaves the screen).
    In phases 2 and 4, 8 rocks orbit him: 2 hits each, they block your shots and hurt to touch;
    break them all and they all come back 3 seconds later. */
