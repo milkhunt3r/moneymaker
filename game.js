@@ -26742,7 +26742,7 @@ function duLobbyOffer(game, bet, best) {
 }
 var duES = () => LANG === "es";
 var duSessHtml = () => {
-  const S = DU.sess; if (!S) return "";
+  const S = DU.sess; if (!S) return `<div class="duSess" style="visibility:hidden">·</div>`;   // (the line is kept, so nothing jumps when it arrives)
   const m = `<b class="${S.money >= 0 ? "pos" : "neg"}">${S.money >= 0 ? "+" : "−"}${fmt(Math.abs(S.money))}</b>`, n = escapeHtml(S.nick);
   return `<div class="duSess" data-noi18n>${duES() ? `📊 Sesión: <b>Tú ${S.w} – ${S.l}</b> ${n} · ${m}` : `📊 Session: <b>You ${S.w} – ${S.l}</b> ${n} · ${m}`}</div>`;
 };
@@ -26780,7 +26780,7 @@ function duLobbyBoxHtml(v) {
   const closes = r.idle_left != null ? (es ? ` · se cierra en <span data-du-t="${ie}">${il}</span> s` : ` · closes in <span data-du-t="${ie}">${il}</span> s`) : "";
   return `<div class="duLobby">${duSessHtml()}
     <div class="muted duLHere" data-noi18n>${here}${closes}</div>
-    ${offer}
+    <div class="duOfferSlot">${DU.err ? `<div class="duOffer err">❌ ${DU.err}</div>` : offer}</div>
     <div class="duLBtns"><button class="btn big" data-du="rematch" ${busy || (o && o.me === "a" && same(o)) ? "disabled" : ""}>🔁 Rematch <small data-noi18n>${fmt(L.bet)}</small></button>
       <button class="btn ${L.picking ? "" : "ghost"}" data-du="lchange" ${busy}>🎮 Change game</button>${back}</div>
     ${pick}</div>`;
@@ -27108,13 +27108,13 @@ function duMatchHtml(v) {
     : duDiceStage(v, showing, fin, last);
   const controls = fin
     ? `<div class="duEnd">${v.reason === "left" ? `<p>${v.won ? "Your friend left the duel." : "You were away for too long."}</p>` : v.reason === "resign" ? `<p>${v.won ? "Your friend gave up." : "You gave up."}</p>` : ""}
-        ${v.xp ? `<p class="duXp">+${v.xp.toLocaleString()} Gambler XP</p>` : ""}
-        ${duLobbyBoxHtml(v)}</div>`
+        <p class="duXp" id="duXp" ${v.xp ? "" : `style="visibility:hidden"`}>+${(v.xp || 0).toLocaleString()} Gambler XP</p>
+        <div id="duLobbyBox">${duLobbyBoxHtml(v)}</div></div>`
     : race ? race.controls : v.game === "vault" ? duVaultControls(v, showing) : v.game === "chest" ? duChestControls(v, showing)
     : v.game === "rps"
       ? `<div class="duPicks">${DU_PICKS.map(k => `<button class="duPick ${v.my_pick === k ? "on" : ""}" data-du="pick" data-k="${k}" ${v.my_pick || showing || DU.busy ? "disabled" : ""}><img src="assets/duel/hand-${k}.webp" alt=""><span>${k[0].toUpperCase() + k.slice(1)}</span></button>`).join("")}</div>`
       : duDiceControls(v, showing);
-  return `<div class="card duMatch ${v.game}" style="background-image:url('${g.bg}')">
+  return `<div class="card duMatch ${v.game}" ${fin ? `data-fin="${v.id}"` : ""} style="background-image:url('${g.bg}')">
     <div class="duTop"><div class="duPl">${profAvatarImg(me.avatar, "frAv")}<b data-noi18n>${escapeHtml(me.nickname || "You")}</b>${duScoreHtml(v, v.my_score)}</div>
       <div class="duMid"><b>${DU_GAMES[v.game].name}</b><span>${v.game === "race" ? `First to ${duGoalOf(v)} · Bet ${fmt(v.bet)}` : v.game === "dice" ? `Round ${v.round} · Best of ${duBestOf(v)} · Bet ${fmt(v.bet)}` : `Round ${v.round} · Bet ${fmt(v.bet)}`}</span>${left}</div>
       <div class="duPl r">${duScoreHtml(v, v.opp_score)}<b data-noi18n>${escapeHtml(p.nick)}</b>${profAvatarImg(p.avatar, "frAv")}</div></div>
@@ -27136,10 +27136,21 @@ function renderDuels() {
   const typing = document.activeElement && (document.activeElement.id === "duBet" || (document.activeElement.id === "duLBet" && Date.now() - (DU.typedAt || 0) < 1500));   // (lobby bet box: only while you're actually typing)
   let body = ocGate(DU.off);
   if (body) {}
-  else if (DU.final) { if (typing) return; body = duMatchHtml(DU.final); }
+  else if (DU.final) {
+    if (typing) return;
+    // 🔁 the result screen is already up: only the lobby part (and the XP line) change, the table and its background stay as they are
+    const lb = $("duLobbyBox"), card = box.querySelector(`.duMatch[data-fin="${DU.final.id}"]`);
+    if (lb && card) {
+      const h = duLobbyBoxHtml(DU.final);
+      if (h !== DU.lobbyHtml) { DU.lobbyHtml = h; lb.innerHTML = h; box.querySelectorAll("[data-du-t]").forEach(el => { el.textContent = Math.max(0, Math.ceil((Number(el.dataset.duT) - Date.now()) / 1000)); }); }
+      const xp = $("duXp"); if (xp && DU.final.xp) { xp.textContent = `+${DU.final.xp.toLocaleString()} Gambler XP`; xp.style.visibility = ""; }
+      return;
+    }
+    body = duMatchHtml(DU.final); DU.lobbyHtml = null;
+  }
   else if (DU.cur) body = duMatchHtml(DU.cur);
   else { if (typing) return; body = duLobbyHtml(); }
-  const html = `${DU.err ? `<div class="card profErr">❌ ${DU.err}</div>` : ""}${body}`;
+  const html = `${DU.err && !DU.final ? `<div class="card profErr">❌ ${DU.err}</div>` : ""}${body}`;   // (in the 🔁 lobby the error shows inside it)
   if (html === DU.html && box.firstChild) return;   // nothing changed: don't redraw (keeps the dice and hands from popping again)
   DU.html = html; box.innerHTML = html;
   duVaultPaint();   // 🔐 put the needle where it is right now (it's painted every frame, not part of the page)
