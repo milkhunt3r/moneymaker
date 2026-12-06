@@ -75,7 +75,7 @@ const PATCH_NOTES = [
     "🛡️ Three more profile pictures, free for everyone: the Rift Warden, the Ancient One and the Street racer.",
     "🎁 Rewards: new filter to show only the collections you've ✅ unlocked or the ones still 🔒 locked, with a count on each.",
     "⛶ Nebula Strike: the full-screen key is now <b>O</b> (Rush Hour still uses F).",
-    "💰 Income page: business and worker earnings no longer flash to 0 when you hire, fire or open a business. They keep the last value until the next update.",
+    "💰 Income page: business and worker earnings, and the trait a Copycat is copying, no longer disappear when you hire, fire or open a business. They keep the last value until the next update.",
     "👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [

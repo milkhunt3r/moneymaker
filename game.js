@@ -4359,8 +4359,8 @@ H("🎵 <b>Music!</b> Nebula Strike level 6 now has its own music, with a separa
   "🎵 <b>¡Música!</b> El nivel 6 de Nebula Strike ya tiene su propia música, con otra pista para el combate contra el Rey Chatarra. Ajusta el volumen de la música en ⚙️ Ajustes → Sonido (Silenciar todo el sonido también la silencia). Pronto habrá música en los demás niveles y en el resto del juego.");
 H("🎵 Every Nebula Strike level has music now.",
   "🎵 Ahora todos los niveles de Nebula Strike tienen música.");
-H("💰 Income page: business and worker earnings no longer flash to 0 when you hire, fire or open a business. They keep the last value until the next update.",
-  "💰 Página de ingresos: las ganancias de los negocios y trabajadores ya no se ponen a 0 al contratar, despedir o abrir un negocio. Mantienen el último valor hasta la siguiente actualización.");
+H("💰 Income page: business and worker earnings, and the trait a Copycat is copying, no longer disappear when you hire, fire or open a business. They keep the last value until the next update.",
+  "💰 Página de ingresos: las ganancias de los negocios y trabajadores, y el rasgo que copia un Imitador, ya no desaparecen al contratar, despedir o abrir un negocio. Mantienen el último valor hasta la siguiente actualización.");
 Object.assign(ES, { "Sort:": "Ordenar:", "Sort": "Ordenar", "Ordenar": "Ordenar", "/ sec": "/ s", "Hired": "Contratación", "Trait": "Rasgo", "Base": "Base", "Worker": "Trabajador" });
 H("👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
   "👷 Página de ingresos: los trabajadores muestran ahora su valor base en una columna propia (junto a sus ganancias), y puedes ordenarlos por orden de contratación, rasgo o base.");
@@ -5398,7 +5398,7 @@ function render() {
     order.forEach((wi) => {
       const w = c.workers[wi], tr = TRAITS[w.trait];
       html += `<div class="worker" title="${tr.desc}">
-                 <span class="name">${trIco(w.trait)}${w.name} <span class="muted">${tr.name}<span id="w-copy-${ci}-${wi}"></span></span></span>
+                 <span class="name">${trIco(w.trait)}${w.name} <span class="muted">${tr.name}<span id="w-copy-${ci}-${wi}" data-c="${w.copied || ""}">${w.copied && TRAITS[w.copied] ? " as " + trIco(w.copied) + TRAITS[w.copied].name : ""}</span></span></span>
                  <span class="status" id="w-status-${ci}-${wi}" data-s="${incLastSt.get(w) || ""}">${incLastSt.has(w) ? statusHtml(incLastSt.get(w)) : ""}</span>
                  <span class="wbase">${w.base}</span>
                  <span class="earn" id="w-earn-${ci}-${wi}">${(incLastWk.get(w) || 0).toFixed(1)}</span>
@@ -15574,7 +15574,7 @@ var PATCH_NOTES = [
     "🛡️ Three more profile pictures, free for everyone: the Rift Warden, the Ancient One and the Street racer.",
     "🎁 Rewards: new filter to show only the collections you've ✅ unlocked or the ones still 🔒 locked, with a count on each.",
     "⛶ Nebula Strike: the full-screen key is now <b>O</b> (Rush Hour still uses F).",
-    "💰 Income page: business and worker earnings no longer flash to 0 when you hire, fire or open a business. They keep the last value until the next update.",
+    "💰 Income page: business and worker earnings, and the trait a Copycat is copying, no longer disappear when you hire, fire or open a business. They keep the last value until the next update.",
     "👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [

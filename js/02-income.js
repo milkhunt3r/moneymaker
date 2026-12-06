@@ -321,7 +321,7 @@ function render() {
     order.forEach((wi) => {
       const w = c.workers[wi], tr = TRAITS[w.trait];
       html += `<div class="worker" title="${tr.desc}">
-                 <span class="name">${trIco(w.trait)}${w.name} <span class="muted">${tr.name}<span id="w-copy-${ci}-${wi}"></span></span></span>
+                 <span class="name">${trIco(w.trait)}${w.name} <span class="muted">${tr.name}<span id="w-copy-${ci}-${wi}" data-c="${w.copied || ""}">${w.copied && TRAITS[w.copied] ? " as " + trIco(w.copied) + TRAITS[w.copied].name : ""}</span></span></span>
                  <span class="status" id="w-status-${ci}-${wi}" data-s="${incLastSt.get(w) || ""}">${incLastSt.has(w) ? statusHtml(incLastSt.get(w)) : ""}</span>
                  <span class="wbase">${w.base}</span>
                  <span class="earn" id="w-earn-${ci}-${wi}">${(incLastWk.get(w) || 0).toFixed(1)}</span>
