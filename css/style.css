@@ -514,13 +514,14 @@ button.btn.dangerBtn:hover:not(:disabled) { background: #e63939; }
   pointer-events: none;
 }
 
-#result { text-align: center; min-width: 180px; }
+#result { text-align: center; flex: 0 0 300px; width: 300px; max-width: 100%; }   /* fixed width: the wheel never moves when the message gets longer */
+#resultText { min-height: 3.9em; display: flex; align-items: center; justify-content: center; line-height: 1.3; }   /* room for 3 lines (win + cashback + level up) */
 #resultNum {
   width: 90px; height: 90px; margin: 0 auto 8px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 40px; font-weight: 900; background: #333344;
 }
-#history { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin-top: 8px; max-width: 220px; }
+#history { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin: 8px auto 0; max-width: 220px; }
 #history span {
   width: 24px; height: 24px; border-radius: 50%; font-size: 11px; font-weight: 700;
   display: flex; align-items: center; justify-content: center;

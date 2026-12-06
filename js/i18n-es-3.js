@@ -3013,6 +3013,8 @@ H("🧬 Casino: Gene Cascade is now hidden in the lobby until you unlock it, and
 rx(String.raw`Table minimum: (${NUM}) per spot\.`, "Mínimo de la mesa: $1 por casilla.");
 H("🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
   "🎡 Ruleta: ya no se pueden poner fichas gratis por debajo de la apuesta mínima de la mesa (no aparecen en esa mesa).");
+H("🎡 Roulette: the wheel now stays in place: the result panel next to it has a fixed size, so long messages (wins, cashback, level ups) no longer push it around.",
+  "🎡 Ruleta: la rueda ya no se mueve: el panel de resultados tiene un tamaño fijo, así que los mensajes largos (premios, reembolso, subidas de nivel) ya no la desplazan.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
