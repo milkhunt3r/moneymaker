@@ -3010,6 +3010,9 @@ H("🔁 After a duel you both stay in a lobby: 🔁 Rematch (same game and bet),
   "🔁 Después de un duelo os quedáis los dos en una sala: 🔁 Revancha (mismo juego y apuesta), 🎮 Cambiar juego (cualquier juego o apuesta) o 🚪 Salir. El otro jugador acepta, o pulsa lo mismo; la siguiente partida empieza tras una cuenta atrás de 3 segundos. Una oferta caduca a los 30 segundos, y la sala se cierra cuando alguien sale, se ausenta 30 segundos o tras un minuto sin nueva partida. La sala muestra el marcador de la sesión y el dinero ganado o perdido contra ese amigo.");
 H("🧬 Casino: Gene Cascade is now hidden in the lobby until your first prestige (it can't be played before that).",
   "🧬 Casino: Gene Cascade ya no aparece en la sala hasta tu primer prestigio (antes no se puede jugar).");
+rx(String.raw`Table minimum: (${NUM}) per spot\.`, "Mínimo de la mesa: $1 por casilla.");
+H("🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
+  "🎡 Ruleta: ya no se pueden poner fichas gratis por debajo de la apuesta mínima de la mesa (no aparecen en esa mesa).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

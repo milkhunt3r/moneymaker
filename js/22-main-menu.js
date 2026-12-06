@@ -83,6 +83,7 @@ const PATCH_NOTES = [
     "🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
     "🕷️ Nano Spider Nest: fixed the nest sometimes missing from the Casino lobby (after loading the game or opening the Casino).",
     "🧬 Casino: Gene Cascade is now hidden in the lobby until your first prestige (it can't be played before that).",
+    "🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",

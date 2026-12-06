@@ -4388,6 +4388,9 @@ H("🔁 After a duel you both stay in a lobby: 🔁 Rematch (same game and bet),
   "🔁 Después de un duelo os quedáis los dos en una sala: 🔁 Revancha (mismo juego y apuesta), 🎮 Cambiar juego (cualquier juego o apuesta) o 🚪 Salir. El otro jugador acepta, o pulsa lo mismo; la siguiente partida empieza tras una cuenta atrás de 3 segundos. Una oferta caduca a los 30 segundos, y la sala se cierra cuando alguien sale, se ausenta 30 segundos o tras un minuto sin nueva partida. La sala muestra el marcador de la sesión y el dinero ganado o perdido contra ese amigo.");
 H("🧬 Casino: Gene Cascade is now hidden in the lobby until your first prestige (it can't be played before that).",
   "🧬 Casino: Gene Cascade ya no aparece en la sala hasta tu primer prestigio (antes no se puede jugar).");
+rx(String.raw`Table minimum: (${NUM}) per spot\.`, "Mínimo de la mesa: $1 por casilla.");
+H("🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
+  "🎡 Ruleta: ya no se pueden poner fichas gratis por debajo de la apuesta mínima de la mesa (no aparecen en esa mesa).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -6813,7 +6816,7 @@ function renderRoulette() {
         ${roulette.chips.map(v => `<button class="chip ${v === roulette.chip && !roulette.chipFree ? "selected" : ""}" data-chip="${v}"
              style="background:${CHIP_COLORS[v].bg}; color:${CHIP_COLORS[v].text}">${chipLabel(v)}</button>`).join("")}
       </div>
-      ${freeChipRow(roulette, roulette.chipFree)}
+      ${freeChipRow(roulette, roulette.chipFree, true)}
       <div class="bjActions">
         <button class="btn" id="spin" ${roulette.spinning || totalBets() === 0 ? "disabled" : ""}>🎡 Spin (bet ${fmt(totalBets())})</button>
         <button class="btn ghost" id="undoBet" ${roulette.spinning || !rlUndoList(roulette).length ? "disabled" : ""}>${csI("undo")}<span>Undo</span></button>
@@ -6840,6 +6843,7 @@ $("casinoGame").addEventListener("click", (e) => {
   if (betCell && !roulette.spinning) {
     const free = roulette.chipFree;
     if (free && !(state.freeChips[roulette.chip] > 0)) { roulette.chipFree = false; renderRoulette(); return casinoMessage("No free chips of that kind left."); }
+    if (free && roulette.chip < roulette.min) { roulette.chipFree = false; roulette.chip = roulette.min; renderRoulette(); return casinoMessage("Table minimum: " + fmt(roulette.min) + " per spot."); }
     if (!free && purse(roulette.id) < roulette.chip) return casinoMessage(`Not enough ${purseName(roulette.id)}.`);
     const key = betCell.dataset.bet;
     if ((roulette.bets[key] || 0) + roulette.chip > roulette.max)
@@ -12885,9 +12889,10 @@ function updateVipBar() {
   });
 }
 
-// Row of free chips under a table's normal chips. Only chips that fit the table's limit are shown.
-function freeChipRow(t, selectedFree) {
-  const owned = Object.keys(state.freeChips).map(Number).filter(v => state.freeChips[v] > 0 && v <= t.max).sort((a, b) => a - b);
+// Row of free chips under a table's normal chips. Only chips that fit the table's limit are shown
+// (minEach: 🎡 roulette, where every chip is a bet of its own: no chips under the table minimum either).
+function freeChipRow(t, selectedFree, minEach = false) {
+  const owned = Object.keys(state.freeChips).map(Number).filter(v => state.freeChips[v] > 0 && v <= t.max && (!minEach || v >= (t.min || 0))).sort((a, b) => a - b);
   if (!owned.length) return "";
   return `<div class="chipsRow freeRow"><span class="muted">🎁 Free:</span>
     ${owned.map(v => `<button class="chip free ${selectedFree && t.chip === v ? "selected" : ""}" data-freechip="${v}"
@@ -15633,6 +15638,7 @@ var PATCH_NOTES = [
     "🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
     "🕷️ Nano Spider Nest: fixed the nest sometimes missing from the Casino lobby (after loading the game or opening the Casino).",
     "🧬 Casino: Gene Cascade is now hidden in the lobby until your first prestige (it can't be played before that).",
+    "🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",

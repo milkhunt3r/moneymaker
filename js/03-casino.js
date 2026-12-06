@@ -616,7 +616,7 @@ function renderRoulette() {
         ${roulette.chips.map(v => `<button class="chip ${v === roulette.chip && !roulette.chipFree ? "selected" : ""}" data-chip="${v}"
              style="background:${CHIP_COLORS[v].bg}; color:${CHIP_COLORS[v].text}">${chipLabel(v)}</button>`).join("")}
       </div>
-      ${freeChipRow(roulette, roulette.chipFree)}
+      ${freeChipRow(roulette, roulette.chipFree, true)}
       <div class="bjActions">
         <button class="btn" id="spin" ${roulette.spinning || totalBets() === 0 ? "disabled" : ""}>🎡 Spin (bet ${fmt(totalBets())})</button>
         <button class="btn ghost" id="undoBet" ${roulette.spinning || !rlUndoList(roulette).length ? "disabled" : ""}>${csI("undo")}<span>Undo</span></button>
@@ -643,6 +643,7 @@ $("casinoGame").addEventListener("click", (e) => {
   if (betCell && !roulette.spinning) {
     const free = roulette.chipFree;
     if (free && !(state.freeChips[roulette.chip] > 0)) { roulette.chipFree = false; renderRoulette(); return casinoMessage("No free chips of that kind left."); }
+    if (free && roulette.chip < roulette.min) { roulette.chipFree = false; roulette.chip = roulette.min; renderRoulette(); return casinoMessage("Table minimum: " + fmt(roulette.min) + " per spot."); }
     if (!free && purse(roulette.id) < roulette.chip) return casinoMessage(`Not enough ${purseName(roulette.id)}.`);
     const key = betCell.dataset.bet;
     if ((roulette.bets[key] || 0) + roulette.chip > roulette.max)

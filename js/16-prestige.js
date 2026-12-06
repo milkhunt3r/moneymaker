@@ -230,9 +230,10 @@ function updateVipBar() {
   });
 }
 
-// Row of free chips under a table's normal chips. Only chips that fit the table's limit are shown.
-function freeChipRow(t, selectedFree) {
-  const owned = Object.keys(state.freeChips).map(Number).filter(v => state.freeChips[v] > 0 && v <= t.max).sort((a, b) => a - b);
+// Row of free chips under a table's normal chips. Only chips that fit the table's limit are shown
+// (minEach: 🎡 roulette, where every chip is a bet of its own: no chips under the table minimum either).
+function freeChipRow(t, selectedFree, minEach = false) {
+  const owned = Object.keys(state.freeChips).map(Number).filter(v => state.freeChips[v] > 0 && v <= t.max && (!minEach || v >= (t.min || 0))).sort((a, b) => a - b);
   if (!owned.length) return "";
   return `<div class="chipsRow freeRow"><span class="muted">🎁 Free:</span>
     ${owned.map(v => `<button class="chip free ${selectedFree && t.chip === v ? "selected" : ""}" data-freechip="${v}"
