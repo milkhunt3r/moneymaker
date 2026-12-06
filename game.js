@@ -19546,7 +19546,7 @@ var SH_BOSS = {
     phases: [0.66, 0.33], dmgImg: "boss-dreadmaw-dmg", drift: true, noDrift: { jaw: 1 }, retreat: true,   // retreats for a bullet-wall barrage before his last phase
     circles: [[-0.42, 0.14, 0.06], [-0.28, 0.17, 0.07], [-0.12, 0.18, 0.08], [0.02, 0.16, 0.09], [0.17, 0.18, 0.08], [0.32, 0.17, 0.07], [0.44, 0.12, 0.05], [-0.02, -0.2, 0.07]] },
   // 👑 level 6: the Scrap King, the Scrap Crab rebuilt from the wrecks of the other bosses. A new look every phase.
-  king: { name: "Scrap King", img: "boss-king1", imgs: ["boss-king1", "boss-king2", "boss-king3", "boss-king4"], w: 400, ar: 600 / 800, hp: 3600, hx: SHW - 210, dust: 400,
+  king: { name: "Scrap King", img: "boss-king1", imgs: ["boss-king1", "boss-king2", "boss-king3", "boss-king4"], w: 360, ar: 600 / 800, hp: 3600, hx: SHW - 190, dust: 400,
     phases: [0.75, 0.5, 0.25], drift: true, noDrift: { dash: 1, beam: 1, skullbeam: 1, jaw: 1 }, retreat: true, retreatPh: 3, speed: 1.15,
     circles: [[0.06, 0.02, 0.2], [-0.17, -0.06, 0.08], [-0.4, -0.18, 0.075], [-0.4, 0.22, 0.075], [0.36, 0.02, 0.09], [-0.05, 0.25, 0.08]] },
 };
