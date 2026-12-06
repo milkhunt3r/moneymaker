@@ -17,6 +17,8 @@ const MUS = {
   sh6:     "assets/music/sh-level6.mp3",
   sh6boss: "assets/music/sh-boss6.mp3",
 };
+// 🔉 per-track loudness (1 = normal): Nebula Strike music sits 10% lower under the shooting
+const musTrackVol = (k) => k.startsWith("sh") ? 0.9 : 1;
 const musVol = () => (typeof state.musVol === "number" ? Math.max(0, Math.min(100, state.musVol)) : 40);
 const musOn = () => !state.sndMute && musVol() > 0;
 let musOut = null, musCur = null;   // musCur = { k, el, g }
@@ -44,14 +46,14 @@ function musFade(m, to, sec) {
   const t = sndCtx.currentTime; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.linearRampToValueAtTime(to, t + sec);
 }
 function musGo(k) {
-  if ((musCur && musCur.k) === k) { if (musCur && musCur.el.paused) { musCur.el.play().catch(() => {}); musFade(musCur, 1, 0.4); } return; }
+  if ((musCur && musCur.k) === k) { if (musCur && musCur.el.paused) { musCur.el.play().catch(() => {}); musFade(musCur, musTrackVol(k), 0.4); } return; }
   const old = musCur;
   if (old) { musFade(old, 0, 1.2); setTimeout(() => { if (musCur !== old) old.el.pause(); }, 1300); }
   musCur = null;
   if (!k) return;
   const m = musEl(k);
   m.el.currentTime = 0; m.el.play().catch(() => {});
-  musFade(m, 1, old ? 1.2 : 0.6);
+  musFade(m, musTrackVol(k), old ? 1.2 : 0.6);
   musCur = m;
 }
 function musHold() {   // a pause: quietly stop the current track where it is (it carries on from there)
