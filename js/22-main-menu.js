@@ -79,6 +79,7 @@ const PATCH_NOTES = [
     "👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
     "👷 Hiring cards now always keep the same size, so they don't jump around when you ask for new options.",
     "👑 Scrap King: his claw dash now reaches all the way to the left edge (no more hiding in the corner), and his last phase lasts twice as long.",
+    "🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",

@@ -443,6 +443,7 @@ function galleryTick() {
    hotel and casino that has NO staff yet (no accountant, HR or workers) with that plan:
    1 scoin per business filled, each worker's pay per second is random in the normal range.
    Businesses that already have any staff are never touched. The plan is kept on prestige.
+   Owning it also lets you replace the accountant or HR of any business (🔄 Change on the business card; costs one hire).
    ===================================================================== */
 const RECRUIT_PRICE = 1e7, RECRUIT_FILL = 1e6, RECRUIT_NEED = { hotel: 2, casino: 2 };
 const RECRUIT_TYPES = ["casino", "hotel"];
@@ -469,7 +470,7 @@ function renderRecruit() {
         <button class="btn ghost" data-action="recruitPlan">${trIco("staffplan")}<span>Staffing plan</span></button>
         <button class="btn" data-action="recruitHire" ${n ? `data-cost="${RECRUIT_FILL}"` : ""} ${n && state.money >= RECRUIT_FILL ? "" : "disabled"}>👥 Hire staff</button>
         <button class="btn ghost" data-action="recruitAll">${trIco("replace")}<span>Apply to all</span></button>
-      </div></div>`;
+      </div><div class="muted" style="margin-top:6px">🔄 You can also replace the accountant or HR of any business: press Change next to them on its card.</div></div>`;
   }
   if (recruitUnlocked()) {
     return `<div class="card specialCard"><div class="row"><div><h3>${bizIco("recruit")}Recruitment Agency</h3>${desc}</div>

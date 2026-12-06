@@ -304,8 +304,20 @@ function render() {
     }
 
     // Step 3: the running company
-    if (!t.noStaff) html += `<div class="staff">${staffIco(c.accountant, ACCOUNTANTS[c.accountant])}Accountant: <b>${ACCOUNTANTS[c.accountant].name}</b></div>
-             <div class="staff">${staffIco(c.hr, HR_OPTIONS[c.hr])}HR: <b>${HR_OPTIONS[c.hr].name}</b></div>`;
+    if (!t.noStaff) {
+      // 🧑‍💼 with the Recruitment Agency you can replace the accountant or HR (costs one hire)
+      const can = !!state.special.recruit, sw = staffSwap.get(c), sc = staffSwapCost(c);
+      const chg = (role) => can ? `<button class="btn ghost small staffChg ${sw === role ? "on" : ""}" data-action="staffSwap" data-company="${ci}" data-role="${role}">${sw === role ? "✖ Cancel" : "🔄 Change"}</button>` : "";
+      html += `<div class="staff">${staffIco(c.accountant, ACCOUNTANTS[c.accountant])}Accountant: <b>${ACCOUNTANTS[c.accountant].name}</b>${chg("accountant")}</div>
+             <div class="staff">${staffIco(c.hr, HR_OPTIONS[c.hr])}HR: <b>${HR_OPTIONS[c.hr].name}</b>${chg("hr")}</div>`;
+      if (can && sw) {
+        const list = sw === "accountant" ? ACCOUNTANTS : HR_OPTIONS, cur = sw === "accountant" ? c.accountant : c.hr;
+        html += `<h4>${sw === "accountant" ? "Choose a new accountant" : "Choose a new HR manager"} (${sc === 0 ? "free" : fmt(sc) + " money"})</h4><div class="choices">`;
+        for (const key in list) if (key !== cur) html += `<button class="choice" data-action="staffPick" data-company="${ci}" data-role="${sw}" data-pick="${key}" data-cost="${sc}" ${state.money >= sc ? "" : "disabled"}>
+                   <b>${staffIco(key, list[key], "staffI pick")}${list[key].name}</b><small>${list[key].desc}</small></button>`;
+        html += `</div>`;
+      }
+    }
     // 👷 workers: name and trait · status · base · earnings now · Fire. Sorted by hiring order, trait or base (only the view; ids keep the real index)
     const ws = ["hired", "trait", "base"].includes(state.workerSort) ? state.workerSort : "hired";
     html += `<div class="workersHead"><h4>Workers (${c.workers.length} / ${maxWorkers(c)})</h4>${c.workers.length > 1 ? `<span class="wSort"><span class="muted">Sort:</span>${
@@ -607,6 +619,13 @@ $("shop").addEventListener("click", (event) => {
   if (action === "toggleGroup") {
     state.groupCollapsed = state.groupCollapsed || {};
     state.groupCollapsed[btn.dataset.type] = !state.groupCollapsed[btn.dataset.type];
+  }
+  if (action === "staffSwap") { staffSwap.get(company) === btn.dataset.role ? staffSwap.delete(company) : staffSwap.set(company, btn.dataset.role); return render(); }
+  if (action === "staffPick") {
+    const cost = staffSwapCost(company), role = btn.dataset.role, list = role === "accountant" ? ACCOUNTANTS : HR_OPTIONS;
+    if (!state.special.recruit || !list[btn.dataset.pick] || state.money < cost) return;
+    state.money -= cost; company[role] = btn.dataset.pick; staffSwap.delete(company);
+    showNotice(`🧑‍💼 New ${role === "accountant" ? "accountant" : "HR manager"}: ${list[btn.dataset.pick].name}.`);
   }
   if (action === "wsort") { state.workerSort = btn.dataset.sort; save(); return render(); }
   if (action === "accountant") company.accountant = btn.dataset.pick;
@@ -937,6 +956,9 @@ $("debt").addEventListener("click", payTaxDebt);
 
 let clickedThisSecond = 0;
 
+// 🧑‍💼 accountant / HR replacement (needs the Recruitment Agency): which list is open on which business, and its price (one hire)
+const staffSwap = new WeakMap();
+const staffSwapCost = (c) => applyTalentDiscount(c, typeOf(c).hireBaseCost);
 const flashUntil = {};   // keeps each company message on screen for 3 seconds
 // 🔁 the last second's numbers, so a page redraw (hiring, opening a card…) shows them right away instead of 0 until the next tick
 const incLastCo = new WeakMap(), incLastWk = new WeakMap(), incLastSt = new WeakMap(), incLastGroup = {};

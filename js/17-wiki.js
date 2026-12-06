@@ -101,6 +101,7 @@ function wikiIncome() {
       ["⚓ Trading Port", fmt(PORT_PRICE), "Own an oil tanker; max 1", `${PORT_PER_TANKER} / sec per tanker and +${pctx(PORT_BONUS)} on tanker contracts`],
       ["🏛️ Art Gallery", fmt(GALLERY_PRICE), `${GALLERY_NEED} paintings in your Art Gallery collection; max 1`, `${fmt(GALLERY_PER_PAINTING)} / sec per painting in your collection, max ${fmt(GALLERY_MAX)} / sec`],
       ["🏬 Logistics Center", fmt(CENTER_PRICE), `Logistics level ${CENTER_LEVEL}; max 1`, `Choose 1 agent upgrade (fee 1%, best contract, or 3-second picks); the other two cost ${fmt(CENTER_UPGRADE_PRICE)} each`]])}
+    <p class="muted">🧑‍💼 Owning the Recruitment Agency also lets you replace the accountant or HR of any business: press 🔄 Change next to them on the business card and pick a new one (costs the same as hiring one worker there).</p>
     <h3>⚖️ Attorneys</h3>
     ${wt(["Attorney", "Effect"], Object.values(ATTORNEYS).map(a => [`${a.emoji} ${a.name}`, a.desc]))}
     <p class="muted">When all ${LAW_MAX} slots are filled, you can fire any attorney and choose a replacement from 3 offers for ${fmt(LAW_REPLACE_PRICE)}.</p>

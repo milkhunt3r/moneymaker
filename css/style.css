@@ -3472,3 +3472,7 @@ body.phone .lgLayout { grid-template-columns: 1fr; }
 .nestEndTbl { margin: 10px auto; min-width: 260px; }
 .nestEndTbl td:last-child { text-align: right; }
 .nestEndTbl tr.up b { color: #6dff8f; } .nestEndTbl tr.down b { color: #ff7a7a; }
+
+/* 🧑‍💼 replace the accountant / HR (Recruitment Agency) */
+.staff .staffChg { margin-left: 8px; padding: 1px 8px; font-size: 11px; }
+.staff .staffChg.on { border-color: #ffd34d; color: #ffd34d; }

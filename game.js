@@ -4368,6 +4368,16 @@ H("👷 Hiring cards now always keep the same size, so they don't jump around wh
   "👷 Las tarjetas de contratación mantienen siempre el mismo tamaño, así que ya no saltan al pedir nuevas opciones.");
 H("👑 Scrap King: his claw dash now reaches all the way to the left edge (no more hiding in the corner), and his last phase lasts twice as long.",
   "👑 Rey Chatarra: su embestida con las pinzas llega ahora hasta el borde izquierdo (ya no vale esconderse en la esquina) y su última fase dura el doble.");
+Object.assign(ES, { "Change": "Cambiar", "Choose a new accountant (free)": "Elige un nuevo contable (gratis)", "Choose a new HR manager (free)": "Elige un nuevo responsable de RR. HH. (gratis)",
+  "🔄 You can also replace the accountant or HR of any business: press Change next to them on its card.": "🔄 También puedes sustituir al contable o a RR. HH. de cualquier negocio: pulsa Cambiar junto a ellos en su tarjeta.",
+  "🧑‍💼 Owning the Recruitment Agency also lets you replace the accountant or HR of any business: press 🔄 Change next to them on the business card and pick a new one (costs the same as hiring one worker there).":
+    "🧑‍💼 Tener la Agencia de reclutamiento también te permite sustituir al contable o a RR. HH. de cualquier negocio: pulsa 🔄 Cambiar junto a ellos en la tarjeta del negocio y elige uno nuevo (cuesta lo mismo que contratar a un trabajador allí)." });
+rx(String.raw`Choose a new accountant \((${NUM}) money\)`, "Elige un nuevo contable (cuesta $1)");
+rx(String.raw`Choose a new HR manager \((${NUM}) money\)`, "Elige un nuevo responsable de RR. HH. (cuesta $1)");
+rx(String.raw`New accountant: (.+)\.`, (m, n) => `Nuevo contable: ${ES[n] || n}.`);
+rx(String.raw`New HR manager: (.+)\.`, (m, n) => `Nuevo responsable de RR. HH.: ${ES[n] || n}.`);
+H("🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
+  "🧑‍💼 Agencia de reclutamiento: cuando la tengas, podrás sustituir al contable o a RR. HH. de cualquier negocio con 🔄 Cambiar en su tarjeta (cuesta lo mismo que contratar a un trabajador allí).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -5385,8 +5395,20 @@ function render() {
     }
 
     // Step 3: the running company
-    if (!t.noStaff) html += `<div class="staff">${staffIco(c.accountant, ACCOUNTANTS[c.accountant])}Accountant: <b>${ACCOUNTANTS[c.accountant].name}</b></div>
-             <div class="staff">${staffIco(c.hr, HR_OPTIONS[c.hr])}HR: <b>${HR_OPTIONS[c.hr].name}</b></div>`;
+    if (!t.noStaff) {
+      // 🧑‍💼 with the Recruitment Agency you can replace the accountant or HR (costs one hire)
+      const can = !!state.special.recruit, sw = staffSwap.get(c), sc = staffSwapCost(c);
+      const chg = (role) => can ? `<button class="btn ghost small staffChg ${sw === role ? "on" : ""}" data-action="staffSwap" data-company="${ci}" data-role="${role}">${sw === role ? "✖ Cancel" : "🔄 Change"}</button>` : "";
+      html += `<div class="staff">${staffIco(c.accountant, ACCOUNTANTS[c.accountant])}Accountant: <b>${ACCOUNTANTS[c.accountant].name}</b>${chg("accountant")}</div>
+             <div class="staff">${staffIco(c.hr, HR_OPTIONS[c.hr])}HR: <b>${HR_OPTIONS[c.hr].name}</b>${chg("hr")}</div>`;
+      if (can && sw) {
+        const list = sw === "accountant" ? ACCOUNTANTS : HR_OPTIONS, cur = sw === "accountant" ? c.accountant : c.hr;
+        html += `<h4>${sw === "accountant" ? "Choose a new accountant" : "Choose a new HR manager"} (${sc === 0 ? "free" : fmt(sc) + " money"})</h4><div class="choices">`;
+        for (const key in list) if (key !== cur) html += `<button class="choice" data-action="staffPick" data-company="${ci}" data-role="${sw}" data-pick="${key}" data-cost="${sc}" ${state.money >= sc ? "" : "disabled"}>
+                   <b>${staffIco(key, list[key], "staffI pick")}${list[key].name}</b><small>${list[key].desc}</small></button>`;
+        html += `</div>`;
+      }
+    }
     // 👷 workers: name and trait · status · base · earnings now · Fire. Sorted by hiring order, trait or base (only the view; ids keep the real index)
     const ws = ["hired", "trait", "base"].includes(state.workerSort) ? state.workerSort : "hired";
     html += `<div class="workersHead"><h4>Workers (${c.workers.length} / ${maxWorkers(c)})</h4>${c.workers.length > 1 ? `<span class="wSort"><span class="muted">Sort:</span>${
@@ -5688,6 +5710,13 @@ $("shop").addEventListener("click", (event) => {
   if (action === "toggleGroup") {
     state.groupCollapsed = state.groupCollapsed || {};
     state.groupCollapsed[btn.dataset.type] = !state.groupCollapsed[btn.dataset.type];
+  }
+  if (action === "staffSwap") { staffSwap.get(company) === btn.dataset.role ? staffSwap.delete(company) : staffSwap.set(company, btn.dataset.role); return render(); }
+  if (action === "staffPick") {
+    const cost = staffSwapCost(company), role = btn.dataset.role, list = role === "accountant" ? ACCOUNTANTS : HR_OPTIONS;
+    if (!state.special.recruit || !list[btn.dataset.pick] || state.money < cost) return;
+    state.money -= cost; company[role] = btn.dataset.pick; staffSwap.delete(company);
+    showNotice(`🧑‍💼 New ${role === "accountant" ? "accountant" : "HR manager"}: ${list[btn.dataset.pick].name}.`);
   }
   if (action === "wsort") { state.workerSort = btn.dataset.sort; save(); return render(); }
   if (action === "accountant") company.accountant = btn.dataset.pick;
@@ -6018,6 +6047,9 @@ $("debt").addEventListener("click", payTaxDebt);
 
 var clickedThisSecond = 0;
 
+// 🧑‍💼 accountant / HR replacement (needs the Recruitment Agency): which list is open on which business, and its price (one hire)
+var staffSwap = new WeakMap();
+var staffSwapCost = (c) => applyTalentDiscount(c, typeOf(c).hireBaseCost);
 var flashUntil = {};   // keeps each company message on screen for 3 seconds
 // 🔁 the last second's numbers, so a page redraw (hiring, opening a card…) shows them right away instead of 0 until the next tick
 var incLastCo = new WeakMap(), incLastWk = new WeakMap(), incLastSt = new WeakMap(), incLastGroup = {};
@@ -9989,6 +10021,7 @@ function galleryTick() {
    hotel and casino that has NO staff yet (no accountant, HR or workers) with that plan:
    1 scoin per business filled, each worker's pay per second is random in the normal range.
    Businesses that already have any staff are never touched. The plan is kept on prestige.
+   Owning it also lets you replace the accountant or HR of any business (🔄 Change on the business card; costs one hire).
    ===================================================================== */
 var RECRUIT_PRICE = 1e7, RECRUIT_FILL = 1e6, RECRUIT_NEED = { hotel: 2, casino: 2 };
 var RECRUIT_TYPES = ["casino", "hotel"];
@@ -10015,7 +10048,7 @@ function renderRecruit() {
         <button class="btn ghost" data-action="recruitPlan">${trIco("staffplan")}<span>Staffing plan</span></button>
         <button class="btn" data-action="recruitHire" ${n ? `data-cost="${RECRUIT_FILL}"` : ""} ${n && state.money >= RECRUIT_FILL ? "" : "disabled"}>👥 Hire staff</button>
         <button class="btn ghost" data-action="recruitAll">${trIco("replace")}<span>Apply to all</span></button>
-      </div></div>`;
+      </div><div class="muted" style="margin-top:6px">🔄 You can also replace the accountant or HR of any business: press Change next to them on its card.</div></div>`;
   }
   if (recruitUnlocked()) {
     return `<div class="card specialCard"><div class="row"><div><h3>${bizIco("recruit")}Recruitment Agency</h3>${desc}</div>
@@ -13062,6 +13095,7 @@ function wikiIncome() {
       ["⚓ Trading Port", fmt(PORT_PRICE), "Own an oil tanker; max 1", `${PORT_PER_TANKER} / sec per tanker and +${pctx(PORT_BONUS)} on tanker contracts`],
       ["🏛️ Art Gallery", fmt(GALLERY_PRICE), `${GALLERY_NEED} paintings in your Art Gallery collection; max 1`, `${fmt(GALLERY_PER_PAINTING)} / sec per painting in your collection, max ${fmt(GALLERY_MAX)} / sec`],
       ["🏬 Logistics Center", fmt(CENTER_PRICE), `Logistics level ${CENTER_LEVEL}; max 1`, `Choose 1 agent upgrade (fee 1%, best contract, or 3-second picks); the other two cost ${fmt(CENTER_UPGRADE_PRICE)} each`]])}
+    <p class="muted">🧑‍💼 Owning the Recruitment Agency also lets you replace the accountant or HR of any business: press 🔄 Change next to them on the business card and pick a new one (costs the same as hiring one worker there).</p>
     <h3>⚖️ Attorneys</h3>
     ${wt(["Attorney", "Effect"], Object.values(ATTORNEYS).map(a => [`${a.emoji} ${a.name}`, a.desc]))}
     <p class="muted">When all ${LAW_MAX} slots are filled, you can fire any attorney and choose a replacement from 3 offers for ${fmt(LAW_REPLACE_PRICE)}.</p>
@@ -15582,6 +15616,7 @@ var PATCH_NOTES = [
     "👷 Income page: workers now show their base value in its own column (next to their earnings), and you can sort them by hiring order, trait or base.",
     "👷 Hiring cards now always keep the same size, so they don't jump around when you ask for new options.",
     "👑 Scrap King: his claw dash now reaches all the way to the left edge (no more hiding in the corner), and his last phase lasts twice as long.",
+    "🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",

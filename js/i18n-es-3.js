@@ -2990,6 +2990,16 @@ H("👷 Hiring cards now always keep the same size, so they don't jump around wh
   "👷 Las tarjetas de contratación mantienen siempre el mismo tamaño, así que ya no saltan al pedir nuevas opciones.");
 H("👑 Scrap King: his claw dash now reaches all the way to the left edge (no more hiding in the corner), and his last phase lasts twice as long.",
   "👑 Rey Chatarra: su embestida con las pinzas llega ahora hasta el borde izquierdo (ya no vale esconderse en la esquina) y su última fase dura el doble.");
+Object.assign(ES, { "Change": "Cambiar", "Choose a new accountant (free)": "Elige un nuevo contable (gratis)", "Choose a new HR manager (free)": "Elige un nuevo responsable de RR. HH. (gratis)",
+  "🔄 You can also replace the accountant or HR of any business: press Change next to them on its card.": "🔄 También puedes sustituir al contable o a RR. HH. de cualquier negocio: pulsa Cambiar junto a ellos en su tarjeta.",
+  "🧑‍💼 Owning the Recruitment Agency also lets you replace the accountant or HR of any business: press 🔄 Change next to them on the business card and pick a new one (costs the same as hiring one worker there).":
+    "🧑‍💼 Tener la Agencia de reclutamiento también te permite sustituir al contable o a RR. HH. de cualquier negocio: pulsa 🔄 Cambiar junto a ellos en la tarjeta del negocio y elige uno nuevo (cuesta lo mismo que contratar a un trabajador allí)." });
+rx(String.raw`Choose a new accountant \((${NUM}) money\)`, "Elige un nuevo contable (cuesta $1)");
+rx(String.raw`Choose a new HR manager \((${NUM}) money\)`, "Elige un nuevo responsable de RR. HH. (cuesta $1)");
+rx(String.raw`New accountant: (.+)\.`, (m, n) => `Nuevo contable: ${ES[n] || n}.`);
+rx(String.raw`New HR manager: (.+)\.`, (m, n) => `Nuevo responsable de RR. HH.: ${ES[n] || n}.`);
+H("🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
+  "🧑‍💼 Agencia de reclutamiento: cuando la tengas, podrás sustituir al contable o a RR. HH. de cualquier negocio con 🔄 Cambiar en su tarjeta (cuesta lo mismo que contratar a un trabajador allí).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
