@@ -89,7 +89,7 @@ function shStats() {
     rate: s.rate * (1 + 0.1 * u("rate")), shieldCd: 15 - u("shieldCd"), shieldTime: 1.5 + 0.1 * u("shieldTime"),
     ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: shSkinImg(id),
     // 🗑️ Junkyard upgrades
-    shields: shJy(id, "shield2") ? 2 : 1, fury: shJy(id, "fury"), rage: shJy(id, "rage"), odMul: shJy(id, "od2") ? 2 : 1, openShield: shJy(id, "openshield") };
+    shields: shJy(id, "shield2") ? 2 : 1, fury: shJy(id, "fury"), rage: shJy(id, "rage"), odMul: shJy(id, "od2") ? 1.5 : 1, openShield: shJy(id, "openshield") };
 }
 
 /* ---------------------------------------------------------------------
@@ -237,10 +237,10 @@ function shEnemyShot(x, y, ang, spd, kind = "eb", o = {}) {
 }
 const shAim = (x, y) => Math.atan2(shR.p.y - y, shR.p.x - x);
 function shPlayerShot(x, y, vx, vy, dmg, kind, r) { shR.pb.push({ x, y, vx, vy, dmg, kind, r }); }
-// 🗑️ Junkyard damage bonuses: Dart's shield fury (+20% with the shield up and 3 s after), Bulwark's last stand (+5% per lost life)
+// 🗑️ Junkyard damage bonuses: Dart's shield fury (+35% with the shield up and 3 s after), Bulwark's last stand (+8% per lost life)
 function shBuff(R) {
   const P = R.p, st = R.st;
-  return (st.fury && (P.shield > 0 || P.furyT > 0) ? 1.2 : 1) * (st.rage ? 1 + 0.05 * Math.max(0, st.hearts - P.hearts) : 1);
+  return (st.fury && (P.shield > 0 || P.furyT > 0) ? 1.35 : 1) * (st.rage ? 1 + 0.08 * Math.max(0, st.hearts - P.hearts) : 1);
 }
 function shGun(R) {
   const P = R.p, st = { ...R.st, dmg: R.st.dmg * shBuff(R) }, nx = P.x + st.w * 0.42;
@@ -744,7 +744,8 @@ function shUpdate(dt) {
     P.x = shClamp(P.x, st.w * 0.45, Math.max(st.w * 0.45, maxX)); P.y = shClamp(P.y, 48, SHH - 20);
     P.cool -= dt; P.spCool -= dt; P.inv -= dt;
     if (P.shield > 0) { P.shield -= dt; P.furyT = 3; } else if (P.furyT > 0) P.furyT -= dt;
-    if (P.shieldCd > 0 && (P.shieldCd -= dt) <= 0) { P.charges = Math.min(st.shields, P.charges + 1); if (P.charges < st.shields) P.shieldCd = st.shieldCd; }
+    if (P.shieldCd > 0 && (P.shieldCd -= dt * (st.shields > 1 && P.charges === 0 ? 2 : 1)) <= 0) {   // Double shield: with no charges left, the first one recharges 2× faster
+      P.charges = Math.min(st.shields, P.charges + 1); if (P.charges < st.shields) P.shieldCd = st.shieldCd; }
     if (R.odT > 0) R.odT = Math.max(0, R.odT - dt);
     if (R.multPop > 0) R.multPop = Math.max(0, R.multPop - dt * 2);
     const firing = (SH.auto || shKeys.Space || shKeys.KeyJ || R.touching || R.odT > 0) && R.phase !== "intro" && R.phase !== "won";

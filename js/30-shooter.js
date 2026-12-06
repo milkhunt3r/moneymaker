@@ -83,11 +83,11 @@ SH.jy = SH.jy || {};       // { ship: { upgrade: true } }
 SH.skin = SH.skin || {};   // { ship: true } = the Junkyard skin is on
 const SH_JY_DUST = 5000, SH_JY_GC = 1;
 const SH_JY = {
-  dart:      [{ k: "shield2", icon: "🛡️", name: "Double shield",    eff: "Two shield charges: use them one after the other; each recharges on its own" },
-              { k: "fury",    icon: "🔥", name: "Shield fury",      eff: "+20% damage while your shield is up and for 3 seconds after it ends" }],
+  dart:      [{ k: "shield2", icon: "🛡️", name: "Double shield",    eff: "Two shield charges: use them one after the other; each recharges on its own, and when both are used up the first one recharges 2× faster" },
+              { k: "fury",    icon: "🔥", name: "Shield fury",      eff: "+35% damage while your shield is up and for 3 seconds after it ends" }],
   bulwark:   [{ k: "life",    icon: "❤️", name: "Scrap hull",       eff: "+1 life" },
-              { k: "rage",    icon: "💢", name: "Last stand",       eff: "+5% damage for every life you have lost" }],
-  sovereign: [{ k: "od2",     icon: "⚡", name: "Overcharged core", eff: "⚡ Overdrive charges 2× faster" },
+              { k: "rage",    icon: "💢", name: "Last stand",       eff: "+8% damage for every life you have lost" }],
+  sovereign: [{ k: "od2",     icon: "⚡", name: "Overcharged core", eff: "⚡ Overdrive charges 1.5× faster" },
               { k: "openshield", icon: "🏁", name: "Opening shield", eff: "Every run starts with a shield that blocks the first hit (your normal shield stays ready)" }],
 };
 const shJyOpen = () => SH.done >= 6;
@@ -123,7 +123,7 @@ const SH_LEVELS = [
   // 🗺️ survive 5 minutes (no boss); the same pirate loot box as level 4
   { n: 5, name: "Pirates' Lost Treasure", boss: null, img: "level5-map", diff: "💀 Very hard", time: "5 min", len: 300, survive: true, loot: true, dustFirst: 800, dustAgain: 200 },
   // 👑 one big 4-phase boss fight after a short 2-minute stretch; the first clear opens the 🗑️ Junkyard (3 ship skins + unique upgrades)
-  { n: 6, name: "The Boss Graveyard", boss: "Scrap King", img: "boss-king1", diff: "☠️ Extreme", time: "about 7 min", len: 120, first: 0, again: 0, junk: true, dustFirst: 1200, dustAgain: 300 },
+  { n: 6, name: "The Boss Graveyard", boss: "Scrap King", img: "level6-graveyard", diff: "☠️ Extreme", time: "about 7 min", len: 120, first: 0, again: 0, junk: true, dustFirst: 1200, dustAgain: 300 },
 ];
 /* ----- 🏴‍☠️ PIRATE LOOT BOX (level 4): minutes of income by rarity, or the pet -----
    Once you have the pet, its 5% goes to Epic (you can only have one pet). */

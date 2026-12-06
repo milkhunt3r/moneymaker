@@ -4334,10 +4334,10 @@ H("👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minut
 /* 🗑️ Nebula Strike: the Junkyard */
 Object.assign(ES, { "Junkyard upgrades": "Mejoras del Desguace", "Double shield": "Escudo doble", "Shield fury": "Furia del escudo", "Scrap hull": "Casco de chatarra", "Last stand": "Última resistencia",
   "Overcharged core": "Núcleo sobrecargado", "Opening shield": "Escudo inicial", "Bought": "Comprada", "Beat level 6 first": "Supera antes el nivel 6",
-  "Two shield charges: use them one after the other; each recharges on its own": "Dos cargas de escudo: úsalas una tras otra; cada una se recarga por separado",
-  "+20% damage while your shield is up and for 3 seconds after it ends": "+20 % de daño mientras tu escudo está activo y durante 3 segundos después",
-  "+1 life": "+1 vida", "+5% damage for every life you have lost": "+5 % de daño por cada vida perdida",
-  "Overdrive charges 2× faster": "La sobrecarga se llena el doble de rápido",
+  "Two shield charges: use them one after the other; each recharges on its own, and when both are used up the first one recharges 2× faster": "Dos cargas de escudo: úsalas una tras otra; cada una se recarga por separado y, cuando gastas las dos, la primera se recarga el doble de rápido",
+  "+35% damage while your shield is up and for 3 seconds after it ends": "+35 % de daño mientras tu escudo está activo y durante 3 segundos después",
+  "+1 life": "+1 vida", "+8% damage for every life you have lost": "+8 % de daño por cada vida perdida",
+  "Overdrive charges 1.5× faster": "La sobrecarga se llena 1,5 veces más rápido",
   "Every run starts with a shield that blocks the first hit (your normal shield stays ready)": "Cada partida empieza con un escudo que bloquea el primer golpe (tu escudo normal sigue listo)",
   "Scrap the King": "Destrona al Rey", "Beat the Scrap King in level 6 of Nebula Strike": "Derrota al Rey Chatarra en el nivel 6 de Nebula Strike",
   "Junkyard skin: On": "Aspecto del Desguace: activado", "Junkyard skin: Off": "Aspecto del Desguace: desactivado",
@@ -18622,11 +18622,11 @@ SH.jy = SH.jy || {};       // { ship: { upgrade: true } }
 SH.skin = SH.skin || {};   // { ship: true } = the Junkyard skin is on
 var SH_JY_DUST = 5000, SH_JY_GC = 1;
 var SH_JY = {
-  dart:      [{ k: "shield2", icon: "🛡️", name: "Double shield",    eff: "Two shield charges: use them one after the other; each recharges on its own" },
-              { k: "fury",    icon: "🔥", name: "Shield fury",      eff: "+20% damage while your shield is up and for 3 seconds after it ends" }],
+  dart:      [{ k: "shield2", icon: "🛡️", name: "Double shield",    eff: "Two shield charges: use them one after the other; each recharges on its own, and when both are used up the first one recharges 2× faster" },
+              { k: "fury",    icon: "🔥", name: "Shield fury",      eff: "+35% damage while your shield is up and for 3 seconds after it ends" }],
   bulwark:   [{ k: "life",    icon: "❤️", name: "Scrap hull",       eff: "+1 life" },
-              { k: "rage",    icon: "💢", name: "Last stand",       eff: "+5% damage for every life you have lost" }],
-  sovereign: [{ k: "od2",     icon: "⚡", name: "Overcharged core", eff: "⚡ Overdrive charges 2× faster" },
+              { k: "rage",    icon: "💢", name: "Last stand",       eff: "+8% damage for every life you have lost" }],
+  sovereign: [{ k: "od2",     icon: "⚡", name: "Overcharged core", eff: "⚡ Overdrive charges 1.5× faster" },
               { k: "openshield", icon: "🏁", name: "Opening shield", eff: "Every run starts with a shield that blocks the first hit (your normal shield stays ready)" }],
 };
 var shJyOpen = () => SH.done >= 6;
@@ -18662,7 +18662,7 @@ var SH_LEVELS = [
   // 🗺️ survive 5 minutes (no boss); the same pirate loot box as level 4
   { n: 5, name: "Pirates' Lost Treasure", boss: null, img: "level5-map", diff: "💀 Very hard", time: "5 min", len: 300, survive: true, loot: true, dustFirst: 800, dustAgain: 200 },
   // 👑 one big 4-phase boss fight after a short 2-minute stretch; the first clear opens the 🗑️ Junkyard (3 ship skins + unique upgrades)
-  { n: 6, name: "The Boss Graveyard", boss: "Scrap King", img: "boss-king1", diff: "☠️ Extreme", time: "about 7 min", len: 120, first: 0, again: 0, junk: true, dustFirst: 1200, dustAgain: 300 },
+  { n: 6, name: "The Boss Graveyard", boss: "Scrap King", img: "level6-graveyard", diff: "☠️ Extreme", time: "about 7 min", len: 120, first: 0, again: 0, junk: true, dustFirst: 1200, dustAgain: 300 },
 ];
 /* ----- 🏴‍☠️ PIRATE LOOT BOX (level 4): minutes of income by rarity, or the pet -----
    Once you have the pet, its 5% goes to Epic (you can only have one pet). */
@@ -19259,7 +19259,7 @@ function shStats() {
     rate: s.rate * (1 + 0.1 * u("rate")), shieldCd: 15 - u("shieldCd"), shieldTime: 1.5 + 0.1 * u("shieldTime"),
     ammo: 1 + 0.25 * u("ammo"), magnet: [0, 90, 150, 220][u("magnet")], od: SH.done >= 4 ? [0, 3, 4, 5][u("overdrive")] : 0, gun: s.gun, w: s.w, hit: s.hit, img: shSkinImg(id),
     // 🗑️ Junkyard upgrades
-    shields: shJy(id, "shield2") ? 2 : 1, fury: shJy(id, "fury"), rage: shJy(id, "rage"), odMul: shJy(id, "od2") ? 2 : 1, openShield: shJy(id, "openshield") };
+    shields: shJy(id, "shield2") ? 2 : 1, fury: shJy(id, "fury"), rage: shJy(id, "rage"), odMul: shJy(id, "od2") ? 1.5 : 1, openShield: shJy(id, "openshield") };
 }
 
 /* ---------------------------------------------------------------------
@@ -19407,10 +19407,10 @@ function shEnemyShot(x, y, ang, spd, kind = "eb", o = {}) {
 }
 var shAim = (x, y) => Math.atan2(shR.p.y - y, shR.p.x - x);
 function shPlayerShot(x, y, vx, vy, dmg, kind, r) { shR.pb.push({ x, y, vx, vy, dmg, kind, r }); }
-// 🗑️ Junkyard damage bonuses: Dart's shield fury (+20% with the shield up and 3 s after), Bulwark's last stand (+5% per lost life)
+// 🗑️ Junkyard damage bonuses: Dart's shield fury (+35% with the shield up and 3 s after), Bulwark's last stand (+8% per lost life)
 function shBuff(R) {
   const P = R.p, st = R.st;
-  return (st.fury && (P.shield > 0 || P.furyT > 0) ? 1.2 : 1) * (st.rage ? 1 + 0.05 * Math.max(0, st.hearts - P.hearts) : 1);
+  return (st.fury && (P.shield > 0 || P.furyT > 0) ? 1.35 : 1) * (st.rage ? 1 + 0.08 * Math.max(0, st.hearts - P.hearts) : 1);
 }
 function shGun(R) {
   const P = R.p, st = { ...R.st, dmg: R.st.dmg * shBuff(R) }, nx = P.x + st.w * 0.42;
@@ -19914,7 +19914,8 @@ function shUpdate(dt) {
     P.x = shClamp(P.x, st.w * 0.45, Math.max(st.w * 0.45, maxX)); P.y = shClamp(P.y, 48, SHH - 20);
     P.cool -= dt; P.spCool -= dt; P.inv -= dt;
     if (P.shield > 0) { P.shield -= dt; P.furyT = 3; } else if (P.furyT > 0) P.furyT -= dt;
-    if (P.shieldCd > 0 && (P.shieldCd -= dt) <= 0) { P.charges = Math.min(st.shields, P.charges + 1); if (P.charges < st.shields) P.shieldCd = st.shieldCd; }
+    if (P.shieldCd > 0 && (P.shieldCd -= dt * (st.shields > 1 && P.charges === 0 ? 2 : 1)) <= 0) {   // Double shield: with no charges left, the first one recharges 2× faster
+      P.charges = Math.min(st.shields, P.charges + 1); if (P.charges < st.shields) P.shieldCd = st.shieldCd; }
     if (R.odT > 0) R.odT = Math.max(0, R.odT - dt);
     if (R.multPop > 0) R.multPop = Math.max(0, R.multPop - dt * 2);
     const firing = (SH.auto || shKeys.Space || shKeys.KeyJ || R.touching || R.odT > 0) && R.phase !== "intro" && R.phase !== "won";
