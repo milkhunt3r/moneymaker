@@ -2708,7 +2708,7 @@ H("💰 <b>Bluff Chest</b>: each round one player hides the coin in one of 3 che
 H("🏁 <b>Race to 42</b>: take turns. On your turn, roll the die as often as you like and press <b>Bank</b> to add the turn's points to your total. Rolling a 1 loses this turn's points and ends your turn. The first to 42 wins. To keep it fair, the second to roll starts with 4 points. If your 15 seconds run out, you bank automatically.",
   "🏁 <b>Carrera a 42</b>: por turnos. En tu turno, tira el dado tantas veces como quieras y pulsa <b>Guardar</b> para sumar los puntos del turno a tu total. Si sacas un 1, pierdes los puntos de ese turno y se acaba tu turno. Gana quien llegue a 42. Para que sea justo, quien tira en segundo lugar empieza con 4 puntos. Si se acaban tus 15 segundos, se guardan automáticamente.");
 Object.assign(ES, { "Pick a starter avatar or the emblem of one of your 🎁 reward collections. Unlock more collections (🏆 Achievements → 🎁 Rewards) to get more avatars.": "Elige un avatar inicial o el emblema de una de tus colecciones de 🎁 recompensas. Desbloquea más colecciones (🏆 Logros → 🎁 Recompensas) para tener más avatares.",
-  "Painter mouse": "Ratón pintor", "Champion bulldog": "Bulldog campeón", "Tycoon lion": "León magnate", "Lucky cat": "Gato de la suerte", "Penguin banker": "Pingüino banquero", "Coin turtle": "Tortuga de monedas", "Bunny gambler": "Conejo apostador",
+  "Painter mouse": "Ratón pintor", "Champion bulldog": "Bulldog campeón", "Tycoon lion": "León magnate", "Rift Warden": "Guardián de la Grieta", "Ancient One": "Ancestral", "Street racer": "Piloto callejero", "Lucky cat": "Gato de la suerte", "Penguin banker": "Pingüino banquero", "Coin turtle": "Tortuga de monedas", "Bunny gambler": "Conejo apostador",
   "👤 6 new starter avatars for your profile: everyone can pick them, even without unlocked rewards.": "👤 6 avatares iniciales nuevos para tu perfil: todos pueden elegirlos, aunque no tengan recompensas desbloqueadas." });
 // 🎰 casino: playing straight from your money
 Object.assign(ES, { "Bet your money on table games": "Apuesta tu dinero en juegos de mesa", "money": "dinero",
@@ -4309,6 +4309,11 @@ H("🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pul
   "🏎️ Rush Hour: el 🧲 imán (la mejora y el objeto) ahora también atrae bidones de gasolina, escudos y nitro, no solo monedas.");
 H("🐶 Two new profile pictures: the Champion bulldog and the Tycoon lion (they replace the Painter mouse and the Bunny gambler).",
   "🐶 Dos fotos de perfil nuevas: el Bulldog campeón y el León magnate (sustituyen al Ratón pintor y al Conejo apostador).");
+Object.assign(ES, { "No unlocked collections here yet.": "Aún no hay colecciones desbloqueadas aquí.", "Nothing left to unlock here!": "¡Aquí no queda nada por desbloquear!" });
+H("🛡️ Three more profile pictures, free for everyone: the Rift Warden, the Ancient One and the Street racer.",
+  "🛡️ Tres fotos de perfil más, gratis para todos: el Guardián de la Grieta, el Ancestral y el Piloto callejero.");
+H("🎁 Rewards: new filter to show only the collections you've ✅ unlocked or the ones still 🔒 locked, with a count on each.",
+  "🎁 Recompensas: nuevo filtro para ver solo las colecciones ✅ desbloqueadas o las que siguen 🔒 bloqueadas, con el número de cada una.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -12431,17 +12436,20 @@ function renderRewards() {
   const got = cols.filter(col => COSMETICS.filter(c => c.collection === col.id).every(c => state.cosmetics.owned[c.id]) && itemsOf(col).length);
   const locked = cols.filter(col => !got.includes(col) && itemsOf(col).length)
     .map(col => ({ col, p: rewardProgress(col) })).sort((a, b) => b.p.done / Math.max(1, b.p.total) - a.p.done / Math.max(1, a.p.total));
+  const st = ["all", "got", "locked"].includes(state.rewardState) ? state.rewardState : "all";
+  const showGot = st !== "locked", showLocked = st !== "got";
   const wearing = REWARD_SLOTS.map(([slot, name]) => { const c = COSMETICS.find(x => x.slot === slot && state.cosmetics.on[x.id]);
     return `<span class="rwWear"><small>${name}</small><b>${c ? c.name : "Classic"}</b></span>`; }).join("");
   const filters = [["all", "All"], ...REWARD_TYPES.slice(1)].map(([id, n]) => `<button class="achCat ${ty === id ? "active" : ""}" data-rwt="${id}">${id === "all" ? "🎁 Collections" : n}</button>`).join("");
   $("rewardList").innerHTML = `<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">${ico("ui-rewards", "h")}Rewards</h2>
       <span class="muted">${got.length} / ${cols.length} collections unlocked</span></div>
       <div class="rwWearing"><span class="muted">Wearing now:</span>${wearing}</div>
-      <div class="achCats rwFilters">${filters}</div></div>` +
-    (got.length ? `<h3 class="rwHead">✅ Your collections</h3>` + got.map(col => `<div class="card rewardCard got">
+      <div class="achCats rwFilters">${filters}</div>
+      <div class="achCats rwFilters rwStates">${REWARD_STATES.map(([id, n]) => `<button class="achCat ${st === id ? "active" : ""}" data-rws="${id}">${n} <span class="rwCount" data-noi18n>${id === "got" ? got.length : id === "locked" ? locked.length : got.length + locked.length}</span></button>`).join("")}</div></div>` +
+    (got.length && showGot ? `<h3 class="rwHead">✅ Your collections</h3>` + got.map(col => `<div class="card rewardCard got">
         <div class="row"><h2 style="margin:0">${colTitle(col)}</h2><span class="muted">${col.reward.text}</span></div>
         <div class="cosmetics">${itemsOf(col).map(cosmeticCard).join("")}</div></div>`).join("") : "") +
-    (locked.length ? `<h3 class="rwHead">🔒 Still to unlock <span class="muted">· closest first</span></h3><div class="rwLocked">` + locked.map(({ col, p }) => {
+    (locked.length && showLocked ? `<h3 class="rwHead">🔒 Still to unlock <span class="muted">· closest first</span></h3><div class="rwLocked">` + locked.map(({ col, p }) => {
       const open = rwOpen.has(col.id), need = col.reward.ids ? ACHIEVEMENTS.filter(x => col.reward.ids.includes(x.id)) : null;
       return `<div class="card rwRow ${open ? "open" : ""}">
         <button class="rwRowHead" data-rwopen="${col.id}"><span class="rwRowName">${ico("lock", "lockS")}${colTitle(col)}</span>
@@ -12450,7 +12458,7 @@ function renderRewards() {
         <div class="muted rwRowText">${col.reward.text}</div>
         ${need ? `<div class="rewardNeeds">${need.map(x => `<span class="${state.achievements[x.id] ? "ok" : ""}">${state.achievements[x.id] ? "✅" : "⬜"} ${x.icon} ${x.name}</span>`).join("")}</div>` : ""}
         ${open ? `<div class="cosmetics">${itemsOf(col).map(cosmeticCard).join("")}</div>` : ""}</div>`; }).join("") + `</div>` : "") +
-    (got.length || locked.length ? "" : `<div class="card muted" style="text-align:center">Nothing matches this filter.</div>`);
+    ((got.length && showGot) || (locked.length && showLocked) ? "" : `<div class="card muted" style="text-align:center">${st === "got" ? "No unlocked collections here yet." : st === "locked" ? "🎉 Nothing left to unlock here!" : "Nothing matches this filter."}</div>`);
 }
 function showAchPage(p) {
   state.achPage = p === "rewards" ? "rewards" : "list";
@@ -15483,6 +15491,8 @@ var PATCH_NOTES = [
     "🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
     "🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
     "🐶 Two new profile pictures: the Champion bulldog and the Tycoon lion (they replace the Painter mouse and the Bunny gambler).",
+    "🛡️ Three more profile pictures, free for everyone: the Rift Warden, the Ancient One and the Street racer.",
+    "🎁 Rewards: new filter to show only the collections you've ✅ unlocked or the ones still 🔒 locked, with a count on each.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
@@ -24967,7 +24977,7 @@ var profPetsNamed = () => [state.pet && state.pet.owned && !state.pet.pending ? 
 // avatars: the emblems of the 🎁 reward collections you have unlocked (assets/col/<id>.webp)
 var profColOpen = (col) => COSMETICS.some(c => c.collection === col.id && state.cosmetics.owned[c.id]) || (() => { const p = rewardProgress(col); return p.total > 0 && p.done >= p.total; })();
 // 🐾 starter avatars every player can pick (assets/avatars/<name>.webp), shown before the collection emblems
-var PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-bulldog": "Champion bulldog", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-lion": "Tycoon lion" };
+var PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-bulldog": "Champion bulldog", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-lion": "Tycoon lion", "s-nyxari": "Rift Warden", "s-firstone": "Ancient One", "s-racer": "Street racer" };
 var profAvatarIds = () => Object.keys(PROF_STARTERS).concat(COLLECTIONS.filter(c => c.reward && COL_EMBLEMS.has(c.id) && !(c.hidden && c.hidden()) && profColOpen(c)).map(c => c.id));
 var profAvName = (id) => { if (PROF_STARTERS[id]) return PROF_STARTERS[id]; const c = COLLECTIONS.find(x => x.id === id); return c ? c.name.replace(/^\S+\s/, "") : ""; };
 // 🖼️ a profile frame rides on the avatar's saved name: "<avatar>--<frame>" (🏅 Sigil Armory, js/34k-space-legacy.js)

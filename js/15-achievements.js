@@ -448,17 +448,20 @@ function renderRewards() {
   const got = cols.filter(col => COSMETICS.filter(c => c.collection === col.id).every(c => state.cosmetics.owned[c.id]) && itemsOf(col).length);
   const locked = cols.filter(col => !got.includes(col) && itemsOf(col).length)
     .map(col => ({ col, p: rewardProgress(col) })).sort((a, b) => b.p.done / Math.max(1, b.p.total) - a.p.done / Math.max(1, a.p.total));
+  const st = ["all", "got", "locked"].includes(state.rewardState) ? state.rewardState : "all";
+  const showGot = st !== "locked", showLocked = st !== "got";
   const wearing = REWARD_SLOTS.map(([slot, name]) => { const c = COSMETICS.find(x => x.slot === slot && state.cosmetics.on[x.id]);
     return `<span class="rwWear"><small>${name}</small><b>${c ? c.name : "Classic"}</b></span>`; }).join("");
   const filters = [["all", "All"], ...REWARD_TYPES.slice(1)].map(([id, n]) => `<button class="achCat ${ty === id ? "active" : ""}" data-rwt="${id}">${id === "all" ? "🎁 Collections" : n}</button>`).join("");
   $("rewardList").innerHTML = `<div class="card"><div class="row" style="flex-wrap:wrap;gap:8px"><h2 style="margin:0">${ico("ui-rewards", "h")}Rewards</h2>
       <span class="muted">${got.length} / ${cols.length} collections unlocked</span></div>
       <div class="rwWearing"><span class="muted">Wearing now:</span>${wearing}</div>
-      <div class="achCats rwFilters">${filters}</div></div>` +
-    (got.length ? `<h3 class="rwHead">✅ Your collections</h3>` + got.map(col => `<div class="card rewardCard got">
+      <div class="achCats rwFilters">${filters}</div>
+      <div class="achCats rwFilters rwStates">${REWARD_STATES.map(([id, n]) => `<button class="achCat ${st === id ? "active" : ""}" data-rws="${id}">${n} <span class="rwCount" data-noi18n>${id === "got" ? got.length : id === "locked" ? locked.length : got.length + locked.length}</span></button>`).join("")}</div></div>` +
+    (got.length && showGot ? `<h3 class="rwHead">✅ Your collections</h3>` + got.map(col => `<div class="card rewardCard got">
         <div class="row"><h2 style="margin:0">${colTitle(col)}</h2><span class="muted">${col.reward.text}</span></div>
         <div class="cosmetics">${itemsOf(col).map(cosmeticCard).join("")}</div></div>`).join("") : "") +
-    (locked.length ? `<h3 class="rwHead">🔒 Still to unlock <span class="muted">· closest first</span></h3><div class="rwLocked">` + locked.map(({ col, p }) => {
+    (locked.length && showLocked ? `<h3 class="rwHead">🔒 Still to unlock <span class="muted">· closest first</span></h3><div class="rwLocked">` + locked.map(({ col, p }) => {
       const open = rwOpen.has(col.id), need = col.reward.ids ? ACHIEVEMENTS.filter(x => col.reward.ids.includes(x.id)) : null;
       return `<div class="card rwRow ${open ? "open" : ""}">
         <button class="rwRowHead" data-rwopen="${col.id}"><span class="rwRowName">${ico("lock", "lockS")}${colTitle(col)}</span>
@@ -467,7 +470,7 @@ function renderRewards() {
         <div class="muted rwRowText">${col.reward.text}</div>
         ${need ? `<div class="rewardNeeds">${need.map(x => `<span class="${state.achievements[x.id] ? "ok" : ""}">${state.achievements[x.id] ? "✅" : "⬜"} ${x.icon} ${x.name}</span>`).join("")}</div>` : ""}
         ${open ? `<div class="cosmetics">${itemsOf(col).map(cosmeticCard).join("")}</div>` : ""}</div>`; }).join("") + `</div>` : "") +
-    (got.length || locked.length ? "" : `<div class="card muted" style="text-align:center">Nothing matches this filter.</div>`);
+    ((got.length && showGot) || (locked.length && showLocked) ? "" : `<div class="card muted" style="text-align:center">${st === "got" ? "No unlocked collections here yet." : st === "locked" ? "🎉 Nothing left to unlock here!" : "Nothing matches this filter."}</div>`);
 }
 function showAchPage(p) {
   state.achPage = p === "rewards" ? "rewards" : "list";

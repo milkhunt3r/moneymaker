@@ -2130,6 +2130,7 @@ body.phone .petPick.unknown > span:last-child { display: none; }
 body.phone .petNameH { justify-content: center; }
 body.phone .petStatus { text-align: left; }
 .rwFilters { margin-top: 10px; }
+.rwStates { margin-top: 6px; } .rwStates .achCat { font-size: 13px; padding: 5px 12px; } .rwCount { opacity: 0.7; font-size: 12px; margin-left: 2px; }
 /* 👽 alien card v2 */
 .spI { width: 22px; height: 22px; object-fit: contain; vertical-align: -6px; flex: none; }
 .spI.tiny { width: 14px; height: 14px; vertical-align: -3px; }

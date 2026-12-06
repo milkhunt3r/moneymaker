@@ -1330,7 +1330,7 @@ H("💰 <b>Bluff Chest</b>: each round one player hides the coin in one of 3 che
 H("🏁 <b>Race to 42</b>: take turns. On your turn, roll the die as often as you like and press <b>Bank</b> to add the turn's points to your total. Rolling a 1 loses this turn's points and ends your turn. The first to 42 wins. To keep it fair, the second to roll starts with 4 points. If your 15 seconds run out, you bank automatically.",
   "🏁 <b>Carrera a 42</b>: por turnos. En tu turno, tira el dado tantas veces como quieras y pulsa <b>Guardar</b> para sumar los puntos del turno a tu total. Si sacas un 1, pierdes los puntos de ese turno y se acaba tu turno. Gana quien llegue a 42. Para que sea justo, quien tira en segundo lugar empieza con 4 puntos. Si se acaban tus 15 segundos, se guardan automáticamente.");
 Object.assign(ES, { "Pick a starter avatar or the emblem of one of your 🎁 reward collections. Unlock more collections (🏆 Achievements → 🎁 Rewards) to get more avatars.": "Elige un avatar inicial o el emblema de una de tus colecciones de 🎁 recompensas. Desbloquea más colecciones (🏆 Logros → 🎁 Recompensas) para tener más avatares.",
-  "Painter mouse": "Ratón pintor", "Champion bulldog": "Bulldog campeón", "Tycoon lion": "León magnate", "Lucky cat": "Gato de la suerte", "Penguin banker": "Pingüino banquero", "Coin turtle": "Tortuga de monedas", "Bunny gambler": "Conejo apostador",
+  "Painter mouse": "Ratón pintor", "Champion bulldog": "Bulldog campeón", "Tycoon lion": "León magnate", "Rift Warden": "Guardián de la Grieta", "Ancient One": "Ancestral", "Street racer": "Piloto callejero", "Lucky cat": "Gato de la suerte", "Penguin banker": "Pingüino banquero", "Coin turtle": "Tortuga de monedas", "Bunny gambler": "Conejo apostador",
   "👤 6 new starter avatars for your profile: everyone can pick them, even without unlocked rewards.": "👤 6 avatares iniciales nuevos para tu perfil: todos pueden elegirlos, aunque no tengan recompensas desbloqueadas." });
 // 🎰 casino: playing straight from your money
 Object.assign(ES, { "Bet your money on table games": "Apuesta tu dinero en juegos de mesa", "money": "dinero",
@@ -2931,6 +2931,11 @@ H("🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pul
   "🏎️ Rush Hour: el 🧲 imán (la mejora y el objeto) ahora también atrae bidones de gasolina, escudos y nitro, no solo monedas.");
 H("🐶 Two new profile pictures: the Champion bulldog and the Tycoon lion (they replace the Painter mouse and the Bunny gambler).",
   "🐶 Dos fotos de perfil nuevas: el Bulldog campeón y el León magnate (sustituyen al Ratón pintor y al Conejo apostador).");
+Object.assign(ES, { "No unlocked collections here yet.": "Aún no hay colecciones desbloqueadas aquí.", "Nothing left to unlock here!": "¡Aquí no queda nada por desbloquear!" });
+H("🛡️ Three more profile pictures, free for everyone: the Rift Warden, the Ancient One and the Street racer.",
+  "🛡️ Tres fotos de perfil más, gratis para todos: el Guardián de la Grieta, el Ancestral y el Piloto callejero.");
+H("🎁 Rewards: new filter to show only the collections you've ✅ unlocked or the ones still 🔒 locked, with a count on each.",
+  "🎁 Recompensas: nuevo filtro para ver solo las colecciones ✅ desbloqueadas o las que siguen 🔒 bloqueadas, con el número de cada una.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

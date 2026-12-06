@@ -61,7 +61,7 @@ const profPetsNamed = () => [state.pet && state.pet.owned && !state.pet.pending 
 // avatars: the emblems of the 🎁 reward collections you have unlocked (assets/col/<id>.webp)
 const profColOpen = (col) => COSMETICS.some(c => c.collection === col.id && state.cosmetics.owned[c.id]) || (() => { const p = rewardProgress(col); return p.total > 0 && p.done >= p.total; })();
 // 🐾 starter avatars every player can pick (assets/avatars/<name>.webp), shown before the collection emblems
-const PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-bulldog": "Champion bulldog", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-lion": "Tycoon lion" };
+const PROF_STARTERS = { "s-dragonmoth": "Baby dragon-moth", "s-bulldog": "Champion bulldog", "s-luckycat": "Lucky cat", "s-penguin": "Penguin banker", "s-turtle": "Coin turtle", "s-lion": "Tycoon lion", "s-nyxari": "Rift Warden", "s-firstone": "Ancient One", "s-racer": "Street racer" };
 const profAvatarIds = () => Object.keys(PROF_STARTERS).concat(COLLECTIONS.filter(c => c.reward && COL_EMBLEMS.has(c.id) && !(c.hidden && c.hidden()) && profColOpen(c)).map(c => c.id));
 const profAvName = (id) => { if (PROF_STARTERS[id]) return PROF_STARTERS[id]; const c = COLLECTIONS.find(x => x.id === id); return c ? c.name.replace(/^\S+\s/, "") : ""; };
 // 🖼️ a profile frame rides on the avatar's saved name: "<avatar>--<frame>" (🏅 Sigil Armory, js/34k-space-legacy.js)
