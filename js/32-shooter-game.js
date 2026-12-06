@@ -1341,7 +1341,7 @@ function shPause(on) {
       <div class="shPauseKeys">${shTouchUI
         ? `<span>👆 Drag anywhere to fly</span><span>🛡️ Shield button</span><span>🚀 Special weapon button</span>${R.st.od ? "<span>⚡ Overdrive button</span>" : ""}<span>⏸️ Pause button</span>`
         : `<span><b>⬆️⬇️⬅️➡️ / WASD</b> Move</span><span><b>${shBindLabel("shield")}</b> 🛡️ Shield</span><span><b>${shBindLabel("special")}</b> 🚀 Special weapon</span>${R.st.od ? `<span><b>${shBindLabel("overdrive")}</b> ⚡ Overdrive</span>` : ""}
-           <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>${gfCan() ? `<span><b>F</b> ${GF_SVG} Full screen</span>` : ""}`}</div>
+           <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>${gfCan() ? `<span><b>O</b> ${GF_SVG} Full screen</span>` : ""}`}</div>
       <p class="muted">If you quit, you keep the stardust you collected.</p></div>`;
   }
   if (on) { shDraw(); save(); } else shKick();

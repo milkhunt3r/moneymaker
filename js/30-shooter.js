@@ -34,7 +34,7 @@ const SH_BIND_DEF = { shield: { codes: ["ShiftLeft", "ShiftRight", "KeyK"], labe
 const SH_BIND_NAME = { shield: "🛡️ Shield", special: "🚀 Special weapon", overdrive: "⚡ Overdrive" };
 const shBindKeys = () => ["shield", "special", ...(SH.done >= 4 ? ["overdrive"] : [])];
 // keys that can't be used: moving, pausing and menu keys
-const SH_BIND_BLOCK = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "KeyP", "Escape", "Space", "KeyJ", "Tab", "MetaLeft", "MetaRight", "ContextMenu"]);
+const SH_BIND_BLOCK = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "KeyP", "Escape", "Space", "KeyJ", "KeyO", "Tab", "MetaLeft", "MetaRight", "ContextMenu"]);
 const shBindCodes = (a) => (SH.bind[a] ? [SH.bind[a].code] : SH_BIND_DEF[a].codes);
 const shBindLabel = (a) => (SH.bind[a] ? SH.bind[a].label : SH_BIND_DEF[a].label);
 function shKeyLabel(e) {

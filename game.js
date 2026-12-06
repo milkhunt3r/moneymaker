@@ -3797,7 +3797,7 @@ H("🏆 7 new achievements for 🎁 gifts and 🐼 Bao in ⭐ General: send 10 a
   "🏆 7 logros nuevos de 🎁 regalos y 🐼 Bao en ⭐ General: envía 10 y 50 regalos, abre 20, encuentra a Bao, acarícialo 100 veces y deja que entregue 10 y 50 regalos. Las entregas de Bao también cuentan para los de enviar.");
 H("🏅 A Nobel Prize no longer pops up in the middle of a mini-game. If a breakthrough happens during Nebula Strike, Rush Hour, a Gold Mine dig, a duel or a play-together table, it waits and appears once you finish, and the game keeps running until then.",
   "🏅 El Premio Nobel ya no aparece en mitad de un minijuego. Si hay un avance durante Nebula Strike, Rush Hour, una excavación en la mina de oro, un duelo o una mesa de jugar juntos, espera y aparece cuando terminas, y el juego sigue funcionando hasta entonces.");
-Object.assign(ES, { "F": "F", "Play in full screen": "Jugar en pantalla completa", "Full screen": "Pantalla completa", "full screen": "pantalla completa", "Full screen (F)": "Pantalla completa (F)" });
+Object.assign(ES, { "F": "F", "O": "O", "Full screen (O)": "Pantalla completa (O)", "Play in full screen": "Jugar en pantalla completa", "Full screen": "Pantalla completa", "full screen": "pantalla completa", "Full screen (F)": "Pantalla completa (F)" });
 H("⛶ Full screen for 🚀 Nebula Strike and 🚗 Rush Hour on PC: press the button in the corner of the game or <b>F</b>. Esc leaves it and pauses the run. The picture is drawn sharper in full screen. Tick <b>Play in full screen</b> next to the Start button to go full screen every time you play.",
   "⛶ Pantalla completa para 🚀 Nebula Strike y 🚗 Rush Hour en PC: pulsa el botón de la esquina del juego o <b>F</b>. Esc la cierra y pausa la partida. La imagen se ve más nítida en pantalla completa. Marca <b>Jugar en pantalla completa</b> junto al botón de empezar para entrar en pantalla completa cada vez que juegues.");
 H("🃏 Play together tables are bigger: the table uses more of the screen on PC, and the Hold'em cards are larger. Each player's hand name and result now sit under their name tag on the rail, so nothing covers the cards.",
@@ -4352,6 +4352,8 @@ H(`🗑️ <b>Junkyard</b> (opens with the first clear of level 6): a 🎨 Junky
   `🗑️ <b>Desguace</b> (se abre con la primera victoria en el nivel 6): un 🎨 aspecto del Desguace para la Dart, la Bulwark y la Sovereign (actívalo o desactívalo en el 🛸 Hangar) y dos mejoras únicas para cada una de esas naves en ⬆️ Mejoras. Cada una tiene un nivel y cuesta ✨ 5.000 de polvo estelar + 🪙 1 gcoin.`);
 H("🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unlock 🎨 Junkyard skins for the Dart, Bulwark and Sovereign (on or off in the Hangar) and 2 unique upgrades for each of them: Double shield and Shield fury (Dart), Scrap hull and Last stand (Bulwark), Overcharged core and Opening shield (Sovereign). Plus a new achievement for beating the Scrap King.",
   "🗑️ <b>Nebula Strike: ¡el Desguace!</b> Vence una vez al Rey Chatarra para desbloquear 🎨 aspectos del Desguace para la Dart, la Bulwark y la Sovereign (actívalos o desactívalos en el Hangar) y 2 mejoras únicas para cada una: Escudo doble y Furia del escudo (Dart), Casco de chatarra y Última resistencia (Bulwark), Núcleo sobrecargado y Escudo inicial (Sovereign). Además, un logro nuevo por vencer al Rey Chatarra.");
+H("⛶ Nebula Strike: the full-screen key is now <b>O</b> (Rush Hour still uses F).",
+  "⛶ Nebula Strike: la tecla de pantalla completa ahora es la <b>O</b> (Rush Hour sigue usando la F).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -15542,6 +15544,7 @@ var PATCH_NOTES = [
     "🐶 Two new profile pictures: the Champion bulldog and the Tycoon lion (they replace the Painter mouse and the Bunny gambler).",
     "🛡️ Three more profile pictures, free for everyone: the Rift Warden, the Ancient One and the Street racer.",
     "🎁 Rewards: new filter to show only the collections you've ✅ unlocked or the ones still 🔒 locked, with a count on each.",
+    "⛶ Nebula Strike: the full-screen key is now <b>O</b> (Rush Hour still uses F).",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
@@ -18573,7 +18576,7 @@ var SH_BIND_DEF = { shield: { codes: ["ShiftLeft", "ShiftRight", "KeyK"], label:
 var SH_BIND_NAME = { shield: "🛡️ Shield", special: "🚀 Special weapon", overdrive: "⚡ Overdrive" };
 var shBindKeys = () => ["shield", "special", ...(SH.done >= 4 ? ["overdrive"] : [])];
 // keys that can't be used: moving, pausing and menu keys
-var SH_BIND_BLOCK = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "KeyP", "Escape", "Space", "KeyJ", "Tab", "MetaLeft", "MetaRight", "ContextMenu"]);
+var SH_BIND_BLOCK = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "KeyA", "KeyD", "KeyW", "KeyS", "KeyP", "Escape", "Space", "KeyJ", "KeyO", "Tab", "MetaLeft", "MetaRight", "ContextMenu"]);
 var shBindCodes = (a) => (SH.bind[a] ? [SH.bind[a].code] : SH_BIND_DEF[a].codes);
 var shBindLabel = (a) => (SH.bind[a] ? SH.bind[a].label : SH_BIND_DEF[a].label);
 function shKeyLabel(e) {
@@ -19108,7 +19111,7 @@ var GF_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
   d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>`;
 var GF_SVG_OUT = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
   d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>`;
-var gfBtnHtml = (g, cls) => gfCan() ? `<button class="${cls} gfBtn" data-gfbtn="${g}" aria-label="Full screen (F)" title="Full screen (F)">${gfOn ? GF_SVG_OUT : GF_SVG}</button>` : "";
+var gfBtnHtml = (g, cls) => gfCan() ? `<button class="${cls} gfBtn" data-gfbtn="${g}" aria-label="Full screen (${g === "sh" ? "O" : "F"})" title="Full screen (${g === "sh" ? "O" : "F"})">${gfOn ? GF_SVG_OUT : GF_SVG}</button>` : "";
 var gfRememberHtml = () => gfCan() ? `<label class="gfRemember"><input type="checkbox" data-gf="remember" ${state.gameFull ? "checked" : ""}> ${GF_SVG} Play in full screen</label>` : "";
 function gfEnter(g) {
   if (!gfCan() || gfOn) return;
@@ -19154,12 +19157,12 @@ document.addEventListener("change", (e) => {
   state.gameFull = c.checked; save();
   document.querySelectorAll("[data-gf=remember]").forEach(x => x.checked = c.checked);
 });
-// ⌨️ F: full screen on / off during a run (unless F is one of your Nebula Strike keys)
+// ⌨️ full screen on / off during a run: O in 🚀 Nebula Strike, F in 🚗 Rush Hour
 document.addEventListener("keydown", (e) => {
-  if (e.code !== "KeyF" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select") || !gfCan()) return;
+  if ((e.code !== "KeyO" && e.code !== "KeyF") || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select") || !gfCan()) return;
   let g = null;
-  if (typeof shR !== "undefined" && shR && shVisible() && !shBindCodes("shield").includes("KeyF") && !shBindCodes("special").includes("KeyF")) g = "sh";
-  else if (typeof rhR !== "undefined" && rhR && rhVisible()) g = "rh";
+  if (e.code === "KeyO" && typeof shR !== "undefined" && shR && shVisible() && !["shield", "special", "overdrive"].some(a => shBindCodes(a).includes("KeyO"))) g = "sh";
+  else if (e.code === "KeyF" && typeof rhR !== "undefined" && rhR && rhVisible()) g = "rh";
   if (!g) return;
   e.preventDefault();
   if (gfOn) { gfExit(); gfPauseRun(g); } else gfEnter(g);
@@ -20511,7 +20514,7 @@ function shPause(on) {
       <div class="shPauseKeys">${shTouchUI
         ? `<span>👆 Drag anywhere to fly</span><span>🛡️ Shield button</span><span>🚀 Special weapon button</span>${R.st.od ? "<span>⚡ Overdrive button</span>" : ""}<span>⏸️ Pause button</span>`
         : `<span><b>⬆️⬇️⬅️➡️ / WASD</b> Move</span><span><b>${shBindLabel("shield")}</b> 🛡️ Shield</span><span><b>${shBindLabel("special")}</b> 🚀 Special weapon</span>${R.st.od ? `<span><b>${shBindLabel("overdrive")}</b> ⚡ Overdrive</span>` : ""}
-           <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>${gfCan() ? `<span><b>F</b> ${GF_SVG} Full screen</span>` : ""}`}</div>
+           <span><b>${SH.auto ? "Auto-fire on" : "Space"}</b> 🔫 Shoot</span><span><b>P / Esc</b> ⏸️ Pause</span>${gfCan() ? `<span><b>O</b> ${GF_SVG} Full screen</span>` : ""}`}</div>
       <p class="muted">If you quit, you keep the stardust you collected.</p></div>`;
   }
   if (on) { shDraw(); save(); } else shKick();

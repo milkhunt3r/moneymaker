@@ -15,7 +15,7 @@ const GF_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tru
   d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>`;
 const GF_SVG_OUT = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
   d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>`;
-const gfBtnHtml = (g, cls) => gfCan() ? `<button class="${cls} gfBtn" data-gfbtn="${g}" aria-label="Full screen (F)" title="Full screen (F)">${gfOn ? GF_SVG_OUT : GF_SVG}</button>` : "";
+const gfBtnHtml = (g, cls) => gfCan() ? `<button class="${cls} gfBtn" data-gfbtn="${g}" aria-label="Full screen (${g === "sh" ? "O" : "F"})" title="Full screen (${g === "sh" ? "O" : "F"})">${gfOn ? GF_SVG_OUT : GF_SVG}</button>` : "";
 const gfRememberHtml = () => gfCan() ? `<label class="gfRemember"><input type="checkbox" data-gf="remember" ${state.gameFull ? "checked" : ""}> ${GF_SVG} Play in full screen</label>` : "";
 function gfEnter(g) {
   if (!gfCan() || gfOn) return;
@@ -61,12 +61,12 @@ document.addEventListener("change", (e) => {
   state.gameFull = c.checked; save();
   document.querySelectorAll("[data-gf=remember]").forEach(x => x.checked = c.checked);
 });
-// ⌨️ F: full screen on / off during a run (unless F is one of your Nebula Strike keys)
+// ⌨️ full screen on / off during a run: O in 🚀 Nebula Strike, F in 🚗 Rush Hour
 document.addEventListener("keydown", (e) => {
-  if (e.code !== "KeyF" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select") || !gfCan()) return;
+  if ((e.code !== "KeyO" && e.code !== "KeyF") || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select") || !gfCan()) return;
   let g = null;
-  if (typeof shR !== "undefined" && shR && shVisible() && !shBindCodes("shield").includes("KeyF") && !shBindCodes("special").includes("KeyF")) g = "sh";
-  else if (typeof rhR !== "undefined" && rhR && rhVisible()) g = "rh";
+  if (e.code === "KeyO" && typeof shR !== "undefined" && shR && shVisible() && !["shield", "special", "overdrive"].some(a => shBindCodes(a).includes("KeyO"))) g = "sh";
+  else if (e.code === "KeyF" && typeof rhR !== "undefined" && rhR && rhVisible()) g = "rh";
   if (!g) return;
   e.preventDefault();
   if (gfOn) { gfExit(); gfPauseRun(g); } else gfEnter(g);
