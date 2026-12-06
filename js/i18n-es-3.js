@@ -3001,7 +3001,7 @@ rx(String.raw`New HR manager: (.+)\.`, (m, n) => `Nuevo responsable de RR. HH.: 
 H("🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
   "🧑‍💼 Agencia de reclutamiento: cuando la tengas, podrás sustituir al contable o a RR. HH. de cualquier negocio con 🔄 Cambiar en su tarjeta (cuesta lo mismo que contratar a un trabajador allí).");
 H("🕷️ Nano Spider Nest: fixed the nest sometimes missing from the Casino lobby (after loading the game or opening the Casino).",
-  "🕷️ Nido de nanoarañas: corregido que el nido a veces no apareciera en la sala del casino (al cargar el juego o abrir el Casino).");
+  "🕷️ Nido de Nanoarañas: corregido que el nido a veces no apareciera en la sala del casino (al cargar el juego o abrir el Casino).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
