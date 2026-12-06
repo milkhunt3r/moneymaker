@@ -4357,6 +4357,8 @@ H("⛶ Nebula Strike: the full-screen key is now <b>O</b> (Rush Hour still uses 
 Object.assign(ES, { "Music": "Música", "Music volume": "Volumen de la música" });
 H("🎵 <b>Music!</b> Nebula Strike level 6 now has its own music, with a separate track for the Scrap King fight. Set the music volume in ⚙️ Settings → Sound (Mute all sound mutes it too). More music is coming to the other levels and the game.",
   "🎵 <b>¡Música!</b> El nivel 6 de Nebula Strike ya tiene su propia música, con otra pista para el combate contra el Rey Chatarra. Ajusta el volumen de la música en ⚙️ Ajustes → Sonido (Silenciar todo el sonido también la silencia). Pronto habrá música en los demás niveles y en el resto del juego.");
+H("🎵 Nebula Strike levels 1, 3 and 5 have music too.",
+  "🎵 Los niveles 1, 3 y 5 de Nebula Strike también tienen música.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -15541,6 +15543,7 @@ addEventListener("resize", fitBrand); fitBrand();
 var PATCH_NOTES = [
   { date: "6 December 2026", title: "Nebula Strike, Rush Hour and profiles", items: [
     "🎵 <b>Music!</b> Nebula Strike level 6 now has its own music, with a separate track for the Scrap King fight. Set the music volume in ⚙️ Settings → Sound (Mute all sound mutes it too). More music is coming to the other levels and the game.",
+    "🎵 Nebula Strike levels 1, 3 and 5 have music too.",
     "🗑️ <b>Nebula Strike: the Junkyard!</b> Beat the Scrap King once to unlock 🎨 Junkyard skins for the Dart, Bulwark and Sovereign (on or off in the Hangar) and 2 unique upgrades for each of them: Double shield and Shield fury (Dart), Scrap hull and Last stand (Bulwark), Overcharged core and Opening shield (Sovereign). Plus a new achievement for beating the Scrap King.",
     "👑 <b>Nebula Strike: Level 6, The Boss Graveyard!</b> Fight through 2 minutes of junk and wrecks, then face the <b>Scrap King</b>: the Scrap Crab rebuilt from the wrecks of the other bosses, with 4 phases, a new look in each and the attacks of every boss you've beaten. Watch out for his orbiting rocks.",
     "🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
@@ -28411,9 +28414,13 @@ __eocLoaded = 67;
    · A track is only downloaded when it's needed (the next one is loaded a little before), and it loops.
    · Every 0.25 s the game asks "which track should play now?" (musWant) and fades over to it, so no other
      code has to start or stop music. Silent while the tab is hidden or a game is paused.
-   · Now: 🚀 Nebula Strike level 6 (waves, then the Scrap King fight).
+   · Now: 🚀 Nebula Strike levels 1, 3, 5 and 6. A level without its own boss track keeps its music for the boss;
+     level 6 switches to the Scrap King track at the ⚠️ warning.
    ===================================================================== */
 var MUS = {
+  sh1:     "assets/music/sh-level1.mp3",
+  sh3:     "assets/music/sh-level3.mp3",
+  sh5:     "assets/music/sh-level5.mp3",
   sh6:     "assets/music/sh-level6.mp3",
   sh6boss: "assets/music/sh-boss6.mp3",
 };
@@ -28461,9 +28468,10 @@ function musHold() {   // a pause: quietly stop the current track where it is (i
 
 // 🎯 which track should play right now?
 function musWant() {
-  if (typeof shR !== "undefined" && shR && shR.lv === 6 && !shR.end && typeof shVisible === "function" && shVisible()) {
+  if (typeof shR !== "undefined" && shR && MUS["sh" + shR.lv] && !shR.end && typeof shVisible === "function" && shVisible()) {
     if (shR.paused) return "hold";
-    return ["warn", "boss", "dying", "won"].includes(shR.phase) ? "sh6boss" : "sh6";
+    const boss = "sh" + shR.lv + "boss";
+    return MUS[boss] && ["warn", "boss", "dying", "won"].includes(shR.phase) ? boss : "sh" + shR.lv;
   }
   return null;
 }
@@ -28472,7 +28480,7 @@ setInterval(() => {
   const w = musWant();
   if (!musOut && !w) return;
   if (!musSetup()) return;
-  if (w === "sh6") musPreload("sh6boss");   // the boss music is ready before the boss
+  if (w && MUS[w + "boss"]) musPreload(w + "boss");   // the boss music is ready before the boss
   if (w === "hold") return musHold();
   if (w && musOn() && sndCtx.state !== "running") sndCtx.resume().catch(() => {});
   musGo(w);

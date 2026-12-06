@@ -7,9 +7,13 @@
    · A track is only downloaded when it's needed (the next one is loaded a little before), and it loops.
    · Every 0.25 s the game asks "which track should play now?" (musWant) and fades over to it, so no other
      code has to start or stop music. Silent while the tab is hidden or a game is paused.
-   · Now: 🚀 Nebula Strike level 6 (waves, then the Scrap King fight).
+   · Now: 🚀 Nebula Strike levels 1, 3, 5 and 6. A level without its own boss track keeps its music for the boss;
+     level 6 switches to the Scrap King track at the ⚠️ warning.
    ===================================================================== */
 const MUS = {
+  sh1:     "assets/music/sh-level1.mp3",
+  sh3:     "assets/music/sh-level3.mp3",
+  sh5:     "assets/music/sh-level5.mp3",
   sh6:     "assets/music/sh-level6.mp3",
   sh6boss: "assets/music/sh-boss6.mp3",
 };
@@ -57,9 +61,10 @@ function musHold() {   // a pause: quietly stop the current track where it is (i
 
 // 🎯 which track should play right now?
 function musWant() {
-  if (typeof shR !== "undefined" && shR && shR.lv === 6 && !shR.end && typeof shVisible === "function" && shVisible()) {
+  if (typeof shR !== "undefined" && shR && MUS["sh" + shR.lv] && !shR.end && typeof shVisible === "function" && shVisible()) {
     if (shR.paused) return "hold";
-    return ["warn", "boss", "dying", "won"].includes(shR.phase) ? "sh6boss" : "sh6";
+    const boss = "sh" + shR.lv + "boss";
+    return MUS[boss] && ["warn", "boss", "dying", "won"].includes(shR.phase) ? boss : "sh" + shR.lv;
   }
   return null;
 }
@@ -68,7 +73,7 @@ setInterval(() => {
   const w = musWant();
   if (!musOut && !w) return;
   if (!musSetup()) return;
-  if (w === "sh6") musPreload("sh6boss");   // the boss music is ready before the boss
+  if (w && MUS[w + "boss"]) musPreload(w + "boss");   // the boss music is ready before the boss
   if (w === "hold") return musHold();
   if (w && musOn() && sndCtx.state !== "running") sndCtx.resume().catch(() => {});
   musGo(w);

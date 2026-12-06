@@ -2979,6 +2979,8 @@ H("⛶ Nebula Strike: the full-screen key is now <b>O</b> (Rush Hour still uses 
 Object.assign(ES, { "Music": "Música", "Music volume": "Volumen de la música" });
 H("🎵 <b>Music!</b> Nebula Strike level 6 now has its own music, with a separate track for the Scrap King fight. Set the music volume in ⚙️ Settings → Sound (Mute all sound mutes it too). More music is coming to the other levels and the game.",
   "🎵 <b>¡Música!</b> El nivel 6 de Nebula Strike ya tiene su propia música, con otra pista para el combate contra el Rey Chatarra. Ajusta el volumen de la música en ⚙️ Ajustes → Sonido (Silenciar todo el sonido también la silencia). Pronto habrá música en los demás niveles y en el resto del juego.");
+H("🎵 Nebula Strike levels 1, 3 and 5 have music too.",
+  "🎵 Los niveles 1, 3 y 5 de Nebula Strike también tienen música.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
