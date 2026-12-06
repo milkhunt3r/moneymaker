@@ -19701,7 +19701,16 @@ var SH_BOSS_ACT = {
     const from = (boss, act, ph) => (b, dt, R) => { const p = b.phase; b.phase = ph; SH_BOSS_ACT[boss][act](b, dt, R); b.phase = p; };
     return {
       idle(b, dt, R) { b.dur = [0.8, 0.7, 0.6, 0.45][b.phase - 1]; shBossTrack(b, R.p.y, 45, dt); },
-      dash: from("crab", "claw", 2),
+      // 🦀 the claw dash, with a longer warning than the Scrap Crab's (about 1.7 s of shaking before he charges)
+      dash(b, dt, R) {
+        const W = 1.95;   // in his own (×1.15) time
+        b.dur = 1.6 + W;
+        const home = b.def.hx, far = 250;
+        if (b.at < W) { b.warn = true; shBossTrack(b, R.p.y, 160, dt); b.x = home; }
+        else if (b.at < W + 0.45) { b.warn = false; const k = (b.at - W) / 0.45; b.x = home + (far - home) * (1 - (1 - k) ** 2); }
+        else if (b.at < W + 0.7) b.x = far;
+        else { const k = Math.min(1, (b.at - W - 0.7) / 0.9); b.x = far + (home - far) * k; }
+      },
       stream: from("hive", "stream", 2), brood: from("hive", "brood", 2), ring: from("hive", "ring", 2), spiral: from("hive", "spiral", 2),
       // 🐝 a big wave of wasps from behind him
       swarm(b, dt, R) {
