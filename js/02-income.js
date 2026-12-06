@@ -57,13 +57,19 @@ function runCompany(company) {
     return others.length ? randomItem(others) : -1;
   };
 
-  // Copycats pick someone to copy (never another Copycat)
+  // Copycats pick someone to copy (never another Copycat). 🛎️ Only CONCIERGE_MAX Concierges can work, so a Copycat
+  // doesn't copy a Concierge when that many are already working (real ones + Copycats copying one): it copies someone
+  // else, and only copies a Concierge (and goes off duty) when there's nobody else to copy.
+  let conc = workers.filter(w => w.trait === "concierge").length;
   workers.forEach((w, i) => {
     if (w.trait !== "copycat") { delete w.copied; return; }
-    if (!w.copied || tick % COPYCAT_EVERY === 0) {
-      const j = randomOther(i, other => other.trait !== "copycat");
+    const full = conc >= CONCIERGE_MAX;
+    if (!w.copied || tick % COPYCAT_EVERY === 0 || (w.copied === "concierge" && full)) {
+      let j = randomOther(i, other => other.trait !== "copycat" && !(full && other.trait === "concierge"));
+      if (j < 0) j = randomOther(i, other => other.trait !== "copycat");   // only Concierges to copy
       w.copied = j >= 0 ? workers[j].trait : null;
     }
+    if (w.copied === "concierge") conc++;
   });
 
   const traits = workers.map(activeTrait);

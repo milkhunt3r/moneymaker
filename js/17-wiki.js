@@ -85,7 +85,7 @@ function wikiIncome() {
       ["⭐ boosted", "A Leader doubled this worker's income this second."],
       ["🧑‍🏫 mentored", "A Mentor doubled the lowest-paid worker: this one."],
       ["🛎️ served", "A Concierge doubled this worker: each Concierge doubles the 2 best-paid co-workers, so the top earners can be doubled several times."],
-      ["🛎️ off duty", `Only ${CONCIERGE_MAX} Concierges per hotel can work at once (Copycats copying a Concierge count too). The others are off duty: they earn their own pay but boost nobody.`],
+      ["🛎️ off duty", `Only ${CONCIERGE_MAX} Concierges per hotel can work at once (Copycats copying a Concierge count too). A Copycat won't copy a Concierge when ${CONCIERGE_MAX} are already working; it only does (and goes off duty) when there's nobody else to copy. Off duty means it earns its own pay but boosts nobody.`],
       ["🎓 50–200%", "An Apprentice: starts at half pay and gets better every minute, up to double."],
       ["🦉☀️ awake or sleepy", "Night owls and morning people: double pay for 10 seconds, then half pay for 10 seconds."],
       ["✋ quick!", "Quick hands: double pay every 5th second."],

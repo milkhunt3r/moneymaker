@@ -3034,7 +3034,7 @@ Object.assign(ES, {
   "served": "atendido",
   "A Concierge doubled this worker: each Concierge doubles the 2 best-paid co-workers, so the top earners can be doubled several times.": "Un Conserje ha duplicado a este trabajador: cada Conserje duplica a los 2 compañeros que más ganan, así que los que más ganan pueden duplicarse varias veces.",
   "off duty": "fuera de servicio",
-  "Only 5 Concierges per hotel can work at once (Copycats copying a Concierge count too). The others are off duty: they earn their own pay but boost nobody.": "Solo 5 Conserjes por hotel pueden trabajar a la vez (los Imitadores que copian a un Conserje también cuentan). Los demás están fuera de servicio: cobran su sueldo pero no potencian a nadie.",
+  "Only 5 Concierges per hotel can work at once (Copycats copying a Concierge count too). A Copycat won't copy a Concierge when 5 are already working; it only does (and goes off duty) when there's nobody else to copy. Off duty means it earns its own pay but boosts nobody.": "Solo 5 Conserjes por hotel pueden trabajar a la vez (los Imitadores que copian a un Conserje también cuentan). Un Imitador no copia a un Conserje si ya hay 5 trabajando; solo lo hace (y queda fuera de servicio) cuando no hay nadie más a quien copiar. Fuera de servicio significa que cobra su sueldo pero no potencia a nadie.",
   "50–200%": "50–200 %",
   "An Apprentice: starts at half pay and gets better every minute, up to double.": "Un Aprendiz: empieza cobrando la mitad y mejora cada minuto, hasta el doble.",
   "awake or sleepy": "despierto o con sueño",
@@ -3058,6 +3058,8 @@ Object.assign(ES, {
 });
 Object.assign(ES, { "A Leader doubled this worker's income this second.": "Un Líder ha duplicado los ingresos de este trabajador en este segundo.",
   "A Bully took this worker's pay this second.": "Un Matón se ha quedado con el sueldo de este trabajador en este segundo." });
+H("🛎️ Hotels: a Copycat no longer copies a Concierge when 5 Concierges are already working. It copies someone else instead, and only goes 🛎️ off duty when there's nobody else to copy.",
+  "🛎️ Hoteles: un Imitador ya no copia a un Conserje si ya hay 5 Conserjes trabajando. Copia a otro, y solo queda 🛎️ fuera de servicio cuando no hay nadie más a quien copiar.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

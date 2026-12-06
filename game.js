@@ -4412,7 +4412,7 @@ Object.assign(ES, {
   "served": "atendido",
   "A Concierge doubled this worker: each Concierge doubles the 2 best-paid co-workers, so the top earners can be doubled several times.": "Un Conserje ha duplicado a este trabajador: cada Conserje duplica a los 2 compañeros que más ganan, así que los que más ganan pueden duplicarse varias veces.",
   "off duty": "fuera de servicio",
-  "Only 5 Concierges per hotel can work at once (Copycats copying a Concierge count too). The others are off duty: they earn their own pay but boost nobody.": "Solo 5 Conserjes por hotel pueden trabajar a la vez (los Imitadores que copian a un Conserje también cuentan). Los demás están fuera de servicio: cobran su sueldo pero no potencian a nadie.",
+  "Only 5 Concierges per hotel can work at once (Copycats copying a Concierge count too). A Copycat won't copy a Concierge when 5 are already working; it only does (and goes off duty) when there's nobody else to copy. Off duty means it earns its own pay but boosts nobody.": "Solo 5 Conserjes por hotel pueden trabajar a la vez (los Imitadores que copian a un Conserje también cuentan). Un Imitador no copia a un Conserje si ya hay 5 trabajando; solo lo hace (y queda fuera de servicio) cuando no hay nadie más a quien copiar. Fuera de servicio significa que cobra su sueldo pero no potencia a nadie.",
   "50–200%": "50–200 %",
   "An Apprentice: starts at half pay and gets better every minute, up to double.": "Un Aprendiz: empieza cobrando la mitad y mejora cada minuto, hasta el doble.",
   "awake or sleepy": "despierto o con sueño",
@@ -4436,6 +4436,8 @@ Object.assign(ES, {
 });
 Object.assign(ES, { "A Leader doubled this worker's income this second.": "Un Líder ha duplicado los ingresos de este trabajador en este segundo.",
   "A Bully took this worker's pay this second.": "Un Matón se ha quedado con el sueldo de este trabajador en este segundo." });
+H("🛎️ Hotels: a Copycat no longer copies a Concierge when 5 Concierges are already working. It copies someone else instead, and only goes 🛎️ off duty when there's nobody else to copy.",
+  "🛎️ Hoteles: un Imitador ya no copia a un Conserje si ya hay 5 Conserjes trabajando. Copia a otro, y solo queda 🛎️ fuera de servicio cuando no hay nadie más a quien copiar.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -5206,13 +5208,19 @@ function runCompany(company) {
     return others.length ? randomItem(others) : -1;
   };
 
-  // Copycats pick someone to copy (never another Copycat)
+  // Copycats pick someone to copy (never another Copycat). 🛎️ Only CONCIERGE_MAX Concierges can work, so a Copycat
+  // doesn't copy a Concierge when that many are already working (real ones + Copycats copying one): it copies someone
+  // else, and only copies a Concierge (and goes off duty) when there's nobody else to copy.
+  let conc = workers.filter(w => w.trait === "concierge").length;
   workers.forEach((w, i) => {
     if (w.trait !== "copycat") { delete w.copied; return; }
-    if (!w.copied || tick % COPYCAT_EVERY === 0) {
-      const j = randomOther(i, other => other.trait !== "copycat");
+    const full = conc >= CONCIERGE_MAX;
+    if (!w.copied || tick % COPYCAT_EVERY === 0 || (w.copied === "concierge" && full)) {
+      let j = randomOther(i, other => other.trait !== "copycat" && !(full && other.trait === "concierge"));
+      if (j < 0) j = randomOther(i, other => other.trait !== "copycat");   // only Concierges to copy
       w.copied = j >= 0 ? workers[j].trait : null;
     }
+    if (w.copied === "concierge") conc++;
   });
 
   const traits = workers.map(activeTrait);
@@ -13152,7 +13160,7 @@ function wikiIncome() {
       ["⭐ boosted", "A Leader doubled this worker's income this second."],
       ["🧑‍🏫 mentored", "A Mentor doubled the lowest-paid worker: this one."],
       ["🛎️ served", "A Concierge doubled this worker: each Concierge doubles the 2 best-paid co-workers, so the top earners can be doubled several times."],
-      ["🛎️ off duty", `Only ${CONCIERGE_MAX} Concierges per hotel can work at once (Copycats copying a Concierge count too). The others are off duty: they earn their own pay but boost nobody.`],
+      ["🛎️ off duty", `Only ${CONCIERGE_MAX} Concierges per hotel can work at once (Copycats copying a Concierge count too). A Copycat won't copy a Concierge when ${CONCIERGE_MAX} are already working; it only does (and goes off duty) when there's nobody else to copy. Off duty means it earns its own pay but boosts nobody.`],
       ["🎓 50–200%", "An Apprentice: starts at half pay and gets better every minute, up to double."],
       ["🦉☀️ awake or sleepy", "Night owls and morning people: double pay for 10 seconds, then half pay for 10 seconds."],
       ["✋ quick!", "Quick hands: double pay every 5th second."],
@@ -15715,6 +15723,7 @@ var PATCH_NOTES = [
     "🎡 Roulette: the wheel now stays in place: the result panel next to it has a fixed size, so long messages (wins, cashback, level ups) no longer push it around.",
     "🧹 Steadier screens: the Investing page no longer jumps down a moment after opening, Blackjack and Hold'em tables keep their full size while you bet (the buttons don't move when the cards are dealt), and Plinko's buttons no longer shift when balls are in the air.",
     "⛔ Nebula Strike: you can now switch any bought upgrade off (and back on) for each ship in ⬆️ Upgrades, including the Junkyard ones, for challenge runs.",
+    "🛎️ Hotels: a Copycat no longer copies a Concierge when 5 Concierges are already working. It copies someone else instead, and only goes 🛎️ off duty when there's nobody else to copy.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",

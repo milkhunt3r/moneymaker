@@ -87,6 +87,7 @@ const PATCH_NOTES = [
     "🎡 Roulette: the wheel now stays in place: the result panel next to it has a fixed size, so long messages (wins, cashback, level ups) no longer push it around.",
     "🧹 Steadier screens: the Investing page no longer jumps down a moment after opening, Blackjack and Hold'em tables keep their full size while you bet (the buttons don't move when the cards are dealt), and Plinko's buttons no longer shift when balls are in the air.",
     "⛔ Nebula Strike: you can now switch any bought upgrade off (and back on) for each ship in ⬆️ Upgrades, including the Junkyard ones, for challenge runs.",
+    "🛎️ Hotels: a Copycat no longer copies a Concierge when 5 Concierges are already working. It copies someone else instead, and only goes 🛎️ off duty when there's nobody else to copy.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
