@@ -7,12 +7,14 @@
    · A track is only downloaded when it's needed (the next one is loaded a little before), and it loops.
    · Every 0.25 s the game asks "which track should play now?" (musWant) and fades over to it, so no other
      code has to start or stop music. Silent while the tab is hidden or a game is paused.
-   · Now: 🚀 Nebula Strike levels 1, 3, 5 and 6. A level without its own boss track keeps its music for the boss;
+   · Now: 🚀 Nebula Strike, every level (1–6). A level without its own boss track keeps its music for the boss;
      level 6 switches to the Scrap King track at the ⚠️ warning.
    ===================================================================== */
 const MUS = {
   sh1:     "assets/music/sh-level1.mp3",
+  sh2:     "assets/music/sh-level2.mp3",
   sh3:     "assets/music/sh-level3.mp3",
+  sh4:     "assets/music/sh-level4.mp3",
   sh5:     "assets/music/sh-level5.mp3",
   sh6:     "assets/music/sh-level6.mp3",
   sh6boss: "assets/music/sh-boss6.mp3",
