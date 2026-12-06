@@ -9,6 +9,10 @@
      runs the 15-second timers (no pick = a random one) and decides the winner. Leaving for 30 s = losing.
    · Money: nothing is taken at the start. When the duel ends, each player collects their result once
      (duel_settle): +bet for the winner, −bet for the loser (never below 0 money).
+   · 🔁 Lobby: after a duel both players stay together on the result screen: 🔁 Rematch (same game and bet), 🎮 Change game
+     (any game and bet) or 🚪 Leave. The other accepts, or offers exactly the same (it then starts at once); a 3-second
+     countdown before each new game. Offers expire after 30 s; the lobby closes when someone leaves, is away for 30 s,
+     or after 60 s without an offer. The session (wins, losses, money) against that friend shows at the top.
    ===================================================================== */
 const DU_WIN = 0.96;   // the winner gets both bets minus a 2% fee: +96% of the bet (docs/supabase-duels.sql, duel_settle)
 const duWinAmt = (bet) => Math.floor(bet * DU_WIN);
@@ -49,7 +53,7 @@ function duErr(e) {
   const map = { not_friends: "You can only challenge your friends.", offline: "Your friend isn't online right now.",
     no_money: "You don't have enough money for this bet.", opp_no_money: "Your friend doesn't have enough money for this bet.",
     busy: "You already have a challenge or a duel going.", opp_busy: "Your friend is already in a duel.", bad_bet: "Choose a bet of at least 1.",
-    expired: "This challenge has expired.", gone: "This challenge isn't open any more." };
+    expired: "This challenge has expired.", gone: "This challenge isn't open any more.", lobby_closed: "The lobby has closed." };
   for (const k in map) if (m.includes(k)) return map[k];
   if (e && (e.code === "PGRST202" || e.code === "42883" || e.code === "42P01")) return "The online casino isn't switched on yet. Please try again later.";
   return "Something went wrong. Please try again.";
@@ -69,6 +73,7 @@ async function duPending() {
   DU.out = null; const inv = {};
   for (const v of list || []) {
     if (v.status === "done" && !v.settled) duSettle(v);
+    else if (v.status === "invited" && v.prev) {}   // 🔁 lobby offers show in the lobby, not as a pop-up
     else if (v.status === "invited" && v.me === "b") inv[v.id] = v;
     else if (v.status === "invited") DU.out = v;
     else if (v.status === "active" && (!DU.cur || DU.cur.id !== v.id)) duStart(v);
@@ -79,6 +84,7 @@ async function duPending() {
 }
 function duStart(v) {   // a duel begins (you accepted, or your friend accepted your challenge)
   DU.cur = v; DU.out = null; DU.final = null; DU.lastLog = (v.log || []).length; DU.res = null;
+  DU.lobby = null; DU.cd = v.prev ? Date.now() + 3000 : 0;   // 🔁 from the lobby: 3, 2, 1…
   if (state.view !== "casino" || state.casinoPage !== "online") {
     showNotice(`⚔️ Your duel with ${duPerson(v).nick} has started!`);
     state.casinoPage = "online"; showView("casino");
@@ -101,7 +107,7 @@ function duUpdate(v) {
   if (n > DU.lastLog) { DU.res = { e: v.log[n - 1], at: Date.now(), until: Date.now() + (v.game === "race" ? 1200 : v.game === "dice" ? 3400 : v.game === "chest" ? 3300 : v.game === "vault" ? 3600 : 3000) }; DU.lastLog = n; }
   if (v.game === "dice" && v.my_pick && !(DU.cur && DU.cur.my_pick && DU.cur.round === v.round)) { DU.myRollAt = Date.now(); DU.myRollRound = v.round; }   // 🎲 your dice just landed
   DU.cur = v;
-  if (v.status === "done") { DU.final = v; duSettle(v); }
+  if (v.status === "done") { DU.final = v; duSettle(v); duLobbyOpen(v); }
   else if (v.status !== "active") { DU.cur = null; }
   if (duVisible()) renderDuels();
 }
@@ -112,8 +118,9 @@ async function duSettle(v) {   // collect your result once
     const amt = await duRpc("duel_settle", { p_id: v.id });
     if (typeof amt === "number") {
       const g = state.duels[v.game] || (state.duels[v.game] = { w: 0, l: 0 });
-      if (amt > 0) { state.money += amt; g.w++; state.duels.won += amt; }
-      else { const lose = Math.min(-amt, Math.max(0, state.money)); state.money -= lose; g.l++; state.duels.lost += lose; }
+      if (!DU.sess || DU.sess.opp !== v.opp_id) DU.sess = { opp: v.opp_id, nick: duPerson(v).nick, w: 0, l: 0, money: 0 };   // 🔁 this session against this friend
+      if (amt > 0) { state.money += amt; g.w++; state.duels.won += amt; DU.sess.w++; DU.sess.money += amt; }
+      else { const lose = Math.min(-amt, Math.max(0, state.money)); state.money -= lose; g.l++; state.duels.lost += lose; DU.sess.l++; DU.sess.money -= lose; }
       const xp = Math.floor(v.bet * DU_XP);   // 🎲 Gambler XP: 1/4 of your bet, won or lost (collected once per duel)
       if (xp > 0 && typeof addXpRaw === "function") { addXpRaw(xp); v.xp = xp; if (DU.final && DU.final.id === v.id) DU.final.xp = xp; }
       v.settled = true; updateCounter(); save(); flushSave();
@@ -166,6 +173,102 @@ function duShowInvite() {
   const until = Date.now() + (v.secs_left || 0) * 1000;
   const t = setInterval(() => { const el = $("duInvT"); if (!el) return clearInterval(t); const s = Math.max(0, Math.ceil((until - Date.now()) / 1000)); el.textContent = s;
     if (!s) { clearInterval(t); hideModal(); DU.shownInvite = null; } }, 500);
+}
+
+/* ----- 🔁 THE LOBBY after a duel: rematch, another game, or leave ----- */
+function duLobbyOpen(v) {
+  if (DU.lobby && DU.lobby.prev === v.id) return;
+  if (v.reason === "left") { DU.lobby = { prev: v.id, closed: v.won ? "away" : "you_away", game: v.game, bet: v.bet, best: duBestOf(v) }; return; }
+  DU.lobby = { prev: v.id, game: v.game, bet: v.bet, best: duBestOf(v), view: null, closed: null, picking: false,
+    pg: v.game, pb: duBestOf(v), pbet: String(v.bet), seenOffer: null };
+  duLobbyLoop();
+}
+async function duLobbyLoop() {
+  if (DU.lobbyTicking) return;
+  DU.lobbyTicking = true;
+  while (DU.lobby && !DU.lobby.closed) {
+    const L = DU.lobby;
+    if (!document.hidden) {
+      try { duLobbyGot(L, await duRpc("duel_lobby", { p_prev: L.prev })); } catch (e) { console.warn("Lobby:", e); }
+    }
+    await new Promise(r => setTimeout(r, 1000));
+  }
+  DU.lobbyTicking = false;
+}
+function duLobbyGot(L, r) {
+  if (!r || DU.lobby !== L) return;
+  if (r.next && r.next.status === "active") return duStart(r.next);   // 🔁 the next game started
+  if (!r.open) { L.closed = r.why || "gone"; L.view = null; }
+  else {
+    L.view = r;
+    const o = r.offer;
+    if (o && o.me === "b" && L.seenOffer !== o.id) {   // a new offer for you
+      L.seenOffer = o.id;
+      if (!duVisible()) showNotice(duES() ? `⚔️ ${duPerson(o).nick} quiere jugar a ${t(duName(o.game, 42, duBestOf(o)))} por ${fmt(o.bet)}. Abre el Casino online para responder.`
+        : `⚔️ ${duPerson(o).nick} wants to play ${duName(o.game, 42, duBestOf(o))} for ${fmt(o.bet)}. Open the Online casino to answer.`);
+    }
+  }
+  if (duVisible()) renderDuels();
+}
+async function duLobbyDo(fn) {
+  if (DU.busy || !DU.lobby) return;
+  const L = DU.lobby;
+  DU.busy = true; DU.err = ""; if (duVisible()) renderDuels();
+  try { const v = await fn(); if (v && v.status === "active") duStart(v); else { try { duLobbyGot(L, await duRpc("duel_lobby", { p_prev: L.prev })); } catch (e) {} } }
+  catch (e) { console.warn("Lobby:", e); DU.err = duErr(e); if (/lobby_closed/.test((e && e.message) || "")) L.closed = "gone"; }
+  DU.busy = false;
+  if (duVisible()) renderDuels();
+}
+function duLobbyOffer(game, bet, best) {
+  if (state.money < bet) { DU.err = "You don't have enough money for this bet."; return renderDuels(); }
+  const L = DU.lobby; L.picking = false;
+  duLobbyDo(async () => { if (typeof profPushStats === "function") await profPushStats();   // the referee checks the money on your profile
+    return duRpc("duel_offer", { p_prev: L.prev, p_game: game, p_bet: bet, p_best: best }); });
+}
+const duES = () => LANG === "es";
+const duSessHtml = () => {
+  const S = DU.sess; if (!S) return "";
+  const m = `<b class="${S.money >= 0 ? "pos" : "neg"}">${S.money >= 0 ? "+" : "−"}${fmt(Math.abs(S.money))}</b>`, n = escapeHtml(S.nick);
+  return `<div class="duSess" data-noi18n>${duES() ? `📊 Sesión: <b>Tú ${S.w} – ${S.l}</b> ${n} · ${m}` : `📊 Session: <b>You ${S.w} – ${S.l}</b> ${n} · ${m}`}</div>`;
+};
+// ⏱️ countdown ends are fixed once (per offer / per quiet spell), so the page doesn't change every second and isn't redrawn under your fingers
+const duEnds = {};
+const duEnd = (key, secs) => { const e = Date.now() + (secs || 0) * 1000; if (!duEnds[key] || Math.abs(duEnds[key] - e) > 2500) duEnds[key] = e; return duEnds[key]; };
+const duSecs = (key, x) => { const e = duEnd(key, x); return `(<span data-du-t="${e}"></span> s)`; };   // (the number is filled in by the 0.25 s ticker)
+function duLobbyBoxHtml(v) {
+  const L = DU.lobby, nick = `<b>${escapeHtml(duPerson(v).nick)}</b>`, es = duES();
+  if (!L) return `<button class="btn big" data-du="back">⚔️ Back to the online casino</button>`;
+  const back = `<button class="btn ghost" data-du="back">🚪 Leave</button>`;
+  if (L.closed) {
+    const why = L.closed === "opp_left" ? (es ? `${nick} ha salido de la sala.` : `${nick} left the lobby.`)
+      : L.closed === "away" ? (es ? `${nick} ya no está.` : `${nick} isn't here any more.`)
+      : L.closed === "idle" ? (es ? "La sala se ha cerrado tras un minuto sin nueva partida." : "The lobby closed after a minute without a new game.")
+      : (es ? "La sala se ha cerrado." : "The lobby has closed.");
+    return `<div class="duLobby">${duSessHtml()}<p class="muted" data-noi18n>${why}</p><button class="btn big" data-du="back">⚔️ Back to the online casino</button></div>`;
+  }
+  const r = L.view || {}, o = r.offer, busy = DU.busy ? "disabled" : "";
+  const what = (x) => `<b>${t(duName(x.game, 42, duBestOf(x)))}</b> · ${fmt(x.bet)}`;
+  const same = (x) => x.game === L.game && x.bet === L.bet && duBestOf(x) === L.best;
+  let offer = "";
+  if (o && o.me === "b") offer = `<div class="duOffer in"><span data-noi18n>${same(o) ? (es ? `🔁 ¡${nick} quiere la revancha!` : `🔁 ${nick} wants a rematch!`) : (es ? `🎮 ${nick} propone ${what(o)}` : `🎮 ${nick} suggests ${what(o)}`)}
+      <span class="muted">${duSecs("o" + o.id, o.secs_left)}</span></span>
+      <div class="duOfferBtns"><button class="btn" data-du="laccept" ${busy}>✅ Accept</button><button class="btn ghost small" data-du="ldecline" ${busy}>Decline</button></div></div>`;
+  else if (o) offer = `<div class="duOffer out"><span data-noi18n>${es ? `⏳ Esperando a ${nick}: ${same(o) ? "🔁 revancha" : what(o)}` : `⏳ Waiting for ${nick}: ${same(o) ? "🔁 rematch" : what(o)}`}
+      <span class="muted">${duSecs("o" + o.id, o.secs_left)}</span></span>
+      <button class="btn ghost small" data-du="lcancel" ${busy}>Cancel</button></div>`;
+  const pick = L.picking ? `<div class="duLPick">
+      <div class="duLGames">${Object.entries(DU_GAMES).map(([k, g]) => `<button class="duLGame ${L.pg === k ? "on" : ""}" data-du="lgame" data-g="${k}"><img src="${g.ico}" alt=""><span>${g.name}</span></button>`).join("")}</div>
+      ${L.pg === "dice" ? `<div class="duBestPick"><span>Match length:</span>${[3, 5].map(n => `<button class="seg ${L.pb === n ? "on" : ""}" data-du="lbest" data-n="${n}">Best of ${n}</button>`).join("")}</div>` : ""}
+      <div class="moneyRow"><input id="duLBet" type="number" min="1" value="${escapeHtml(L.pbet || "")}" aria-label="Bet"><button class="btn" data-du="lsend" ${busy}>📨 Send offer</button></div></div>` : "";
+  const here = r.opp_here === false ? (es ? `⏳ Esperando a que vuelva ${nick}…` : `⏳ Waiting for ${nick} to come back…`) : (es ? `🟢 ${nick} está en la sala.` : `🟢 ${nick} is in the lobby.`);
+  const ie = r.idle_left != null ? duEnd("idle" + L.prev, r.idle_left) : 0, il = "";
+  const closes = r.idle_left != null ? (es ? ` · se cierra en <span data-du-t="${ie}">${il}</span> s` : ` · closes in <span data-du-t="${ie}">${il}</span> s`) : "";
+  return `<div class="duLobby">${duSessHtml()}
+    <div class="muted duLHere" data-noi18n>${here}${closes}</div>
+    ${offer}
+    <div class="duLBtns"><button class="btn big" data-du="rematch" ${busy || (o && o.me === "a" && same(o)) ? "disabled" : ""}>🔁 Rematch <small data-noi18n>${fmt(L.bet)}</small></button>
+      <button class="btn ${L.picking ? "" : "ghost"}" data-du="lchange" ${busy}>🎮 Change game</button>${back}</div>
+    ${pick}</div>`;
 }
 
 /* ----- 🖼️ the page ----- */
@@ -491,7 +594,7 @@ function duMatchHtml(v) {
   const controls = fin
     ? `<div class="duEnd">${v.reason === "left" ? `<p>${v.won ? "Your friend left the duel." : "You were away for too long."}</p>` : v.reason === "resign" ? `<p>${v.won ? "Your friend gave up." : "You gave up."}</p>` : ""}
         ${v.xp ? `<p class="duXp">+${v.xp.toLocaleString()} Gambler XP</p>` : ""}
-        <button class="btn big" data-du="back">⚔️ Back to the online casino</button></div>`
+        ${duLobbyBoxHtml(v)}</div>`
     : race ? race.controls : v.game === "vault" ? duVaultControls(v, showing) : v.game === "chest" ? duChestControls(v, showing)
     : v.game === "rps"
       ? `<div class="duPicks">${DU_PICKS.map(k => `<button class="duPick ${v.my_pick === k ? "on" : ""}" data-du="pick" data-k="${k}" ${v.my_pick || showing || DU.busy ? "disabled" : ""}><img src="assets/duel/hand-${k}.webp" alt=""><span>${k[0].toUpperCase() + k.slice(1)}</span></button>`).join("")}</div>`
@@ -501,6 +604,7 @@ function duMatchHtml(v) {
       <div class="duMid"><b>${DU_GAMES[v.game].name}</b><span>${v.game === "race" ? `First to ${duGoalOf(v)} · Bet ${fmt(v.bet)}` : v.game === "dice" ? `Round ${v.round} · Best of ${duBestOf(v)} · Bet ${fmt(v.bet)}` : `Round ${v.round} · Bet ${fmt(v.bet)}`}</span>${left}</div>
       <div class="duPl r">${duScoreHtml(v, v.opp_score)}<b data-noi18n>${escapeHtml(p.nick)}</b>${profAvatarImg(p.avatar, "frAv")}</div></div>
     <div class="duStage">${stage}</div>
+    ${DU.cd && Date.now() < DU.cd && !fin ? `<div class="duCount"><b data-du-cd="${DU.cd}">${Math.ceil((DU.cd - Date.now()) / 1000)}</b><span>Get ready!</span></div>` : ""}
     <div class="duSay ${fin ? (v.won ? "win" : "lose") : ""}">${say}</div>
     ${controls}
     ${fin ? "" : `<button class="btn ghost small duGiveUp" data-du="resign">Give up</button>`}</div>`;
@@ -514,10 +618,10 @@ function ocGate(off) {
 }
 function renderDuels() {
   const box = $("duelsBox"); if (!box) return;
-  const typing = document.activeElement && document.activeElement.id === "duBet";
+  const typing = document.activeElement && (document.activeElement.id === "duBet" || (document.activeElement.id === "duLBet" && Date.now() - (DU.typedAt || 0) < 1500));   // (lobby bet box: only while you're actually typing)
   let body = ocGate(DU.off);
   if (body) {}
-  else if (DU.final) body = duMatchHtml(DU.final);
+  else if (DU.final) { if (typing) return; body = duMatchHtml(DU.final); }
   else if (DU.cur) body = duMatchHtml(DU.cur);
   else { if (typing) return; body = duLobbyHtml(); }
   const html = `${DU.err ? `<div class="card profErr">❌ ${DU.err}</div>` : ""}${body}`;
@@ -531,6 +635,8 @@ function renderDuels() {
 setInterval(() => { if (DU.shake && DU.cur && DU.cur.status === "active" && DU.tEnd - Date.now() < 700) duRoll();   // ⏱️ still shaking when time runs out: roll
   if (DU.cur && DU.cur.game === "chest" && DU.cur.status === "active" && !DU.cur.my_pick && DU.chest && DU.chest.coin && !DU.busy && DU.tEnd - Date.now() < 700) duChestHide();   // ⏱️ coin chosen but Hide not pressed: hide it
   document.querySelectorAll("[data-du-t]").forEach(el => { const s = Math.max(0, Math.ceil((Number(el.dataset.duT) - Date.now()) / 1000)); if (el.textContent !== String(s)) el.textContent = s; });
+  document.querySelectorAll("[data-du-cd]").forEach(el => { const s = Math.max(1, Math.ceil((Number(el.dataset.duCd) - Date.now()) / 1000)); if (el.textContent !== String(s)) el.textContent = s; });
+  if (DU.cd && Date.now() >= DU.cd) { DU.cd = 0; if (duVisible()) renderDuels(); }   // 🔁 countdown over: play
   if (DU.res && Date.now() >= DU.res.until && duVisible()) { DU.res = null; renderDuels(); } }, 250);
 
 /* ----- 🔘 clicks ----- */
@@ -564,9 +670,24 @@ document.addEventListener("click", (e) => {
   if (k === "resign" && DU.cur) showModal(`<h2>Give up?</h2><p>Your friend wins the duel and your bet of <b>${fmt(DU.cur.bet)}</b>.</p>
     <div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" data-modal="close">Keep playing</button><button class="btn dangerBtn" data-du="resignYes">Give up</button></div>`);
   if (k === "resignYes" && DU.cur) { hideModal(); duDo("duel_cancel", { p_id: DU.cur.id }, duUpdate); }
-  if (k === "back") { DU.final = null; DU.cur = null; DU.res = null; duPending(); renderDuels(); }
+  if (k === "back") { if (DU.lobby && !DU.lobby.closed) duRpc("duel_lobby_leave", { p_prev: DU.lobby.prev }).catch(() => {});   // 🚪 leave the lobby
+    DU.final = null; DU.cur = null; DU.res = null; DU.lobby = null; DU.sess = null; duPending(); renderDuels(); }
+  if (k === "rematch" && DU.lobby) duLobbyOffer(DU.lobby.game, DU.lobby.bet, DU.lobby.best);
+  if (k === "lchange" && DU.lobby) { DU.lobby.picking = !DU.lobby.picking; renderDuels(); }
+  if (k === "lgame" && DU.lobby) { DU.lobby.pg = b.dataset.g; renderDuels(); }
+  if (k === "lbest" && DU.lobby) { DU.lobby.pb = Number(b.dataset.n) === 5 ? 5 : 3; renderDuels(); }
+  if (k === "lsend" && DU.lobby) { const bet = Math.floor(Number(DU.lobby.pbet));
+    if (!(bet >= 1)) { DU.err = "Choose a bet of at least 1."; return renderDuels(); }
+    if (bet > state.money) { DU.err = "You don't have enough money for this bet."; return renderDuels(); }
+    duLobbyOffer(DU.lobby.pg, bet, DU.lobby.pg === "dice" ? DU.lobby.pb : 3); }
+  if (k === "laccept" && DU.lobby && DU.lobby.view && DU.lobby.view.offer) { const o = DU.lobby.view.offer;
+    if (state.money < o.bet) { DU.err = "You don't have enough money for this bet."; return renderDuels(); }
+    duLobbyDo(async () => { if (typeof profPushStats === "function") await profPushStats(); return duRpc("duel_respond", { p_id: o.id, p_accept: true }); }); }
+  if (k === "ldecline" && DU.lobby && DU.lobby.view && DU.lobby.view.offer) duLobbyDo(() => duRpc("duel_respond", { p_id: DU.lobby.view.offer.id, p_accept: false }));
+  if (k === "lcancel" && DU.lobby && DU.lobby.view && DU.lobby.view.offer) duLobbyDo(() => duRpc("duel_cancel", { p_id: DU.lobby.view.offer.id }));
 });
-document.addEventListener("input", (e) => { if (e.target.id === "duBet") { DU.bet = e.target.value; if (DU.err) { DU.err = ""; } const o = $("duOdds"); if (o) o.innerHTML = duOddsHtml(); } });
+document.addEventListener("input", (e) => { if (e.target.id === "duLBet" && DU.lobby) { DU.lobby.pbet = e.target.value; DU.err = ""; DU.typedAt = Date.now(); return; }
+  if (e.target.id === "duBet") { DU.bet = e.target.value; if (DU.err) { DU.err = ""; } const o = $("duOdds"); if (o) o.innerHTML = duOddsHtml(); } });
 
 /* ----- 🎰 the page switch on the left of the Casino ----- */
 function duApplyPage() {

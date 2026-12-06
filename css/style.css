@@ -3476,3 +3476,20 @@ body.phone .lgLayout { grid-template-columns: 1fr; }
 /* 🧑‍💼 replace the accountant / HR (Recruitment Agency) */
 .staff .staffChg { margin-left: 8px; padding: 1px 8px; font-size: 11px; }
 .staff .staffChg.on { border-color: #ffd34d; color: #ffd34d; }
+
+/* 🔁 duel lobby */
+.duLobby { display: flex; flex-direction: column; align-items: center; gap: 8px; background: rgba(10,6,25,0.72); border-radius: 12px; padding: 10px 12px; margin: 4px auto 0; max-width: 560px; }
+.duSess { font-size: 15px; } .duSess .pos { color: #7be38a; } .duSess .neg { color: #ff8a8a; }
+.duLHere { font-size: 13px; }
+.duOffer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; padding: 8px 10px; border-radius: 10px; width: 100%; }
+.duOffer.in { background: rgba(255,211,77,0.14); border: 1px solid rgba(255,211,77,0.6); font-weight: 600; }
+.duOffer.out { background: rgba(255,255,255,0.06); }
+.duOfferBtns { display: flex; gap: 6px; }
+.duLBtns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } .duLBtns small { opacity: 0.8; font-weight: 600; margin-left: 4px; }
+.duLPick { display: flex; flex-direction: column; gap: 8px; align-items: center; width: 100%; }
+.duLGames { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.duLGame { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer; font-size: 13px; }
+.duLGame img { width: 22px; height: 22px; } .duLGame.on { border-color: #ffd34d; background: rgba(255,211,77,0.18); }
+.duLPick input { width: 150px; }
+.duCount { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(8,4,20,0.55); z-index: 5; pointer-events: all; }
+.duCount b { font-size: 90px; color: #ffd34d; text-shadow: 0 4px 16px #000; line-height: 1; } .duCount span { font-size: 20px; font-weight: 800; text-shadow: 0 2px 6px #000; }

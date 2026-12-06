@@ -39,6 +39,9 @@ alter table public.duels add constraint duels_goal_check check (goal in (21, 42)
 alter table public.duels add column if not exists best int not null default 3;   -- 🎲 Dice Battle: best of 3 or best of 5
 alter table public.duels drop constraint if exists duels_best_check;
 alter table public.duels add constraint duels_best_check check (best in (3, 5));
+alter table public.duels add column if not exists prev bigint references public.duels (id) on delete set null;   -- 🔁 lobby: the duel this one was offered after
+alter table public.duels add column if not exists lobby_out uuid;   -- 🔁 lobby: who left the lobby after this duel (it's closed for both)
+create index if not exists duels_prev_idx on public.duels (prev);
 create index if not exists duels_a_idx on public.duels (a, status);
 create index if not exists duels_b_idx on public.duels (b, status);
 
@@ -108,7 +111,7 @@ begin
   select pick into mine from public.duel_moves where duel_id = d.id and round = d.round and player = me;
   opp_moved := exists (select 1 from public.duel_moves where duel_id = d.id and round = d.round and player = opp);
   return jsonb_build_object(
-    'id', d.id, 'game', d.game, 'status', d.status, 'bet', d.bet, 'round', d.round, 'log', d.log, 'st', d.st, 'goal', d.goal, 'best', d.best,
+    'id', d.id, 'game', d.game, 'status', d.status, 'bet', d.bet, 'round', d.round, 'log', d.log, 'st', d.st, 'goal', d.goal, 'best', d.best, 'prev', d.prev,
     'hint', case when d.game = 'chest' and d.status = 'active' and ((d.round % 2 = 1) = (opp = d.a))   -- 💰 the hider's sparkle (never the coin)
       then (select split_part(m.pick, ',', 2) from public.duel_moves m where m.duel_id = d.id and m.round = d.round and m.player = opp) end,
     'me', case when me = d.a then 'a' else 'b' end,
@@ -119,7 +122,7 @@ begin
     'opp_done', exists (select 1 from public.duel_moves where duel_id = d.id and round = d.round and player = opp and pick not like 'go:%'),   -- 🔐 finished, not just started
     'won', case when d.winner is null then null else d.winner = me end, 'reason', d.reason,
     'settled', case when me = d.a then d.settled_a else d.settled_b end,
-    'secs_left', case when d.status = 'invited' then greatest(0, 60 - extract(epoch from now() - d.created_at))
+    'secs_left', case when d.status = 'invited' then greatest(0, (case when d.prev is null then 60 else 30 end) - extract(epoch from now() - d.created_at))
                       when d.deadline is null then null else greatest(0, extract(epoch from d.deadline - now())) end);
 end; $$;
 
@@ -295,17 +298,34 @@ begin
   return new_id;
 end; $$;
 
+-- start an accepted duel (both players are locked by the caller). From a 🔁 lobby: 3 extra seconds for the countdown.
+create or replace function public.duel_activate(p_id bigint) returns public.duels language plpgsql security definer set search_path = '' as $$
+declare d public.duels; first text := case when random() < 0.5 then 'a' else 'b' end; extra interval;
+begin
+  select * into d from public.duels where id = p_id for update;
+  extra := case when d.prev is null then interval '0 seconds' else interval '3 seconds' end;
+  update public.duels set status = 'active', round = 1, deadline = now() + extra + case when d.game = 'vault' then interval '35 seconds' else interval '15 seconds' end, seen_a = now(), seen_b = now(),
+    st = case when d.game = 'race' then jsonb_build_object('turn', first, 'tp', 0) when d.game = 'vault' then public.duel_vault_new() else '{}'::jsonb end,
+    -- 🏁 Race: the second to roll starts with 4 points (going first wins about 55% of races to 42 otherwise; with 4 it's about 50/50)
+    score_a = case when d.game = 'race' and first = 'b' then 4 else 0 end,
+    score_b = case when d.game = 'race' and first = 'a' then 4 else 0 end,
+    log = case when d.game = 'race' then jsonb_build_array(jsonb_build_object('who', case when first = 'a' then 'b' else 'a' end, 'start', 4)) else '[]'::jsonb end
+    where id = d.id returning * into d;
+  return d;
+end; $$;
+revoke all on function public.duel_activate(bigint) from public, anon, authenticated;
+
 -- accept or decline a challenge you received
 create or replace function public.duel_respond(p_id bigint, p_accept boolean) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare me uuid := auth.uid(); d public.duels; first text := case when random() < 0.5 then 'a' else 'b' end;
+declare me uuid := auth.uid(); d public.duels;
 begin
   select * into d from public.duels where id = p_id;
   if d.id is not null then perform public.play_lock(d.a, d.b); end if;
   select * into d from public.duels where id = p_id for update;
   if d.id is null or d.b <> me then raise exception 'not_yours' using errcode = 'P0001'; end if;
   if d.status <> 'invited' then raise exception 'gone' using errcode = 'P0001'; end if;
-  if d.created_at < now() - interval '60 seconds' then
+  if d.created_at < now() - (case when d.prev is null then interval '60 seconds' else interval '30 seconds' end) then
     update public.duels set status = 'expired', ended_at = now() where id = d.id;
     raise exception 'expired' using errcode = 'P0001';
   end if;
@@ -314,13 +334,11 @@ begin
   else
     if exists (select 1 from public.duels where status = 'active' and id <> d.id and me in (a, b)) or public.play_at_table(me) then raise exception 'busy' using errcode = 'P0001'; end if;
     if exists (select 1 from public.duels where status = 'active' and id <> d.id and d.a in (a, b)) or public.play_at_table(d.a) then raise exception 'opp_busy' using errcode = 'P0001'; end if;
-    update public.duels set status = 'active', round = 1, deadline = now() + case when d.game = 'vault' then interval '35 seconds' else interval '15 seconds' end, seen_a = now(), seen_b = now(),
-      st = case when d.game = 'race' then jsonb_build_object('turn', first, 'tp', 0) when d.game = 'vault' then public.duel_vault_new() else '{}'::jsonb end,
-      -- 🏁 Race: the second to roll starts with 4 points (going first wins about 55% of races to 42 otherwise; with 4 it's about 50/50)
-      score_a = case when d.game = 'race' and first = 'b' then 4 else 0 end,
-      score_b = case when d.game = 'race' and first = 'a' then 4 else 0 end,
-      log = case when d.game = 'race' then jsonb_build_array(jsonb_build_object('who', case when first = 'a' then 'b' else 'a' end, 'start', 4)) else '[]'::jsonb end
-      where id = d.id returning * into d;
+    if d.prev is not null then   -- 🔁 from a lobby: both still need the bet
+      if public.money_of(me) < d.bet * 0.98 then raise exception 'no_money' using errcode = 'P0001'; end if;
+      if public.money_of(d.a) < d.bet * 0.98 then raise exception 'opp_no_money' using errcode = 'P0001'; end if;
+    end if;
+    d := public.duel_activate(d.id);
   end if;
   return public.duel_view(d, me);
 end; $$;
@@ -430,6 +448,87 @@ begin
   return case when d.winner = me then floor(d.bet * 0.96) else -d.bet end;
 end; $$;
 
+-- ---------- 🔁 the lobby after a duel ----------
+-- After a duel ends, both players stay together for a while: either can offer a 🔁 rematch (same game and bet) or another
+-- game / bet. The other accepts (or offers exactly the same, which starts it at once). One offer at a time (a new one replaces
+-- the old one); offers expire after 30 s; the lobby closes when someone leaves, is away for 30 s, or after 60 s with no offer.
+create or replace function public.duel_lobby_last(d public.duels) returns timestamptz language sql stable set search_path = '' as $$
+  select greatest(d.ended_at, (select max(x.created_at) from public.duels x where x.prev = d.id));
+$$;
+revoke all on function public.duel_lobby_last(public.duels) from public, anon, authenticated;
+
+-- what the lobby looks like for you (and "I'm still here"): open?, why it closed, the offer, the next duel if one started
+create or replace function public.duel_lobby(p_prev bigint) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); d public.duels; nx public.duels; o public.duels; opp_seen timestamptz; why text; idle numeric;
+begin
+  select * into d from public.duels where id = p_prev for update;
+  if d.id is null or me not in (d.a, d.b) then raise exception 'not_yours' using errcode = 'P0001'; end if;
+  if me = d.a then update public.duels set seen_a = now() where id = d.id; else update public.duels set seen_b = now() where id = d.id; end if;
+  update public.duels set status = 'expired', ended_at = now() where prev = d.id and status = 'invited' and created_at < now() - interval '30 seconds';
+  select * into nx from public.duels where prev = d.id and status in ('active', 'done') order by id desc limit 1;
+  if nx.id is not null then return jsonb_build_object('open', false, 'why', 'next', 'next', public.duel_view(nx, me)); end if;
+  opp_seen := case when me = d.a then d.seen_b else d.seen_a end;
+  select * into o from public.duels where prev = d.id and status = 'invited' order by id desc limit 1;
+  idle := extract(epoch from now() - public.duel_lobby_last(d));
+  why := case when d.status <> 'done' then 'gone'
+              when d.lobby_out is not null then case when d.lobby_out = me then 'you_left' else 'opp_left' end
+              when opp_seen is null or opp_seen < now() - interval '30 seconds' then 'away'
+              when o.id is null and idle > 60 then 'idle' end;
+  if why is not null then
+    update public.duels set status = 'cancelled', ended_at = now() where prev = d.id and status = 'invited';
+    return jsonb_build_object('open', false, 'why', why);
+  end if;
+  return jsonb_build_object('open', true, 'offer', case when o.id is null then null else public.duel_view(o, me) end,
+    'opp_here', opp_seen > now() - interval '6 seconds', 'idle_left', case when o.id is null then greatest(0, 60 - idle) else null end);
+end; $$;
+
+-- offer the next game from the lobby (a rematch is just an offer of the same game and bet)
+create or replace function public.duel_offer(p_prev bigint, p_game text, p_bet double precision, p_best int default 3) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); d public.duels; o public.duels; opp uuid; new_id bigint;
+begin
+  select * into d from public.duels where id = p_prev;
+  if d.id is null or me not in (d.a, d.b) then raise exception 'not_yours' using errcode = 'P0001'; end if;
+  perform public.play_lock(d.a, d.b);
+  select * into d from public.duels where id = p_prev for update;
+  opp := case when me = d.a then d.b else d.a end;
+  if d.status <> 'done' or d.lobby_out is not null or exists (select 1 from public.duels where prev = d.id and status in ('active', 'done'))
+     or public.duel_lobby_last(d) < now() - interval '60 seconds' then raise exception 'lobby_closed' using errcode = 'P0001'; end if;
+  if p_game not in ('rps', 'dice', 'chest', 'race', 'vault') then raise exception 'bad_game' using errcode = 'P0001'; end if;
+  if p_bet is null or p_bet < 1 or p_bet >= 1e300 then raise exception 'bad_bet' using errcode = 'P0001'; end if;
+  if p_game <> 'dice' or p_best is null or p_best not in (3, 5) then p_best := 3; end if;
+  if public.money_of(me) < p_bet * 0.98 then raise exception 'no_money' using errcode = 'P0001'; end if;
+  if public.money_of(opp) < p_bet * 0.98 then raise exception 'opp_no_money' using errcode = 'P0001'; end if;
+  if exists (select 1 from public.duels where status = 'active' and me in (a, b)) or public.play_at_table(me) then raise exception 'busy' using errcode = 'P0001'; end if;
+  if exists (select 1 from public.duels where status = 'active' and opp in (a, b)) or public.play_at_table(opp) then raise exception 'opp_busy' using errcode = 'P0001'; end if;
+  update public.duels set status = 'expired', ended_at = now() where prev = d.id and status = 'invited' and created_at < now() - interval '30 seconds';
+  -- the other player already offered exactly this: start it now
+  select * into o from public.duels where prev = d.id and status = 'invited' and a = opp order by id desc limit 1;
+  if o.id is not null and o.game = p_game and o.bet = p_bet and o.best = p_best then
+    o := public.duel_activate(o.id);
+    return public.duel_view(o, me);
+  end if;
+  -- otherwise this offer replaces any other one in this lobby
+  update public.duels set status = 'cancelled', ended_at = now() where prev = d.id and status = 'invited';
+  -- (an open challenge to / from someone else is cancelled too: you're playing here now)
+  update public.duels set status = 'cancelled', ended_at = now() where status = 'invited' and prev is null and (me in (a, b) or opp in (a, b));
+  insert into public.duels (game, a, b, bet, seen_a, goal, best, prev) values (p_game, me, opp, p_bet, now(), 42, p_best, d.id) returning id into new_id;
+  select * into o from public.duels where id = new_id;
+  return public.duel_view(o, me);
+end; $$;
+
+-- leave the lobby (it closes for both; an open offer is cancelled)
+create or replace function public.duel_lobby_leave(p_prev bigint) returns void
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); d public.duels;
+begin
+  select * into d from public.duels where id = p_prev for update;
+  if d.id is null or me not in (d.a, d.b) then return; end if;
+  update public.duels set lobby_out = coalesce(lobby_out, me) where id = d.id;
+  update public.duels set status = 'cancelled', ended_at = now() where prev = d.id and status = 'invited';
+end; $$;
+
 -- everything that needs your attention: challenges for you, your open challenge, your duel, results to collect
 create or replace function public.duel_pending() returns jsonb
 language plpgsql security definer set search_path = '' as $$
@@ -442,7 +541,9 @@ begin
 end; $$;
 
 revoke all on function public.duel_invite(uuid, text, double precision, int, int), public.duel_respond(bigint, boolean), public.duel_move(bigint, text),
-  public.duel_tick(bigint), public.duel_cancel(bigint), public.duel_settle(bigint), public.duel_pending() from public, anon;
+  public.duel_tick(bigint), public.duel_cancel(bigint), public.duel_settle(bigint), public.duel_pending(),
+  public.duel_lobby(bigint), public.duel_offer(bigint, text, double precision, int), public.duel_lobby_leave(bigint) from public, anon;
 grant execute on function public.duel_invite(uuid, text, double precision, int, int), public.duel_respond(bigint, boolean), public.duel_move(bigint, text),
-  public.duel_tick(bigint), public.duel_cancel(bigint), public.duel_settle(bigint), public.duel_pending() to authenticated;
+  public.duel_tick(bigint), public.duel_cancel(bigint), public.duel_settle(bigint), public.duel_pending(),
+  public.duel_lobby(bigint), public.duel_offer(bigint, text, double precision, int), public.duel_lobby_leave(bigint) to authenticated;
 revoke all on function public.duel_view(public.duels, uuid), public.duel_rand_pick(text), public.duel_dice_roll(int), public.duel_dice_score(text), public.duel_chest_win(int, int), public.duel_vault_new(), public.duel_vault_errs(jsonb, text) from public, anon, authenticated;
