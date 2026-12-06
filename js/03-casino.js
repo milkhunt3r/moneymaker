@@ -245,9 +245,20 @@ function hotGameOf(cycle) {
   for (let c = cycle - 11; c <= cycle; c++) { const r = hotPick(c); g = r === g ? (g + 1 + hotPick(c + 7919) % (HOT_GAMES.length - 1)) % HOT_GAMES.length : r; }
   return g;
 }
+// 🧬 a game you haven't unlocked yet (Gene Cascade before your first prestige) is never your hot game:
+// you get another one instead (the same for everyone in that spot, and never the same game twice in a row)
+const hotLocked = (g) => g.id === "gc" && !(typeof gcUnlocked === "function" && gcUnlocked());
+function hotGameFor(cycle, depth = 0) {
+  const g = HOT_GAMES[hotGameOf(cycle)];
+  if (!hotLocked(g)) return g;
+  const prev = depth < 2 ? hotGameFor(cycle - 1, depth + 1) : null;
+  const next = HOT_GAMES[hotGameOf(cycle + 1)];   // (never gc: the same game never comes twice in a row)
+  const opts = HOT_GAMES.filter(x => !hotLocked(x) && x !== prev && x !== next);
+  return opts[hotPick(cycle + 7919) % opts.length];
+}
 function hotNow(t = Date.now()) {
   const slot = Math.floor(t / HOT_LEN), cycle = Math.floor(slot / 2), active = slot % 2 === 0;
-  return { active, game: HOT_GAMES[hotGameOf(cycle)], next: HOT_GAMES[hotGameOf(cycle + 1)], left: HOT_LEN - (t % HOT_LEN) };
+  return { active, game: hotGameFor(cycle), next: hotGameFor(cycle + 1), left: HOT_LEN - (t % HOT_LEN) };
 }
 // XP multiplier per table (XP = bet × this). 🔥 Hot Tables add +10 / +20 / +40 (by Gambler level) to every table of the hot game.
 const XP_TABLE_MULT = {

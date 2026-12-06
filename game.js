@@ -4386,8 +4386,8 @@ H("⚔️ <b>Duel lobby!</b> After a duel you and your friend stay together: pre
   "⚔️ <b>¡Sala de duelos!</b> Después de un duelo, tu amigo y tú seguís juntos: pulsa 🔁 Revancha (mismo juego y apuesta), 🎮 Cambiar juego (cualquier juego o apuesta) o 🚪 Salir. Si los dos pulsáis Revancha, la siguiente partida empieza tras una cuenta atrás de 3 segundos. La sala muestra el marcador de la sesión y el dinero ganado o perdido, y se cierra tras un minuto sin nueva partida.");
 H("🔁 After a duel you both stay in a lobby: 🔁 Rematch (same game and bet), 🎮 Change game (any game or bet) or 🚪 Leave. The other player accepts, or presses the same; the next game starts after a 3-second countdown. An offer expires after 30 seconds, and the lobby closes when someone leaves, is away for 30 seconds or after a minute without a new game. The lobby shows your session score and the money won or lost against that friend.",
   "🔁 Después de un duelo os quedáis los dos en una sala: 🔁 Revancha (mismo juego y apuesta), 🎮 Cambiar juego (cualquier juego o apuesta) o 🚪 Salir. El otro jugador acepta, o pulsa lo mismo; la siguiente partida empieza tras una cuenta atrás de 3 segundos. Una oferta caduca a los 30 segundos, y la sala se cierra cuando alguien sale, se ausenta 30 segundos o tras un minuto sin nueva partida. La sala muestra el marcador de la sesión y el dinero ganado o perdido contra ese amigo.");
-H("🧬 Casino: Gene Cascade is now hidden in the lobby until your first prestige (it can't be played before that).",
-  "🧬 Casino: Gene Cascade ya no aparece en la sala hasta tu primer prestigio (antes no se puede jugar).");
+H("🧬 Casino: Gene Cascade is now hidden in the lobby until you unlock it, and it's never your 🔥 Hot Table before then (you get another game instead).",
+  "🧬 Casino: Gene Cascade ya no aparece en la sala hasta que lo desbloquees, y antes de eso nunca te sale en las 🔥 Mesas calientes (te toca otro juego)."); 
 rx(String.raw`Table minimum: (${NUM}) per spot\.`, "Mínimo de la mesa: $1 por casilla.");
 H("🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
   "🎡 Ruleta: ya no se pueden poner fichas gratis por debajo de la apuesta mínima de la mesa (no aparecen en esa mesa).");
@@ -6445,9 +6445,20 @@ function hotGameOf(cycle) {
   for (let c = cycle - 11; c <= cycle; c++) { const r = hotPick(c); g = r === g ? (g + 1 + hotPick(c + 7919) % (HOT_GAMES.length - 1)) % HOT_GAMES.length : r; }
   return g;
 }
+// 🧬 a game you haven't unlocked yet (Gene Cascade before your first prestige) is never your hot game:
+// you get another one instead (the same for everyone in that spot, and never the same game twice in a row)
+var hotLocked = (g) => g.id === "gc" && !(typeof gcUnlocked === "function" && gcUnlocked());
+function hotGameFor(cycle, depth = 0) {
+  const g = HOT_GAMES[hotGameOf(cycle)];
+  if (!hotLocked(g)) return g;
+  const prev = depth < 2 ? hotGameFor(cycle - 1, depth + 1) : null;
+  const next = HOT_GAMES[hotGameOf(cycle + 1)];   // (never gc: the same game never comes twice in a row)
+  const opts = HOT_GAMES.filter(x => !hotLocked(x) && x !== prev && x !== next);
+  return opts[hotPick(cycle + 7919) % opts.length];
+}
 function hotNow(t = Date.now()) {
   const slot = Math.floor(t / HOT_LEN), cycle = Math.floor(slot / 2), active = slot % 2 === 0;
-  return { active, game: HOT_GAMES[hotGameOf(cycle)], next: HOT_GAMES[hotGameOf(cycle + 1)], left: HOT_LEN - (t % HOT_LEN) };
+  return { active, game: hotGameFor(cycle), next: hotGameFor(cycle + 1), left: HOT_LEN - (t % HOT_LEN) };
 }
 // XP multiplier per table (XP = bet × this). 🔥 Hot Tables add +10 / +20 / +40 (by Gambler level) to every table of the hot game.
 var XP_TABLE_MULT = {
@@ -15637,7 +15648,7 @@ var PATCH_NOTES = [
     "👑 Scrap King: his claw dash now reaches all the way to the left edge (no more hiding in the corner), and his last phase lasts twice as long.",
     "🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
     "🕷️ Nano Spider Nest: fixed the nest sometimes missing from the Casino lobby (after loading the game or opening the Casino).",
-    "🧬 Casino: Gene Cascade is now hidden in the lobby until your first prestige (it can't be played before that).",
+    "🧬 Casino: Gene Cascade is now hidden in the lobby until you unlock it, and it's never your 🔥 Hot Table before then (you get another game instead).",
     "🎡 Roulette: free chips below the table's minimum bet can no longer be placed (they're hidden at that table).",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
