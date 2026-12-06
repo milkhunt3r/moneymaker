@@ -95,7 +95,7 @@ Object.assign(ES, {
   "Hard worker": "Currante", "Earns +50%, but sometimes burns out for 10 seconds": "Gana +50%, pero a veces se quema durante 10 segundos",
   "Mentor": "Mentor", "The lowest-earning co-worker earns double": "El compañero que menos gana gana el doble",
   "Copycat": "Imitador", "Copies the trait of a random co-worker every 20 seconds": "Cada 20 segundos copia el rasgo de un compañero al azar",
-  "Every 10 seconds: 50/50 to earn double or nothing for the next 10 seconds": "Cada 10 segundos: al 50% gana el doble o nada durante los 10 segundos siguientes",
+  "Every 10 seconds, a 50/50 roll: double income or nothing": "Cada 10 segundos, una tirada al 50 %: ingresos dobles o nada",
   "Mechanic": "Mecánico", "+10% income for every car wash you own": "+10% de ingresos por cada lavadero que tengas",
   "Overcharger": "Clavador", "+80% income, but a 1 in 50 chance each second of a complaint: nothing for 15 seconds":
     "+80% de ingresos, pero cada segundo hay 1 entre 50 de una queja: nada durante 15 segundos",
@@ -104,8 +104,8 @@ Object.assign(ES, {
   "Concierge": "Conserje", "Doubles the income of the 2 best-paid co-workers (max 5 per hotel)": "Duplica los ingresos de los 2 compañeros mejor pagados (máx. 5 por hotel)",
   "VIP guest magnet": "Imán de clientes VIP", "Each second a 1 in 30 chance of a ×20 tip": "Cada segundo, 1 entre 30 de una propina ×20",
   "Cleaner": "Limpiador", "Stops one Lazy worker from slacking each second": "Cada segundo evita que un trabajador Vago se escaquee",
-  "Master gambler": "Maestro del juego", "Every 10 seconds: 70% chance to earn double, 30% nothing, for the next 10 seconds":
-    "Cada 10 segundos: 70% de ganar el doble y 30% de nada durante los 10 segundos siguientes",
+  "Master gambler": "Maestro del juego", "Every 10 seconds, a new roll: 70% double income, 30% nothing":
+    "Cada 10 segundos, una nueva tirada: 70 % ingresos dobles, 30 % nada",
   "Quick hands": "Manos rápidas", "Earns double every 5th second": "Gana el doble cada 5 segundos",
   "Scammer": "Estafador", "Each second: 1 in 5 chance of triple income, 1 in 10 chance of losing three times its income":
     "Cada segundo: 1 entre 5 de ingresos triples y 1 entre 10 de perder el triple de sus ingresos",
