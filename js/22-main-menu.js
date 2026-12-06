@@ -64,7 +64,8 @@ addEventListener("resize", fitBrand); fitBrand();
 
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 const PATCH_NOTES = [
-  { date: "6 December 2026", title: "Nebula Strike", items: [
+  { date: "6 December 2026", title: "Nebula Strike and Rush Hour", items: [
+    "🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
     "🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [

@@ -490,7 +490,7 @@ Object.assign(ES, { "Fix: after signing out, a guest game no longer replaces you
 
 /* ===================== 🚀 NEBULA STRIKE (mini-game) ===================== */
 Object.assign(ES, {
-  "Nebula Strike": "Nebula Strike", "Sparrow": "Sparrow", "Dart": "Dart", "Bulwark": "Bulwark", "Sovereign": "Sovereign",
+  "Nebula Strike": "Nebula Strike", "Nebula Strike and Rush Hour": "Nebula Strike y Rush Hour", "Sparrow": "Sparrow", "Dart": "Dart", "Bulwark": "Bulwark", "Sovereign": "Sovereign",
   "Scrap Belt": "Cinturón de Chatarra", "Hive Nebula": "Nebulosa Colmena", "Crimson Fortress": "Fortaleza Carmesí",
   "Scrap Crab": "Cangrejo Chatarra", "Hive Queen": "Reina de la Colmena", "The Taxman": "El Recaudador",
   "Speed": "Velocidad", "Lives": "Vidas", "Firepower": "Potencia de fuego", "Hangar": "Hangar", "First clear": "Primera victoria",
@@ -2317,9 +2317,9 @@ rx(String.raw`Own (\d) Car Salons? \(you have (\d+)\)`, (m, n, h) => `Ten ${n} c
 rx(String.raw`Reach (\d+) km in one run \(best: ([\d.,]+) km\)`, "Llega a $1 km en una carrera (récord: $2 km)");
 rx(String.raw`Lv (\d+) \/ (\d+)`, "Nv. $1 / $2");
 const RH_EFF_ES = (s) => s.replace(/^\+(\d+)% steering$/, "+$1% de manejo").replace(/^\+(\d+) dents?$/, (m, n) => `+${n} golpe${n === "1" ? "" : "s"}`).replace(/^\+(\d+)% fuel$/, "+$1% de gasolina")
-  .replace(/^(\d) boosts? per run \((\d) s\)$/, (m, n, t) => `${n} turbo${n === "1" ? "" : "s"} por carrera (${t} s)`).replace(/^(small|medium|large) coin pull range$/, (m, k) => `imán de monedas ${{ small: "pequeño", medium: "mediano", large: "grande" }[k]}`)
+  .replace(/^(\d) boosts? per run \((\d) s\)$/, (m, n, t) => `${n} turbo${n === "1" ? "" : "s"} por carrera (${t} s)`).replace(/^(small|medium|large) (?:coin|pick-up) pull range$/, (m, k) => `imán de objetos ${{ small: "pequeño", medium: "mediano", large: "grande" }[k]}`)
   .replace(/^no nitro$/, "sin nitro").replace(/^no magnet$/, "sin imán");
-const RH_EFF_RX = String.raw`(\+\d+% steering|\+\d+ dents?|\+\d+% fuel|\d boosts? per run \(\d s\)|(?:small|medium|large) coin pull range|no nitro|no magnet)`;
+const RH_EFF_RX = String.raw`(\+\d+% steering|\+\d+ dents?|\+\d+% fuel|\d boosts? per run \(\d s\)|(?:small|medium|large) (?:coin|pick-up) pull range|no nitro|no magnet)`;
 hrx(`${RH_EFF_RX} → <b>${RH_EFF_RX}<\\/b>`, (m, a, b) => `${RH_EFF_ES(a)} → <b>${RH_EFF_ES(b)}</b>`);
 rx(RH_EFF_RX, (m, a) => RH_EFF_ES(a));
 rx(`${RH_EFF_RX} →`, (m, a) => `${RH_EFF_ES(a)} →`);
@@ -2927,6 +2927,8 @@ H("🤖 <b>Digy</b> now also keeps your ⛏️ Gold Mines (💰 Income → Speci
   "🤖 <b>Digy</b> ahora también mantiene abiertas tus ⛏️ minas de oro (💰 Ingresos → Negocios especiales): cuando una mina se queda sin oro, compra una nueva en cuanto tengas el dinero.");
 H("🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
   "🚀 Nebula Strike: los niveles 2 y 3 son 30 segundos más cortos hasta que llega el jefe.");
+H("🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
+  "🏎️ Rush Hour: el 🧲 imán (la mejora y el objeto) ahora también atrae bidones de gasolina, escudos y nitro, no solo monedas.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");

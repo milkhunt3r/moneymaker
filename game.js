@@ -1868,7 +1868,7 @@ Object.assign(ES, { "Fix: after signing out, a guest game no longer replaces you
 
 /* ===================== 🚀 NEBULA STRIKE (mini-game) ===================== */
 Object.assign(ES, {
-  "Nebula Strike": "Nebula Strike", "Sparrow": "Sparrow", "Dart": "Dart", "Bulwark": "Bulwark", "Sovereign": "Sovereign",
+  "Nebula Strike": "Nebula Strike", "Nebula Strike and Rush Hour": "Nebula Strike y Rush Hour", "Sparrow": "Sparrow", "Dart": "Dart", "Bulwark": "Bulwark", "Sovereign": "Sovereign",
   "Scrap Belt": "Cinturón de Chatarra", "Hive Nebula": "Nebulosa Colmena", "Crimson Fortress": "Fortaleza Carmesí",
   "Scrap Crab": "Cangrejo Chatarra", "Hive Queen": "Reina de la Colmena", "The Taxman": "El Recaudador",
   "Speed": "Velocidad", "Lives": "Vidas", "Firepower": "Potencia de fuego", "Hangar": "Hangar", "First clear": "Primera victoria",
@@ -3695,9 +3695,9 @@ rx(String.raw`Own (\d) Car Salons? \(you have (\d+)\)`, (m, n, h) => `Ten ${n} c
 rx(String.raw`Reach (\d+) km in one run \(best: ([\d.,]+) km\)`, "Llega a $1 km en una carrera (récord: $2 km)");
 rx(String.raw`Lv (\d+) \/ (\d+)`, "Nv. $1 / $2");
 var RH_EFF_ES = (s) => s.replace(/^\+(\d+)% steering$/, "+$1% de manejo").replace(/^\+(\d+) dents?$/, (m, n) => `+${n} golpe${n === "1" ? "" : "s"}`).replace(/^\+(\d+)% fuel$/, "+$1% de gasolina")
-  .replace(/^(\d) boosts? per run \((\d) s\)$/, (m, n, t) => `${n} turbo${n === "1" ? "" : "s"} por carrera (${t} s)`).replace(/^(small|medium|large) coin pull range$/, (m, k) => `imán de monedas ${{ small: "pequeño", medium: "mediano", large: "grande" }[k]}`)
+  .replace(/^(\d) boosts? per run \((\d) s\)$/, (m, n, t) => `${n} turbo${n === "1" ? "" : "s"} por carrera (${t} s)`).replace(/^(small|medium|large) (?:coin|pick-up) pull range$/, (m, k) => `imán de objetos ${{ small: "pequeño", medium: "mediano", large: "grande" }[k]}`)
   .replace(/^no nitro$/, "sin nitro").replace(/^no magnet$/, "sin imán");
-var RH_EFF_RX = String.raw`(\+\d+% steering|\+\d+ dents?|\+\d+% fuel|\d boosts? per run \(\d s\)|(?:small|medium|large) coin pull range|no nitro|no magnet)`;
+var RH_EFF_RX = String.raw`(\+\d+% steering|\+\d+ dents?|\+\d+% fuel|\d boosts? per run \(\d s\)|(?:small|medium|large) (?:coin|pick-up) pull range|no nitro|no magnet)`;
 hrx(`${RH_EFF_RX} → <b>${RH_EFF_RX}<\\/b>`, (m, a, b) => `${RH_EFF_ES(a)} → <b>${RH_EFF_ES(b)}</b>`);
 rx(RH_EFF_RX, (m, a) => RH_EFF_ES(a));
 rx(`${RH_EFF_RX} →`, (m, a) => `${RH_EFF_ES(a)} →`);
@@ -4305,6 +4305,8 @@ H("🤖 <b>Digy</b> now also keeps your ⛏️ Gold Mines (💰 Income → Speci
   "🤖 <b>Digy</b> ahora también mantiene abiertas tus ⛏️ minas de oro (💰 Ingresos → Negocios especiales): cuando una mina se queda sin oro, compra una nueva en cuanto tengas el dinero.");
 H("🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
   "🚀 Nebula Strike: los niveles 2 y 3 son 30 segundos más cortos hasta que llega el jefe.");
+H("🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
+  "🏎️ Rush Hour: el 🧲 imán (la mejora y el objeto) ahora también atrae bidones de gasolina, escudos y nitro, no solo monedas.");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -15475,7 +15477,8 @@ addEventListener("resize", fitBrand); fitBrand();
 
 // 📝 Patch notes: newest first. The first entry is shown open in About.
 var PATCH_NOTES = [
-  { date: "6 December 2026", title: "Nebula Strike", items: [
+  { date: "6 December 2026", title: "Nebula Strike and Rush Hour", items: [
+    "🏎️ Rush Hour: the 🧲 magnet (the upgrade and the pick-up) now also pulls in fuel cans, shields and nitro, not just coins.",
     "🚀 Nebula Strike: Levels 2 and 3 are 30 seconds shorter before the boss arrives.",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
@@ -20553,11 +20556,12 @@ var RH_PAINTS = [
   { id: "nebula", name: "Nebula", wash: 0, carKm: 10, sprite: "nebula" },  // 🌌 a green galaxy job: 10 km in one run with that car
 ];
 /* ----- ⬆️ UPGRADES (for every car; cost = minutes of income, per level) ----- */
+var RH_PULL = new Set(["coin", "fuel", "shield", "nitro"]);   // what the 🧲 magnet pulls in
 var RH_UPS = {
   handling: { name: "Handling",   ico: "handling", costs: [3, 6, 12, 24, 48], eff: (l) => `+${l * 8}% steering` },
   armor:    { name: "Armour",     ico: "armor",    costs: [8, 25, 60],        eff: (l) => `+${l} dent${l === 1 ? "" : "s"}` },
   nitro:    { name: "Nitro",      ico: "nitro",    costs: [5, 15, 40],        eff: (l) => l ? `${l} boost${l > 1 ? "s" : ""} per run (${3 + l} s)` : "no nitro" },
-  magnet:   { name: "Magnet",     ico: "magnet",   costs: [4, 10, 25],        eff: (l) => l ? `${["", "small", "medium", "large"][l]} coin pull range` : "no magnet" },
+  magnet:   { name: "Magnet",     ico: "magnet",   costs: [4, 10, 25],        eff: (l) => l ? `${["", "small", "medium", "large"][l]} pick-up pull range` : "no magnet" },
   fuel:     { name: "Fuel tank",  ico: "fuel",     costs: [3, 8, 20, 45],     eff: (l) => `+${l * 20}% fuel` },
 };
 var RH_UP_IDS = Object.keys(RH_UPS);
@@ -20776,8 +20780,8 @@ function rhStep(dt) {
   if (R.nextObs <= 0 && R.m > 250) { rhSpawnItem(R, "obs"); R.nextObs = Math.max(2.5, rhRand(5, 8) - R.step * 0.3); }
   const mag = R.magnetT > 0 ? 170 : [0, 60, 100, 150][rhUpL("magnet")];
   for (const it of R.items) {
-    // 🧲 a coin in magnet range flies straight to the car (and stops scrolling, so it can't get stuck trailing behind at high speed)
-    if (it.k === "coin" && mag && (it.mag || Math.hypot(it.x - R.x, it.y - R.y) < mag)) {
+    // 🧲 a coin, fuel can, shield or nitro in magnet range flies straight to the car (and stops scrolling, so it can't get stuck trailing behind at high speed)
+    if (RH_PULL.has(it.k) && mag && (it.mag || Math.hypot(it.x - R.x, it.y - R.y) < mag)) {
       it.mag = true;
       const ddx = R.x - it.x, ddy = R.y - it.y, dd = Math.hypot(ddx, ddy) || 1, stepLen = Math.min(dd, (900 + R.speed) * dt);
       it.x += ddx / dd * stepLen; it.y += ddy / dd * stepLen;

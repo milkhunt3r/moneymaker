@@ -47,11 +47,12 @@ const RH_PAINTS = [
   { id: "nebula", name: "Nebula", wash: 0, carKm: 10, sprite: "nebula" },  // 🌌 a green galaxy job: 10 km in one run with that car
 ];
 /* ----- ⬆️ UPGRADES (for every car; cost = minutes of income, per level) ----- */
+const RH_PULL = new Set(["coin", "fuel", "shield", "nitro"]);   // what the 🧲 magnet pulls in
 const RH_UPS = {
   handling: { name: "Handling",   ico: "handling", costs: [3, 6, 12, 24, 48], eff: (l) => `+${l * 8}% steering` },
   armor:    { name: "Armour",     ico: "armor",    costs: [8, 25, 60],        eff: (l) => `+${l} dent${l === 1 ? "" : "s"}` },
   nitro:    { name: "Nitro",      ico: "nitro",    costs: [5, 15, 40],        eff: (l) => l ? `${l} boost${l > 1 ? "s" : ""} per run (${3 + l} s)` : "no nitro" },
-  magnet:   { name: "Magnet",     ico: "magnet",   costs: [4, 10, 25],        eff: (l) => l ? `${["", "small", "medium", "large"][l]} coin pull range` : "no magnet" },
+  magnet:   { name: "Magnet",     ico: "magnet",   costs: [4, 10, 25],        eff: (l) => l ? `${["", "small", "medium", "large"][l]} pick-up pull range` : "no magnet" },
   fuel:     { name: "Fuel tank",  ico: "fuel",     costs: [3, 8, 20, 45],     eff: (l) => `+${l * 20}% fuel` },
 };
 const RH_UP_IDS = Object.keys(RH_UPS);
@@ -270,8 +271,8 @@ function rhStep(dt) {
   if (R.nextObs <= 0 && R.m > 250) { rhSpawnItem(R, "obs"); R.nextObs = Math.max(2.5, rhRand(5, 8) - R.step * 0.3); }
   const mag = R.magnetT > 0 ? 170 : [0, 60, 100, 150][rhUpL("magnet")];
   for (const it of R.items) {
-    // 🧲 a coin in magnet range flies straight to the car (and stops scrolling, so it can't get stuck trailing behind at high speed)
-    if (it.k === "coin" && mag && (it.mag || Math.hypot(it.x - R.x, it.y - R.y) < mag)) {
+    // 🧲 a coin, fuel can, shield or nitro in magnet range flies straight to the car (and stops scrolling, so it can't get stuck trailing behind at high speed)
+    if (RH_PULL.has(it.k) && mag && (it.mag || Math.hypot(it.x - R.x, it.y - R.y) < mag)) {
       it.mag = true;
       const ddx = R.x - it.x, ddy = R.y - it.y, dd = Math.hypot(ddx, ddy) || 1, stepLen = Math.min(dd, (900 + R.speed) * dt);
       it.x += ddx / dd * stepLen; it.y += ddy / dd * stepLen;
