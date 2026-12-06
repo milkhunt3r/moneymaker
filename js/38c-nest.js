@@ -122,6 +122,21 @@ renderCasino = function () {
   if (m) { nestPreload(); nestTagPaint(); if (!nestBusy) nestShow(nestRestFrame()); m.replaceWith(nestEl); }
 };
 
+// 🩹 the lobby may have been drawn before this file loaded (at start-up), or by a path that skipped the wrapper:
+// whenever the lobby is on screen without the nest, put it back
+function nestEnsure() {
+  if (currentGame || nestEl.isConnected || !nestAvail() || state.view !== "casino" || $("casinoView").hidden) return;
+  const h = $("casinoGame") && $("casinoGame").querySelector("h2");
+  if (!h || h.closest(".casLobbyTop")) return;
+  const top = document.createElement("div"); top.className = "casLobbyTop";
+  h.replaceWith(top); top.appendChild(h);
+  nestPreload(); nestTagPaint(); if (!nestBusy) nestShow(nestRestFrame()); top.appendChild(nestEl);
+}
+nestEnsure();
+setInterval(nestEnsure, 1000);
+const showView0n = showView;
+showView = function () { const r = showView0n.apply(this, arguments); nestEnsure(); return r; };
+
 /* ----- 🕷️ nano spiders running around the Casino ----- */
 const nestLayer = document.createElement("div");
 nestLayer.id = "nestSpiders"; nestLayer.setAttribute("aria-hidden", "true");

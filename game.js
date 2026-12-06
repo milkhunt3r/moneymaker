@@ -4378,6 +4378,8 @@ rx(String.raw`New accountant: (.+)\.`, (m, n) => `Nuevo contable: ${ES[n] || n}.
 rx(String.raw`New HR manager: (.+)\.`, (m, n) => `Nuevo responsable de RR. HH.: ${ES[n] || n}.`);
 H("🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
   "🧑‍💼 Agencia de reclutamiento: cuando la tengas, podrás sustituir al contable o a RR. HH. de cualquier negocio con 🔄 Cambiar en su tarjeta (cuesta lo mismo que contratar a un trabajador allí).");
+H("🕷️ Nano Spider Nest: fixed the nest sometimes missing from the Casino lobby (after loading the game or opening the Casino).",
+  "🕷️ Nido de nanoarañas: corregido que el nido a veces no apareciera en la sala del casino (al cargar el juego o abrir el Casino).");
 // 📰 patch note
 H("🌌 New in 🚢 Logistics: <b>Space</b>! Logistics now has two pages, 🌍 Earth (everything you know) and 🌌 Space. Build the 🚀 Space Mission Center to get your first spaceship and open the star map.",
   "🌌 Novedad en 🚢 Logística: ¡<b>Espacio</b>! Logística tiene ahora dos páginas: 🌍 Tierra (todo lo que ya conoces) y 🌌 Espacio. Construye el 🚀 Centro de Misiones Espaciales para conseguir tu primera nave y abrir el mapa estelar.");
@@ -15617,6 +15619,7 @@ var PATCH_NOTES = [
     "👷 Hiring cards now always keep the same size, so they don't jump around when you ask for new options.",
     "👑 Scrap King: his claw dash now reaches all the way to the left edge (no more hiding in the corner), and his last phase lasts twice as long.",
     "🧑‍💼 Recruitment Agency: once you own it, you can replace the accountant or HR of any business with 🔄 Change on its card (costs the same as hiring one worker there).",
+    "🕷️ Nano Spider Nest: fixed the nest sometimes missing from the Casino lobby (after loading the game or opening the Casino).",
   ] },
   { date: "5 December 2026", title: "Empire of Coins", items: [
     "🔊 <b>The game has sound!</b> Buttons, tabs, pop-ups, the coin, purchases, money milestones, level-ups, achievements, warnings and tax bills; every 🎰 casino game (chips, cards, Plinko pegs, slot reels, the roulette ball, wins and jackpots); 🚀 Nebula Strike, 🏎️ Rush Hour and ⛏️ the Gold Mine; 🌌 space launches, Rift scans and warps; and your 🐾 pets. Change the volume or mute everything in ⚙️ Settings → Sound.",
@@ -26190,6 +26193,21 @@ renderCasino = function () {
   const m = $("nestMount");
   if (m) { nestPreload(); nestTagPaint(); if (!nestBusy) nestShow(nestRestFrame()); m.replaceWith(nestEl); }
 };
+
+// 🩹 the lobby may have been drawn before this file loaded (at start-up), or by a path that skipped the wrapper:
+// whenever the lobby is on screen without the nest, put it back
+function nestEnsure() {
+  if (currentGame || nestEl.isConnected || !nestAvail() || state.view !== "casino" || $("casinoView").hidden) return;
+  const h = $("casinoGame") && $("casinoGame").querySelector("h2");
+  if (!h || h.closest(".casLobbyTop")) return;
+  const top = document.createElement("div"); top.className = "casLobbyTop";
+  h.replaceWith(top); top.appendChild(h);
+  nestPreload(); nestTagPaint(); if (!nestBusy) nestShow(nestRestFrame()); top.appendChild(nestEl);
+}
+nestEnsure();
+setInterval(nestEnsure, 1000);
+var showView0n = showView;
+showView = function () { const r = showView0n.apply(this, arguments); nestEnsure(); return r; };
 
 /* ----- 🕷️ nano spiders running around the Casino ----- */
 var nestLayer = document.createElement("div");
