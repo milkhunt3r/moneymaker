@@ -26702,7 +26702,9 @@ async function duLobbyLoop() {
   while (DU.lobby && !DU.lobby.closed) {
     const L = DU.lobby;
     if (!document.hidden) {
-      try { duLobbyGot(L, await duRpc("duel_lobby", { p_prev: L.prev })); } catch (e) { console.warn("Lobby:", e); }
+      try { duLobbyGot(L, await duRpc("duel_lobby", { p_prev: L.prev })); }
+      catch (e) { if (e && (e.code === "PGRST202" || e.code === "42883")) { DU.lobby = null; if (duVisible()) renderDuels(); break; }   // (the server isn't updated yet: the old Back button)
+        console.warn("Lobby:", e); }
     }
     await new Promise(r => setTimeout(r, 1000));
   }
